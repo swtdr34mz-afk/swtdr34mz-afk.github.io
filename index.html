@@ -1528,53 +1528,48 @@
       stop = setups[look]() || (() => {});
     };
     apply(visitLook);
-    // TRON: now and then a light shoots along the outlines of the letters, like LEDs in the edges
-    ready(() => {
-      const cols = 600, rows = Math.round(cols * 107 / 900), a = sample(cols, rows), edge = [];
-      const op = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows && a[(y * cols + x) * 4 + 3] > 120;
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++)
-        if (op(x, y) && (!op(x - 1, y) || !op(x + 1, y) || !op(x, y - 1) || !op(x, y + 1))) edge.push([x / cols, y / rows]);
+    // TRON: the logo as thin cyan outlines (smooth vector paths, img/tag-outline.txt), and now and then a light
+    // shoots along them, like LEDs in the edges
+    fetch('img/tag-outline.txt').then(r => r.text()).then(d => {
+      const path = new Path2D(d);
       const c = document.createElement('canvas'); c.className = 'tron'; logo.append(c);
       const g = c.getContext('2d');
-      const fit = () => { const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); c.width = r.width * dpr; c.height = r.height * dpr; };
-      new ResizeObserver(fit).observe(c); fit();
-      // at rest the outlines glow faintly, like unlit TRON lines
-      const base = () => {
-        const W = c.width, H = c.height, pad = 12 * W / (c.getBoundingClientRect().width || 1), lw = W - 2 * pad, lh = H - 2 * pad;
-        const sz = Math.max(1.6, lw / 360);
-        g.clearRect(0, 0, W, H);
-        g.fillStyle = '#00f6ff'; g.globalAlpha = .32;
-        for (const [ex, ey] of edge) g.fillRect(pad + ex * lw - sz / 2, pad + ey * lh - sz / 2, sz, sz);
-        g.globalAlpha = 1;
+      let dpr = 1, W = 0, H = 0, pad = 0, sx = 1, sy = 1;
+      const fit = () => { const r = c.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+        W = c.width = Math.round(r.width * dpr); H = c.height = Math.round(r.height * dpr);
+        pad = 12 * dpr; sx = (W - 2 * pad) / 900; sy = (H - 2 * pad) / 107; base(); };
+      const toLogo = () => g.setTransform(sx, 0, 0, sy, pad, pad);
+      const lineW = px => px * dpr / sx;                       // a width in screen pixels, in the path's units
+      const base = () => {                                     // at rest: faint lines, like unlit TRON lines
+        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+        toLogo(); g.lineJoin = 'round';
+        g.strokeStyle = 'rgba(0,246,255,.42)'; g.lineWidth = lineW(1.2); g.stroke(path);
       };
-      new ResizeObserver(() => requestAnimationFrame(base)).observe(c); base();
+      new ResizeObserver(fit).observe(c); fit();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const run = () => {
         const dir = Math.random() < .7 ? 1 : -1, t0 = performance.now(), dur = 1500;
         const step = now => {
-          const W = c.width, H = c.height, pad = 12 * W / (c.getBoundingClientRect().width || 1);
-          const lw = W - 2 * pad, lh = H - 2 * pad, p = (now - t0) / dur;
+          const p = (now - t0) / dur;
           base();
           if (p >= 1) return;
-          const head = -.15 + p * 1.3, sz = Math.max(2.4, lw / 230);
-          g.shadowColor = '#00f6ff'; g.shadowBlur = sz * 3;
+          const hx = -140 + p * 1180, x = v => dir > 0 ? v : 900 - v;
+          const gr = g.createLinearGradient(x(hx - 260), 0, x(hx + 24), 0);
+          gr.addColorStop(0, 'rgba(0,246,255,0)');
+          gr.addColorStop(.7, 'rgba(0,246,255,.55)');
+          gr.addColorStop(.93, '#e9feff');
+          gr.addColorStop(1, 'rgba(233,254,255,0)');
           g.globalCompositeOperation = 'lighter';
-          for (const [ex, ey] of edge) {
-            const x = dir > 0 ? ex : 1 - ex, d = head - x;
-            const v = d < 0 ? Math.exp(-(d * d) / .0009) : Math.exp(-d / .09) * .55 + Math.exp(-(d * d) / .0009) * .45;
-            if (v < .03) continue;
-            g.globalAlpha = Math.min(1, v);
-            g.fillStyle = v > .7 ? '#e9feff' : '#00f6ff';
-            g.fillRect(pad + ex * lw - sz / 2, pad + ey * lh - sz / 2, sz, sz);
-          }
-          g.globalAlpha = 1; g.shadowBlur = 0; g.globalCompositeOperation = 'source-over';
+          g.strokeStyle = gr; g.shadowColor = '#00f6ff'; g.shadowBlur = 10 * dpr;
+          g.lineWidth = lineW(2.2); g.stroke(path);
+          g.shadowBlur = 0; g.globalCompositeOperation = 'source-over';
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
         setTimeout(run, 9000 + Math.random() * 9000);
       };
       setTimeout(run, 2500);
-    });
+    }).catch(() => {});
     M90.on(() => apply('word'));
     M90.off(() => apply(visitLook));
   }
