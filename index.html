@@ -1383,10 +1383,10 @@
     const logo = document.getElementById('logo');
     const lx = document.createElement('div'); lx.className = 'lx'; logo.append(lx);
     const d0 = new Date(), md = (d0.getMonth() + 1) * 100 + d0.getDate();
-    // calm: the plain logo; at Christmas (20 Nov - 6 Jan) snow on it and a string of lights that comes on now and then
+    // calm: the plain logo, only the TRON light now and then (the other looks stay for ?look=name previews)
     const forced = (location.search.match(/[?&]look=([a-z]+)/) || [])[1];
     const visitLook = forced && ['plain', 'neon', 'vhs', 'pix', 'xmas', 'word'].includes(forced) ? forced
-                    : (md >= 1120 || md <= 106) ? 'xmas' : 'plain';
+                    : 'plain';
     let stop = () => {};
     const tagImg = new Image(); tagImg.src = 'img/tag.png';
 
