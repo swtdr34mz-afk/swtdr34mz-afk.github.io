@@ -1,0 +1,26 @@
+# One written announcement to a Discord channel, by hand: Actions -> "Discord post" -> Run workflow
+# (for news that is not one release; tools/discord_post.py)
+name: Discord post
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "The announcement (a file in announcements/, e.g. announcements/2026-11-29-mac-installer.md)"
+        required: true
+      area:
+        description: "The channel: vst, mpc or fm1"
+        required: true
+        default: vst
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: post
+        env:
+          DISCORD_WEBHOOK_VST: ${{ secrets.DISCORD_WEBHOOK_VST }}
+          DISCORD_WEBHOOK_MPC: ${{ secrets.DISCORD_WEBHOOK_MPC }}
+          DISCORD_WEBHOOK_FM1: ${{ secrets.DISCORD_WEBHOOK_FM1 }}
+        run: python3 tools/discord_post.py "${{ github.event.inputs.file }}" "${{ github.event.inputs.area }}"

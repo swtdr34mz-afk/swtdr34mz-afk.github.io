@@ -1174,12 +1174,12 @@
     <div class="box">
       <h3>VST · Mac</h3>
       <ol>
-        <li>Unzip the download.</li>
-        <li><code>.vst3</code> goes to <code>~/Library/Audio/Plug-Ins/VST3/</code>, <code>.component</code> (AU) to <code>~/Library/Audio/Plug-Ins/Components/</code> (Finder: <i>Go → Go to Folder</i>, paste the path).</li>
-        <li>The plugins are not signed, and macOS blocks them inside a DAW without asking. After copying them, paste this into Terminal once and press Enter (it unblocks every plugin in those two folders):
+        <li>Press <b>↓ Mac</b> on a plugin: you get its installer (<code>.pkg</code>). Double-click it.</li>
+        <li>The first time, macOS says it cannot check it (it is not signed by Apple): open <i>System Settings → Privacy &amp; Security</i> and choose <i>Open Anyway</i> next to the installer.</li>
+        <li>Follow the steps. The VST3, the AU and the standalone app go into the right folders, nothing to copy and no Terminal needed. Under <i>Customize</i> you can leave parts out.</li>
+        <li>Restart the DAW and rescan. <b>Logic</b> uses the AU: <i>Settings → Plug-in Manager → Reset &amp; Rescan Selection</i>. <b>Ableton</b>: <i>Settings → Plug-Ins</i>, turn on <i>Use VST3 Plug-In System Folders</i> and <i>Use Audio Units</i>, then <i>Rescan</i>.</li>
+        <li>Copying by hand from the <code>.zip</code> / <code>.tar.gz</code> on the release page instead? Then macOS blocks the plugins until you run this in Terminal once:
           <div class="cmd"><code id="macCmd">xattr -cr ~/Library/Audio/Plug-Ins/VST3/*.vst3 ~/Library/Audio/Plug-Ins/Components/*.component</code><button type="button" class="copyBtn" data-copy="macCmd">Copy</button></div></li>
-        <li>Restart the DAW and rescan. <b>Logic</b> uses the <code>.component</code> (AU): <i>Settings → Plug-in Manager → Reset &amp; Rescan Selection</i>. <b>Ableton</b>: <i>Settings → Plug-Ins</i>, turn on <i>Use VST3 Plug-In System Folders</i> and <i>Use Audio Units</i>, then <i>Rescan</i>.</li>
-        <li>The standalone app: on first start choose <i>System Settings → Privacy &amp; Security → Open Anyway</i>.</li>
       </ol>
     </div>
     <div class="box">

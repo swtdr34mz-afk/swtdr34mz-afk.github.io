@@ -3,7 +3,7 @@
 
 Compares the releases.json that is live on the site (what visitors saw until
 now) with the one just built. Every project with a new tag gets a post in the
-announcements channel of its area: the card's section on the page decides
+announcements channel of its area (unless its notes carry <!-- no-announce -->): the card's section on the page decides
 (vst, mpc, fm1; a project in two sections is posted in both; P0RT4L, the plugin hub, in the VST channel). A project that
 was not on the page before is announced as a new instrument.
 
@@ -21,6 +21,9 @@ OWNER = "swtdr34mz-afk"
 AREA = {"vst": "VST plugin", "mpc": "MPC plugin", "fm1": "FM-1 mod", "p0rt4l": "plugin hub"}
 HOOK = {"p0rt4l": "vst"}                # P0RT4L, the plugin hub: posted in the VST channel
 COLOR = 0x22E5FF                        # the cyan of the site
+# a release whose notes carry this (in CHANGES.md: an invisible HTML comment) is not posted on its own, e.g. when many
+# plugins get the same small change and one joint post says it (tools/discord_post.py)
+QUIET = "<!-- no-announce -->"
 
 def text(s):
     return htmlmod.unescape(re.sub(r"<[^>]+>", "", s)).strip()
@@ -135,6 +138,9 @@ def main():
             continue
         c = info.get(repo)
         if not c:
+            continue
+        if QUIET in (rel.get("notes") or "") and repo not in force:
+            print(f"{c['name']} {rel['tag']}: release notes say no announcement ({QUIET}): skipped")
             continue
         first = repo not in old
         title = f"{c['name']} {rel['tag']}"
