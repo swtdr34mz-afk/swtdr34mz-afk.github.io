@@ -1,0 +1,18 @@
+# Notes for working on this website
+
+Tom's homepage (swtdr34mz-afk.github.io). The page text is in English; talk to Tom in German.
+
+## Cards (VST, MPC, FM-1): keep them uniform
+
+Every new card and every release that touches a card follows these rules, so all cards look the same:
+
+- **Description (`<p>` in the card): about 200 to 255 characters**, two or three lines on a desktop.
+  Long feature lists belong on the project's own page (the Details link), not on the card.
+- **Built after a real instrument: say so at the start**, always in the same form:
+  `<Kind of synth> in the spirit of the <Maker> <Model>: <the most important features>.`
+  e.g. "Polysynth in the spirit of the Novation Peak, 8 or 16 voices: three oscillators with ...".
+- **Tom's own ideas** name no original. If a mod is inspired by or based on someone else's work, add a small
+  credit line under the description: `<p class="cred">Inspired by ...</p>` / `Based on ...`.
+- Tags (`.tags`) and buttons (`.actions`) are pinned to the bottom of the card by the CSS; don't add spacing.
+- Linux download buttons are added by the page itself when the release has a Linux file; a hand-written one is fine
+  too (it is not doubled).
