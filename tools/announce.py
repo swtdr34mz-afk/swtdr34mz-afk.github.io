@@ -4,7 +4,7 @@
 Compares the releases.json that is live on the site (what visitors saw until
 now) with the one just built. Every project with a new tag gets a post in the
 announcements channel of its area: the card's section on the page decides
-(vst, mpc, fm1; a project in two sections is posted in both). A project that
+(vst, mpc, fm1; a project in two sections is posted in both; P0RT4L, the plugin hub, in the VST channel). A project that
 was not on the page before is announced as a new instrument.
 
 The channels are Discord webhooks, kept as repository secrets:
@@ -18,7 +18,8 @@ import html as htmlmod, json, os, re, sys, urllib.request
 
 SITE = "https://swtdr34mz-afk.github.io/"
 OWNER = "swtdr34mz-afk"
-AREA = {"vst": "VST plugin", "mpc": "MPC plugin", "fm1": "FM-1 mod"}
+AREA = {"vst": "VST plugin", "mpc": "MPC plugin", "fm1": "FM-1 mod", "p0rt4l": "plugin hub"}
+HOOK = {"p0rt4l": "vst"}                # P0RT4L, the plugin hub: posted in the VST channel
 COLOR = 0x22E5FF                        # the cyan of the site
 
 def text(s):
@@ -179,8 +180,9 @@ def main():
             if c.get("img"):
                 embed["image"] = {"url": c["img"]}
             payload = {"username": "swtdr34mz releases", "embeds": [embed],
-                       "content": "🎉 New instrument out now!" if first else "🎉 Out now!" if again else "🔧 New update out now!"}
-            hook = os.environ.get(f"DISCORD_WEBHOOK_{area.upper()}", "")
+                       "content": ("🎉 New: the plugin hub is here!" if area == "p0rt4l" else "🎉 New instrument out now!") if first
+                                  else "🎉 Out now!" if again else "🔧 New update out now!"}
+            hook = os.environ.get(f"DISCORD_WEBHOOK_{HOOK.get(area, area).upper()}", "")
             if not hook and not dry:
                 print(f"  no webhook for {area}: skipped")
                 continue
