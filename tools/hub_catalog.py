@@ -77,6 +77,7 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', vst.group(
         "date": rel.get("date") or "",
         "notes": rel.get("notes") or "",
         "page": f"https://github.com/{OWNER}/{repo}",
+        "downloads": (rel.get("downloads") or {}).get("main", 0),   # (for MOST DOWNLOADED; the MPC files not counted)
         "files": pick(rel.get("assets", {})),
     })
 
