@@ -434,6 +434,20 @@
   .discord li{margin:6px 0}
   .discord .note{margin:0}
 
+  /* P0RT4L, the plugin hub: one wide card, the window on the left */
+  #p0rt4l .grid.hub{grid-template-columns:1fr}
+  #p0rt4l .card{flex-direction:row}
+  #p0rt4l .card .shot{flex:0 0 58%;border-bottom:0;border-right:1px solid var(--line)}
+  #p0rt4l .card .shot{display:flex;align-items:center;background:#000}
+  #p0rt4l .card .shot img{width:100%;height:auto;display:block;transition:transform .6s}
+  #p0rt4l .card .body{padding:24px 24px 26px}
+  #p0rt4l .card .body h3{font-size:26px}
+  #p0rt4l .card .body p{font-size:15px}
+  #p0rt4l .card ul.hubpts{margin:0;padding-left:18px;color:var(--text);font-size:14.5px;line-height:1.6}
+  #p0rt4l .card ul.hubpts li::marker{color:var(--cyan)}
+  #p0rt4l .card .first{font-size:12.5px;color:var(--muted);border-left:2px solid var(--cyan-dim);padding-left:10px}
+  #p0rt4l .card .first b{color:var(--text);font-weight:500}
+  @media (max-width:900px){#p0rt4l .card{flex-direction:column}#p0rt4l .card .shot{flex:none;width:100%;border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -441,6 +455,7 @@
 <nav>
   <a class="brand" href="#top"><img src="img/logo.jpg" alt=""><img class="tagsm" src="img/tag.png" alt="SWTDR34MZ"></a>
   <ul>
+    <li><a href="#p0rt4l">P0RT4L</a></li>
     <li><a href="#vst">VST</a></li>
     <li><a href="#mpc">MPC</a></li>
     <li><a href="#fm1">FM-1</a></li>
@@ -464,6 +479,7 @@
     <a class="btn solid" href="#vst">VST Plugins</a>
     <a class="btn ghost" href="#mpc">MPC</a>
     <a class="btn ghost" href="#fm1">FM-1 Mods</a>
+    <a class="btn ghost" href="#p0rt4l">P0RT4L Hub</a>
     <a class="btn ghost" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener">Discord</a>
   </div>
 </header>
@@ -485,10 +501,40 @@
   </div>
 </section>
 
+<section id="p0rt4l">
+  <div class="sec-head">
+    <span class="idx">00</span><h2>P0RT4L</h2>
+    <p>One app for all the plugins: install, update and remove them with one click.</p>
+  </div>
+  <div class="grid hub">
+    <article class="card" data-repo="P0RT4L">
+      <div class="shot"><img src="img/p0rt4l.jpg" alt="The P0RT4L window with installed plugins and an update" loading="lazy"></div>
+      <div class="body">
+        <h3>P0RT4L<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
+        <p>The plugin hub: every VST plugin from this page in one window, with its picture and newest version. It shows what is installed, which version you have and where an update is waiting.</p>
+        <ul class="hubpts">
+          <li><b>Install</b>, <b>update</b> and <b>remove</b> with one click, or <b>update all</b> at once</li>
+          <li>Into your own plugin folders: no admin rights, no copying by hand</li>
+          <li>Finds the plugins you already installed and reads their version</li>
+          <li>Tells you when there is something new</li>
+        </ul>
+        <div class="tags"><span>WIN</span><span>MAC</span><span>LINUX</span><span>FREE</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/P0RT4L/releases/latest/download/P0RT4L-Windows.zip" target="_blank" rel="noopener">↓ Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/P0RT4L/releases/latest/download/P0RT4L-macOS.zip" target="_blank" rel="noopener">↓ Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/P0RT4L/releases/latest/download/P0RT4L-Linux.tar.gz" target="_blank" rel="noopener">↓ Linux</a>
+          <a class="btn ghost" href="https://github.com/swtdr34mz-afk/P0RT4L" target="_blank" rel="noopener">Details</a>
+        </div>
+        <div class="first">P0RT4L is not signed yet, so the first start needs one extra click. <b>Windows:</b> <i>More info → Run anyway</i>. <b>Mac:</b> right-click the app → <i>Open</i> (newer macOS: <i>System Settings → Privacy &amp; Security → Open Anyway</i>).</div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="vst">
   <div class="sec-head">
     <span class="idx">01</span><h2>VST PLUGINS</h2>
-    <p>VST3 for Windows, Mac and Linux, AU for Logic and GarageBand, LV2 on Linux, and a standalone app.</p>
+    <p>VST3 for Windows, Mac and Linux, AU for Logic and GarageBand, LV2 on Linux, and a standalone app. Easiest: get them all with <a href="#p0rt4l">P0RT4L</a>.</p>
   </div>
   <div class="grid plugins">
     <article class="card" data-repo="PROBLEM-6-VST" data-was="PROPHET-67-VST">
@@ -1074,6 +1120,14 @@
     <p>The download buttons always fetch the newest version.</p>
   </div>
   <div class="install">
+    <div class="box">
+      <h3>VST · The easy way</h3>
+      <ol>
+        <li>Get <a href="#p0rt4l">P0RT4L</a> and start it.</li>
+        <li>Press <b>INSTALL</b> on a plugin. P0RT4L puts it into the right folder and keeps it up to date.</li>
+        <li>Rescan plugins in your DAW. If it does not find them, add P0RT4L's folder in its plugin settings (shown at the bottom of the P0RT4L window).</li>
+      </ol>
+    </div>
     <div class="box">
       <h3>VST · Windows</h3>
       <ol>
