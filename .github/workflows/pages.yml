@@ -59,6 +59,11 @@ jobs:
           touch _site/.nojekyll
           # (the plugins' files carry their version in the name: the buttons point at the newest release's own files)
           python3 tools/link_assets.py _site/index.html releases.json
+      - name: The list for the P0RT4L plugin hub
+        # (hub.json: the VST cards with their newest version and the file for each system; tools/hub_catalog.py)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/hub_catalog.py index.html releases.json _site/hub.json
       - name: Keep both for the announcement
         uses: actions/upload-artifact@v4
         with:
