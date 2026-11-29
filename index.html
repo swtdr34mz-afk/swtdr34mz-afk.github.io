@@ -146,6 +146,10 @@
   .box ol{margin:0;padding-left:20px;color:#bfdfe0;font-size:14.5px}
   .box li{margin:6px 0}
   code{font-family:var(--mono);font-size:12.5px;background:#0b1718;border:1px solid #12292b;padding:1px 6px;color:#c9fdff;word-break:break-all}
+  .cmd{display:flex;gap:8px;align-items:stretch;margin:8px 0 2px}
+  .cmd code{flex:1;display:block;padding:8px 10px;user-select:all;line-height:1.45}
+  .copyBtn{font:inherit;font-size:12px;background:#0b1718;color:var(--cyan,#22e6f0);border:1px solid #1d4a4d;padding:0 12px;cursor:pointer;white-space:nowrap}
+  .copyBtn:hover{border-color:var(--cyan,#22e6f0)}
 
   /* ---------- footer ---------- */
   footer{border-top:1px solid #0d1d1f;padding:44px clamp(16px,4vw,48px) 60px;text-align:center;color:var(--muted);font-size:13px}
@@ -1062,15 +1066,17 @@
         <li>Unzip the download.</li>
         <li>Copy the <code>.vst3</code> folder to <code>C:\Program Files\Common Files\VST3\</code></li>
         <li>Rescan plugins in your DAW. They show up under the maker <b>swtdr34mz</b>.</li>
-        <li>The <code>.exe</code> is the standalone app. If SmartScreen warns, choose <i>More info → Run anyway</i>.</li>
       </ol>
     </div>
     <div class="box">
       <h3>VST · Mac</h3>
       <ol>
         <li>Unzip the download.</li>
-        <li><code>.vst3</code> goes to <code>~/Library/Audio/Plug-Ins/VST3/</code>, <code>.component</code> (AU) to <code>~/Library/Audio/Plug-Ins/Components/</code></li>
-        <li>The plugins are not signed. Run once in Terminal: <code>xattr -cr</code> followed by the file path.</li>
+        <li><code>.vst3</code> goes to <code>~/Library/Audio/Plug-Ins/VST3/</code>, <code>.component</code> (AU) to <code>~/Library/Audio/Plug-Ins/Components/</code> (Finder: <i>Go → Go to Folder</i>, paste the path).</li>
+        <li>The plugins are not signed, and macOS blocks them inside a DAW without asking. After copying them, paste this into Terminal once and press Enter (it unblocks every plugin in those two folders):
+          <div class="cmd"><code id="macCmd">xattr -cr ~/Library/Audio/Plug-Ins/VST3/*.vst3 ~/Library/Audio/Plug-Ins/Components/*.component</code><button type="button" class="copyBtn" data-copy="macCmd">Copy</button></div></li>
+        <li>Restart the DAW and rescan. <b>Logic</b> uses the <code>.component</code> (AU): <i>Settings → Plug-in Manager → Reset &amp; Rescan Selection</i>. <b>Ableton</b>: <i>Settings → Plug-Ins</i>, turn on <i>Use VST3 Plug-In System Folders</i> and <i>Use Audio Units</i>, then <i>Rescan</i>.</li>
+        <li>The standalone app: on first start choose <i>System Settings → Privacy &amp; Security → Open Anyway</i>.</li>
       </ol>
     </div>
     <div class="box">
@@ -2042,6 +2048,16 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   }
 }
+</script>
+<script>
+/* the install steps' Copy buttons: the command into the clipboard */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.copyBtn'); if (!b) return;
+  const t = document.getElementById(b.dataset.copy).textContent;
+  const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
+  else { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); done(); }
+});
 </script>
 </body>
 </html>
