@@ -6,7 +6,11 @@ and its version and downloads from releases.json (the newest release). Per syste
 installs: Windows the .zip, the Mac the .tar.gz (or the .zip), Linux the .tar.gz (or the .zip) - never the MPC files.
 The hub's own newest release is in "hub", so it can tell when there is a new P0RT4L.
 
-    python3 tools/hub_catalog.py index.html releases.json _site/hub.json
+    python3 tools/hub_catalog.py index.html releases.json _site/hub.json [SWTD.audio/index.html _site]
+
+With the SWTD.audio page (its checkout) the SWTD AUDIO tools come in "tools": every <article class="tool"> with
+data-repo="REPO" (its newest release asked from GitHub) or data-web="URL" (a tool that runs in the browser). Their
+pictures (webp there, which P0RT4L cannot read) are written as JPEGs to <site>/img/tools/<id>.jpg.
 """
 import html as htmllib, json, os, re, sys, urllib.request
 from datetime import datetime, timezone
@@ -17,6 +21,8 @@ HUB_REPO = "P0RT4L"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 page_file, rel_file, out_file = sys.argv[1], sys.argv[2], sys.argv[3]
+tools_page = sys.argv[4] if len(sys.argv) > 4 else ""
+site_dir = sys.argv[5] if len(sys.argv) > 5 else ""
 page = open(page_file, encoding="utf-8").read()
 releases = json.load(open(rel_file, encoding="utf-8")).get("repos", {})
 by_lower = {k.lower(): v for k, v in releases.items()}
@@ -81,21 +87,80 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', vst.group(
         "files": pick(rel.get("assets", {})),
     })
 
+def api(path):
+    req = urllib.request.Request(f"https://api.github.com/repos/{OWNER}/{path}", headers={"Accept": "application/vnd.github+json"})
+    if TOKEN:
+        req.add_header("Authorization", f"Bearer {TOKEN}")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def newest(repo):
+    """the newest release of a repo, in the shape of releases.json (with all its downloads counted)"""
+    j = api(f"{repo}/releases/latest")
+    n = 0
+    try:
+        for r in api(f"{repo}/releases?per_page=100"):
+            n += sum(a.get("download_count", 0) for a in r.get("assets", []) if not a["name"].lower().endswith(".json"))
+    except Exception:
+        pass
+    return {"tag": j.get("tag_name"), "date": j.get("published_at"), "url": j.get("html_url"), "notes": (j.get("body") or "")[:900],
+            "assets": {a["name"]: a["browser_download_url"] for a in j.get("assets", [])}, "downloads": {"main": n}}
+
+
 # the hub itself: from releases.json if it has a card, otherwise asked from GitHub directly
 hub = by_lower.get(HUB_REPO.lower())
 if not hub:
     try:
-        req = urllib.request.Request(f"https://api.github.com/repos/{OWNER}/{HUB_REPO}/releases/latest",
-                                     headers={"Accept": "application/vnd.github+json"})
-        if TOKEN:
-            req.add_header("Authorization", f"Bearer {TOKEN}")
-        with urllib.request.urlopen(req, timeout=30) as r:
-            j = json.load(r)
-        hub = {"tag": j.get("tag_name"), "url": j.get("html_url"),
-               "assets": {a["name"]: a["browser_download_url"] for a in j.get("assets", [])}}
+        hub = newest(HUB_REPO)
     except Exception as e:
         print(f"{HUB_REPO}: no release yet ({e})")
         hub = {}
+
+# the SWTD AUDIO tools, from their own page
+tools = []
+if tools_page and os.path.exists(tools_page):
+    tpage = open(tools_page, encoding="utf-8").read()
+    tdir = os.path.dirname(tools_page)
+    for m in re.finditer(r'<article class="tool"([^>]*)>(.*?)</article>', tpage, re.S):
+        attrs, body = m.group(1), m.group(2)
+        repo = re.search(r'data-repo="([^"]+)"', attrs)
+        web = re.search(r'data-web="([^"]+)"', attrs)
+        if not repo and not web:
+            continue
+        name = text(re.search(r"<h2>(.*?)</h2>", body, re.S).group(1))
+        tid = repo.group(1) if repo else name
+        sub = re.search(r"<h3>(.*?)</h3>", body, re.S)
+        desc = " ".join(text(d) for d in re.findall(r'<p class="desc">(.*?)</p>', body, re.S))
+        tags = [text(t) for t in re.findall(r"<li>(.*?)</li>", (re.search(r'<ul class="facts">(.*?)</ul>', body, re.S) or [None, ""])[1])]
+        # the picture: the film's poster or the screenshot, as a JPEG on this site
+        pic = re.search(r'poster="([^"]+)"', body) or re.search(r'<img src="([^"]+)"', body)
+        image = ""
+        if pic and site_dir:
+            try:
+                from PIL import Image
+                im = Image.open(os.path.join(tdir, pic.group(1))).convert("RGB")
+                if im.width > 1200:
+                    im = im.resize((1200, im.height * 1200 // im.width), Image.LANCZOS)
+                os.makedirs(os.path.join(site_dir, "img/tools"), exist_ok=True)
+                im.save(os.path.join(site_dir, "img/tools", tid.lower() + ".jpg"), quality=86)
+                image = SITE + "img/tools/" + tid.lower() + ".jpg"
+            except Exception as e:
+                print(f"{tid}: no picture ({e})")
+        entry = {"id": tid, "name": name, "subtitle": text(sub.group(1)) if sub else "", "description": desc,
+                 "image": image, "tags": tags, "kind": "web" if web else "app"}
+        if web:
+            entry.update({"open": web.group(1), "page": web.group(1), "version": "", "date": "", "notes": "", "files": {}, "downloads": 0})
+        else:
+            try:
+                rel = newest(repo.group(1))
+            except Exception as e:
+                print(f"{tid}: no release yet ({e})")
+                rel = {}
+            entry.update({"version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": rel.get("notes") or "",
+                          "page": f"https://github.com/{OWNER}/{repo.group(1)}", "files": pick(rel.get("assets", {})),
+                          "downloads": (rel.get("downloads") or {}).get("main", 0)})
+        tools.append(entry)
 
 out = {
     "format": 1,
@@ -106,8 +171,9 @@ out = {
         "files": pick(hub.get("assets", {})),
     },
     "plugins": plugins,
+    "tools": tools,
 }
 os.makedirs(os.path.dirname(out_file) or ".", exist_ok=True)
 with open(out_file, "w", encoding="utf-8") as f:
     json.dump(out, f, indent=1, ensure_ascii=False)
-print(f"hub.json: {len(plugins)} plugins, hub {out['hub']['version'] or '-'}")
+print(f"hub.json: {len(plugins)} plugins, {len(tools)} tools, hub {out['hub']['version'] or '-'}")

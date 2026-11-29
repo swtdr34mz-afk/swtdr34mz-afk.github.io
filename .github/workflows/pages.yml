@@ -59,11 +59,19 @@ jobs:
           touch _site/.nojekyll
           # (the plugins' files carry their version in the name: the buttons point at the newest release's own files)
           python3 tools/link_assets.py _site/index.html releases.json
+      - name: The SWTD AUDIO page (its tools go into the hub's list too)
+        uses: actions/checkout@v4
+        with:
+          repository: swtdr34mz-afk/SWTD.audio
+          path: swtd
       - name: The list for the P0RT4L plugin hub
-        # (hub.json: the VST cards with their newest version and the file for each system; tools/hub_catalog.py)
+        # (hub.json: the VST cards and the SWTD AUDIO tools with their newest version and the file for each system;
+        # tools/hub_catalog.py)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/hub_catalog.py index.html releases.json _site/hub.json
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tools/hub_catalog.py index.html releases.json _site/hub.json swtd/index.html _site
       - name: Keep both for the announcement
         uses: actions/upload-artifact@v4
         with:
