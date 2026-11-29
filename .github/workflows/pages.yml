@@ -57,6 +57,8 @@ jobs:
           mkdir _site
           cp -r index.html releases.json img _site/
           touch _site/.nojekyll
+          # (the plugins' files carry their version in the name: the buttons point at the newest release's own files)
+          python3 tools/link_assets.py _site/index.html releases.json
       - name: Keep both for the announcement
         uses: actions/upload-artifact@v4
         with:
