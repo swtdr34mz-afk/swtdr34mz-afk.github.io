@@ -1962,9 +1962,13 @@
   });
   /* a Linux build in the release: a third download button (and the LINUX tag), on its own */
   function addLinux(card, url) {
-    if (!card.closest('#vst') || card.querySelector('.btn.lin')) return;
+    if (!card.closest('#vst')) return;
+    // a card that already has a Linux button (written into the page by hand) keeps it: only the link is refreshed
+    const have = card.querySelector('.btn.lin') || [...card.querySelectorAll('.actions a')].find(a => /linux/i.test(a.textContent));
     const mac = [...card.querySelectorAll('.actions .btn.solid')].pop();
-    if (mac) {
+    if (have) {
+      if (!have.classList.contains('lin')) { have.classList.add('lin'); have.href = url; }
+    } else if (mac) {
       const a = document.createElement('a');
       a.className = 'btn solid lin'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
       a.textContent = '↓ Linux';
