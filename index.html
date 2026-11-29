@@ -767,9 +767,9 @@
         <p>Analog-style drum machine in the spirit of the Arturia DrumBrute Impact: kick, two snares, two toms, cymbal, cowbell, closed and open hat and an FM drum, each with its Color sound &ndash; drive, body, clap, harmonics, pitch envelope &ndash; and accents, through the drum-tuned output distortion. The 64-step sequencer with every button of the Impact: 64 patterns, polyrhythm, swing and random per track, step repeat, roller and looper, song mode, mute and solo groups, recording. A VIBE mode adds a reverb with a send per pad and a master filter. The Impact's off-white 1984 panel with backlit pads, dust and fingerprints.</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DRUMFRUIT/releases/latest/download/DRUMFRUIT-INSECT-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DRUMFRUIT/releases/latest/download/DRUMFRUIT-INSECT-macOS.zip" target="_blank" rel="noopener">&darr; Mac</a>
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DRUMFRUIT/releases/latest/download/DRUMFRUIT-INSECT-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DRUMFRUIT/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DRUMFRUIT/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DRUMFRUIT/releases/latest" target="_blank" rel="noopener">&darr; Linux</a>
           <a class="btn ghost" href="https://github.com/swtdr34mz-afk/DRUMFRUIT" target="_blank" rel="noopener">Details</a>
         </div>
       </div>
@@ -1928,6 +1928,17 @@
           const isMpc = !!card.closest('#mpc');
           const n = isMpc ? rel.downloads.mpc : rel.downloads.main;
           if (n > 0) card.querySelector('.dls').textContent = '↓ ' + n.toLocaleString('en-US') + (n === 1 ? ' download' : ' downloads');
+        }
+        // download names with a version in them (e.g. NAME-1.0.2-Windows.zip): point the buttons at the file in this release
+        if (rel.assets) {
+          const names = Object.keys(rel.assets);
+          for (const a of card.querySelectorAll('.actions .btn.solid')) {
+            const file = decodeURIComponent((a.getAttribute('href') || '').split('/').pop());
+            if (!/releases\/latest/.test(a.href) || names.includes(file)) continue;
+            const os = /windows/i.test(a.textContent) ? /windows/i : /mac/i.test(a.textContent) ? /mac/i : /linux/i.test(a.textContent) ? /linux/i : null;
+            const hit = os && names.find(n => os.test(n) && !/mpc/i.test(n));
+            if (hit) a.href = rel.assets[hit];
+          }
         }
         const lin = rel.assets && Object.keys(rel.assets).find(n => /linux/i.test(n));
         if (lin) addLinux(card, rel.assets[lin]);
