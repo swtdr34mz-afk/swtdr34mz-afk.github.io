@@ -1211,6 +1211,17 @@
         <li>Unofficial: it replaces the FM-1's firmware. Install at your own risk.</li>
       </ol>
     </div>
+    <div class="box" id="uninstall">
+      <h3>VST · Uninstall</h3>
+      <ol>
+        <li>Easiest: press <b>REMOVE</b> on the plugin in <a href="#p0rt4l">P0RT4L</a>. It also finds copies you put in by hand. If one sits in a folder for all users, your computer asks for permission first (Windows: <i>Do you want to allow…</i>, Mac: your password).</li>
+        <li>By hand, delete the plugin's <code>.vst3</code> (and on the Mac its <code>.component</code>) from wherever it went:<br>
+          <b>Windows</b> <code>C:\Program Files\Common Files\VST3\</code> or <code>%LOCALAPPDATA%\Programs\Common\VST3\</code><br>
+          <b>Mac</b> <code>~/Library/Audio/Plug-Ins/VST3/</code> and <code>…/Components/</code>, or the same folders under <code>/Library/Audio/Plug-Ins/</code> (the installer's "for all users"), plus the app in <i>Applications</i><br>
+          <b>Linux</b> <code>~/.vst3/</code> and <code>~/.lv2/</code></li>
+        <li>Rescan plugins in your DAW.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
