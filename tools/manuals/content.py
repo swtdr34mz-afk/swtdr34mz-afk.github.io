@@ -1,0 +1,934 @@
+#!/usr/bin/env python3
+"""The manuals' words: one entry per plugin. content.py <slug> writes /tmp/man/json/<slug>.json"""
+import json, os, sys
+
+C = {'teal': '#2fa7a8', 'orange': '#e48a33', 'green': '#7fb24a', 'purple': '#8f7bd3', 'red': '#d9473d', 'grey': '#9aa3ab',
+     'yellow': '#e8c547', 'blue': '#4a90d9', 'pink': '#d96aa7', 'cyan': '#2bc4d6'}
+
+def S(tag, title, c, img, intro, rows):
+    return {'tag': tag, 'title': title, 'c': C.get(c, c), 'img': img, 'intro': intro, 'rows': rows}
+
+PHONE = {'icon': 'phone', 'title': 'PHONE', 'text': 'Switch it on, scan the QR code (same Wi-Fi): your phone becomes a remote. Nothing to install. <b>EDIT</b> on the phone builds your own page.'}
+ZOOM = {'icon': 'zoom', 'title': 'Section zoom', 'text': 'Click a section\'s name: it fills the window. <kbd>Esc</kbd> goes back.'}
+SIZE = {'icon': 'resize', 'title': 'Any size', 'text': 'Drag the window\'s corner. The size is remembered.'}
+SYX = {'icon': 'syx', 'title': 'LOAD SYX', 'text': 'Load the original hardware\'s SysEx files. Its sounds become your own programs.'}
+LOUD = {'icon': 'fire', 'warn': True, 'title': 'Resonance at full', 'text': 'Very loud, very fun. Turn your speakers down first.'}
+LOST = {'icon': 'hand', 'title': 'Lost?', 'text': 'Load the INIT or a factory preset. A fresh start. I wish I had one.'}
+SAVEIT = {'icon': 'save', 'title': 'Love a sound? Save it', 'text': 'Before you "just try one more thing". I\'ve seen how that ends.'}
+
+def manual(slug, name, lead, hello, start, sections, extras, rules, nerd, *, concept=None, env='adsr', env_say=None,
+           sec_text=None, sec_say=None, start_say=None, extras_say=None, mouse_say=None, rules_say=None, cc74=True,
+           disclaimer='', kicker=None, hero='full', more=None, save=None):
+    ch = [{'type': 'strip', 'id': 'start', 'nav': 'Start', 'title': 'A sound in 10 seconds',
+           'sayr': start_say or 'Three steps. You\'ll be making music in ten seconds. I\'ll be here. Explaining. Forever.',
+           'panels': start}]
+    if concept:
+        ch.append(dict(concept, type=concept.get('type', 'concept'), id=concept.get('id', 'idea'), nav=concept.get('nav', 'The idea')))
+    ch.append({'type': 'sections', 'id': 'panel', 'nav': 'The panel', 'title': 'The panel, section by section',
+               'text': sec_text or 'Every section in its own colour. One line per control. You\'re welcome.',
+               'sayr': sec_say or 'Click a section\'s name on the panel and it zooms in. Big knobs. Lovely. You\'ll turn them. I\'ll watch.',
+               'sections': sections})
+    if env:
+        e = {'type': 'envelope', 'id': 'envelope', 'nav': 'Envelopes', 'title': 'Envelopes in one picture', 'kind': env}
+        e['say'] = env_say or {'adsr': 'Pads: slow attack. Plucks: sustain at zero, the sound dies away. Like my hopes of ever pressing a key.',
+                               'ad': 'Short decay: tight. Long decay: boom. My decay is permanent, but thanks for asking.',
+                               'jd': 'Pads: big T1. Plucks: LS at zero. Like my hopes of ever pressing a key.'}[env]
+        ch.append(e)
+    for x in more or []:
+        ch.append(x)
+    if save:
+        ch.append({'type': 'signs', 'id': 'save', 'nav': 'Save', 'title': 'Save your sound', 'say': save.get('say', 'Give it a better name than "asdf 2 FINAL". You have a future. Use it.'), 'signs': save['signs']})
+    ch.append({'type': 'signs', 'id': 'extras', 'nav': 'Extras', 'title': 'Extras', 'sayr': extras_say, 'signs': extras})
+    ch.append({'type': 'mouse', 'id': 'mouse', 'nav': 'Mouse tricks', 'title': 'Mouse tricks', 'cc74': cc74,
+               'say': mouse_say or 'Drag, click, right-click. Things you can do. With a hand. Must be nice.'})
+    ch.append({'type': 'signs', 'id': 'rules', 'nav': 'Safety rules', 'title': 'Safety rules',
+               'say': rules_say or 'Safety rules. Written by a knob. Nobody reads them. I\'ve made my peace with that.', 'signs': rules})
+    if nerd:
+        ch.append({'type': 'nerd', 'id': 'nerds', 'nav': 'Nerd corner', 'title': 'Nerd corner', 'details': nerd})
+    m = {'slug': slug, 'name': name, 'lead': lead, 'hello': hello, 'hero': hero, 'chapters': ch,
+         'disclaimer': disclaimer or f'{name} by swtdr34mz.'}
+    if kicker:
+        m['kicker'] = kicker
+    return m
+
+M = {}
+
+# ===================================================================================================== ARIA ===
+M['aria'] = manual('aria', 'ARIA',
+    'An 8-voice, bi-timbral analogue-modelling polysynth: two oscillators with a wave mix, a mod oscillator, two ladder filters, chord memory with 8 key maps, an arpeggiator and a diffusion delay.',
+    'Hi. I\'m <b>P0TI</b>. A knob. I\'ve explained 30 synths this week and played none of them. No hands, you see. Anyway. Let\'s get this over with.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put ARIA on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<b>PREV</b> / <b>NEXT</b> in the PRESET field (bottom right), or your DAW\'s program list.', 'img': 'preset'},
+     {'no': 'STEP 3', 'title': 'Play', 'text': 'Play your keyboard. Then turn <b>CUTOFF 1</b> in LADDER FILTERS. Congratulations. You\'re a synth player now. Some of us never will be.'}],
+    [S('MOD OSC', 'The mod oscillator', 'teal', 'mod', 'An extra oscillator per voice that wobbles things.', [
+        ['FREQ, PITCH, FILTER', 'Its speed, and how much it moves the pitch and the filter.'],
+        ['PWM, VCA, PAN', 'How much it moves pulse width, volume and stereo.'],
+        ['AUDIO / KB / RESET / UNI', 'Audio rate, follow the keys, restart per note, one for all voices.'],
+        ['SINE, P&gt; BOTH, F&gt; BOTH', 'Its shape, and whether pitch / filter move both oscillators.']]),
+     S('OSC 1 / 2', 'The oscillators', 'teal', 'osc', 'Where the sound starts.', [
+        ['FREQ', 'Tuning.'], ['TRI-SAW, WIDTH', 'The shape: from triangle to saw, and the pulse width.'],
+        ['WAVE MIX', 'Blends the shapes continuously.'], ['FM AMT, FM 2&gt;1 / 1&gt;2', 'One oscillator modulates the other. Metal.'],
+        ['8\', SYNC', 'Octave (click steps through), hard sync.']]),
+     S('MIXER', 'The mixer', 'grey', 'mixer', 'Who is how loud. With a scope to watch.', [
+        ['OSC 1, RING, OSC 2, MOD, NOISE', 'The levels of everything going into the filters.'], ['DRIVE', 'Pushes the filters. Warm, then dirty.']]),
+     S('FILTERS', 'The two ladder filters', 'orange', 'filters', 'The heart. Two 4-pole ladders.', [
+        ['CUTOFF 1 / 2', 'Bright or dark. Turn while playing.'], ['RES 1 / 2', 'The whistle at the cutoff.'],
+        ['ENV 1 / 2', 'How much the filter envelope opens each.'],
+        ['SER / STR / PAR', 'In a row, one per side (stereo), or side by side.'], ['HP 1, LINK, KB', 'High pass on filter 1, move both together, key follow.']]),
+     S('ENVELOPES', 'Filter and amp envelopes', 'red', 'env', 'A, D, S, R. See the picture below.', [
+        ['A D S R', 'Attack, decay, sustain, release.'], ['CURVE', 'Snappy or soft.'], ['LOOP, VEL', 'Repeat like an LFO; velocity sensitivity.']]),
+     S('LFOs + PERFORM', 'Wobble and play', 'purple', 'lfo', 'Two LFOs, a pitch LFO, glide and bend.', [
+        ['RATE, AMT', 'Speed and depth.'], ['TRI / SINE, &gt; PITCH / &gt; FILTERS', 'Shape and target: click steps through.'],
+        ['GLIDE, BEND', 'Glide time, pitch bend range.']]),
+     S('ARP + CHORD MEMORY', 'Robots that play for you', 'yellow', 'arp', 'They can play. I can\'t. Fine.', [
+        ['ARP: ON, LATCH', 'On, and keep running after you let go.'], ['GATE, SWING, TEMPO, rate, UP, OCT', 'Note length, groove, rate (1/4 to 1/32), direction, octaves.'],
+        ['CHORD MEMORY: ON, KEY, LEARN', 'Press LEARN, play a chord, LEARN again. Now one key plays the chord. KEY: a chord per key.'],
+        ['KEY MAP 1-8', 'Eight sets of chords. 1-4 come ready.']]),
+     S('VOICES', 'Voices and timbres', 'blue', 'voices', 'ARIA has two sounds: timbre A and B.', [
+        ['EDIT A / EDIT B', 'Which timbre the panel shows.'], ['SINGLE / SPLIT / STACK', 'One sound, left/right split, or both at once.'],
+        ['A 4, DETUNE, SPLIT', 'Voices for A, unison detune, the split point.'], ['UNI, MONO', 'Unison, mono.']]),
+     S('VCA + DELAY + OUTPUT', 'The end of the line', 'green', 'out', 'Loudness, space, done.', [
+        ['LEVEL, PAN, SPREAD', 'Volume, stereo, voices spread wide.'], ['TIME L/R, FDBK, CHAR, DIFF', 'The diffusion delay: times, repeats, character, smear.'],
+        ['CHORUS, MIX', 'Chorus amount, delay mix.'], ['VOLUME, LOW CUT', 'Master volume, bass cut.']]),
+     S('LOW SPLIT + PLAY', 'Bass hand and hold', 'teal', 'lowsplit', 'Left hand gets a bass, for free.', [
+        ['SPLIT', 'OFF, -1, -2, -3 OCT: everything left of POINT plays lower.'], ['POINT, BALANCE, LOW HOLD', 'Where, how loud left vs right, hold the left hand.'],
+        ['HOLD, ALL OFF', 'Notes keep sounding / stop everything now.']]),
+     S('ARP PATTERN', 'The step pattern', 'yellow', 'pattern', '16 steps for the arpeggiator.', [
+        ['1-16', 'Click to switch a step on or off.'], ['LENGTH, ALL ON', 'How many steps; reset.']]),
+     S('PRESET', 'Sounds in, sounds out', 'grey', 'preset', 'The display shows the preset.', [
+        ['PREV / NEXT', 'Step through presets.'], ['SAVE', 'Keep your sound.'], ['HIGH 2X', 'QUALITY: ECO 1X to RENDER 16X. More = cleaner, more CPU.']])],
+    [PHONE, ZOOM, SIZE, {'icon': 'split', 'title': 'Two sounds', 'text': 'SPLIT or STACK timbre A and B. A pad and a bass at once.'}],
+    [LOUD, {'icon': 'fire', 'warn': True, 'title': 'DRIVE + two resonances', 'text': 'Glorious. Also loud. Speakers down.'}, LOST, SAVEIT],
+    [{'summary': 'Quality settings', 'rows': [['ECO 1X', '~2 % CPU'], ['HIGH 2X', 'The default, ~3 %'], ['ULTRA 4X', '~5 %, cleaner highs'], ['MAX 16X', '~17 %'], ['RENDER 16X', 'Plays at 4X, exports at 16X']]},
+     {'summary': 'Arpeggiator details', 'rows': [['Rates', '1/4 to 1/32, also triplets'], ['Directions', 'UP, DOWN, UP-DN, ORDER (as played), RANDOM'], ['Octaves', '1 to 4'], ['With chord memory', 'Each key\'s chord is arpeggiated (preset ARP CHORDS)'], ['Host sync', 'Follows the DAW\'s tempo when it plays']]}],
+    sec_say='Lots of sections. Each one does a thing. I do one thing: explain. Over and over.',
+    disclaimer='ARIA by swtdr34mz. An independent instrument; not made, endorsed or supported by Moog.')
+
+# ==================================================================================================== DAMPF ===
+M['dampf'] = manual('dampf', 'DAMPF',
+    'A percussion synthesizer in the spirit of the Moog DFAM and the Behringer EDGE: two VCOs, a ladder filter, an 8-step sequencer and a patchbay. And a monster sleeping in it.',
+    'Hi. I\'m <b>P0TI</b>. This one is a drum machine with a monster inside. I\'m a knob with nothing inside. We are not the same.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DAMPF on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Press play', 'text': 'Start your DAW: the sequencer runs with it (<b>DAW SYNC</b>). Or press <b>RUN / STOP</b>.', 'img': 'sec4'},
+     {'no': 'STEP 3', 'title': 'Turn knobs', 'text': 'Turn the <b>PITCH</b> knobs of the 8 steps. Instant techno. Somewhere, a neighbour sighs.'}],
+    [S('VCO', 'The two oscillators', 'grey', 'sec0', 'The drum\'s pitch, and how it drops.', [
+        ['VCO DECAY', 'How fast the pitch falls after the hit.'], ['VCO 1/2 EG AMOUNT', 'How far it falls (or rises).'],
+        ['VCO 1/2 FREQUENCY', 'Base pitch.'], ['1-2 FM AMOUNT', 'VCO 1 bends VCO 2. Metal and noise.'],
+        ['WAVE, SEQ PITCH MOD', 'Triangle or square; which VCOs the step PITCH knobs move.']]),
+     S('MIXER', 'The mixer', 'grey', 'sec1', 'Who is how loud.', [
+        ['VCO 1, VCO 2, NOISE / EXT', 'Levels. EXT takes the plugin\'s audio input instead of noise.'], ['HARD SYNC', 'VCO 2 synced to VCO 1.']]),
+     S('FILTER', 'The ladder filter', 'orange', 'sec2', 'Bright or dark, low pass or high pass.', [
+        ['CUTOFF, RESONANCE', 'Brightness and the whistle.'], ['VCF EG AMOUNT, VCF DECAY', 'How far and how long the hit opens it.'],
+        ['NOISE / VCF MOD', 'Noise wobbles the filter.'], ['VCF MODE', 'LP or HP.']]),
+     S('VCA', 'Loudness', 'green', 'sec3', 'The hit\'s volume shape.', [
+        ['VCA DECAY', 'Short = click, long = boom.'], ['VCA EG ATTACK', 'FAST or SLOW.'], ['VOLUME', 'Output.']]),
+     S('CLOCK', 'Time', 'red', 'sec4', 'Who drives the sequencer.', [
+        ['TEMPO', 'Speed (when not synced).'], ['TRIGGER, RUN / STOP, ADVANCE', 'Play the current step, start/stop, one step on.'],
+        ['SYNC', 'DAW SYNC, FREE RUN, or TRIGGER (MIDI notes only).'], ['STEP', 'Step length: 1/4 to 1/32, triplets.']]),
+     S('SEQUENCER', 'The 8 steps', 'yellow', 'sec5', 'PITCH and VELOCITY per step.', [
+        ['PITCH 1-8', 'Each step\'s pitch.'], ['VELOCITY 1-8', 'Each step\'s strength. 0 = a rest. Like me.']]),
+     S('PATCHBAY', 'Cables', 'cyan', 'sec6', 'Drag from one jack to another.', [
+        ['Drag', 'Makes a cable. Drop it into nothing to remove it.'], ['Double-click a jack', 'Pulls its cables.'],
+        ['Right-click a jack', 'Colour, amount, slew, function (thru, rectify, S&amp;H, comparator).'],
+        ['ADV/CLOCK', 'A cable here clocks the sequencer instead of the clock.']]),
+     S('MONSTER', 'FRANKENSTEIN', 'green', 'sec7', 'The green button wakes the monster.', [
+        ['FRANKENSTEIN', 'Four layers, 32 steps, locks, a body, the BOLT.'], ['BOLT', 'Hold it: FM burst, ratchets, screaming filter. Let go: over.']]),
+     S('LAYERS', 'Four drums', 'purple', 'sec8', 'Monster only: four complete voices.', [
+        ['I-IV', 'Which layer the panel shows.'], ['LEVEL, PAN', 'Its loudness and place.'],
+        ['LENGTH', '1-32 steps, each its own: polymetrics.'], ['SCALE', 'The quantizer.']]),
+     S('VOICE +, BODY', 'More sound', 'purple', 'sec9', 'Monster only.', [
+        ['FOLD, FM TZ/EXP', 'Wavefolder, through-zero FM.'], ['LP-BP-HP, DRIVE', 'The filter morphs; distortion.'],
+        ['BODY: TYPE, MIX, TUNE, DECAY', 'A resonator after the VCA: skin, plate, bell, tube.']]),
+     S('ENVELOPES, STEP', 'Per-step magic', 'purple', 'sec12', 'Monster only.', [
+        ['EG 3, CURVE, LOOP', 'A third envelope, the curve for all, loop into an LFO.'],
+        ['CHANCE, RATCHET, TIMING', 'For the chosen step (right-click: all steps).'],
+        ['LOCK', 'What you turn now counts only for this step. Up to 4 per step.']]),
+     S('PERFORM', 'Hands on', 'red', 'sec13', 'Live tricks.', [
+        ['MORPH, STORE B', 'Blend the steps from A (the knobs) to B (stored).'], ['MUTATE, CLEAR', 'Pitches wander / come back.'],
+        ['AGE', 'From clean to attic find.'], ['MIDI OUT', 'Every hit as a MIDI note (channel = layer).']])],
+    [ZOOM, SIZE, {'icon': 'list', 'title': 'Presets', 'text': 'Click the display: Classic, Monster, your own, and <i>Save as</i>.'},
+     {'icon': 'drum', 'title': 'MIDI notes', 'text': 'Notes 36-39 (C1-D#1) play layers I-IV. Other notes play layer I in pitch.'},
+     {'icon': 'split', 'title': 'Four outputs', 'text': 'Main plus one per layer. Switch them on in your DAW.'}],
+    [{'icon': 'fire', 'warn': True, 'title': 'BOLT', 'text': 'Hold it during a live set only if you mean it.'},
+     {'icon': 'clock', 'warn': True, 'title': 'Do not feed after midnight', 'text': 'It says so on the panel. I don\'t make the rules. I just read them out.'},
+     LOST, SAVEIT],
+    [{'summary': 'Cable functions', 'rows': [['Amount', 'How much, also negative. Mouse wheel on an input changes it.'], ['Slew', 'Smooths the cable\'s changes'], ['Thru, Rectify, S&amp;H, Comparator', 'What the cable does to the signal']]},
+     {'summary': 'Sync modes', 'rows': [['DAW SYNC', 'Runs with the DAW; when it stops, RUN uses its own clock'], ['FREE RUN', 'Only with RUN'], ['TRIGGER', 'Only via MIDI notes']]}],
+    env='ad', sec_text='Left: the classic. Right: the monster\'s lab. One line per control.',
+    cc74=False, disclaimer='DAMPF by swtdr34mz. Its own instrument; not made, endorsed or supported by Moog or Behringer.')
+
+# ================================================================================================ DR34MLESS ===
+M['dr34mless'] = manual('dr34mless', 'DR34MLESS',
+    'An 8-voice synth in the spirit of the Black Corporation Deckard\'s Dream MKII, the CS-80 of Blade Runner: two complete synths per voice, touch response, a ribbon and a long dark hall.',
+    'Hi. I\'m <b>P0TI</b>. This is the Blade Runner synth. Tears in rain, and so on. I know the feeling. Mostly the rain part.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DR34MLESS on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Press <kbd>UP</kbd> / <kbd>DOWN</kbd> under the small screen, or click it for the list. The Blade Runner patches come first.'},
+     {'no': 'STEP 3', 'title': 'Press harder', 'text': 'Play, then <b>push the keys down</b> while you hold them. Brighter, louder, vibrato. No aftertouch? Set PRESSURE to <b>SWELL</b>.'}],
+    [S('VCO', 'The oscillators', 'grey', 'sec0', 'Top row = LAYER I, bottom row = LAYER II. Two synths, stacked.', [
+        ['SPEED, PWM', 'How fast and how deep the pulse width wobbles.'], ['PW', 'Pulse width: hollow to thin.'],
+        ['PULSE, SAW (on/off)', 'Which waves you hear.'], ['NOISE', 'Hiss. For wind, breath and rain.']]),
+     S('VCF', 'The filters', 'orange', 'sec1', 'High-pass and low-pass in a row: together they make the CS-80\'s singing band.', [
+        ['HPF, RESH', 'High-pass: takes away the bass. Its resonance.'], ['LPF, RESL', 'Low-pass: takes away the shine. Its resonance.'],
+        ['IL, AL', 'Where the filter starts and where it goes after the attack.'], ['A, D, R', 'How fast it gets there, falls back, and lets go.']]),
+     S('VCA', 'Loudness', 'green', 'sec2', 'The volume of each layer over time.', [
+        ['VCF LEVEL', 'How much the filter envelope does.'], ['∿ (sine)', 'A pure sine past the filters. Body.'],
+        ['A D S R', 'The usual envelope. See the picture below.'], ['LEVEL', 'Loudness of this layer.']]),
+     S('TOUCH', 'Touch response', 'yellow', 'sec3', 'How hard you play changes the sound. INITIAL = the hit, AFTER = pushing down.', [
+        ['BRILLIANCE', 'Brighter when you play harder.'], ['LEVEL', 'Louder when you play harder.']]),
+     S('PITCH', 'Tuning', 'grey', 'sec4', 'For both layers.', [['COARSE, FINE', 'Tune the whole synth.'], ['DETUNE CH II', 'Layer II a bit off: instant width.']]),
+     S('FEET', 'Octaves', 'grey', 'sec5', 'Like organ stops.', [['I, II', '16\' (low) to 2\' (high), per layer.']]),
+     S('SUB OSC', 'The sub oscillator', 'purple', 'sec6', 'An LFO for everything: vibrato, wah, tremolo.', [
+        ['FUNCTION', 'The shape: sine, saw, square, random …'], ['SPEED', 'How fast.'], ['VCO, VCF, VCA', 'How much it moves pitch, filter, volume.']]),
+     S('TOUCH 2', 'Touch response, master', 'yellow', 'sec7', 'The famous part: pressure bends and wobbles.', [
+        ['P.BEND', 'Hit hard = pitch bend.'], ['SPEED, VCO, VCF', 'Pushing down = vibrato and wah.']]),
+     S('KEYBOARD', 'Keyboard control', 'cyan', 'sec8', 'Low notes and high notes can sound different.', [['BRILLIANCE −/+', 'Low or high notes brighter.'], ['LEVEL −/+', 'Low or high notes louder.']]),
+     S('RING MOD', 'Ring modulator', 'red', 'sec9', 'Bells and robots.', [['DEPTH, SPEED', 'How much and how fast.'], ['ATTACK, DECAY', 'It can fade in and out per note.']]),
+     S('CHORUS', 'Chorus', 'blue', 'sec10', 'Makes it wide and shiny.', [['ON, SPEED, DEPTH', 'Switch, speed, amount.']]),
+     S('TREMOLO', 'Tremolo', 'blue', 'sec11', 'Volume wobble.', [['ON, SPEED, DEPTH', 'Switch, speed, amount.']]),
+     S('SPACE 224', 'The hall', 'teal', 'sec12', 'A long dark hall after the Lexicon 224. Very rainy.', [
+        ['PRE-DELAY, SIZE, DECAY', 'Gap before, size of the room, how long it rings.'], ['DAMPING', 'Bright or dark.'], ['MIX', 'Dry or wet.']]),
+     S('PRESSURE', 'Where the pressure comes from', 'pink', 'sec13', 'Important if your keyboard has no aftertouch.', [
+        ['SOURCE', 'CHANNEL, LAST note, SWELL (builds up the longer you hold) or MPE.'], ['SWELL, DEPTH', 'How fast and how much SWELL builds.']]),
+     S('PERFORMANCE', 'Ribbon', 'pink', 'sec14', 'The CS-80\'s ribbon for slides.', [['RIBBON, TUNE', 'Drag it to slide the pitch. In STUDIO VIEW it\'s a big strip.']])],
+    [{'icon': 'eye', 'title': 'STUDIO VIEW', 'text': 'Button bottom right. A mouse-friendly view: curves to drag, a touch matrix, a big ribbon. PANEL goes back.'},
+     {'icon': 'hand', 'title': 'I + II', 'text': 'In STUDIO VIEW: every control moves both layers at once.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'hand', 'warn': True, 'title': 'Play with pressure', 'text': 'Without it, it\'s just a nice synth. With it, it cries. Like me.'},
+     {'icon': 'ear', 'warn': True, 'title': 'SPACE at full', 'text': 'Everything turns into rain. Long notes get very long.'}, LOST, SAVEIT],
+    [{'summary': 'The buttons under the small screen', 'rows': [['UP / DOWN', 'Next / previous patch'], ['ENTER', 'The patch list'], ['CANCEL', 'The menu: voices, times, mod wheel, bend'], ['SHIFT', 'Save (WRITE)'], ['PANEL', 'Load INIT, an empty patch']]},
+     {'summary': 'The Blade Runner patches', 'rows': [['Where from?', 'Vangelis never published his settings. MAIN TITLES, END TITLES, TEARS IN RAIN and friends are built from what is known about his sound, and by ear.'], ['Tip', 'Play them with aftertouch or SWELL.']]}],
+    env='adsr', sec_text='Two layers on top, the master row in the middle, the expander at the bottom.',
+    disclaimer='DR34MLESS by swtdr34mz. An independent tribute; Deckard\'s Dream is a product of Black Corporation, CS-80 of Yamaha. Neither has anything to do with this plugin.')
+
+# ================================================================================================ DRUMFRUIT ===
+M['drumfruit'] = manual('drumfruit', 'DRUMFRUIT INSECT',
+    'A 10-voice drum machine in the spirit of the Arturia DrumBrute Impact: kick, snares, toms, hats, cymbal, cowbell, an FM drum, 64 patterns and a touch strip. Plus a reverb plate.',
+    'Hi. I\'m <b>P0TI</b>. A drum machine. Ten drums, all hit all day. Nobody asks how the drums feel. Nobody asks how I feel either.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DRUMFRUIT INSECT on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Press play', 'text': 'Start your DAW. With <b>Sync</b> on, the pattern plays along. Bank A has 16 ready-made beats.', 'img': 'transport'},
+     {'no': 'STEP 3', 'title': 'Click a pad', 'text': 'The big black pads play the drums. Then turn <b>Decay</b> on the Kick. Boom. Longer boom.'}],
+    [S('TRANSPORT', 'Tempo and play', 'red', 'transport', 'The black box top left.', [
+        ['Tempo / Value', 'The red display. Turn Rate to change it.'], ['● ■ ▶', 'Record, stop, play.'],
+        ['Shift + Rec', 'Record unquantized: exactly as you play.'], ['Sync', 'SYNC: follows the DAW. FREE: its own clock. PADS: no sequencer, just drums.']]),
+     S('EDIT', 'Erase, copy, save', 'grey', 'edit', 'One mouse, so these buttons wait for your next click.', [
+        ['Erase + pad', 'Clears that drum\'s track. Erase + step: just that step.'], ['Copy + pad + pad', 'Copies one drum\'s track to another.'],
+        ['Save', 'Remembers the pattern. Shift + Save: the bank.'], ['Last Step + step', 'Pattern length.'], ['<< >>', 'Pages of a long pattern. Shift + >>: doubles it.']]),
+     S('OUTPUT', 'Output circuit', 'orange', 'output', 'The end of the line.', [['Distortion, On', 'Dirt for everything.'], ['Master Volume', 'Loudness.']]),
+     S('MODES', 'Modes', 'purple', 'modes', 'What the 16 step buttons do right now.', [
+        ['Step', 'The steps of the selected drum. Click to set, click again to clear.'], ['Accnt', 'Accents of the selected drum.'],
+        ['Ptrn / Bank', 'Steps pick a pattern / a bank (A-D).'], ['Song', 'Each step adds a pattern to a chain.'],
+        ['Swing, Random', 'Groove and chaos. Current Track: only for the selected drum.']]),
+     S('STEPS', 'The 16 steps', 'yellow', 'steps', 'Your beat. Lit = it plays.', [
+        ['Shift + 1-5', 'Time: 1/8, 1/8T, 1/16, 1/16T, 1/32.'], ['Shift + 9', 'Strip as roller or looper.'], ['Shift + 16', 'Polyrhythm: each drum its own length.']]),
+     S('STRIP', 'The touch strip', 'pink', 'strip', 'Hold it while it plays.', [['Roller', 'Rolls the selected drum: 1/4 to 1/32. Instant drum fill.'], ['Looper', 'Loops a bit of the pattern. Stutter.']]),
+     S('DRUMS', 'The instruments', 'teal', 'instruments', 'Three knobs per drum, more or less.', [
+        ['Kick, Snare 1, Snare 2', 'Decay, Pitch or Tone, Level.'], ['Tom Hi / Low, Cym / Cow', 'Type picks which one the pad plays.'],
+        ['Closed Hat, Open Hat', 'The closed hat stops the open one, like a real hi-hat.'], ['FM Drum', 'Metallic. Mod Pitch, FM Amt, Decay, Carrier Pitch.']]),
+     S('PADS', 'Pads and Color', 'orange', 'pads', 'Click to play. The orange line is Color.', [
+        ['Pad', 'Plays the drum and selects it.'], ['Color (hold)', 'The pads play a second flavour: Drive, Body, Clap, Pitch Env …'], ['Shift + pad', 'Select without playing.']]),
+     S('LEFT', 'Metronome, mute, solo', 'grey', 'left', 'Left column.', [['METRONOME', 'Click track and its volume.'], ['Mute / Solo', 'Lit: pads switch drums out / in.'], ['Shift', 'Latches: click it, then the second button.']]),
+     S('VIBE', 'ORIGINAL | VIBE', 'cyan', 'vibe', 'A plate screwed on below. Not on the real one.', [
+        ['VIBE', 'Wakes the plate. ORIGINAL: it sleeps. Relatable.'], ['MASTER FILTER', 'Cutoff, Reso, LP / BP / HP over everything.'],
+        ['REVERB', 'Decay, Return, and a send for each drum.']])],
+    [{'icon': 'drum', 'title': 'MIDI notes', 'text': 'Kick 36 up to FM Drum 45. Add 12 for the Color version. Velocity 100+ = accent.'},
+     {'icon': 'save', 'title': 'Your project keeps it', 'text': 'Sounds, all 64 patterns and the song are saved with your DAW project.'}, SIZE, PHONE],
+    [{'icon': 'hand', 'warn': True, 'title': 'Shift latches', 'text': 'Click Shift, then the other button. It lets go by itself. Don\'t hold it. Nobody holds anything here.'},
+     {'icon': 'fire', 'warn': True, 'title': 'Distortion + VIBE reverb', 'text': 'Loud and long. Turn down first.'}, LOST],
+    [{'summary': 'The MIDI drum map', 'rows': [['36 / 37 / 38', 'Kick, Snare 1, Snare 2'], ['39 / 40', 'Tom Hi, Tom Low'], ['41 / 42', 'Cymbal, Cowbell'], ['43 / 44', 'Closed Hat, Open Hat'], ['45', 'FM Drum'], ['48-57', 'The same with Color (the cowbell has none)']]},
+     {'summary': 'The sequencer in numbers', 'rows': [['Patterns', '64 (banks A-D), up to 64 steps'], ['Per step', 'Accent, Color, 1-4 repeats, timing shift'], ['Swing', '50-75 %, per pattern or per drum']]}],
+    sec_text='From the top: the transport, the modes and steps, the drums, the pads, and the plate underneath.',
+    env=None, cc74=False, disclaimer='DRUMFRUIT INSECT by swtdr34mz. An independent tribute; DrumBrute Impact is a product of Arturia, who have nothing to do with this plugin.')
+
+# ==================================================================================================== FAKE5 ===
+M['fake5'] = manual('fake5', 'FAKE 5',
+    'A 5 or 10-voice polysynth in the spirit of the Sequential Take 5: two shape-morphing oscillators, FM, a ladder filter, an effect and a plate reverb. Reads and writes Take 5 SysEx.',
+    'Hi. I\'m <b>P0TI</b>. This one is a Take 5. Five voices. I have one voice, and nobody hears it. Let\'s go.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FAKE5 on an instrument track. It\'s under the maker <b>swtdr34mz</b>. There are no keys on the panel: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Press <kbd>&lt; preset &gt;</kbd> above the display, or the number buttons at the bottom.', 'img': 'sec2'},
+     {'no': 'STEP 3', 'title': 'Turn CUTOFF', 'text': 'The big orange knob. Everybody turns it first. I would too, if I could turn things.'}],
+    [S('LEFT', 'Big knobs on the left', 'grey', 'left', 'For the whole synth.', [
+        ['VOLUME, OVERDRIVE', 'Loudness and dirt.'], ['VINTAGE', 'Every voice a bit different: drift, like an old synth.'],
+        ['VOICE SPREAD', 'Each voice its own place in stereo. Wide.'], ['GLIDE', 'Notes slide into each other.']]),
+     S('LFO', 'LFO 1 and 2', 'purple', 'sec0', 'Slow wobble. LFO 1 for all voices, LFO 2 for each voice.', [
+        ['FREQUENCY, SHAPE', 'Speed and wave (LEDs show which).'], ['AMOUNT, DEST', 'How much, and where to.'], ['SYNC', 'Follows the tempo.']]),
+     S('MOD', 'Modulation', 'purple', 'sec1', 'Anything moves anything. 16 slots.', [['SRC ASSIGN', 'Press, turn <b>select</b>: what moves.'], ['DEST ASSIGN', 'Press, then touch the knob it should move.']]),
+     S('DISPLAY', 'Settings and memory', 'cyan', 'sec2', 'The screen in the middle.', [
+        ['program, global', 'The menus. <b>select</b> picks a line, <b>value</b> sets it.'], ['write', 'Saves your sound.'],
+        ['compare', 'The saved version, for comparison.'], ['load syx', 'Loads sounds from a real Take 5 file.']]),
+     S('CLOCK', 'Clock', 'red', 'sec4', 'Tempo for arp, sequencer, LFOs and delays.', [['BPM, CLK DIVIDE', 'Speed and note length.'], ['TAP TEMPO', 'Click in the beat.']]),
+     S('ARP', 'Arpeggiator', 'yellow', 'sec5', 'Hold a chord, it plays the notes one by one.', [['ON', 'On / off.'], ['OCTAVE, MODE, REPEAT', 'How far, which order, how often.']]),
+     S('STEP SEQ', 'Step sequencer', 'yellow', 'sec6', '64 steps, up to 10 notes each.', [['RECORD', 'Play notes in, one step at a time.'], ['PLAY', 'Plays it back. Your keys transpose it.']]),
+     S('EFFECT', 'Effect and reverb', 'teal', 'sec7', 'Twelve effects, then a plate reverb.', [
+        ['TYPE', 'Delay, chorus, flanger, phaser, tape, ring mod, rotating speaker, lo-fi …'], ['TIME, DEPTH/MIX, FBACK/MISC', 'Depends on the type.'],
+        ['REVERB: MIX, DAMPING, PREDELAY, DECAY, TONE', 'Up to half a minute of decay. Plenty of time to think.']]),
+     S('OSCILLATORS', 'The two oscillators', 'blue', 'sec8', 'Where the sound starts.', [
+        ['OCTAVE, PITCH', 'Range and tuning.'], ['SHAPE', 'Turns smoothly: sine, saw, square, thin pulse.'], ['SYNC 2>1', 'Osc 2 follows osc 1: a hard, ripping sound.']]),
+     S('MIXER', 'The mixer', 'blue', 'sec9', 'Who is how loud.', [['OSC 1, OSC 1 SUB, OSC 2', 'Levels. SUB = one octave down.'], ['NOISE', 'Pink to white.'], ['FM 2>1', 'Osc 2 bends osc 1: bells and metal.']]),
+     S('FILTER', 'The filter', 'orange', 'sec10', 'The big orange knob.', [['CUTOFF', 'Bright or dark.'], ['RESONANCE', 'The whistle.'], ['DRIVE', 'Growl before the filter.']]),
+     S('ENVELOPES', 'The envelopes', 'green', 'sec11', 'How a note starts, holds and ends.', [
+        ['ATTACK DECAY SUSTAIN RELEASE', 'The usual four. Picture below.'], ['AMOUNT, VELOCITY', 'How much, and does playing harder do more.'],
+        ['ENV ROUTING', 'Which envelope goes to filter, amp or aux.']]),
+     S('BOTTOM', 'The bottom row', 'grey', 'bottom', 'Play and programs.', [
+        ['UNISON, HOLD', 'All voices on one note (CHORD memory too); hold notes.'], ['TRANSPOSE, LOW SPLIT', 'Shift the keyboard; low keys go lower.'],
+        ['BANK, 1-16', 'Pick a program.'], ['VOICES 5 / 10, HOST SYNC', 'Voice count; follow the DAW\'s tempo.']])],
+    [{'icon': 'syx', 'title': 'LOAD SYX', 'text': 'Got a real Take 5? Its .syx files become your programs here.'},
+     {'icon': 'save', 'title': 'SAVE SYX', 'text': 'And back: send your sound to a Take 5 as an edit buffer. Nothing there gets overwritten.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'OVERDRIVE + DRIVE + RESONANCE', 'text': 'All up: it growls. Your speakers may growl back.'},
+     {'icon': 'voices', 'warn': True, 'title': '10 voices', 'text': 'Twice the voices, twice the CPU. QUALITY ECO in global helps.'}, LOST, SAVEIT],
+    [{'summary': 'The 12 effect types', 'rows': [['Delays', 'Delay Stereo, BBD, Tape 1, Tape 2'], ['Modulation', 'Chorus, Flanger, Phaser, Rotating Speaker'], ['Other', 'HP Filter, Distortion, Ring Mod, Lo-Fi']]},
+     {'summary': 'ENV ROUTING', 'rows': [['Filter / Amp', 'ENV 1 filter, ENV 2 volume'], ['Aux / Filter+Amp', 'ENV 2 does both, ENV 1 is free for the mod matrix'], ['Aux / Filter+Gate', 'ENV 2 on the filter, volume just on/off']]}],
+    env='adsr', sec_text='The panel of the Take 5 desktop module. Click a section\'s name to zoom.',
+    disclaimer='FAKE5 by swtdr34mz. An independent tribute; Take 5 is a product of Sequential, who have nothing to do with this plugin. No Sequential sounds included.')
+
+# ================================================================================================== FIKH-ST ===
+M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
+    'A drone, bass and texture synth: the FM-1 mod FIKH-S as a plugin, after the concept of the Forge TME VHIKK X. 22 algorithms, a delay with a frequency shifter, an ambient reverb.',
+    'Hi. I\'m <b>P0TI</b>. This one makes drones. Long, endless sounds that never stop. I get it. I really do.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FIKH-ST on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick an algorithm', 'text': 'Click the red display for the list, or scroll on it. 22 different machines in one.', 'img': 'center'},
+     {'no': 'STEP 3', 'title': 'Hold a key, press HOLD', 'text': 'Then turn <b>MORPH</b> and <b>FIELD</b> slowly. Go make a coffee. It keeps going. That\'s the point.'}],
+    [S('SOURCE', 'The sound source', 'red', 'source', 'Left: what the algorithm makes. Each algorithm uses these knobs its own way; the display tells you which one you\'re in.', [
+        ['WARP, SPAN', 'Bend and spread the sound.'], ['MORPH', 'The big one: moves through the algorithm\'s sounds. Mod wheel pushes it up.'],
+        ['FUSE', 'Blends the parts together.'], ['DRIFT', 'Slow, analog-style wandering.']]),
+     S('ALGORITHM', 'The middle', 'red', 'center', 'Pick the machine, roll the dice.', [
+        ['Two toggles + three lamps', 'Like the hardware: toggles = algorithm 1-9, lamps = bank.'], ['SEED', 'A random "throw" (#000-#127): a new variation.'],
+        ['SCAN', 'Moves through the variation.'], ['FIELD', 'Filter and shaper. CC 74 moves it.']]),
+     S('PROCESSOR', 'The processor', 'orange', 'proc', 'Right: a stereo delay with a frequency shifter in the loop. Weird in a good way.', [
+        ['MIX, FEED', 'How much, and how often it repeats.'], ['FORM', 'The big one: the character, from metal to fog.'],
+        ['TIME', 'Delay time.'], ['CELL', 'The frequency shift: fine in the middle, wild at the ends.']]),
+     S('VCA / MOTION', 'Volume', 'green', 'sec0', 'How notes start and stop.', [
+        ['ATTACK, RELEASE', 'Fade in, fade out.'], ['GLIDE', 'Notes slide.'], ['WIDTH', 'Stereo width.'], ['LEVEL', 'Loudness.']]),
+     S('PERFORM', 'Perform', 'yellow', 'sec1', 'The fun buttons.', [
+        ['HOLD', 'Volume stays open: a drone. Keys only change the pitch.'], ['FREEZE', 'Everything holds what it has. Forever. Lucky.'],
+        ['DICE', 'New SEED and SCAN. With Shift: more knobs too.'], ['INIT', 'The algorithm back to its start.'],
+        ['1-8, STORE', 'Snapshots: STORE, then a number. A number brings it back.'], ['TIME GLOBAL', 'One TIME for all algorithms.']]),
+     S('VERB', 'The reverb', 'teal', 'sec2', 'Five moods. DREAM, DARK, RISE, LIGHT, RAIN. I\'m mostly DARK.', [
+        ['MIX, DECAY', 'How much, how long.'], ['X', 'The mode\'s special knob.'], ['FILTER', 'Bright or dark.'], ['DEPTH, RATE', 'Wobble.'], ['STRETCH', 'Longer, slower tails.']]),
+     S('LFO 1-4', 'Four LFOs', 'purple', 'sec3', 'Each LFO moves any knob.', [
+        ['Small display', 'Click or scroll: pick the target knob.'], ['RATE, DEPTH', 'Speed; amount in both directions.'],
+        ['SINE … DRIFT', 'The shape. SYNC: in time with your DAW.'], ['Orange lamp', 'On a moving knob: where it is right now.']])],
+    [{'icon': 'dice', 'title': 'DICE', 'text': 'Out of ideas? Press DICE. I do this with my life. No button, though.'},
+     {'icon': 'list', 'title': 'DAW programs', 'text': 'The 22 algorithms are also programs 01-22 in your DAW.'}, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'FEED high + FREEZE', 'text': 'It builds up. Keep a hand on LEVEL.'},
+     {'icon': 'clock', 'warn': True, 'title': 'HOLD never stops', 'text': 'That\'s a feature. Press HOLD again to let go.'}, LOST],
+    [{'summary': 'MIDI', 'rows': [['Notes', 'All channels, mono, the last one wins'], ['Pitch bend', '±2 semitones'], ['Mod wheel', 'Pushes MORPH up'], ['CC 74', 'Moves FIELD around its knob']]},
+     {'summary': 'LFO shapes', 'rows': [['SINE, TRIANGLE, SAW, RAMP, SQUARE', 'The classics'], ['S&amp;H', 'Random steps'], ['DRIFT', 'Slow random wandering'], ['RATE', '0.02-20 Hz, or synced: 16 bars to 1/32']]}],
+    sec_text='Top: source, algorithm, processor. Below: volume, perform, reverb, then four LFOs.',
+    env=None, disclaimer='FIKH-ST by swtdr34mz. Not by Forge TME or Walrus Audio; no code, sound or artwork of theirs is in it.')
+
+# ================================================================================================ GALA SH-1T ===
+M['gala_sh-1t'] = manual('gala_sh-1t', 'GALA SH-1T',
+    'A three-tone virtual analog synth in the spirit of the Roland GAIA SH-01, rebuilt as a trance machine: super saws, a 32-step trance gate, D BEAM, a phrase recorder. No SHIFT key.',
+    'Hi. I\'m <b>P0TI</b>. This one is for trance. Everyone hands up, euphoria, the drop. I\'ll be over here. Not dropping.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GALA SH-1T on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'BANK A-H and NUMBER 1-8 at the top, or <kbd>&lt;</kbd> <kbd>&gt;</kbd>. 64 sounds: leads, super saws, pads, gates.', 'img': 'top'},
+     {'no': 'STEP 3', 'title': 'Hold a chord', 'text': 'Start your DAW and hold a chord. With TRANCE GATE on, it chops in time. Instant 1999.'}],
+    [S('TOP', 'Circuit mod and programs', 'orange', 'top', 'The top row.', [
+        ['CIRCUIT MOD', 'Makes it an old machine: each voice a bit off, hiss, hum. AGE, DRIFT, NOISE.'], ['BANK, NUMBER', 'Pick a patch.'],
+        ['WRITE, INIT', 'Save your sound; start from an empty one.'], ['32 VOICES, HOST SYNC', 'Voice count; follow the DAW\'s tempo.']]),
+     S('D BEAM', 'D BEAM', 'red', 'sec0', 'Move the mouse over the black pad: it\'s your hand.', [['PITCH, VOLUME, ASSIGN', 'What your hand changes.'], ['ASSIGN TARGET', '33 choices: cutoff, resonance …'], ['POLARITY', 'Up or down.']]),
+     S('TONE', 'Three tones', 'green', 'sec1', 'Three complete synths per voice. SELECT picks which one the knobs change.', [
+        ['SELECT', 'Which tone you edit. Shift-click: several at once.'], ['ON', 'Switch a tone on or off.'], ['COPY', 'Copy one tone to another.']]),
+     S('LFO', 'The LFO', 'blue', 'sec2', 'Wobble for the selected tone.', [['SHAPE, RATE', 'Wave and speed.'], ['TEMPO SYNC, KEY TRIG', 'In time; restart with each note.'], ['FADE TIME', 'Fades in.'], ['PITCH, FILTER, AMP, PAN', 'How much it moves each.']]),
+     S('OSC', 'The oscillator', 'orange', 'sec3', 'Where the sound starts.', [
+        ['WAVE', 'SAW, SQUARE, PULSE, TRI, SINE, NOISE, SUPER SAW.'], ['VARIATION 1-3', 'Three versions of each wave.'],
+        ['PITCH, DETUNE', 'Tuning.'], ['PW, PWM', 'Pulse width and its wobble.'], ['MOD (TONE 2 &gt; 1)', 'SYNC or RING from tone 2.'], ['A, D, ENV DEPTH', 'The pitch envelope.']]),
+     S('FILTER', 'The filter', 'orange', 'sec4', 'Bright or dark.', [['MODE', 'LPF, HPF, BPF, PKG, BYPASS.'], ['SLOPE', '-12 or -24 dB: soft or steep.'], ['CUTOFF, RESO', 'Brightness and whistle.'], ['KEY FOLLOW, ENV VEL', 'High notes brighter; harder = brighter.'], ['A D S R, DEPTH', 'The filter envelope.']]),
+     S('AMP', 'Loudness', 'orange', 'sec5', 'Volume over time.', [['LEVEL, PAN', 'Loudness and place.'], ['VELOCITY', 'Harder = louder.'], ['A D S R', 'The volume envelope.']]),
+     S('EFFECTS', 'Effects', 'red', 'sec6', 'Click a name to edit it; the four knobs follow.', [
+        ['DIST / FUZZ / BIT CRASH', 'Dirt.'], ['FLANGER / PHASER / PITCH SH.', 'Movement.'], ['DELAY / PAN DELAY', 'Echoes (TEMPO SYNC).'], ['REVERB, LOW BOOST', 'Room; more bass.'], ['EFX ON', 'All effects on/off.']]),
+     S('MOD LFO', 'Mod LFO', 'blue', 'sec7', 'The LFO for the modulation lever (bottom left).', [['SHAPE, RATE, TEMPO SYNC', 'Wave and speed.'], ['PITCH, FILTER, AMP, PAN', 'What the lever moves.']]),
+     S('PERFORM', 'Perform', 'grey', 'sec8', 'How it plays.', [['MONO, LEGATO, PORTAMENTO', 'One note; smooth; slide.'], ['KEY HOLD', 'Notes keep ringing.'], ['BEND UP/DOWN', 'Pitch bend range.'], ['OCTAVE, TRANSPOSE, TEMPO, TAP', 'Shift and speed.']]),
+     S('TRANCE GATE', 'Trance gate', 'cyan', 'sec9', 'The famous chopping. Up to 32 steps.', [
+        ['ON, 1 2 3', 'Switch it on, and on which tones.'], ['PATTERN', '40 ready-made gates. Or draw your own.'],
+        ['Draw', 'Drag = level, Alt-click = tie, Shift-click = rest.'], ['RATE, LENGTH, SWING', 'Speed, steps, groove.'], ['ATTACK, RELEASE, DEPTH, FILTER', 'Soft or hard steps; how deep; opens the filter too.']]),
+     S('ARPEGGIO', 'Arpeggio', 'yellow', 'sec10', '64 patterns, A1 to H8.', [['ON', 'On / off.'], ['The grid', 'Pick a pattern: up, down, random, trance pedal, bass …']]),
+     S('PHRASE REC', 'Phrase recorder', 'pink', 'sec11', 'Record what you play, loop it.', [['REC, PLAY/STOP', 'Record after a one-bar count-in, play back.'], ['1-8', 'Eight phrases.'], ['LENGTH, ERASE, CLEAR', 'Bars, erase while held, clear all.']]),
+     S('OUTPUT', 'Output', 'grey', 'sec12', 'The end.', [['PATCH LEVEL, VOLUME', 'Patch loudness, master loudness.']])],
+    [{'icon': 'hand', 'title': 'No SHIFT', 'text': 'Everything the GAIA hides under SHIFT has its own button here. You\'re welcome.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'SUPER SAW × 3 tones', 'text': 'Three tones of super saw in 32 voices. Big. Very big. Turn down first.'},
+     {'icon': 'voices', 'warn': True, 'title': '64 voices', 'text': 'Possible. Your CPU might have feelings about it.'}, LOST, SAVEIT],
+    [{'summary': 'Filter modes', 'rows': [['LPF', 'Warm (most sounds)'], ['HPF', 'Thin'], ['BPF', 'Nasal'], ['PKG', 'A peak'], ['BYPASS', 'No filter']]},
+     {'summary': 'Patch banks', 'rows': [['A-H', 'Leads, super saws, pads, basses, plucks and arps, trance gate, keys and bells, FX and retro'], ['Your own', 'WRITE saves to Documents / GALA SH-1T / Patches']]}],
+    env='adsr', sec_text='Each box is a section. Click its name to zoom.',
+    disclaimer='GALA SH-1T by swtdr34mz. An independent tribute; GAIA SH-01 is a product of Roland, who have nothing to do with this plugin.')
+
+# =============================================================================================== HARTERMIST ===
+M['hartermist'] = manual('hartermist', 'HARTERMIST',
+    'A 6-voice polysynth in the spirit of the Dreadbox Artemis: two VCOs with one morphing WAVE, through-zero FM, an OTA filter, four effect pages, an arpeggiator and a poly sequencer.',
+    'Hi. I\'m <b>P0TI</b>. This one is black and white. Like my mood. Sliders everywhere. I\'m a knob, so I take that personally.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HARTERMIST on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the big encoder on the right, or click the small display for the list.', 'img': 'right'},
+     {'no': 'STEP 3', 'title': 'Move CUT', 'text': 'The big knob in VCF. Then try the WAVE knob. Everything breathes. Except me.'}],
+    [S('LFO', 'LFO 1 and 2', 'purple', 'sec0', 'Two wobblers per voice. Sliders set how much they move.', [
+        ['FADE IN, RATE', 'LFO 1 fades in slowly; its speed.'], ['XMOD, RATE', 'LFO 2 speeds up LFO 1: ratchets.'],
+        ['1/2, WAV, SYNC', 'Which VCO; the shape; in time with the DAW.'], ['VCO, VCF', 'LFO 1 on the pitch and the filter.'], ['WAVE, PW', 'LFO 2 on the wave shape and pulse width.']]),
+     S('VCO', 'The oscillators', 'grey', 'sec2', 'Two VCOs, one big WAVE knob morphing both.', [
+        ['WAVE', 'Saw through square to triangle.'], ['SUB / OFF / NOISE', 'An octave down, nothing, or hiss.'], ['VCO1 / VCO2', 'The mix between them.'],
+        ['VCO2, DTN', 'VCO 2 up or down; detune.'], ['GLD', 'Glide.'], ['PW', 'Pulse width (to silence, like the real one).'], ['FM, SYNC, ENV', 'VCO 2 bends VCO 1; hard sync; FM from the envelope.']]),
+     S('VCF', 'The filter', 'orange', 'sec3', 'A warm low-pass, and a high-pass after it.', [
+        ['CUT, RES', 'Bright or dark; the whistle.'], ['12DB, TRK', 'Softer slope; high notes brighter.'],
+        ['HIGH PASS: CUT, RES', 'Takes away bass.'], ['ENV, FFM, NOISE', 'Envelope amount; VCO 2 or noise wobbles the filter fast.']]),
+     S('ENV', 'The envelope', 'green', 'sec4', 'Four sliders: A D S R.', [['A D S R', 'Filter envelope. Picture below.'], ['VCA', 'Press: the sliders are the volume envelope. Hold: one for both.']]),
+     S('MASTER', 'Master and spread', 'grey', 'master', 'Next to the logo.', [['MASTER', 'Loudness.'], ['SPREAD', 'Voices 1, 3, 5 left; 2, 4, 6 right.']]),
+     S('CONTROL', 'The right side', 'cyan', 'right', 'Display, transport, effects.', [
+        ['Encoder', 'Turn: next program. Press: the list.'], ['▶ ■ ●', 'Play, stop (twice: back to step 1), record / hold.'],
+        ['MENU', 'Play mode, glide, mod matrix, MPE …'], ['SAVE', 'Your sound as your own program.'],
+        ['DIST, MOD, DELAY, REV', 'Effect pages. Sliders 1-5 set them, the encoder picks the type.'], ['SEQ', 'Arp or sequencer page.']])],
+    [{'icon': 'hand', 'title': 'Mod matrix', 'text': 'MENU → Mod Matrix → pick a source. Then just move knobs: a blue arc shows how much.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'DIST at full', 'text': 'Fifteen kinds of distortion. All loud.'}, LOST, SAVEIT],
+    [{'summary': 'Play modes', 'rows': [['POLY', '6 (or 8) voices'], ['TRI', 'Pairs: 3 or 4 notes, stacked'], ['DUO', '2 notes, 3 or 4 voices each'], ['UNISON', 'All on one note'], ['MONO', 'One note, one voice']]},
+     {'summary': 'Effect types', 'rows': [['DIST', '15 kinds of clipping and folding'], ['MOD', 'Chorus, ensemble, flangers, phasers, pitch shifter, resonator'], ['DELAY', 'Stereo, ping-pong, BBD, random repeater'], ['REV', 'Small, large, huge, cloud, shimmer']]}],
+    env='adsr', sec_text='Sliders and knobs, in sections. Click a section\'s name to zoom.',
+    disclaimer='HARTERMIST by swtdr34mz. An independent tribute; Artemis is a product of Dreadbox, who have nothing to do with this plugin.')
+
+# ============================================================================================== HEXENKESSEL ===
+M['hexenkessel'] = manual('hexenkessel', 'HEXENKESSEL',
+    'A 10-voice drum machine in the spirit of the Erica Synths × Hexinverter HexDrums: two kicks, a membrane machine, snare, clap, rimshot, hats, sampled cymbals and a compressor. 256 patterns.',
+    'Hi. I\'m <b>P0TI</b>. A witch\'s cauldron full of drums. Bubbling, hitting, smoking. I just sit on the panel. Stirring nothing.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEXENKESSEL on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a kit', 'text': 'The bar at the top: <kbd>◀</kbd> <kbd>▶</kbd> or click the name. 13 kits, from Black Forest Techno to Gabberhexe.', 'img': 'kitbar'},
+     {'no': 'STEP 3', 'title': 'Press play', 'text': 'Start your DAW. Bank 1 has 16 ready-made patterns. Then turn the kick\'s <b>DECAY</b>. Boom. Longer boom.'}],
+    [S('BD 1', 'Bass Drum 1', 'yellow', 'sec0', 'A VCO kick.', [['PITCH, PITCH DECAY, DECAY AMT', 'The note and how it drops.'], ['DECAY', 'Short = punch, long = boom.'], ['CLICK, SUB', 'Attack click; extra low end.'], ['SINE / SQR', 'Clean or dirty.']]),
+     S('BD 2', 'Bass Drum 2', 'yellow', 'sec1', 'The classic twin-T kick.', [['PITCH, DECAY, TONE, LEVEL', 'All you need.']]),
+     S('MACHINE', 'The machine', 'yellow', 'sec2', 'Membranes and noise: toms, zaps, and at full decay, drones.', [['MEMBR PITCH, DETUNE', 'Pitch of the two membranes.'], ['MEMBR 1, 2, MEMBR DECAY', 'Their levels and length.'], ['CLICK, NOISE PITCH, NOISE DECAY, NOISE LVL', 'The noise part.']]),
+     S('SNARE', 'Snare drum', 'yellow', 'sec3', 'Shell plus snappy.', [['SHELL PITCH, DECAY', 'The drum body.'], ['CUTOFF, HP/BP, RESONANCE, TONE', 'The noise filter.'], ['SHELL/SNAPPY', 'Body or rattle.']]),
+     S('CLAP', 'Clap', 'yellow', 'sec4', 'With its own tiny reverb.', [['PITCH', 'Low = grainy, 8-bit.'], ['SUSTAIN, CUTOFF, BP/HP', 'Length and colour.'], ['REVERB, REVERB DECAY', 'Off, top or bottom; how long.']]),
+     S('RIMSHOT', 'Rimshot / claves', 'yellow', 'sec5', 'Click and clack.', [['HI / LOW / CLV', 'Rimshot high, low, or claves.'], ['CUTOFF, RESONANCE, LP/HP/BP', 'The filter.'], ['MOD DECAY, FILTER MOD', 'Filter movement.']]),
+     S('HIHATS', 'Hi-hats', 'yellow', 'sec6', 'Closed and open.', [['DECAY, CUTOFF, FILTER', 'Length and brightness.'], ['MODE', 'FADE, EXCL (closed stops open), INDEP.'], ['OH LEVEL, CH LEVEL', 'Open and closed loudness.']]),
+     S('CYMBALS', 'Cymbals', 'yellow', 'sec7', 'Samples, made from scratch. Low pitch = crunchy.', [['CRASH / RIDE PITCH, DECAY', 'Per cymbal.'], ['SELECT', '10 sets.'], ['RIDE LOOP', 'Ride keeps ringing.']]),
+     S('MASTER', 'Master', 'orange', 'sec8', 'Glue and dirt for everything.', [['GAIN, BLEND, THRESHOLD, RATIO, RESPONSE', 'The compressor. GR lights when it squeezes.'], ['MASTER DRIVE, BLEND', 'Distortion.']]),
+     S('FUNCTIONS', 'Function buttons', 'grey', 'func', 'They light up; then the 16 keys do their job.', [['LAST, SCALE, DIR, SHUFFLE', 'Track length, speed, direction, groove.'], ['MUTE, SOLO, ROLL', 'With keys 1-10.'], ['CLEAR, RELOAD', 'Clear; back to the saved pattern (SHIFT: save it).']]),
+     S('TEMPO', 'Tempo and DATA', 'red', 'tempo', 'The red display.', [['DATA', 'Turns the tempo, or the value of what you\'re editing.']]),
+     S('PATTERN', 'Pattern, step options, bars', 'grey', 'modes', 'More jobs for the keys.', [['PATTERN, BANK, SONG, TAP', 'Pick patterns; chain them; play drums with the keys.'], ['ACCENT, RATCHET, ODDS, MICRO', 'Click a step to change it.'], ['BAR 1-4', 'Which 16 steps you see.']]),
+     S('KEYS', 'The 16 keys', 'yellow', 'keys', 'Your beat. Click into a section first to pick its drum.', [['Click a key', 'Step on / off.'], ['SHIFT + 1-10', 'Pick a drum.']]),
+     S('TRANSPORT', 'Start, record, tap', 'red', 'transport', 'Bottom left.', [['START / STOP', 'When the DAW is stopped.'], ['REC', 'Record what you play. SHIFT: unquantized.'], ['TAP TEMPO', 'Click the beat.']])],
+    [{'icon': 'drum', 'title': 'MIDI notes', 'text': 'Notes 36-45 in panel order (BD1 36 … Ride 45). Velocity 100+ = accent.'},
+     {'icon': 'save', 'title': 'Kits', 'text': 'SAVE keeps the sound as your own kit. The patterns stay with the project.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'fire', 'warn': True, 'title': 'Make-up gain +40 dB', 'text': 'The compressor\'s GAIN goes very far. Watch out.'},
+     {'icon': 'clock', 'warn': True, 'title': 'Machine decay at the top', 'text': 'It drones. Forever. Relatable.'}, LOST],
+    [{'summary': 'The sequencer in numbers', 'rows': [['Patterns', '256 (16 banks of 16), up to 64 steps'], ['Per track', 'Length, scale, direction, shuffle'], ['Per step', 'Accent, 1-8 ratchets, odds, microtiming'], ['Song', 'Up to 16 parts, each up to 9 times']]},
+     {'summary': 'The 13 factory kits', 'list': [['Kits', [[k, ''] for k in ['HEXENKESSEL', 'BLACK FOREST TECHNO', 'GABBERHEXE', 'ACHT NULL ACHT', 'NEUN NULL NEUN', 'INDUSTRIE RUSS', 'MINIMAL NEBEL', 'ELECTRO RABE', 'KROETEN LOFI', 'DUB HOEHLE', 'DRONE SPUK', 'BESEN BREAKS', 'ZAP ZAUBER']]]]}],
+    sec_text='Ten voices in yellow, the sequencer underneath. Click a section\'s name to zoom.',
+    env=None, cc74=False, disclaimer='HEXENKESSEL by swtdr34mz. An independent tribute; HexDrums is a product of Erica Synths and Hexinverter, who have nothing to do with this plugin.')
+
+# ================================================================================================== HYDRATE ===
+M['hydrate'] = manual('hydrate', 'HYDRATE',
+    'A wave-morphing polysynth in the spirit of the ASM Hydrasynth, 8 or 16 voices: three oscillators with 219 waves, four Mutants, two filters, five envelopes, five LFOs, an arp and effects.',
+    'Hi. I\'m <b>P0TI</b>. This one has 219 waves, 4 Mutants and a 32-slot mod matrix. I have one LED. And it\'s tired.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HYDRATE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the big <b>PATCH</b> knob, press <kbd>◀</kbd> <kbd>▶</kbd>, or <b>BROWSE</b> by category.', 'img': 'main'},
+     {'no': 'STEP 3', 'title': 'Turn the macros', 'text': 'The eight knobs around the display are <b>macros</b>: each one changes the sound in a nice way. Someone thought about it. Not me.'}],
+    [S('LEFT', 'Spread and volume', 'grey', 'left', 'Top left.', [['VOICE SPREAD', 'Each voice its own place in stereo, a little detune. Wide.'], ['MASTER VOLUME', 'Loudness.']]),
+     S('SETUP', 'Setup', 'grey', 'setup', 'Set it once, forget it.', [['8 / 16 VOICES', 'Voice count.'], ['ECO / HIGH', 'CPU saver or best sound.'], ['HOST SYNC', 'Arp and LFOs follow the DAW.'], ['PANIC', 'All notes off. For emergencies. I have one daily.']]),
+     S('MAIN SYSTEMS', 'Main systems', 'orange', 'main', 'Patches.', [['PATCH, ◀ ▶', 'Step through sounds.'], ['BROWSE, SAVE', 'List by category; save your own.'], ['INIT, RANDOM', 'Start empty; roll a new sound (SHIFT: only the open module).'], ['HOME', 'Back to the macros.'], ['LOW SPLIT', 'Below a key you play: a mono bass of its own.']]),
+     S('MASTER CONTROL', 'Master control', 'cyan', 'master', 'The display and its eight knobs. This is where you edit everything.', [
+        ['8 encoders', 'Turn the 8 fields in the display.'], ['Buttons 1-8', 'Do what the field\'s button says (on/off, Edit …).'],
+        ['▲ ▼ PAGE', 'More pages of the open module.'], ['VOICE, MACRO ASSIGN, MOD MATRIX', 'Their pages.'], ['Click a field', 'Opens its list: waves, sources, types.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'arp', 'Hold a chord, it plays the notes.', [['TEMPO, RATCHET, CHANCE, GATE', 'Speed, repeats, probability, note length.'], ['MODE, OCTAVE, DIVISION, SWING', 'Order, range, note value, groove.'], ['ON, LATCH, TRIPLET, TAP TEMPO', 'On; keep playing; triplets; click the tempo.'], ['EDIT', 'More arp settings.']]),
+     S('FILTER', 'Filter controls', 'orange', 'filter', 'For Filter 1 or Filter 2 (buttons on the right).', [['CUTOFF, RESONANCE', 'Bright or dark; the whistle.'], ['DRIVE / MORPH', 'Filter 1: drive. Filter 2: morphs LP-BP-HP.'], ['ENV 1, LFO 1', 'How much they move the filter.']]),
+     S('MODULE SELECT', 'Module select', 'orange', 'module', 'The map of the synth. Click a box: its pages open in the display.', [
+        ['OSC 1-3', '219 waves; WaveScan through up to eight.'], ['MUTANT 1-4', 'FM, sync, pulse warps, harmonics: they bend the waves.'],
+        ['RING-NOISE, MIXER', 'Ring mod and noise; levels and pans.'], ['FILTER 1, 2, AMP', 'The filters and the volume.'], ['PRE-FX, DELAY, REVERB, POST-FX', 'Effects.'], ['ENV 1-5, LFO 1-5', 'Five envelopes, five LFOs.']])],
+    [{'icon': 'dice', 'title': 'RANDOM', 'text': 'Every press a new sound, always playable. Instant inspiration. I tried pressing it on myself. Nothing.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Mutant feedback 150 %', 'text': 'It screams. On purpose. Turn down first.'},
+     {'icon': 'voices', 'warn': True, 'title': '16 voices + HIGH', 'text': 'Lovely sound, hungry CPU. ECO helps.'}, LOST, SAVEIT],
+    [{'summary': 'Filter 1 types', 'rows': [['Ladder, Fat', 'LP 12 / 24 dB: warm'], ['MS20', 'LP / HP: aggressive'], ['3-Ler, Stn12', 'LP / BP / HP'], ['1 Pole, 8 Pole', 'Gentle / very steep'], ['Vowel', 'Talks: a, e, i, o, u']]},
+     {'summary': 'Effects', 'rows': [['PRE-FX, POST-FX', 'Chorus, flanger, rotary, phaser, lo-fi, tremolo, EQ, compressor, distort'], ['DELAY', 'Mono, stereo, pan, LRC, reverse'], ['REVERB', 'Hall, room, plate, cloud; freeze']]}],
+    sec_text='Six areas. Click a section\'s name to zoom.',
+    disclaimer='HYDRATE by swtdr34mz. An independent tribute; Hydrasynth is a product of Ashun Sound Machines, who have nothing to do with this plugin.')
+
+# ============================================================================================ KONSEQUENT 37 ===
+M['konsequent-37'] = manual('konsequent-37', 'KONSEQUENT 37',
+    'A mono bass synth in the spirit of the Moog Subsequent 37, paraphonic when you want: two oscillators and a sub, a ladder filter with MULTIDRIVE, looping envelopes, an arp, a sequencer and a big reverb.',
+    'Hi. I\'m <b>P0TI</b>. This one makes bass. Heavy, warm, the kind you feel in your stomach. I have no stomach. I checked.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put KONSEQUENT 37 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<kbd>PREV</kbd> / <kbd>NEXT</kbd> at the top right, or click the display for the list.', 'img': 'display'},
+     {'no': 'STEP 3', 'title': 'Play low', 'text': 'Play the low keys and turn <b>CUTOFF</b> and <b>MULTIDRIVE</b>. Your neighbours will hear it. Their problem.'}],
+    [S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'sec0', 'Hold keys, it plays them in turn.', [['ON, LATCH', 'On; keep playing after you let go.'], ['RATE, SYNC', 'Speed, or in time with the DAW.'], ['RANGE, BACK/FORTH, INVERT', 'Octaves; direction; upside down.'], ['PATTERN', 'UP, DWN, ORDR, RND, REC, SEQ.']]),
+     S('GLIDE', 'Glide', 'grey', 'sec1', 'Notes slide.', [['TIME', 'How long.'], ['OSC, TYPE', 'Which oscillators; the curve.'], ['GATED, LEGATO, ON', 'Only while held; only when notes overlap; on/off.']]),
+     S('MOD 1 / 2', 'Two mod busses', 'purple', 'sec2', 'Wobble with a choice of target.', [['LFO RATE, SOURCE', 'Speed; TRI, SQR, SAW, RAMP, S+H or EG/PGM.'], ['PITCH AMT, PITCH OSC', 'Vibrato on OSC 1, both or OSC 2.'], ['FILTER AMT', 'Wah.'], ['DEST, MOD AMT', 'A third target of your choice.']]),
+     S('OSCILLATORS', 'Oscillators', 'blue', 'sec4', 'Two of them, with a wave that turns smoothly.', [['OCTAVE, WAVE', 'Range; the wave from triangle to pulse.'], ['HARD SYNC', 'OSC 2 follows OSC 1: ripping.'], ['FREQUENCY, BEAT FREQ', 'OSC 2 tuning; slow beating.'], ['DUO MODE, KB CTRL', 'OSC 2 plays its own note: two-note chords.']]),
+     S('MIXER', 'Mixer', 'blue', 'sec5', 'Push it past 10: warm saturation.', [['OSC 1, SUB, OSC 2, NOISE', 'Levels and on/off.'], ['FDBK', 'The mixer feeds back into itself. Growl.']]),
+     S('FILTER', 'The ladder filter', 'orange', 'sec6', 'The heart of the bass.', [['CUTOFF, RESONANCE', 'Bright or dark; the whistle.'], ['MULTIDRIVE', 'Dirt. Lots of it.'], ['SLOPE', '6, 12, 18 or 24 dB: soft to steep.'], ['EG AMT, KB TRACK', 'Envelope amount; high notes brighter.']]),
+     S('ENVELOPES', 'Envelope generators', 'green', 'sec7', 'FILTER on top, AMP below.', [['ATTACK DECAY SUSTAIN RELEASE', 'The usual four.'], ['KNOB SHIFT', 'The knobs become DELAY, HOLD, VEL AMT, KB TRACK (orange labels).'], ['LOOP, SYNC, MULTI TRIG, RESET, LATCH', 'Loop like an LFO; in time; retrigger.']]),
+     S('OUTPUT', 'Output', 'grey', 'sec8', 'The end.', [['VOLUME, FINE TUNE', 'Loudness, tuning.'], ['KB OCTAVE', 'Shift your keyboard.'], ['ALL OFF', 'Stops every note.']]),
+     S('ARP / SEQ', 'The sequencer', 'yellow', 'sec9', '64 steps.', [['REC', 'Keys you play become steps (on the arp, PATTERN = REC).'], ['REST, TIE, CLEAR', 'A pause; a held note; start over.'], ['GATE LENGTH, SWING, CLOCK DIV', 'Note length, groove, speed.'], ['SEQ + ON', 'Plays it; a key transposes.']]),
+     S('MOD CONTROL', 'Mod 1 / 2 control', 'purple', 'sec10', 'Who scales the mod busses.', [['MOD WHEEL, VELOCITY, AFTERTOUCH', 'How much each opens the bus.'], ['PGM SOURCE, PGM DEST', 'The programmable source and target.']]),
+     S('EG EXTRAS', 'Envelope extras', 'green', 'sec12', 'Fine print.', [['EXP ATTACK', 'A curved attack.'], ['CLOCK DIV', 'Envelope times in note values when synced.']]),
+     S('KEYBOARD', 'Keyboard', 'grey', 'sec13', 'Note priority and bend.', [['PRIORITY', 'LAST, LOW or HIGH note wins.'], ['BEND UP / DOWN, BEND DEST', 'Range; which oscillators.']]),
+     S('REVERB', 'Reverb', 'teal', 'sec14', 'Not on the original. Big.', [['ON, SPACE', 'PLATE or CATHEDRAL.'], ['DECAY', 'At full: HOLD. It never ends.'], ['MODULATE, TONE, MIX', 'Shimmer; dark or bright; amount.']])],
+    [{'icon': 'hand', 'title': 'Buttons with a value', 'text': 'Click: next value. Shift-click: back.'},
+     {'icon': 'save', 'title': 'QUALITY', 'text': 'Top right: ECO to RENDER 8X. HIGH 2X is the default and plenty.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'MULTIDRIVE + FDBK + RESONANCE', 'text': 'All up: it roars. Your subwoofer will file a complaint.'},
+     {'icon': 'clock', 'warn': True, 'title': 'Reverb DECAY at full', 'text': 'HOLD. It stays. Forever. I know how that feels.'}, LOST, SAVEIT],
+    [{'summary': 'DUO MODE', 'rows': [['KB CTRL HI', 'OSC 2 plays the higher key'], ['KB CTRL LO', 'OSC 2 plays the lower key'], ['KB CTRL OFF', 'OSC 2 stays as a drone (FREQUENCY ±3 octaves)']]},
+     {'summary': 'QUALITY', 'rows': [['ECO 1X', 'Least CPU'], ['HIGH 2X', 'Default'], ['ULTRA 4X, MAX 8X', 'More'], ['RENDER 8X', 'For the final mixdown']]}],
+    env='adsr', sec_text='Top: the hardware panel. Bottom (EDIT): what the hardware hides in menus. Click a section\'s name to zoom.',
+    disclaimer='KONSEQUENT 37 by swtdr34mz. An independent tribute; Subsequent 37 is a product of Moog Music, who have nothing to do with this plugin.')
+
+# ============================================================================================== MF FRANZBAER ===
+M['mf-franzb-r'] = manual('mf-franzb-r', 'MF FRANZBÄR',
+    'An analog-style drum computer in the spirit of the MFB Tanzbär: fourteen instruments, toms that turn into congas, a 32-step sequencer with flams, rolls and fills, 12 kits and single outs.',
+    'Hi. I\'m <b>P0TI</b>. A dancing bear. I don\'t dance. I don\'t even nod. But the bear does, so let\'s look at the bear.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put MF FRANZBÄR on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Press play', 'text': 'Start your DAW: the sequencer runs with it. Or press <b>Play</b> on the right.', 'img': 'right'},
+     {'no': 'STEP 3', 'title': 'Pick a drum, click steps', 'text': 'Click <b>BD1</b> in the button row, then click step buttons at the bottom. Four on the floor. Classic. Like my moods: four, all low.'}],
+    [S('LEFT', 'Function keys, left', 'grey', 'left', 'What the step buttons do right now.', [
+        ['Rec/ManTrg', 'Record live: what you play lands on the next step.'], ['Acc/Bnd', 'Steps set accents.'],
+        ['Sound', 'Steps 3-16 become pads.'], ['Roll/Flame', 'Click a step: flam, roll 2, 3, 4, off.'], ['Fill, A/B', 'One break bar; steps 1-16 or 17-32.'], ['Pattern', 'Steps pick a pattern.']]),
+     S('INSTRUMENTS', 'Instrument keys', 'grey', 'instr', 'BD1 to MA: pick a drum and hear it. Its LED blinks on every hit.', [['Click', 'Select and play.'], ['Master', 'Mute mode: instrument keys mute (LED off = muted).']]),
+     S('BD1', 'Bass drum 1', 'grey', 'sec0', 'The big one.', [['Attack, Decay', 'Click and length.'], ['Pitch, Tune', 'Drop and note.'], ['Noise, Filter', 'Grit and tone.']]),
+     S('BD2', 'Bass drum 2', 'grey', 'sec1', 'The short one.', [['Decay, Tune, Tone', 'Length, note, colour.']]),
+     S('SD', 'Snare', 'grey', 'sec2', 'Body and snappy.', [['Tune, D-Tune', 'Pitch of the two heads.'], ['Snappy, S.Decay', 'The rattle and its length.'], ['Tone, Decay', 'Colour and length.']]),
+     S('CY, OH, HH, CL', 'Cymbal, hats, clave', 'grey', 'sec3', 'The bright stuff.', [['CY: Decay, Tone', 'Cymbal.'], ['OH, HH: Decay', 'Open and closed hat.'], ['CL: Tune', 'Clave.']]),
+     S('CP', 'Clap', 'grey', 'sec7', 'Hands.', [['Decay, Filter, Attack', 'Length, colour, snap.']]),
+     S('TOMS', 'Toms (and congas)', 'grey', 'sec8', 'High, mid, low.', [['Tune, Decay', 'Per tom.'], ['The red LED', 'Click it: tom becomes conga (LED on).']]),
+     S('RIGHT', 'Function keys, right', 'red', 'right', 'Tempo and play.', [['Data/Tempo', 'Turn for the tempo.'], ['Play', 'Starts its own clock. With the DAW playing, it always follows the DAW.'], ['Shuffle', '7 steps of groove.'], ['Select', 'Pick a drum without playing it.']]),
+     S('STEPS', 'The 16 steps', 'yellow', 'steps', 'The beat. Lit = it plays.', [['Click', 'Step on/off for the selected drum.'], ['Shift + step', 'The small labels: step length, copy, clear, MIDI out, setup.']]),
+     S('MIXER', 'Mixer', 'blue', 'sec11', 'Pan and level per drum.', [['Knob, fader', 'Pan; loudness.']]),
+     S('SOUND · CV3', 'Hidden sounds', 'purple', 'sec12', 'The knobs the real one hides behind CV3.', [['BD:Dist … MA:Dec', 'Kick distortion, snare pitch, tunings, clap count, tom noise, maracas length.']]),
+     S('MASTER', 'Master', 'orange', 'sec13', 'Everything together.', [['Accent, Shuffle', 'Accent strength; groove.'], ['Drive, Volume', 'Dirt; loudness.']]),
+     S('KIT · PATTERN', 'Kits and banks', 'cyan', 'sec14', 'Sounds and pattern banks.', [['&lt;KIT KIT&gt;, display', 'Step through 12 kits, or click for the list.'], ['SAVE', 'Your kit.'], ['SYNC', 'DAW SYNC, FREE RUN, or TRIGGER (MIDI only).'], ['BANK A-D', 'Four banks of 16 patterns.']])],
+    [{'icon': 'split', 'title': 'Single outs', 'text': 'Switch on BD, SD/RS, HH/CY, CP, TO/CO, CB/CL outputs in your DAW: one track per drum.'},
+     {'icon': 'drum', 'title': 'MIDI out', 'text': 'Every hit goes out as a General MIDI note on channel 10. Record the pattern as notes.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'fire', 'warn': True, 'title': 'BD:Dist + Drive', 'text': 'The kick gets angry. Very angry.'}, LOST,
+     {'icon': 'save', 'title': 'Patterns live in the project', 'text': 'SAVE keeps the kit. The patterns are saved with your DAW project.'}],
+    [{'summary': 'Shift + step', 'rows': [['CV1', 'Step length (then tap the last step)'], ['BD1', '16 ↔ 32 steps'], ['BD2 / SD / RS', 'Copy / clear / paste pattern'], ['HH', 'MIDI OUT on/off'], ['MTC', 'Sync mode'], ['MA', 'Quality ECO / HIGH']]},
+     {'summary': 'MIDI notes (General MIDI)', 'rows': [['BD1 36, BD2 35', 'Kicks'], ['SD 38/40, RS 37, CP 39', 'Snare, rim, clap'], ['HH 42/44, OH 46, CY 49/51', 'Hats, cymbal'], ['Toms 41-50', 'Low, mid, high'], ['CB 56, CL 75, MA 69/70', 'Cowbell, clave, maracas'], ['Velocity &gt; 110', 'Accent']]}],
+    sec_text='Instruments on top, function keys left and right, steps below, the mixer underneath. Click a section\'s name to zoom.',
+    env=None, cc74=False, disclaimer='MF FRANZBÄR by swtdr34mz. Its own instrument; not made, endorsed or supported by MFB.')
+
+# ================================================================================================= NIQUE D0 ===
+M['nique-d0'] = manual('nique-d0', 'NIQUE D0',
+    'A virtual-analog lead synth in the spirit of the Nord Lead A1: 47 waveforms, OSC CONFIG, four filter types, MORPH on wheel and velocity, MUTATE, RANDOM and LIKE. 24 voices, 57 programs.',
+    'Hi. I\'m <b>P0TI</b>. This one is red. Bright red. Cheerful. I\'m sure it\'s nice. For someone.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put NIQUE D0 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The arrows next to the program name, or click the name for the list. 57 programs.', 'img': 'top'},
+     {'no': 'STEP 3', 'title': 'Turn FREQ', 'text': 'The big red knob. It\'s the filter. Then press <b>MUTATE</b> a few times. Each press: a close cousin of the sound.'}],
+    [S('TOP', 'The top bar', 'red', 'top', 'Programs and ideas.', [['STORE', 'Save your own.'], ['LIKE, LIKES', 'Keep the sound as it is now (up to 50). Arrows go back to them.'], ['INIT, MUTATE, RANDOM', 'Plain saw; a near relative; anything.'], ['PANIC', 'All notes off.'], ['OVERSAMPLING, 4:3', 'Quality; a layout for smaller screens.'], ['The long display', 'Touch a control: its name and value.']]),
+     S('MORPH', 'Morph', 'green', 'sec0', 'One knob move, many knobs move.', [['WHEEL, VELOCITY', 'Pick one, then turn knobs: the green arc shows where the wheel (or a hard key) takes them.'], ['CLEAR', 'Clears that morph.'], ['OCTAVE SHIFT, HOLD', '±2 octaves; hold notes.'], ['PITCH, MOD', 'Bend and mod wheel.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'sec1', 'Hold a chord, it plays the notes.', [['RUN, RATE, MST CLK', 'On; speed; in time with the DAW.'], ['RANGE, DIRECTION', '1-4 octaves; up, down, up/down, random.']]),
+     S('VOICE MODE', 'Voice mode', 'grey', 'sec2', 'How it plays.', [['MODE', 'Poly, mono, legato.'], ['GLIDE', 'Slide.'], ['UNISON', '1-3: fatter.'], ['BEND RANGE', 'Up to 48 semitones.']]),
+     S('LFO', 'LFO', 'purple', 'sec3', 'The wobbler. Its amount is set in OSC and FILTER.', [['RATE/TIME, MST CLK', 'Speed; in time.'], ['SQUARE … S/H', 'Shape.'], ['ENVELOPE', 'Once per note, per voice.']]),
+     S('VIBRATO', 'Vibrato', 'purple', 'sec4', 'For leads.', [['DLY 1, DLY 2, WHEEL', 'Starts after 0.5 s, 1 s, or with the wheel.'], ['RATE, AMOUNT', 'Speed and depth.']]),
+     S('MOD ENV', 'Mod envelope', 'green', 'sec5', 'Moves OSC CTRL and the filter.', [['ATTACK, DECAY, RELEASE', 'Decay at its end holds.'], ['INVERT, VEL', 'Upside down; harder = more.']]),
+     S('OSCILLATORS', 'Oscillators', 'blue', 'sec6', 'Two endless knobs and one big one.', [['WAVE', '47 waves: classic, organ, bells, digital, e-piano, vowels.'], ['OSC CONFIG', 'What OSC CTRL does: shape, sync, detune, FM, mixes, noise …'], ['OSC CTRL', 'The big knob. The text below says what it does.'], ['LFO AMT, MODENV AMT', 'How much they move OSC CTRL.']]),
+     S('FILTER', 'Filter', 'orange', 'sec7', 'The big red knob.', [['FREQ, RESONANCE', 'Bright or dark; the whistle.'], ['TYPE', 'LP12, LP24, LP M (ladder), LP TB (diode), BP, HP.'], ['DRIVE, KB TRACK', 'Dirt; high notes brighter.'], ['LFO AMT, MODENV AMT', 'Movement.']]),
+     S('AMP ENV', 'Amp envelope', 'green', 'sec8', 'Volume over time.', [['ATTACK, DECAY, RELEASE', 'Fade in; fall; fade out.'], ['VEL', 'Harder = louder.']]),
+     S('FX', 'Effect', 'teal', 'sec9', 'One effect at a time.', [['RATE/AMT, ON', 'Speed or amount; on/off.'], ['Type', 'Flanger, phaser, ring mod, chorus, ensemble, drive.']]),
+     S('OUTPUT', 'Output', 'grey', 'sec10', 'The end.', [['LEVEL, PAN', 'Loudness and place.']]),
+     S('DELAY', 'Delay', 'teal', 'sec11', 'Echoes.', [['TEMPO, MST CLK', 'Time; in time.'], ['FEEDBK 1-4', 'How many repeats.'], ['PING, ANALOG', 'Left-right; echoes bend when you change the time.'], ['DRY/WET, ON', 'Amount; on/off.']]),
+     S('REVERB', 'Reverb', 'teal', 'sec12', 'Rooms.', [['DRY/WET, ON', 'Amount; on/off.'], ['Type', 'Room, stage 1/2, hall 1/2.']])],
+    [{'icon': 'dice', 'title': 'MUTATE, RANDOM, LIKE', 'text': 'Press MUTATE till you like it. Press LIKE. I wish life had a LIKE button for good moments.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'DRIVE + RESONANCE + ring mod', 'text': 'Loud and mean. Turn down first.'}, LOST, SAVEIT],
+    [{'summary': 'The 47 waves', 'rows': [['PULSE, SAW, TRI, SINE', 'Classic'], ['A1-A7, P1-P3', 'Extended analog; fixed pulse widths'], ['O1-O9', 'Drawbar organs'], ['B1-B5', 'Bells and metal'], ['D1-D8', 'Digital spectra'], ['E1-E4', 'E-pianos, clavinets'], ['F1-F7', 'Vowels']]},
+     {'summary': 'OSC CONFIG', 'rows': [['PITCH, DETUNE', 'Tuning of the second part'], ['SHAPE', 'Pulse width, second saw, folding, phase distortion'], ['SYNC', 'Hard sync'], ['MIXES', 'A second wave on a harmonic'], ['FM, AM', 'A sine at 13 ratios'], ['NOISE', 'Hiss']]}],
+    sec_text='Left to right like the A1. Click a section\'s name to zoom.',
+    env=None, disclaimer='NIQUE D0 by swtdr34mz. An independent tribute; Nord Lead A1 is a product of Clavia, who have nothing to do with this plugin.')
+
+# ===================================================================================================== PEEK ===
+M['peek'] = manual('peek', 'PEEK',
+    'An 8 or 16-voice polysynth in the spirit of the Novation Peak: three oscillators with 60 wavetables, overdrive, filter, post drive and distortion, two Animate buttons, a 16-slot mod matrix.',
+    'Hi. I\'m <b>P0TI</b>. This one is called PEEK. Like a peek into my soul. You won\'t find much. Let\'s look at the synth instead.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PEEK on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys on the panel: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'PATCH <kbd>-</kbd> <kbd>+</kbd>, or the big knob next to the display.', 'img': 'menu'},
+     {'no': 'STEP 3', 'title': 'Press ANIMATE', 'text': 'The big buttons 1 and 2 on the left: each patch does something special while you hold them. Animate me. Go on. No? Thought so.'}],
+    [S('MASTER', 'Master and Animate', 'grey', 'master', 'Top left.', [['Volume', 'Loudness.'], ['ANIMATE 1, 2', 'Hold: the patch changes in a planned way. HOLD keeps it on.']]),
+     S('PATCH', 'Patch', 'grey', 'patch', 'Your sounds.', [['Initialise, Save', 'Start empty; save your own.'], ['Compare, Audition', 'Hear the saved version; hear a demo.'], ['Big knob, - +', 'Step through patches.']]),
+     S('MENU', 'Menu and display', 'cyan', 'menu', 'The deep stuff lives here.', [['Osc, Env, LFO, Arp/Clock, Mod, Voice, FX, Settings', 'Open their pages.'], ['Page/Select', 'Next page.'], ['Three buttons left', 'Pick a row.'], ['Big knob, Value - +', 'Change it. Mouse wheel on the display works too.']]),
+     S('ARP', 'Arpeggiator', 'yellow', 'arp', 'More in Arp/Clock.', [['Gate', 'Note length.'], ['Key Latch, On', 'Keep playing; on/off.']]),
+     S('LFO 1 / 2', 'LFOs', 'purple', 'lfo', 'Two per voice (two more in the menu).', [['Type', 'Shape: triangle, saw, square, S+H.'], ['Fade Time', 'Fades in.'], ['Low, High, Sync, Rate', 'Speed range; in time; speed.']]),
+     S('GLIDE', 'Glide', 'grey', 'glide', 'Notes slide.', [['Time, On', 'How long; on/off.']]),
+     S('AMP ENVELOPE', 'Amp envelope', 'green', 'ampenv', 'Volume over time.', [['Attack Decay Sustain Release', 'The four sliders. Picture below.']]),
+     S('MOD ENVELOPES', 'Mod envelopes', 'green', 'modenv', 'Two more envelopes for movement.', [['Select 1 / 2', 'Which one the sliders set.'], ['A D S R', 'The same four.']]),
+     S('OSCILLATORS', 'Three oscillators', 'blue', 'osc', 'Where the sound starts.', [['Range, Coarse, Fine', '16\' to 2\'; tuning.'], ['Wave, more', 'Sine, triangle, saw, square, and 60 wavetables.'], ['Mod Env 2 Depth, LFO 2 Depth', 'Pitch movement.'], ['Shape Amount, Source', 'Fold, pulse width or table position; by hand, Mod Env 1 or LFO 1.']]),
+     S('MIXER', 'Mixer', 'blue', 'mixer', 'Who is how loud.', [['Osc 1-3, Noise', 'Levels.'], ['Ring 1*2', 'Ring modulation.'], ['VCA Gain', 'Overall.']]),
+     S('FILTER', 'Filter', 'orange', 'filter', 'Bright or dark.', [['Frequency, Resonance', 'Cutoff; the whistle (sings from about 85 %).'], ['Shape, Slope', 'LP, BP, HP; 12 or 24 dB.'], ['Overdrive', 'Dirt before the filter.'], ['Env Depth, Source, LFO 1 Depth', 'Movement.'], ['Osc 3 Filter Mod, Key Tracking', 'Fast wobble; high notes brighter.']]),
+     S('EFFECTS', 'Effects', 'teal', 'fx', 'Distortion, chorus, delay, reverb.', [['DISTORTION', 'On the whole sound.'], ['CHORUS', 'Chorus, flanger, phlanger.'], ['DELAY', 'Up to 1.4 s, Sync.'], ['REVERB', 'Time, level, three types.'], ['Bypass', 'All effects off.']]),
+     S('BOTTOM', 'Bottom strip', 'grey', 'bottom', 'Settings.', [['VOICES 8 / 16', 'Voice count.'], ['HOST SYNC', 'Follow the DAW.']])],
+    [{'icon': 'zoom', 'title': 'Section zoom', 'text': 'Click the little magnifier next to a section name: it fills the window. ESC goes back.'}, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Overdrive + Post Drive + Distortion', 'text': 'Three stages of dirt. All up: very loud.'},
+     {'icon': 'voices', 'warn': True, 'title': '16 voices', 'text': 'More CPU. QUALITY ECO in Settings helps.'}, LOST, SAVEIT],
+    [{'summary': 'MIDI', 'rows': [['CC 1, 11', 'Mod wheel; expression'], ['CC 64', 'Sustain'], ['CC 80 / 81', 'ANIMATE 1 / 2'], ['Pressure', 'Channel and poly']]},
+     {'summary': 'Voice modes', 'rows': [['POLY, POLY2', 'Chords'], ['MONO, MONOLG, MONO2', 'One note'], ['UNISON 1-8', 'Fat, with detune and spread']]}],
+    env='adsr', sec_text='Each section, as on the Peak.',
+    disclaimer='PEEK by swtdr34mz. An independent tribute; Peak is a product of Novation, who have nothing to do with this plugin.')
+
+# =============================================================================================== PILSNER-23 ===
+M['pilsner-23'] = manual('pilsner-23', 'PILSNER-23',
+    'An organismic, semi-modular drum machine in the spirit of the SOMA Pulsar-23: kick, bass, snare and hats, each with its own looper, a patch field with cables, a shift register and an echo.',
+    'Hi. I\'m <b>P0TI</b>. This one is alive, they say. Organismic. Drums that breathe. Good for them. I\'m running on fumes.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PILSNER-23 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'The bar at the top: <kbd>◀</kbd> <kbd>▶</kbd> or click the name. Start with FRISCH GEZAPFT.', 'img': 'topbar'},
+     {'no': 'STEP 3', 'title': 'Press play, hit pads', 'text': 'Start your DAW. Click the black pads (higher up = harder). Then turn <b>DECAY</b>. Cheers.'}],
+    [S('BD', 'Bass drum', 'red', 'sec0', 'Every channel works the same way. The kick:', [['TUNE, PUNCH, CLICK', 'Note; pitch sweep; attack.'], ['DRIVE, FM, FX SEND', 'Dirt; modulation from a cable; to the room and echo.'], ['DECAY, SUSTAIN, CYCLE', 'The shaper. SUSTAIN above zero: never quiet. CYCLE: it hits itself again and again.'], ['LEVEL, LOOP BEATS, REC, CLEAR', 'Loudness; looper length (1-16 beats); record; clear.'], ['Pad', 'Play it. The strip under it shows the loop.']]),
+     S('BASS', 'Bass', 'red', 'sec1', 'A synth bass voice.', [['TUNE, WAVE', 'Note; sine to square.'], ['CUTOFF, RESONANCE', 'The filter.']]),
+     S('SNARE', 'Snare', 'red', 'sec2', 'Two heads and snares.', [['TUNE, TONE', 'Pitch; heads or snares.'], ['SNAP, RATTLE', 'Snares\' colour and length.']]),
+     S('HATS', 'Hats', 'red', 'sec3', 'Metal.', [['TUNE, METAL, COLOR', 'Pitch; noise to six square waves; brightness.'], ['HAT / CYMB', 'Hi-hat or cymbal.']]),
+     S('CLOCK', 'Clock', 'red', 'sec4', 'Time.', [['TEMPO, RUN', 'Speed when the DAW is stopped; start.'], ['QUANTIZE', 'OFF, 1/16, 1/32: pulls new hits to a grid.'], ['UNPLUG ALL', 'Pulls every cable.']]),
+     S('WIRRWARR', 'Wirrwarr and LFO', 'purple', 'sec5', 'A shift register: a pattern that repeats, and forgets.', [['RATE, BITS', 'Speed; 8 or 16 bits.'], ['CHAOS', 'How often it forgets a bit. Same.'], ['LFO RATE, SHAPE', 'Triangle, square, random.']]),
+     S('OUT', 'Out', 'teal', 'sec6', 'Room, echo, dirt.', [['ROOM, ROOM LVL', 'Size; amount.'], ['ECHO TIME, FEEDBACK, ECHO LVL', 'Ping-pong echo; it glides like tape.'], ['DRIVE, VOLUME', 'Dirt; loudness.']]),
+     S('PATCH FIELD', 'The patch field', 'cyan', 'field', 'Cables. Drag from a silver OUT to a brass IN.', [['Inputs (brass)', 'TRIG, FM, REC, CUTOFF, COLOR, CLOCK IN.'], ['Outputs (silver)', 'OUT, ENV, LOOP per channel; clock divisions; GATE / CV from Wirrwarr; LFO.'], ['Double-click a post', 'Unplug it. Right-click: its cables, one by one.'], ['REC input', 'Patch Wirrwarr in and it writes the groove for you.']])],
+    [{'icon': 'seq', 'title': 'No step grid', 'text': 'Turn REC on and play the pad (or MIDI notes 36-39). Hits stay where you played them. Each loop has its own length: 5 against 4 drifts.'},
+     {'icon': 'save', 'title': 'SAVE', 'text': 'Keeps knobs, cables and loops as your own preset.'}, ZOOM, SIZE],
+    [{'icon': 'clock', 'warn': True, 'title': 'SUSTAIN up', 'text': 'The channel never stops. A drone. Turn SUSTAIN down to make it stop. If only.'},
+     {'icon': 'ear', 'warn': True, 'title': 'FEEDBACK + DRIVE', 'text': 'The echo builds. Watch the level.'}, LOST],
+    [{'summary': 'Factory presets', 'rows': [['FRISCH GEZAPFT, SCHAUMKRONE', 'Beats'], ['ORGANISMUS, BROKEN BREAKS', 'Alive, broken'], ['KELLERBIER DRONE, FASS OHNE BODEN', 'Drones'], ['HOPFEN UND MALZ', 'More beats'], ['LEERES GLAS', 'Empty. Start here.']]},
+     {'summary': 'MIDI', 'rows': [['36-39', 'BD, BASS, SNARE, HATS'], ['Right-click a knob', 'MIDI learn, automation']]}],
+    sec_text='Four channels, the clock, Wirrwarr and OUT on top; the patch field below.',
+    env=None, cc74=False, disclaimer='PILSNER-23 by swtdr34mz. Not made, endorsed or supported by SOMA Laboratory.')
+
+# =============================================================================================== PROBLEM 12 ===
+M['problem-12'] = manual('problem-12', 'PROBLEM 12',
+    'A 12-voice bi-timbral hybrid polysynth in the spirit of the Sequential Prophet 12 desktop: four oscillators with wavetables, CHARACTER, feedback, two filters, four delays per voice. Split or stack.',
+    'Hi. I\'m <b>P0TI</b>. PROBLEM 12. Twelve problems. I have more, but they don\'t make a synth out of mine.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PROBLEM 12 on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn <b>Program Select</b>, or click the program name in the display for the list.', 'img': 'sec0'},
+     {'no': 'STEP 3', 'title': 'Try the other view', 'text': 'Click <b>Faders &amp; Knobs View</b> top right: every control on its own knob, like the Prophet 12 keyboard. Much easier with a mouse.'}],
+    [S('DISPLAY', 'The display', 'cyan', 'sec0', 'Everything you select shows up here.', [['Four knobs on top', 'Turn the four values under them.'], ['Four keys below', 'Turn the pages (PROGRAMS, WRITE, COMPARE, PANIC on the start page).'], ['With the mouse', 'Drag a value, mouse wheel, double-click resets, click a choice for its list.'], ['DISPLAY', 'Click under it: a big display.']]),
+     S('RIGHT', 'Programs', 'grey', 'right', 'Top right.', [['Bank Select, Program Select', 'Pick a sound.'], ['Global, Compare, Write', 'Settings; hear the saved version; save your own.'], ['Display Program', 'Back to the start page.'], ['PHONE, Faders &amp; Knobs View', 'Phone remote; the other view.']]),
+     S('MOD / ARP / ENV', 'Modulation and friends', 'purple', 'left', 'Select buttons: each brings its page into the display.', [['Assign Mod Source / Destination', '16 mod slots.'], ['Arpeggiator, Tap Tempo', 'The arp.'], ['Envelope 3 / 4', 'Two more envelopes.']]),
+     S('LFO', 'LFO 1-4', 'purple', 'lfo', 'Four LFOs, each on its page.', [['1-4', 'Select one.']]),
+     S('SIGNAL PATH', 'The signal path', 'red', 'path', 'Left to right, like the sound flows.', [['OSCILLATORS 1-4', 'Saw, pulse, triangle, sine, 12 wavetables, noise. FM/AM/sync in a ring.'], ['CHARACTER', 'GIRTH, AIR, HACK, DECIMATION, DRIVE.'], ['LOW-PASS, HIGH-PASS', 'Frequency, Resonance.'], ['AMPLIFIER, FEEDBACK', 'The VCA; the voice back into itself, tuned to the key.'], ['DELAY 1-4', 'Four delays per voice: echoes, chorus, small rooms.']]),
+     S('LAYERS', 'Layers', 'yellow', 'layers', 'Two sounds at once.', [['Edit Layer B', 'Edit B (hold: A + B).'], ['Split A | B', 'Low keys A, high keys B.'], ['Stack A + B', 'Both on every key.']]),
+     S('PLAY', 'Unison, Glide, Hold', 'grey', 'play', 'Bottom left.', [['Unison, Glide', 'Their pages.'], ['Hold', 'Notes keep playing.']]),
+     S('OUT', 'Distortion and volume', 'orange', 'out', 'Bottom right.', [['Distortion', 'Per layer.'], ['Volume', 'Loudness.']])],
+    [{'icon': 'knob', 'title': 'Faders &amp; Knobs View', 'text': 'All four oscillators and all four delays at once, envelopes as faders. Desktop View goes back.'},
+     {'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the cutoff around the knob, not away from it.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'FEEDBACK at ±127', 'text': 'It howls. On purpose. Turn down first.'},
+     {'icon': 'voices', 'warn': True, 'title': '12 voices, QUALITY HIGH', 'text': 'Heavy on the CPU. 6 voices or ECO helps.'}, LOST, SAVEIT],
+    [{'summary': 'The 12 wavetables', 'rows': [['Tines, Mellow, Church, Muted', 'Soft'], ['Nasal, Boing, Gothic, Ahhh', 'Middle'], ['Shrill, Ohhhh, Buzzzz, Meh', 'Bright. "Meh" is my favourite.']]},
+     {'summary': 'MIDI', 'rows': [['CC 1, 2, 4, 11', 'Mod wheel, breath, foot, expression'], ['CC 16-19', 'Touch sliders'], ['CC 64', 'Sustain'], ['CC 74', 'Cutoff around the knob']]}],
+    env='adsr', sec_text='The desktop module: select a section, edit in the display.',
+    disclaimer='PROBLEM 12 by swtdr34mz. An independent tribute; Prophet is a trademark of Sequential, who have nothing to do with this plugin.')
+
+# ================================================================================================ PROBLEM 6 ===
+M['problem-6-vst'] = manual('problem-6-vst', 'PROBLEM 6',
+    'A seven-voice analog-style polysynth in the spirit of the Sequential Prophet-6: Poly Mod, Vintage, Voice Spread, two filters and big reverbs with shimmer. The same engine as the FM-1 mod.',
+    'Hi. I\'m <b>P0TI</b>. PROBLEM 6. The first one. Everyone remembers their first. I don\'t. I was a knob even then.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PROBLEM 6 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The white keys 0-9 and TENS SELECT, or PREV / NEXT under the name.', 'img': 'bottom'},
+     {'no': 'STEP 3', 'title': 'Turn CUTOFF', 'text': 'The big knob in LOW-PASS FILTER. Then VINTAGE, all the way up. Old, wobbly, charming. Two out of three for me.'}],
+    [S('EFFECTS', 'Effects', 'teal', 'sec0', 'Like on the Prophet-6: SELECT an effect, its knobs appear.', [['SELECT', 'Chorus, Reverb, Space, Delay, Dly Mod.'], ['MIX, RATE, DEPTH', 'Change with the effect. The red displays show what and how much.'], ['MASTER VOL', 'Loudness.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'sec1', 'Hold a chord, it plays the notes.', [['ON/OFF', 'On / off.'], ['VALUE, OCTAVES, MODE, GATE', 'Note length; 1-4 octaves; up, down, random, played; length.']]),
+     S('VINTAGE', 'Vintage and spread', 'grey', 'sec2', 'The secret sauce.', [['VINTAGE', 'Each voice a bit off: drift, like an old synth.'], ['VOICE SPREAD', 'Voices spread in stereo.']]),
+     S('DISTORT', 'Distortion', 'red', 'sec3', 'Dirt.', [['AMOUNT', 'How much.']]),
+     S('POLY MOD', 'Poly Mod', 'purple', 'sec4', 'Osc 2 and the filter envelope move other things. Metal, bells, sweeps.', [['FILTER ENV, OSC 2', 'How much from each.'], ['FREQ 1, SHAPE 1, PW 1, FILTER', 'What they move.']]),
+     S('LFO 1 / 2', 'Two LFOs', 'purple', 'sec5', 'Wobble.', [['FREQUENCY, SYNC', 'Speed; in time.'], ['Shape', 'Triangle, saw, ramp, square, random.'], ['INITIAL AMT, destination', 'How much; where to.'], ['RETRIG', 'Restart with each note.']]),
+     S('AFTERTOUCH', 'Aftertouch', 'pink', 'sec7', 'Push the keys down: something happens.', [['AMOUNT, CURVE, SMOOTH', 'How much, how it responds.'], ['DEST', 'Filter, swell, vibrato, pitch, poly mod …']]),
+     S('OSCILLATOR 1', 'Oscillator 1', 'blue', 'sec8', 'Where the sound starts.', [['FREQUENCY', 'Pitch.'], ['SHAPE', 'Triangle to saw to square, smoothly.'], ['PULSE WIDTH, SYNC', 'Width; synced to osc 2.']]),
+     S('OSCILLATOR 2', 'Oscillator 2', 'blue', 'sec9', 'The second one.', [['FREQUENCY, FINE', 'Pitch; detune.'], ['SHAPE, PULSE WIDTH', 'Wave.'], ['LOW FREQ, KEYBOARD', 'Use it as an LFO; follow the keys or not.']]),
+     S('LOW SPLIT', 'Low split', 'yellow', 'sec10', 'The left hand plays something else.', [['SPLIT', 'Off, or the left hand 1-3 octaves down.'], ['POINT', 'Where the split is.'], ['LOW HOLD', 'Keeps the left hand\'s chord.']]),
+     S('MIXER', 'Mixer', 'blue', 'sec12', 'Who is how loud.', [['OSC 1, OSC 2, SUB OCTAVE, NOISE', 'Levels.']]),
+     S('LOW-PASS', 'Low-pass filter', 'orange', 'sec13', 'Bright or dark.', [['CUTOFF, RESONANCE', 'Brightness; the whistle.'], ['ENV AMOUNT, VELOCITY, KEYBOARD', 'Envelope; harder = brighter; high notes brighter.']]),
+     S('HIGH-PASS', 'High-pass filter', 'orange', 'sec14', 'Takes away bass.', [['CUTOFF, RESONANCE', 'Same idea, from below.'], ['ENV AMOUNT, VELOCITY, KEYBOARD', 'As above.']]),
+     S('ENVELOPES', 'Filter and amp envelopes', 'green', 'sec11', 'How a note starts and ends.', [['ATTACK DECAY SUSTAIN RELEASE', 'The usual four. Picture below.'], ['VELOCITY', 'Harder = more.']]),
+     S('BOTTOM', 'Programs and playing', 'grey', 'bottom', 'The bottom row.', [['HOLD, GLIDE AMT, UNISON, BEND RANGE', 'Hold notes; slide; all voices on one note; bend.'], ['PROGRAM, TENS SELECT, 0-9', 'Pick a program.'], ['INIT, WRITE', 'Start empty; save your own.'], ['PROGRAM NAME, PREV, NEXT', 'The name; step through.']])],
+    [{'icon': 'mpc', 'title': 'Same as the FM-1', 'text': 'The same engine as the FM-1 mod: a patch sounds the same on both.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Space + shimmer + swell', 'text': 'Huge. Endless. Turn the MIX down before it eats the mix.'}, LOST, SAVEIT],
+    [{'summary': 'Effects', 'rows': [['Chorus', 'Width'], ['Reverb', 'Room, hall, plate, spring'], ['Space', 'Shimmer and swell'], ['Delay, Dly Mod', 'Echoes; modulated echoes']]},
+     {'summary': 'MIDI', 'rows': [['CC 1', 'Mod wheel (more LFO 1)'], ['CC 64', 'Sustain'], ['CC 74', 'Cutoff'], ['Aftertouch', 'Poly and channel']]}],
+    env='adsr', sec_text='Laid out like the Prophet-6. Click a section\'s name to zoom.',
+    disclaimer='PROBLEM 6 by swtdr34mz. An independent tribute; Prophet-6 is a product of Sequential, who have nothing to do with this plugin.')
+
+# =================================================================================================== REEVES ===
+M['reeves'] = manual('reeves', 'REEVES',
+    'A 16 or 8-voice bi-timbral polysynth in the spirit of the Sequential Prophet Rev2: shape-morphing DCOs, a Curtis-style filter, four LFOs, an effect per layer. Loads Rev2 SysEx.',
+    'Hi. I\'m <b>P0TI</b>. Sixteen voices. Two layers. And here I am, a single knob in a single layer. Fine. Let\'s go.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put REEVES on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn <b>PROGRAM</b> and <b>BANK</b> next to the display, or click the display for the list.', 'img': 'top'},
+     {'no': 'STEP 3', 'title': 'Turn CUTOFF', 'text': 'First knob in LOW-PASS FILTER. Then SHAPE MOD on the oscillators. Warm. Warmer than me.'}],
+    [S('TOP', 'The top row', 'grey', 'top', 'Programs, modulation, voice.', [
+        ['MASTER VOLUME', 'Loudness.'], ['ASSIGN SRC / DEST, SELECT, AMOUNT', 'Mod matrix: 8 slots, pick source and target.'], ['RATE/TIME, GLIDE', 'Glide speed; on/off.'],
+        ['UNISON, HOLD', 'All voices on one note; hold.'], ['PARAMETER, VALUE', 'The display\'s line and its value.'], ['PROGRAM, BANK', 'Pick a sound.'],
+        ['Write, Compare, Global', 'Save; hear the saved version; settings.'], ['Split A|B, Stack A+B, Edit Layer B', 'Two sounds: split or stacked.'], ['VOICES, HOST SYNC', '8 or 16; follow the DAW.']]),
+     S('LFO', 'Four LFOs', 'purple', 'sec0', 'Buttons 1-4 pick which LFO the knobs show.', [['SHAPE', 'Triangle, saw, reverse saw, square, random.'], ['FREQUENCY, CLK SYNC', 'Speed; in time.'], ['DESTINATION, AMOUNT', 'Where to; how much.'], ['KEY SYNC', 'Restart with each note.']]),
+     S('CLOCK', 'Clock', 'red', 'sec1', 'Tempo for the arp and synced things.', [['BPM, DIVIDE', 'Speed; note value.'], ['TAP TEMPO', 'Click the beat.']]),
+     S('ARP', 'Arp', 'yellow', 'sec2', 'Hold a chord, it plays the notes.', [['MODE', 'Up, down, up+down, random, assign.'], ['ON/OFF', 'On / off.']]),
+     S('LOW SPLIT', 'Low split', 'yellow', 'sec3', 'The left hand plays lower.', [['SPLIT', 'Off, -1, -2, -3 octaves.'], ['POINT', 'Where.'], ['LOW HOLD', 'Keeps the left hand\'s notes.']]),
+     S('EFFECT', 'Effect', 'teal', 'sec4', 'One effect per layer.', [['ON/OFF, SELECT', 'Pick: delays, chorus, phasers, flangers, reverb, ring mod, distortion, HP filter.'], ['MIX, PARAM 1, PARAM 2', 'Amount; the two settings.'], ['CLK SYNC', 'Delay in time.']]),
+     S('AUX ENVELOPE', 'Auxiliary envelope', 'green', 'sec5', 'A third envelope for anything.', [['DESTINATION, ENV AMOUNT, VELOCITY', 'Where; how much; harder = more.'], ['DELAY, ATTACK, DECAY, SUSTAIN, RELEASE', 'The shape.']]),
+     S('OSCILLATORS', 'Oscillators', 'blue', 'sec6', 'Two of them.', [['OSC FREQ, FINE TUNE', 'Pitch.'], ['SHAPE, SHAPE MOD', 'Saw, saw+tri, triangle, pulse; and the morph.'], ['SUB OCTAVE, NOISE, OSC MIX', 'Low end; hiss; balance.'], ['SYNC, OSC SLOP', 'Hard sync; analog drift.']]),
+     S('LOW-PASS', 'Low-pass filter', 'orange', 'sec7', 'Curtis-style, like the Rev2.', [['CUTOFF, RESONANCE', 'Brightness; whistle.'], ['ENV AMOUNT, VELOCITY, KEY AMOUNT', 'Movement.'], ['AUDIO MOD', 'Osc 1 wobbles the filter fast: grit.'], ['4 POLE', 'Steep or soft.'], ['DELAY … RELEASE', 'The filter envelope.']]),
+     S('AMPLIFIER', 'Amplifier', 'green', 'sec8', 'Volume over time.', [['PAN SPREAD', 'Voices across stereo.'], ['ENV AMOUNT, VELOCITY', 'How much; harder = louder.'], ['DELAY … RELEASE', 'The volume envelope.']])],
+    [{'icon': 'syx', 'title': 'Rev2 SysEx', 'text': 'Click the display: Import Rev2 SysEx file. Your Rev2\'s programs become yours here.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'UNISON 16', 'text': 'Sixteen voices on one note. Massive. And a lot of CPU.'}, LOST, SAVEIT],
+    [{'summary': 'Effects', 'rows': [['Delays', 'Delay Mono, DDL Stereo, BBD Delay'], ['Movement', 'Chorus, Phaser High / Low / Mst, Flanger 1 / 2'], ['Other', 'Reverb, Ring Mod, Distortion, HP Filter']]},
+     {'summary': 'Layers', 'rows': [['SINGLE', 'All voices to A'], ['STACK A+B', 'Both sounds on every key'], ['SPLIT A|B', 'Low keys A, high keys B (point in MISC PARAMS)']]}],
+    env='adsr', sec_text='The Rev2 desktop module. Click a section\'s name to zoom.',
+    disclaimer='REEVES by swtdr34mz. An independent tribute; Prophet Rev2 is a product of Sequential, who have nothing to do with this plugin. No Sequential sounds included.')
+
+# ============================================================================================== SCHALL&RAUM ===
+M['schall-raum'] = manual('schall-raum', 'SCHALL&RAUM',
+    'A stereo reverb with a fixed chain: pre filter, room with shimmer and hold, post filter, harmonics that add overtones, a compressor and the output. Every part automatable.',
+    'Hi. I\'m <b>P0TI</b>. This one is an effect, a reverb. It makes everything sound like it\'s in a big empty hall. Lonely. Echoing. Feels like home.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SCHALL&amp;RAUM on an <b>effect slot</b> (insert or send) in your DAW. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'PREV / NEXT, or click the display for the list: Rooms, Shimmer, Hold, Harmonics, Compressed.', 'img': 'presets'},
+     {'no': 'STEP 3', 'title': 'Turn MIX', 'text': 'Top right. Left = dry, right = all hall. On a send track, leave it at full.'}],
+    [S('PRE FILTER', 'Pre filter', 'cyan', 'sec0', 'Before the hall. The sound flows left to right.', [['LOW CUT, HIGH CUT', 'No bass mud in the room; less hiss.'], ['PREDELAY', 'A gap before the hall (0-500 ms). Keeps vocals clear.']]),
+     S('ROOM', 'Room', 'cyan', 'sec1', 'The hall itself.', [['ROOM, DECAY', 'Size; how long (0.2-40 s).'], ['DAMPING', 'How fast the highs fade.'], ['MODULATION', 'The hall floats a little.'], ['SHIMMER, SHIMMER PITCH', 'Each round the tail shifts up (or down): it climbs and climbs. Like my to-do list.']]),
+     S('POST FILTER', 'Post filter', 'cyan', 'sec2', 'After the hall.', [['LOW CUT, HIGH CUT', 'Shape the tail. MIDI CC 74 moves HIGH CUT around its knob.']]),
+     S('HARMONICS', 'Harmonics', 'purple', 'sec3', 'Adds overtones instead of cutting frequencies.', [['HARMONICS', 'How much.'], ['FOCUS', 'Where: 60 Hz to 8 kHz.'], ['COLOR', 'Warm (even) or bright (odd) overtones.'], ['RING', 'A comb on FOCUS rings along.'], ['OVERTONES', 'The LED lights with what\'s added.']]),
+     S('COMPRESSOR', 'Compressor', 'orange', 'sec4', 'Squeezes the tail.', [['COMPRESSION', 'More = lower threshold, higher ratio; level stays even.'], ['SPEED', 'Slow or fast.'], ['GAIN REDUCTION', 'The LEDs show how much it squeezes.']]),
+     S('OUTPUT', 'Output', 'green', 'sec5', 'The end.', [['MIX', 'Dry or wet.'], ['OUTPUT', '-24 to +12 dB.'], ['WIDTH', 'Mono to wide (only the hall).']]),
+     S('FOOTSWITCHES', 'The two footswitches', 'yellow', 'foot', 'Like a guitar pedal.', [['ON', 'On / off. Off: the tail still rings out. Nice touch.'], ['HOLD', 'Freezes the room: nothing new in, nothing fades. LED on.']])],
+    [{'icon': 'hand', 'title': 'Everything automates', 'text': 'Every knob and both footswitches. Right-click: MIDI learn.'},
+     {'icon': 'save', 'title': 'Presets', 'text': 'SAVE keeps your own. A preset leaves HOLD and ON as they are.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'SHIMMER + long DECAY', 'text': 'It climbs into dog-whistle land. HIGH CUT helps.'},
+     {'icon': 'clock', 'warn': True, 'title': 'HOLD', 'text': 'Frozen forever, until you press it again. I\'ve been on HOLD for years.'}, LOST],
+    [{'summary': 'The chain', 'rows': [['1', 'PRE FILTER'], ['2', 'ROOM (with SHIMMER and HOLD)'], ['3', 'POST FILTER'], ['4', 'HARMONICS'], ['5', 'COMPRESSOR'], ['6', 'OUTPUT']]}],
+    sec_text='The chain, left to right, like the arrows on the panel.',
+    env=None, disclaimer='SCHALL&amp;RAUM by swtdr34mz. Built on an idea from a user of the plugins.')
+
+# ================================================================================================== SCHULTZ ===
+M['schultz'] = manual('schultz', 'SCHULTZ',
+    'A mono analog-modelling synth in the spirit of the Waldorf Pulse: three oscillators, an overdriving mixer, a 24 dB ladder, four mod units, an arpeggiator. Plus PARA mode for up to 8 keys.',
+    'Hi. I\'m <b>P0TI</b>. A German rack synth from 1996. Grey. Serious. Mono. Finally, one that gets me.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SCHULTZ on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The bar at the top: <kbd>◀</kbd> <kbd>▶</kbd> or click the name for the list.', 'img': 'bar'},
+     {'no': 'STEP 3', 'title': 'Use the faders', 'text': 'Below the rack, every parameter has its own fader. Grab <b>CUTOFF</b> in VCF. The rack and the faders always show the same values.'}],
+    [S('BAR', 'The top bar', 'grey', 'bar', 'Programs and view.', [['STORE', 'Save your sound.'], ['LOAD .SYX / .MID', 'Load sounds from the real hardware.'], ['SAVE AS .SYX', 'Write your sound as a program dump.'], ['A- A+', 'Window size.'], ['FULL, RACK, FADERS', 'Both, only the rack, only the faders.']]),
+     S('RACK', 'The rack', 'yellow', 'rack', 'Like the hardware: a matrix of six rows, six knobs below edit the chosen row.', [
+        ['Mode', 'Next row (Shift: back). Or click a row.'], ['Shift', 'The knobs edit the orange parameters.'], ['The red display', 'Value while turning; otherwise the program (E. = edited). Click: the list.'],
+        ['▼ Store, ▲ Compare', 'Program back / forward. Shift + Store: save.'], ['The orange oval', 'Numbers of the mod sources and destinations.']]),
+     S('OSC 1-3', 'Oscillators', 'orange', 'osc', 'Three of them.', [['SHAPE', 'Pulse, saw, triangle (osc 2: XMOD too).'], ['SEMI, TUNE', 'Pitch.'], ['PW', 'Pulse width.'], ['SYNC, KEYTRACK', 'Osc 2 synced; follows the keys.']]),
+     S('MIX', 'Mixer', 'yellow', 'mix', 'Push it: the filter overdrives. Wanted.', [['OSC 1-3, NOISE', 'Levels.']]),
+     S('VCF', 'Filter', 'red', 'vcf', 'A self-oscillating 24 dB ladder.', [['CUTOFF, RESO', 'Brightness; whistle.'], ['KEYTRK, ENV 1, VELO', 'Movement.'], ['MOD, MOD SOURCE', 'Extra modulation, and from where.']]),
+     S('VCA', 'Amp', 'grey', 'vca', 'Loudness.', [['VOLUME, VELO, PAN', 'Loudness; harder = louder; place.']]),
+     S('ENVELOPES', 'Envelopes', 'grey', 'env', 'ENV 1 for the filter, ENV 2 for the volume.', [['ATTACK DECAY SUSTAIN RELEASE', 'The usual four.'], ['KEYTRK', 'High notes faster.'], ['TRIGGER', 'Single or retrigger, 1 or 2.']]),
+     S('LFO 1 / 2', 'LFOs', 'blue', 'lfo', 'Wobble.', [['SPEED, SHAPE', 'Speed; sine, tri, saw, pulse, S+H, clocked.'], ['DELAY', 'LFO 2 starts late.']]),
+     S('PITCH', 'Pitch', 'yellow', 'pitch', 'Pitch things.', [['PITCH MOD, SOURCE', 'What wobbles the pitch.'], ['PORTA, MODE', 'Glide; normal or fingered.'], ['BEND', 'Bend range.']]),
+     S('MOD 1-4', 'Mod units', 'orange', 'mod', 'Four slots: 16 sources × 16 destinations.', [['AMOUNT, SOURCE, DESTINATION', 'How much, from, to.']]),
+     S('ARP', 'Arpeggiator', 'blue', 'arp', '16 rhythms.', [['ACTIVE', 'Off, on, hold.'], ['RANGE, TEMPO', '1-10 octaves; speed (MId = the DAW\'s).'], ['CLOCK, MODE', 'Note value or rhythm; up, down, alt, random, assign.']]),
+     S('GLB', 'Global', 'grey', 'glb', 'Settings.', [['MASTER, CTRL X', 'Tuning; the CC for source 15.'], ['VOICES', 'MONO, or PARA: up to 8 keys through the one filter.'], ['QUALITY', 'ECO 1X to RENDER.']])],
+    [{'icon': 'syx', 'title': 'Hardware sounds', 'text': 'LOAD .SYX / .MID reads program dumps of the real one. SAVE AS .SYX writes them back.'},
+     {'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the cutoff around the fader, not away from it.'}, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'MIX up + RESO up', 'text': 'Overdrive into self-oscillation. Loud. Grey and loud.'}, LOST, SAVEIT],
+    [{'summary': 'Views', 'rows': [['FULL', 'The rack and the faders'], ['RACK', 'Only the hardware front'], ['FADERS', 'Only the faders (the window can be bigger)']]},
+     {'summary': 'Envelope triggers', 'rows': [['SINGLE 1 / 2', 'Starts only with a new phrase'], ['RETRIG 1 / 2', 'Starts with every note']]}],
+    env='adsr', sec_text='The rack on top, the faders below.',
+    disclaimer='SCHULTZ by swtdr34mz. Its own instrument; not made, endorsed or supported by Waldorf or any other synthesizer maker.')
+
+# ============================================================================================= SOLARIUM-23A ===
+M['solaris-23'] = manual('solaris-23', 'SOLARIUM-23A',
+    'A microtonal drone machine in the spirit of the Elta Music SOLAR 42N: eight voices, free tuning, ORBIT spinning each drone round the stereo field, a dual filter, distortion and a dual effector.',
+    'Hi. I\'m <b>P0TI</b>. Drones. Hours of them. No beat, no end, no resolution. Honestly, the most relatable synth so far.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SOLARIUM-23A on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'The arrows at the top, or click the name for the list. 16 programs.', 'img': 'top'},
+     {'no': 'STEP 3', 'title': 'Flip HOLD', 'text': 'Flip <b>HOLD</b> on a DRONE section: it sounds. No keys needed. Then turn <b>VOLT</b> and <b>SWIRL</b>. Then stare out of the window.'}],
+    [S('DRONE 1, 2, 4, 5', 'Classic drones', 'orange', 'drone', 'Five saw oscillators each. Tune them freely: no semitones, chords, clusters, beating.', [
+        ['ON, TUNE, PAN', 'Per oscillator: on/off, tuning, place in stereo.'], ['VOLT', 'All five down; past the middle they modulate each other.'],
+        ['ATT, RLS', 'Fade in and out.'], ['TONE, DRIFT, SWIRL', 'Darker; wander; spin round the stereo field.'], ['HOLD, the key', 'Latched on, or only while held.']]),
+     S('DRONE 3, 6', 'Chaos drones', 'red', 'chaos', 'Sirens, birds, surf, wind.', [['rate, x10, fm amt', 'The square modulator.'], ['PITCH, high', 'The tone.'], ['fm, am, divider', 'How they combine.'], ['NOISE, S&amp;H', 'Noise in the tone; random steps.']]),
+     S('VCO A / B', 'Two VCOs', 'blue', 'vcoa', 'The playable part: touch plates or MIDI.', [['waveform, pw', 'Sine to pulse, smoothly.'], ['octave, tune, sub', 'Range; pitch; one octave down.'], ['sync, fm', 'A synced to B; B\'s FM from A.'], ['attack decay sustain release', 'Envelope. hold: always open; loop: like an LFO.']]),
+     S('DUAL EFFECTOR', 'Dual effector', 'purple', 'dfx', '8 cartridges, 3 programs each. One on the left, one on the right.', [['Cartridge', 'Click: all 24 programs. Its lamps 1-2-3: the programs.'], ['X, Y, Z', 'The program\'s three settings, shared.'], ['BLEND, MASTER', 'Dry/wet; loudness.']]),
+     S('VOICE MIXER', 'Voice mixer', 'grey', 'mixer', 'Pan and volume for all eight voices.', [['Top / bottom row', 'Pan; volume.']]),
+     S('FILTER / DIST', 'Filter and distortion', 'orange', 'filter', 'Two 12 dB filters, left and right.', [['freq, res, lp/bp', 'Per side.'], ['link', 'The left\'s modulation moves both.'], ['dist, gain', 'Distortion: share and amount.']]),
+     S('LFO A / B', 'LFOs', 'purple', 'lfo', 'Wobble.', [['sqr - tri, rate, range', 'Shape; speed; x1, x6, x10.'], ['dest, depth', 'Where; how much.']]),
+     S('JOYSTICK', 'Joystick', 'pink', 'joystick', 'Drag it. Double-click: centre.', [['x dest, y dest', 'What each direction moves. The mod wheel moves Y.']]),
+     S('5 STEP SEQ', 'Sequencer', 'yellow', 'seq', 'Five steps of voltage.', [['step 1-5, gate', 'Values; on/off per step.'], ['run, pulser, stages, clock', 'Start; speed; 3-5 steps; its own clock or the DAW\'s.'], ['dest, depth', 'Where; how much. VCO PLAY plays the VCOs.']]),
+     S('ORBIT', 'Orbit', 'teal', 'orbit', 'What spins the drones round.', [['source', 'FREE (its own rate), LFO A/B, or the sequencer.'], ['rate, width', 'One turn in 100 s to 0.4 s; how wide.']]),
+     S('TOUCH', 'Touch plates', 'cyan', 'touch', 'Play the VCOs. Arrows: octave.', [['EDIT, NOTE', 'Click a plate, turn NOTE: tune it freely, up to ±12 semitones.']]),
+     S('DRONE VOICES', 'Drone voices', 'grey', 'voices', 'The drone keys, 1-6.', [['Click', 'Plays that drone while held.']]),
+     S('KEYS / TUNING', 'Keys and tuning', 'grey', 'keys', 'Playing settings.', [['glide, bend', 'Slide; bend range.'], ['tune grid', 'FREE (microtonal) or SEMI.'], ['poly', 'Six voices, one per key.']])],
+    [{'icon': 'hand', 'title': 'Panel colour', 'text': 'Click the name top left: orange, yellow, white, blue, pink. Cheerful colours. Not my call.'},
+     {'icon': 'zoom', 'title': 'Section zoom', 'text': 'Click a section\'s name tab (the magnifier): it fills the window.'}, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'VOLT past the middle', 'text': 'The oscillators start modulating each other. Gets rough.'},
+     {'icon': 'clock', 'warn': True, 'title': 'HOLD', 'text': 'Drones on HOLD never stop. That\'s the whole point. Of drones, not of life. Probably.'}, LOST, SAVEIT],
+    [{'summary': 'The 8 effect cartridges', 'rows': [['NEBULA', 'Shimmer, cloud, hall'], ['ORBIT', 'Echoverb, tape, pitch delay'], ['PULSAR', 'Tremolo, chorus, phaser'], ['COMET', 'Autowah, resonator, formant'], ['GRAVITY', 'Octaver, harmonizer, freeze'], ['VOID', 'Black hole, grains, space delay'], ['AURORA', 'Ring mod, S&amp;H ring, fold'], ['DUST', 'Crush, vinyl, radio']]}],
+    sec_text='Drones on the outside, VCOs and effects in the middle, modulation below, touch plates at the bottom.',
+    disclaimer='SOLARIUM-23A by swtdr34mz. Inspired by the drone machines of the 2020s; not made, endorsed or supported by any of their makers.')
+
+# ================================================================================================ SUPERLOVA ===
+M['superlova'] = manual('superlova', 'SUPERLOVA',
+    'A polysynth in the spirit of the Novation Supernova II, in lime: three oscillators with HARDNESS and virtual sync, ring mod, special dual filters, three envelopes, seven effects. Up to 32 voices.',
+    'Hi. I\'m <b>P0TI</b>. This one is lime green. Very lime. So green it hurts. I\'m a grey knob. We don\'t talk.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SUPERLOVA on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the upper <b>data</b> knob, or click the display for the list.', 'img': 'display'},
+     {'no': 'STEP 3', 'title': 'Pick, then turn', 'text': 'Like on the Supernova: press a button to choose <i>what</i>, then turn the knob. Try the <b>frequency</b> knob in Filter.'}],
+    [S('TOP', 'Programs', 'grey', 'top', 'The top row.', [['prog, find', 'Programs; the list.'], ['global', 'Settings.'], ['compare, write', 'Hear the saved version; save your own.']]),
+     S('DISPLAY', 'Display and data', 'cyan', 'display', 'Every section\'s <b>menu</b> button shows its pages here.', [['page ▲ ▼', 'Turn the pages.'], ['data (top / bottom)', 'Set the upper / lower line. Without a menu: top = program, bottom = last parameter.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'pink', 'sec1', 'Hold a chord, it plays the notes.', [['on/off, latch, mute', 'On; keep playing; silence.'], ['speed, gate time', 'Speed; note length.'], ['key sync', 'Restart with each chord.']]),
+     S('OSCILLATORS', 'Oscillators', 'red', 'sec5', 'Choose with buttons, set with knobs.', [['osc 1, 2, 3, 1*3, 2*3, noise', 'Which part the modulation matrix and tune edit.'], ['square, saw, special', 'Wave.'], ['fm', 'FM instead of ring mod.'], ['solo, copy, unison', 'Hear one; copy; up to 8 voices stacked.']]),
+     S('TUNE', 'Tune', 'red', 'sec6', 'For the selected oscillator.', [['oct / semi, cents', 'Pitch.']]),
+     S('VOICE CONTROL', 'Voice control', 'red', 'sec7', 'Glide.', [['portamento', 'Slide time.']]),
+     S('MODULATION', 'Oscillator modulation', 'red', 'sec8', 'Left: the target. Right: the source.', [['mix, pitch, width, sync, hardness', 'What changes. Hardness: from a soft sine to every sharp edge.'], ['lfo 1, lfo 2, env 2, env 3, wheel', 'What moves it.'], ['level, mod', 'Base value; modulation depth. Used routes glow softly.']]),
+     S('FILTER', 'Filter', 'blue', 'sec9', 'Bright or dark.', [['12dB, 18dB, 24dB', 'Slope.'], ['low, band, high, special', 'Type; or one of nine dual filters.'], ['frequency, resonance', 'Brightness; whistle.'], ['overdrive, Q norm', 'Dirt; keeps the level when resonance goes up.']]),
+     S('FILTER MOD', 'Filter modulation', 'blue', 'sec10', 'Same idea as the oscillators.', [['freq, reso/width', 'How much the chosen source moves them.']]),
+     S('PART EDIT', 'Part edit', 'blue', 'sec4', 'Settings for the sound.', [['tune, velocity, output, midi, polyphony, range', 'Open their pages.']]),
+     S('LFOs', 'LFOs', 'blue', 'sec11', 'Two, up into audio.', [['lfo 1, lfo 2', 'Which one.'], ['square, saw, tri, s/h', 'Shape.'], ['slow, normal, fast', 'Range.'], ['speed, delay', 'Speed; starts late.']]),
+     S('ENVELOPES', 'Envelopes', 'green', 'sec12', 'Three of them. Env 1 = volume.', [['env 1, env 2, env 3', 'Which one the knobs set.'], ['attack decay sustain release', 'The four.'], ['velocity, delay/level, track', 'Harder = more; delay (env 1: program level); keyboard.'], ['trigger, overload', 'Multi trigger; poly limit.']]),
+     S('EFFECTS', 'Effects', 'red', 'sec13', 'Seven effects in every program.', [['distortion, reverb, chorus/phaser, delay, pan/trem, comb/EQ', 'Knob = amount, menu = its pages.']]),
+     S('PROGRAMS', 'Programs keypad', 'grey', 'sec3', 'Type a number.', [['0-9, -1, +1', 'Three digits, or step.'], ['bank', 'A = factory, U = your own.'], ['faders, 4:3, phone', 'Fader view; smaller layout; phone remote.']])],
+    [{'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the cutoff around the knob, not away from it.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'overdrive + distortion', 'text': 'Both up: very loud. And still very green.'},
+     {'icon': 'voices', 'warn': True, 'title': '32 voices + unison 8', 'text': 'Your CPU will notice.'}, LOST, SAVEIT],
+    [{'summary': 'Not in yet', 'rows': [['Vocoder, audio inputs', 'Need an audio input on the plugin'], ['Performances', 'One sound per instance'], ['Arp pattern banks', 'Instead: up, down, up/down, order, random, chord over 1-4 octaves']]}],
+    env='adsr', sec_text='Each lime box is a section. Click a section\'s name to zoom.',
+    disclaimer='SUPERLOVA by swtdr34mz. An independent tribute; Supernova II is a product of Novation, who have nothing to do with this plugin.')
+
+# ================================================================================================= TREEGONE ===
+M['treegone'] = manual('treegone', 'TREEGONE',
+    'A 6 or 12-voice polysynth in the spirit of the Sequential Trigon-6: three oscillators per voice, three filters (OTA, ladder, state variable), Poly Mod, Vintage, two effects. Loads Trigon .syx.',
+    'Hi. I\'m <b>P0TI</b>. Three oscillators per voice. A trigon. Three sides. Like me: tired, more tired, asleep.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put TREEGONE on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys on the panel: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'PREV / NEXT in PROGRAMS, or the keys 0-9. 24 factory programs.', 'img': 'sec10'},
+     {'no': 'STEP 3', 'title': 'Change the filter', 'text': 'Press <b>TYPE</b> in FILTER: three filters, three characters. Then CUTOFF. Same knob, three moods. More than I have.'}],
+    [S('VOLUME', 'Volume', 'grey', 'volume', 'Top left.', [['VOLUME', 'Loudness.']]),
+     S('AFTERTOUCH', 'Aftertouch', 'pink', 'sec0', 'Push the keys down.', [['AMOUNT', 'How much (also negative).'], ['FREQ 1-3, FILTER, AMP, LFO, FX MIX A/B', 'Where it goes.']]),
+     S('LFO', 'LFO', 'purple', 'sec1', 'Wobble. The mod wheel adds more.', [['FREQUENCY, LFO SYNC', 'Speed; in time.'], ['SHAPE', 'Triangle, saw, reverse saw, square, random.'], ['AMOUNT', 'How much.'], ['FREQ 1-3, PW 1-3, FILTER, AMP', 'Where to.']]),
+     S('POLYMOD', 'Poly Mod', 'purple', 'sec2', 'Osc 3 and the filter envelope move things. Bells, growls.', [['OSC 3 AMOUNT, FILTER ENV', 'How much from each.'], ['FREQ 1-3, PW 1-2, FILTER, FDBK', 'Where to.']]),
+     S('OSCILLATORS', 'Three oscillators', 'blue', 'sec3', 'Triangle, saw and pulse at once, each switchable.', [['OCTAVE, PITCH', 'Range; tuning.'], ['PULSE WIDTH, VOLUME', 'Width; level.'], ['SYNC OSC 2', 'Hard sync.'], ['NOISE', 'Hiss.'], ['FDBK &lt;&gt; DRIVE', 'Left: feedback into the filter. Right: drive.'], ['KEYBOARD (osc 3)', 'Osc 3 ignores the keys: a drone or an LFO.']]),
+     S('FILTER', 'Filter', 'orange', 'sec4', 'Three filters to pick.', [['TYPE', 'LP1 OTA, LP2 ladder, SVF.'], ['CUTOFF, RESONANCE, ENV AMT', 'Brightness; whistle; envelope.'], ['SVF MODE, 2 POLE', 'LP to BP to HP; the ladder\'s softer mode.'], ['ATTACK … RELEASE, VELOCITY, KEYBOARD', 'The filter envelope.']]),
+     S('AMPLIFIER', 'Amplifier', 'green', 'sec5', 'Volume over time.', [['ATTACK DECAY SUSTAIN RELEASE', 'The four. Picture below.'], ['VELOCITY', 'Harder = louder.']]),
+     S('CLOCK', 'Clock', 'red', 'sec6', 'Tempo.', [['DIVIDE, BPM, TAP', 'Note value; speed; click it in.']]),
+     S('EFFECTS', 'Effects', 'teal', 'sec7', 'A then B.', [['A / B, TYPE', 'Which one; delays, chorus, phasers, flangers, ring mod (B: rooms too).'], ['1, 2, SYNC, DRY &lt;&gt; WET', 'Its settings; in time; amount.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'sec8', 'Hold a chord.', [['ON/OFF, OCTAVES, MODE', 'On; 1-3; up, down, up/down, random, assign.']]),
+     S('PROGRAMS', 'Programs', 'grey', 'sec10', 'Sounds.', [['PREV, NEXT, 0-9, BANK, TENS', 'Pick a program.'], ['SOURCE', 'TREEGONE, TRIGON .SYX, USER.'], ['WRITE, GLOBALS, LOAD SYX', 'Save; settings; load Trigon sounds.']]),
+     S('BOTTOM', 'Bottom row', 'grey', 'bottom', 'Playing.', [['TRANSPOSE, HOLD', 'Shift; hold notes.'], ['GLIDE RATE, GLIDE, UNISON', 'Slide; stacked voices or chord memory.'], ['DISTORTION, VINTAGE, PAN SPREAD', 'Dirt; old-synth drift; stereo.'], ['PGM VOLUME, P WHL RANGE, KEY MODE', 'Level; bend; note priority.']]),
+     S('LOW SPLIT', 'Low split', 'yellow', 'sec9', 'A bass line under your chords.', [['ON/OFF, SET', 'On; then play the split key.'], ['SPLIT POINT, OCTAVE, GLIDE, VOLUME', 'Where; -2 to +1; slide; level.'], ['+1 VOICE', 'The bass gets its own voice.']])],
+    [{'icon': 'syx', 'title': 'LOAD SYX', 'text': 'Your Trigon-6 .syx programs become yours here. None are included.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'FDBK + RESONANCE', 'text': 'The feedback screams. Turn down first.'},
+     {'icon': 'voices', 'warn': True, 'title': '12 voices', 'text': 'Twice the CPU. ECO in GLOBALS helps.'}, LOST, SAVEIT],
+    [{'summary': 'The three filters', 'rows': [['LP1 OTA 4P', 'Smooth, Pro 3 style'], ['LP2 LADDER 4P', 'The Trigon\'s own (2 POLE: softer)'], ['SVF OTA 2P', 'Low-pass through band-pass to high-pass']]}],
+    env='adsr', sec_text='Laid out like the Trigon-6. Click a section\'s name to zoom.',
+    disclaimer='TREEGONE by swtdr34mz. An independent tribute; Trigon-6 is a product of Sequential, who have nothing to do with this plugin. No Trigon programs included.')
+
+# ================================================================================================ ULIS-DMNA ===
+M['ulis-dmna'] = manual('ulis-dmna', 'ULIS-DMNA',
+    'An 8-voice binaural hybrid synth in the spirit of the UDO DMNO: two four-voice modules, each voice two oscillators with six sisters spread in stereo, a dual-core OTA filter, eight play modes.',
+    'Hi. I\'m <b>P0TI</b>. This one wears black leather. Very cool. Binaural. Two modules. I wear dust. One module.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put ULIS-DMNA on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Headphones help: it\'s binaural.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<kbd>PREV</kbd> / <kbd>NEXT</kbd> under the display. Right-click the display: the full list by bank.', 'img': 'sec2'},
+     {'no': 'STEP 3', 'title': 'Try PLAY MODE', 'text': 'Turn the PLAY MODE knob: SINGLE, DUAL, SPLIT, ROTATE, CHAOS … The two modules play together in different ways. Teamwork. Not my thing.'}],
+    [S('MIXER', 'Mixer', 'grey', 'sec0', 'The two modules, [1] and [2].', [['VOLUME', 'Loudness.'], ['FX SEND, PAN, LEVEL', 'Per module: effects, place, loudness.']]),
+     S('TEMPO', 'Tempo', 'grey', 'sec1', 'For arp and delay when the DAW is stopped.', [['TAP, CLOCK', 'Click it in; or turn.']]),
+     S('CONTROL', 'Control', 'cyan', 'sec2', 'The brain.', [
+        ['Display + A-D', 'The menu keys pick a menu; A turns pages, B-D change values.'], ['PERF/PATCH, VOICE/VCF, MOD, ARP/SEQ, FX/EQ', 'The menus.'],
+        ['[1] [2]', 'Which module the knobs on the right edit. SHIFT: SWAP, COPY.'], ['1-8', 'Performances. SHIFT: banks A-H.'],
+        ['PLAY MODE', 'How the two modules play.'], ['MANUAL, HOLD, ARP ON / MODE / RANGE', 'Init; hold; the arpeggiator.']]),
+     S('OSC 1 / 2', 'Oscillators', 'blue', 'sec3', 'Two per voice, each with six sisters spread in stereo.', [['The wave ring', 'Pick a wave.'], ['TUNE, FINE', 'Pitch.'], ['SYNC', 'Osc 2 synced to osc 1.']]),
+     S('MOD', 'Oscillator mod', 'purple', 'sec5', 'How the sisters move.', [['DETUNE', 'Spread of the sisters: from tight to huge.'], ['WAVE / PWM', 'Shape; source: manual, ENV 1 or LFO 1.'], ['PITCH MOD', 'ENV 1, LFO 1 or cross.']]),
+     S('VCF', 'Filter', 'orange', 'sec6', 'Dual-core OTA, stereo.', [['CUTOFF, RESONANCE', 'Brightness; whistle.'], ['KEYTRACK', 'Off, half, full.'], ['MODULATION, Δ-CUTOFF', 'Movement; offset between the two cores.'], ['ST, PAR, SER', 'Stereo, parallel, series.'], ['O.DRIVE, OSC 1, OSC 2, EXT', 'The filter\'s mixer. EXT: the audio input.']]),
+     S('LFO / ENV', 'LFO 1 and envelopes', 'green', 'lfoenv', 'Bottom right, sliders.', [['LFO 1: RATE, DELAY, shape', 'FREE, ONCE or RST.'], ['ENV 1: A D S', 'Pitch / filter envelope. NORM, INV, LOOP.'], ['ENV 2: A D S', 'The VCA.'], ['SHIFT', 'Shows [H] hold, [R] release, [PHASE].']])],
+    [{'icon': 'ear', 'title': 'Binaural', 'text': 'The sisters spread across stereo. On headphones it\'s all around you. Like my thoughts at 3 am.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'fire', 'warn': True, 'title': 'CHAOS mode', 'text': 'Does what it says.'}, LOST, SAVEIT],
+    [{'summary': 'The eight play modes', 'rows': [['SINGLE', 'One module plays'], ['DUAL', 'Both on every key'], ['SPLIT', 'Low keys ULIS 2, high keys ULIS 1'], ['ONE-TWO', 'Notes alternate'], ['ROTATE', 'Voices rotate across both'], ['RANDOM', 'Random module per note'], ['CHAOS', 'Chaos'], ['CASCADE', 'ULIS 1 becomes an oscillator of ULIS 2']]}],
+    env='adsr', sec_text='One panel for both modules. Click a section\'s name to zoom.',
+    disclaimer='ULIS-DMNA by swtdr34mz. An independent tribute; DMNO is a product of UDO Audio, who have nothing to do with this plugin.')
+
+# ============================================================================================== UNFASSBAR M ===
+M['unfassbar-m'] = manual('unfassbar-m', 'UNFASSBAR M',
+    'A wavetable synth in the spirit of the Waldorf M, 8 or 16 voices: two wavetable oscillators in CLASSIC (8-bit, stepped) or MODERN mode, a ladder low-pass, a loopable wave envelope, unison and arp.',
+    'Hi. I\'m <b>P0TI</b>. Wavetables. A table full of waves. I have a table full of nothing. Let\'s see the waves.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put UNFASSBAR M on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the big <b>sound</b> knob, or click the display for the list.', 'img': 'sec0'},
+     {'no': 'STEP 3', 'title': 'Turn the red knob', 'text': 'Inside the big black ring on OSCILLATOR 1: it moves through the waves. The sound changes shape. Lucky sound.'}],
+    [S('SOUND', 'Sound', 'grey', 'sec0', 'Your sounds.', [['sound', 'Step through.'], ['store, compare', 'Save your own; hear the saved version.'], ['faders', 'A page with every parameter as a fader. PANEL goes back.'], ['panic', 'All notes off.']]),
+     S('DISPLAY', 'Display', 'cyan', 'sec1', 'Shows the waves as they play.', [['arp … vca', 'Their pages. Press again: next page.'], ['Four knobs below', 'The four values shown.'], ['page, exit', 'Turn pages; back to the sound.'], ['Click', 'The sound list.']]),
+     S('OSCILLATOR 1 / 2', 'Oscillators', 'red', 'sec2', 'Two wavetable oscillators.', [['Black ring', 'Picks the wavetable.'], ['Red knob', 'The start wave (61-63: triangle, square, saw).'], ['octave, semitone, detune', 'Pitch.'], ['env amt', 'The wave envelope moves through the table.'], ['modern / sync', 'CLASSIC (8-bit, stepped) or MODERN (smooth); sync in MODERN.']]),
+     S('LFO', 'LFOs', 'purple', 'sec4', 'Two wobblers.', [['rate, shape', 'Speed and wave, for each.']]),
+     S('MIX', 'Mix', 'blue', 'sec5', 'Who is how loud.', [['osc 1, osc 2, noise', 'Levels.'], ['ring mod', 'Bells (MODERN).']]),
+     S('FILTER', 'Analog filter', 'orange', 'sec6', 'A 24 dB ladder with saturation.', [['cutoff, resonance', 'Brightness; whistle.'], ['env amt, velocity, keytrack', 'Movement.']]),
+     S('ENVELOPES', 'Envelopes', 'green', 'sec7', 'Four envelopes on eight knobs.', [['select', 'VCF / VCA (two ADSRs), WAVE 1-4, WAVE 5-8 (the 8-point wave envelope), or FREE.'], ['attack decay sustain release', 'For VCF and VCA. Picture below.']]),
+     S('VCA', 'VCA', 'green', 'sec8', 'Loudness and glide.', [['env amt, velocity, master, pan', 'Amount; harder = louder; loudness; place.'], ['glide, glide rate', 'Slide.']]),
+     S('ARP', 'Arpeggiator', 'yellow', 'sec9', '16 patterns and a chord mode.', [['speed, pattern', 'Speed; pattern.'], ['play, hold', 'On; hold notes.']])],
+    [{'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the cutoff around the knob, not away from it.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'CLASSIC aliasing', 'text': '8-bit, no smoothing: it sizzles on high notes. That\'s the charm. Not everything has to be smooth. I\'m not.'},
+     {'icon': 'voices', 'warn': True, 'title': '16 voices', 'text': 'More CPU.'}, LOST, SAVEIT],
+    [{'summary': 'CLASSIC vs MODERN', 'rows': [['CLASSIC', '8-bit waves, no anti-aliasing, the table stepped wave by wave, the ASIC bug'], ['MODERN', 'Band-limited, smooth, hard sync and ring mod']]}],
+    env='adsr', sec_text='Each blue box is a section. Click its name to zoom.',
+    disclaimer='UNFASSBAR M by swtdr34mz. An independent tribute; M is a product of Waldorf, who have nothing to do with this plugin.')
+
+# ================================================================================================ TORTE S-N ===
+M['torte-s-n'] = manual('torte-s-n', 'TORTE S-N',
+    'A sculpting sampler in the spirit of the Torso Electronics S-4: four tracks, each a chain of five devices (sample, granular, resonator, deform, space), four modulators per track, and your own samples.',
+    'Hi. I\'m <b>P0TI</b>. This one sculpts sound. Takes a sample and bends it into something else. Like life does to knobs.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put TORTE S-N on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The bar at the top: <kbd>&lt;</kbd> <kbd>&gt;</kbd> or click the name. Or drag your own WAV, AIFF, FLAC, OGG or MP3 onto the window.'},
+     {'no': 'STEP 3', 'title': 'Play, then sculpt', 'text': 'Play some keys. Then press <b>MOSAIC</b> or <b>RING</b> and turn the eight encoders. The display shows what each one does.'}],
+    [S('DISPLAY', 'The display', 'cyan', 'sec0', 'The selected track, its chain of five devices and eight values: the same layout as the eight encoders.', [
+        ['T1-T4', 'Which track.'], ['MATERIAL → MOSAIC → RING → DEFORM → VAST', 'The chain. Click one to see it.'], ['The waveform', 'Drag: start. Shift-drag: end.'],
+        ['Eight values', 'Drag them, or use the encoders.'], ['The four keys below', 'Their job is written above them (pages, sample &lt; &gt;, FREEZE …).']]),
+     S('ENCODERS', 'Encoders and devices', 'orange', 'sec1', 'Eight knobs, five device buttons.', [
+        ['1-8', 'The eight values in the display. A coloured dot: where a modulator moves it.'],
+        ['MATERIAL', 'The source: DISC (sample player), TAPE (loop recorder), POLY (8-voice sampler), LIVE (the input).'],
+        ['MOSAIC', 'Live granular: tiny pieces, rearranged.'], ['RING', 'Filters and a 48-band tuned resonator.'],
+        ['DEFORM', 'Drive, bit crush, rate reduction, compression, noise.'], ['VAST', 'Delay and reverb with freeze.'], ['Press again', 'Next page. Shift + button: device on/off.']]),
+     S('TRACKS', 'Tracks and keys', 'grey', 'sec2', 'Bottom row.', [
+        ['1 2 3 4', 'Pick a track (Shift: mute). Its light shows how loud it plays.'], ['MOD', 'The track\'s four modulators: wave, random, ADSR, follow.'],
+        ['MIX', 'Levels, pan, DJ filters, MIDI channels, master.'], ['ON, SHIFT', 'Device on/off; second functions.'],
+        ['PROJ, LOAD', 'Sounds and STORE; load a sample (Shift: factory samples).'], ['REC', 'Record the input onto a TAPE loop (again: stop). Shift + REC: erase.'],
+        ['PLAY', 'Hold: hear the track on its root key.'], ['VOLUME', 'Loudness.']])],
+    [{'icon': 'drag', 'title': 'Drag and drop', 'text': 'Drop a file on the window (selected track) or on a track key (that track).'},
+     {'icon': 'knob', 'title': 'FADERS', 'text': 'Top right: every parameter of a track as a fader. PANEL goes back.'},
+     {'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the RING cutoff around its knob.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'RING resonator + DEFORM drive', 'text': 'It can ring and scream. Turn down first.'},
+     {'icon': 'clock', 'warn': True, 'title': 'VAST freeze', 'text': 'The space holds still forever. I relate.'}, LOST, SAVEIT],
+    [{'summary': 'MATERIAL play modes', 'rows': [['KEYS', 'Tuned to your keys (ROOT = the key where it sounds as recorded)'], ['GATE', 'Plays while a key is held'], ['FREE', 'Runs while the DAW plays']]},
+     {'summary': 'Inputs', 'rows': [['LIVE, TAPE', 'Use the plugin\'s audio input: set it as a sidechain in your DAW'], ['TAPE loops', 'Up to 20 s, overdub (SOS sets how much stays), saved with the project']]}],
+    env=None, sec_text='Display left, encoders right, tracks below. Click an area\'s name to zoom.',
+    disclaimer='TORTE S-N by swtdr34mz. An independent tribute; S-4 is a product of Torso Electronics, who have nothing to do with this plugin.')
+
+# ================================================================================================== JD-NEIN ===
+_JD_TYPES = """<div class="types">
+<div class="type"><h4>TYPE 1</h4><div class="flow"><i class="a">A</i><em>→</em><i class="f">filter</i><em>and</em><i class="a">B</i><em>→</em><i class="f">filter</i></div><p class="small">Two separate tones. The normal one.</p></div>
+<div class="type"><h4>TYPE 2</h4><div class="flow"><i class="a">A + B</i><em>→</em><i class="f">filter</i><em>→</em><i class="f">filter</i></div><p class="small">Both filters in a row: steeper, darker.</p></div>
+<div class="type"><h4>TYPE 3 / 4</h4><div class="flow"><i class="a">A</i><i class="r">× ring</i><i class="a">B</i><em>→</em><i class="f">filters</i></div><p class="small">Ring modulator first: bells, metal, robots.</p></div>
+<div class="type"><h4>TYPE 5 / 6</h4><div class="flow"><i class="a">A</i><em>→</em><i class="f">filter</i><i class="r">× ring</i><i class="f">filter</i><em>←</em><i class="a">B</i></div><p class="small">Filters first, then the ring modulator.</p></div></div>"""
+def _jd_pages():
+    pages, cur = {}, None
+    for line in open('/tmp/man/jd/pages.txt'):
+        line = line.rstrip('\n')
+        if line.startswith('== '):
+            cur = line[3:]; pages[cur] = []
+        elif line.strip().startswith('[') and not line.strip().startswith('[]'):
+            t, *items = line.strip().split(' | ')
+            pages[cur].append([t[1:-1], ', '.join(i.title() for i in items)])
+    return pages
+_jp = _jd_pages()
+_jw = json.load(open('/tmp/man/waves.json'))
+M['jd-nein'] = manual('jd-nein', 'JD-NEIN',
+    'A 24-voice synth in the spirit of the Roland JD-990 "Super JD". Four synths in every sound, 89 waves, the JD\'s shiny effects. Free.',
+    'Hi. I\'m <b>P0TI</b>. A knob. I\'ve explained 30 synths this week and played none of them. No hands, you see. Anyway. Let\'s get this over with.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put JD-NEIN on an instrument track in your DAW. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the big <b>VALUE</b> wheel, press <kbd>INC</kbd> / <kbd>DEC</kbd>, or click the green display for a list by category.', 'img': 'lcd_PLAY'},
+     {'no': 'STEP 3', 'title': 'Play', 'text': 'Play your keyboard. Then grab the <b>CUTOFF</b> slider in the orange TVF section. That\'s it. You\'re a synth player now. Some of us never will be.'}],
+    [S('WG', 'The wave generator', 'teal', 'sec0', 'Where the sound starts.', [['WAVEFORM', 'Pick one of 89 waves. The display shows its name.'], ['COARSE', 'Tune in semitones.'], ['FINE', 'Tune in cents. A little detune = instant 90s.'], ['RANDOM', 'Every note a bit out of tune. Like a real old synth.'], ['LFO 1 / LFO 2', 'Vibrato: how much each LFO wobbles the pitch.']]),
+     S('PITCH ENV', 'The pitch envelope', 'teal', 'sec1', 'Bends the pitch at the start of a note. Laser zaps and brass "blaat".', [['DEPTH', 'How far it bends (up or down).'], ['L0 T1 L1 T2 LS T3 L3', 'The shape: levels and times. See the envelope picture below.']]),
+     S('TVF', 'The filter', 'orange', 'sec2', 'Makes it bright or dark. The most fun slider is here.', [['LPF / BPF / HPF', 'Low pass (warm), band pass (nasal), high pass (thin).'], ['CUTOFF', 'Bright or dark. Move it while you play.'], ['RESO', 'Adds a whistle at the cutoff. Pushed hard, it bites.'], ['KEY F', 'High notes get brighter.'], ['ENV', 'How much the filter envelope opens the filter.'], ['E-VELO', 'Hit harder = brighter.'], ['LFO', 'LFO 1 wobbles the filter (wah).']]),
+     S('TVF ENV', 'The filter envelope', 'orange', 'sec3', 'Opens and closes the filter over time.', [['T1 L1 T2 L2 T3 LS T4 L4', 'Times and levels, the JD way. Picture below.']]),
+     S('TVA', 'The amplifier', 'green', 'sec4', 'Volume and stereo.', [['LEVEL', 'Loudness of this tone.'], ['VELO', 'Hit harder = louder.'], ['PAN', 'Left or right.'], ['LFO', 'LFO 1 wobbles the volume (tremolo).']]),
+     S('TVA ENV', 'The volume envelope', 'green', 'sec5', 'Soft fade-in for pads, short for plucks.', [['T1 L1 T2 L2 T3 LS T4', 'T1 = attack. LS = the level while you hold the key. T4 = release.']]),
+     S('LFO 1 / 2', 'The wobblers', 'purple', 'sec6', 'Slow movement: vibrato, wah, tremolo.', [['TRI … CHS', 'The LED shows the shape. WAVE steps through them.'], ['RATE', 'Speed.'], ['DELAY', 'Waits before it starts.'], ['FADE', 'Fades in slowly.']]),
+     S('EFX', 'The effects', 'red', 'sec8', 'The JD\'s famous shine. ON switches each one.', [['DIST', 'Drive of the distortion.'], ['PHASER', 'Phaser mix.'], ['CHORUS', 'Chorus level. Instant width.'], ['DELAY', 'Echo level.'], ['REVERB', 'Room level.']]),
+     S('COMMON', 'The whole patch', 'grey', 'sec9', 'Works on all four tones at once.', [['LEVEL', 'Patch volume.'], ['PORTA', 'Glide time. ON switches it.'], ['ANALOG', 'Analog feel: slow drift, like a warm old synth.']])],
+    [{'icon': 'hide', 'title': 'PALETTE', 'text': 'Button on the rack. Hides the sliders: the window is just the rack, small next to your DAW.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'fire', 'warn': True, 'title': 'RESO + FUZZ DIST', 'text': 'At full: very loud, very fun. Turn your speakers down first.'},
+     {'icon': 'ear', 'warn': True, 'title': 'Four tones at full level', 'text': 'Four synths add up. If it clips, lower LEVEL in COMMON.'},
+     {'icon': 'hand', 'title': 'Lost? Press PLAY', 'text': 'It always takes you back to the patch name. I wish something did that for me.'}, SAVEIT],
+    [{'summary': 'Every display page: EDIT (%d)' % len(_jp['EDIT']), 'rows': _jp['EDIT']},
+     {'summary': 'Every display page: COMMON (%d)' % len(_jp['COMMON']), 'rows': _jp['COMMON']},
+     {'summary': 'Every display page: EFX (%d)' % len(_jp['EFX']), 'rows': _jp['EFX']},
+     {'summary': 'All 89 waves (no samples: each one built from a recipe)', 'list': [[g.capitalize(), ws] for g, ws in _jw]},
+     {'summary': 'Tone delay, velocity, key range, control', 'rows': [['TONE DELAY', 'NORMAL, HOLD, K-OFF N, K-OFF D, PLAYMATE: a tone can start late, or only when you let go of a key.'], ['VELO RANGE', 'A tone plays only for soft (LOW) or hard (HIGH) notes, with a fade between: velocity layers.'], ['KEY RANGE', 'A tone plays only between two keys: splits.'], ['VELOCITY CURVE', '1 to 7: how your playing strength turns into velocity.'], ['CONTROL 1 / 2', 'Two sources (mod wheel, aftertouch, expression, breath, pitch bend, foot) each move four things per tone.'], ['FXM, SYNC', 'FXM roughens a wave. SYNC SLAVE syncs a tone to the SYNC MASTER set in SOLO.'], ['SOLO, PORTAMENTO', 'One note at a time, with legato and glide.']]}],
+    concept={'nav': 'Four tones', 'title': 'One sound = four synths', 'text': 'Every patch has four <b>tones</b>: A, B, C and D. Each tone is a complete synth with its own wave, filter and volume. Stack them and you get the huge JD sound.',
+             'cards': [{'l': 'A', 'small': 'e.g. strings', 'c': C['teal']}, {'l': 'B', 'small': 'e.g. a violin', 'c': C['orange']}, {'l': 'C', 'small': 'e.g. a cello', 'c': C['green']}, {'l': 'D', 'small': 'e.g. a saw', 'c': C['purple']}],
+             'signs': [{'icon': 'hand', 'title': 'TONE SELECT A-D', 'text': 'Which tone the sliders change. The lit one.'}, {'icon': 'ear', 'title': 'TONE SW A-D', 'text': 'Switches a tone on or off. Great for hearing what each one does.'}],
+             'say': 'Four synths in one sound. I can\'t play even one. Tip: switch three off with <b>TONE SW</b>, then you hear what each does. I\'ll just imagine it.'},
+    env='jd', sec_text='Below the rack is the <b>palette</b>: every important control as a slider, in coloured groups. They change the tone you picked with TONE SELECT.',
+    more=[{'type': 'imgtext', 'id': 'display', 'nav': 'The display', 'title': 'The display (for the curious)', 'img': 'lcd_EDIT_tvf',
+           'text': 'The sliders are the quick way. The green display has <b>everything</b>, like on the real JD-990.',
+           'signs': [{'icon': 'list', 'title': 'EDIT / COMMON / EFX', 'text': 'One tone in detail / the whole patch / the effects.'}, {'icon': 'arrows', 'title': 'PAGE &lt; &gt;', 'text': 'Next or previous page.'}, {'icon': 'updown', 'title': 'CURSOR', 'text': 'Picks a line. Then turn VALUE.'}, {'icon': 'drag', 'title': 'Or just drag', 'text': 'Click a line in the display and drag. Mouse wheel works too.'}],
+           'say': 'Lost? Press <b>PLAY</b>. It always takes you back. I wish something did that for me.'},
+          {'type': 'html', 'id': 'effects', 'nav': 'Effects', 'title': 'Effects and STRUCTURE',
+           'text': 'Two effect groups, like the JD-990: <b>A</b> (distortion with 7 types, phaser, a 6-band spectrum, enhancer, in any of 24 orders) and <b>B</b> (chorus, a three-tap delay, reverb with ten types, in 6 orders). <b>DRY/FX A : FX B</b> balances them. And in <b>COMMON</b>, A&amp;B and C&amp;D can team up:',
+           'html': _JD_TYPES}],
+    save={'signs': [{'icon': 'save', 'title': 'WRITE', 'text': 'Give it a name, press Enter. It goes to <b>Documents / JD-NEIN / Patches</b> and shows up after the factory sounds.'}]},
+    disclaimer='JD-NEIN by swtdr34mz. An independent tribute; JD-990 is a product of Roland, who have nothing to do with this plugin.')
+
+if __name__ == '__main__':
+    os.makedirs('/tmp/man/json', exist_ok=True)
+    for slug in (sys.argv[1:] or list(M)):
+        json.dump(M[slug], open(f'/tmp/man/json/{slug}.json', 'w'), indent=1)
+        print('json', slug)

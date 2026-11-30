@@ -1,0 +1,85 @@
+# (local tool) the manuals' index page: gen_index.py <site dir>
+# reads every <site>/<slug>/ that has an index.html and /tmp/man/json/<slug>.json, writes <site>/index.html
+# and a small thumb.webp per manual
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from gen2 import E, DEFS, say
+from PIL import Image
+
+site = sys.argv[1]
+ORDER = ['problem-6-vst', 'aria', 'solaris-23', 'nique-d0', 'reeves', 'fake5', 'peek', 'gala_sh-1t', 'treegone',
+         'hydrate', 'hartermist', 'konsequent-37', 'ulis-dmna', 'fikh-st', 'jd-nein', 'dr34mless', 'schultz',
+         'problem-12', 'unfassbar-m', 'superlova', 'torte-s-n',
+         'mf-franzb-r', 'drumfruit', 'hexenkessel', 'dampf', 'pilsner-23',
+         'schall-raum',
+         'gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse',
+         'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']
+CAT = {'mf-franzb-r': 'drum', 'drumfruit': 'drum', 'hexenkessel': 'drum', 'dampf': 'drum', 'pilsner-23': 'drum',
+       'schall-raum': 'fx'}
+CAT.update({k: 'fm1' for k in ['gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse', 'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']})
+GROUPS = [('synth', 'Synths'), ('drum', 'Drum machines'), ('fx', 'Effects'), ('fm1', 'FM-1 mods')]
+
+cards = {g: [] for g, _ in GROUPS}
+for slug in ORDER:
+    if not os.path.exists(f'{site}/{slug}/index.html'):
+        continue
+    m = json.load(open(f'/tmp/man/json/{slug}.json'))
+    src = f'{site}/{slug}/img/{m.get("hero", "full")}.webp'
+    th = f'{site}/{slug}/img/thumb.webp'
+    im = Image.open(src).convert('RGB')
+    im.thumbnail((640, 640))
+    im.save(th, 'WEBP', quality=82)
+    lead = m.get('lead', '')
+    cards[CAT.get(slug, 'synth')].append(
+        f'<a class="mcard" href="{slug}/"><img src="{slug}/img/thumb.webp" alt="{E(m["name"])} panel" loading="lazy">'
+        f'<span class="mname">{E(m["name"])}</span><span class="mlead">{lead}</span></a>')
+
+body = ''.join(
+    f'<section class="band{" dots" if i % 2 else ""}"><div class="wrap"><h2>{t}</h2><div class="mgrid">{"".join(cards[g])}</div></div></section>'
+    for i, (g, t) in enumerate(GROUPS) if cards[g])
+css = open(os.path.join(os.path.dirname(__file__), 'style.css.txt')).read()
+extra = '''<style>
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.mcard{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--text);text-decoration:none;transition:transform .15s,border-color .15s}
+.mcard:hover,.mcard:focus-visible{transform:translateY(-3px);border-color:var(--cyan)}
+.mcard img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.mname{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.01em}
+.mlead{font-size:14px;color:var(--muted);line-height:1.45}
+</style>'''
+page = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manuals | swtdr34mz</title>
+<meta name="description" content="Short manuals with pictures for every swtdr34mz plugin, read by a tired knob called P0TI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Comic+Neue:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+{css}
+{extra}
+</head>
+<body>
+{DEFS}
+<header class="band hero dots">
+  <div class="wrap">
+    <div class="kicker">One manual per plugin. Short ones. With pictures.</div>
+    <h1>The <span>manuals</span></h1>
+    {say("Hi. I'm <b>P0TI</b>. I explain all of these. Every single one. I can't play any of them. Pick one, I'll be waiting inside.")}
+  </div>
+</header>
+<main>
+{body}
+</main>
+<footer class="band end">
+  <div class="wrap">
+    <a class="btn solid" href="https://swtdr34mz-afk.github.io/">All plugins</a>
+    <a class="btn" href="https://discord.gg/QEp8KqBcdG">Discord</a>
+    <a class="btn" href="https://ko-fi.com/swtdr34mz">Buy me a coffee</a>
+  </div>
+</footer>
+</body>
+</html>
+'''
+open(f'{site}/index.html', 'w').write(page)
+print('index', sum(len(v) for v in cards.values()))
