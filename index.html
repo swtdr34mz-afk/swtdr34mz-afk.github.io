@@ -449,6 +449,16 @@
   #p0rt4l .card .first{font-size:12.5px;color:var(--muted);border-left:2px solid var(--cyan-dim);padding-left:10px}
   #p0rt4l .card .first b{color:var(--text);font-weight:500}
   @media (max-width:900px){#p0rt4l .card{flex-direction:column}#p0rt4l .card .shot{flex:none;width:100%;border-right:0;border-bottom:1px solid var(--line)}}
+  /* the categories of the VST plugins (data-cat on each card: synth, drum, fx) */
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 26px}
+  .cats button{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;padding:8px 14px;background:#000a;color:var(--muted);
+    border:1px solid var(--line);border-radius:2px;cursor:pointer;transition:all .2s}
+  .cats button i{font-style:normal;margin-left:8px;color:#4d6a6c}
+  .cats button:hover{color:var(--text);border-color:#1d4246}
+  .cats button.on{color:#000;background:var(--cyan);border-color:var(--cyan)}
+  .cats button.on i{color:#0009}
+  .cats button[hidden]{display:none}
+  article.card.off{display:none}
 </style>
 </head>
 <body>
@@ -538,8 +548,14 @@
     <span class="idx">01</span><h2>VST PLUGINS</h2>
     <p>VST3 for Windows, Mac and Linux, AU for Logic and GarageBand, LV2 on Linux, and a standalone app. Easiest: get them all with <a href="#p0rt4l">P0RT4L</a>.</p>
   </div>
+  <div class="cats" id="vstcats" role="group" aria-label="Show">
+    <button type="button" data-cat="all" class="on">ALL<i></i></button>
+    <button type="button" data-cat="synth">SYNTHS<i></i></button>
+    <button type="button" data-cat="drum">DRUMS<i></i></button>
+    <button type="button" data-cat="fx">FX<i></i></button>
+  </div>
   <div class="grid plugins">
-    <article class="card" data-repo="PROBLEM-6-VST" data-was="PROPHET-67-VST">
+    <article class="card" data-repo="PROBLEM-6-VST" data-was="PROPHET-67-VST" data-cat="synth">
       <div class="shot"><img src="img/prophet-67-vst.jpg" alt="PROBLEM 6 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>PROBLEM 6<span class="vers"><span class="ver" data-ver>v1.0.4</span></span></h3>
@@ -552,7 +568,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="ARIA">
+    <article class="card" data-repo="ARIA" data-cat="synth">
       <div class="shot"><img src="img/aria.jpg" alt="ARIA plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>ARIA<span class="vers"><span class="ver" data-ver>v1.3.2</span></span></h3>
@@ -565,7 +581,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="SOLARIS-23">
+    <article class="card" data-repo="SOLARIS-23" data-cat="synth">
       <div class="shot"><img src="img/solarium-23a.jpg" alt="SOLARIUM-23A plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SOLARIUM-23A<span class="vers"><span class="ver" data-ver>v1.3</span></span></h3>
@@ -578,7 +594,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="NIQUE-D0">
+    <article class="card" data-repo="NIQUE-D0" data-cat="synth">
       <div class="shot"><img src="img/nique-d0.jpg" alt="NIQUE D0 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>NIQUE D0<span class="vers"><span class="ver" data-ver>v1.0.5</span></span></h3>
@@ -591,7 +607,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="REEVES">
+    <article class="card" data-repo="REEVES" data-cat="synth">
       <div class="shot"><img src="img/reeves.jpg" alt="REEVES plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>REEVES<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -604,7 +620,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="FAKE5">
+    <article class="card" data-repo="FAKE5" data-cat="synth">
       <div class="shot"><img src="img/fake5.jpg" alt="FAKE5 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>FAKE5<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -617,7 +633,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="PEEK">
+    <article class="card" data-repo="PEEK" data-cat="synth">
       <div class="shot"><img src="img/peek.jpg" alt="PEEK plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>PEEK<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -630,7 +646,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="GALA_SH-1T">
+    <article class="card" data-repo="GALA_SH-1T" data-cat="synth">
       <div class="shot"><img src="img/gala-sh-1t.jpg" alt="GALA SH-1T plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>GALA SH-1T<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -643,7 +659,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="TREEGONE">
+    <article class="card" data-repo="TREEGONE" data-cat="synth">
       <div class="shot"><img src="img/treegone.jpg" alt="TREEGONE plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>TREEGONE<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -656,7 +672,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="HYDRATE">
+    <article class="card" data-repo="HYDRATE" data-cat="synth">
       <div class="shot"><img src="img/hydrate.jpg" alt="HYDRATE plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>HYDRATE<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -669,7 +685,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="HARTERMIST">
+    <article class="card" data-repo="HARTERMIST" data-cat="synth">
       <div class="shot"><img src="img/hartermist.jpg" alt="HARTERMIST plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>HARTERMIST<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -682,7 +698,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="Konsequent-37">
+    <article class="card" data-repo="Konsequent-37" data-cat="synth">
       <div class="shot"><img src="img/konsequent37.jpg" alt="KONSEQUENT 37 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>KONSEQUENT 37<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
@@ -696,7 +712,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="ULIS-DMNA">
+    <article class="card" data-repo="ULIS-DMNA" data-cat="synth">
       <div class="shot"><img src="img/ulis-dmna.jpg" alt="ULIS-DMNA plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>ULIS-DMNA<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
@@ -710,7 +726,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="FIKH-ST">
+    <article class="card" data-repo="FIKH-ST" data-cat="synth">
       <div class="shot"><img src="img/fikh-st.jpg" alt="FIKH-ST plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>FIKH-ST<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
@@ -724,7 +740,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="JD-NEIN">
+    <article class="card" data-repo="JD-NEIN" data-cat="synth">
       <div class="shot"><img src="img/jd-nein.jpg" alt="JD-NEIN plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>JD-NEIN<span class="vers"><span class="ver" data-ver>v0.2.0</span></span></h3>
@@ -738,7 +754,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="DR34MLESS">
+    <article class="card" data-repo="DR34MLESS" data-cat="synth">
       <div class="shot"><img src="img/dr34mless.jpg" alt="DR34MLESS plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>DR34MLESS<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
@@ -752,7 +768,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="MF-FRANZB-R">
+    <article class="card" data-repo="MF-FRANZB-R" data-cat="drum">
       <div class="shot"><img src="img/franzbaer.jpg" alt="MF FRANZBAER plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>MF FRANZB&Auml;R<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
@@ -766,7 +782,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="SCHULTZ">
+    <article class="card" data-repo="SCHULTZ" data-cat="synth">
       <div class="shot"><img src="img/schultz.jpg" alt="SCHULTZ plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SCHULTZ<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
@@ -780,7 +796,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="PROBLEM-12">
+    <article class="card" data-repo="PROBLEM-12" data-cat="synth">
       <div class="shot"><img src="img/problem-12.jpg" alt="PROBLEM 12 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>PROBLEM 12<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -794,7 +810,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="UNFASSBAR-M">
+    <article class="card" data-repo="UNFASSBAR-M" data-cat="synth">
       <div class="shot"><img src="img/unfassbar-m.jpg" alt="UNFASSBAR M plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>UNFASSBAR M<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
@@ -808,7 +824,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="SUPERLOVA">
+    <article class="card" data-repo="SUPERLOVA" data-cat="synth">
       <div class="shot"><img src="img/superlova.jpg" alt="SUPERLOVA plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SUPERLOVA<span class="vers"><span class="ver" data-ver>v0.2.0</span></span></h3>
@@ -822,7 +838,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="DRUMFRUIT">
+    <article class="card" data-repo="DRUMFRUIT" data-cat="drum">
       <div class="shot"><img src="img/drumfruit.jpg" alt="DRUMFRUIT INSECT plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>DRUMFRUIT INSECT<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
@@ -836,7 +852,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="HEXENKESSEL">
+    <article class="card" data-repo="HEXENKESSEL" data-cat="drum">
       <div class="shot"><img src="img/hexenkessel.jpg" alt="HEXENKESSEL plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>HEXENKESSEL<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
@@ -850,7 +866,7 @@
         </div>
       </div>
     </article>
-    <article class="card" data-repo="DAMPF">
+    <article class="card" data-repo="DAMPF" data-cat="drum">
       <div class="shot"><img src="img/dampf.jpg" alt="DAMPF plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>DAMPF<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
@@ -2216,6 +2232,22 @@ document.addEventListener('click', e => {
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
   else { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); done(); }
 });
+</script>
+<script>
+/* the VST categories: a click shows only that kind (the numbers: how many of each) */
+(() => {
+  const box = document.getElementById('vstcats'); if (!box) return;
+  const cards = [...document.querySelectorAll('#vst article.card')];
+  box.querySelectorAll('button').forEach(b => {
+    const n = b.dataset.cat === 'all' ? cards.length : cards.filter(c => c.dataset.cat === b.dataset.cat).length;
+    b.querySelector('i').textContent = n;
+    if (!n) b.hidden = true;
+    b.addEventListener('click', () => {
+      box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      cards.forEach(c => c.classList.toggle('off', b.dataset.cat !== 'all' && c.dataset.cat !== b.dataset.cat));
+    });
+  });
+})();
 </script>
 </body>
 </html>

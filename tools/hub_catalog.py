@@ -79,6 +79,7 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', vst.group(
         "description": text(desc.group(1)) if desc else "",
         "image": SITE + img.group(1) if img else "",
         "tags": tags,
+        "category": (re.search(r'data-cat="([^"]+)"', attrs) or [None, "synth"])[1],   # synth, drum or fx
         "version": version(rel.get("tag")),
         "date": rel.get("date") or "",
         "notes": rel.get("notes") or "",
