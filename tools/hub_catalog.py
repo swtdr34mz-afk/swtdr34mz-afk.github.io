@@ -59,8 +59,9 @@ def pick(assets):
 
 
 vst = re.search(r'<section id="vst">(.*?)</section>', page, re.S)
+fx = re.search(r'<section id="fx">(.*?)</section>', page, re.S)          # (the effects: listed in the hub with the plugins)
 plugins, seen = [], set()
-for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', vst.group(1) if vst else "", re.S):
+for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', (vst.group(1) if vst else "") + (fx.group(1) if fx else ""), re.S):
     attrs, body = m.group(1), m.group(2)
     repo = re.search(r'data-repo="([^"]+)"', attrs)
     if not repo or repo.group(1) in seen:
