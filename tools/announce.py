@@ -4,11 +4,11 @@
 Compares the releases.json that is live on the site (what visitors saw until
 now) with the one just built. Every project with a new tag gets a post in the
 announcements channel of its area (unless its notes carry <!-- no-announce -->): the card's section on the page decides
-(vst, mpc, fm1; a project in two sections is posted in both; P0RT4L, the plugin hub, in the VST channel). A project that
+(vst, fx, mpc, fm1; an FX plugin in the FX channel, or the VST one while there is none; a project in two sections is posted in both; P0RT4L, the plugin hub, in the VST channel). A project that
 was not on the page before is announced as a new instrument.
 
 The channels are Discord webhooks, kept as repository secrets:
-  DISCORD_WEBHOOK_VST, DISCORD_WEBHOOK_MPC, DISCORD_WEBHOOK_FM1
+  DISCORD_WEBHOOK_VST, DISCORD_WEBHOOK_FX, DISCORD_WEBHOOK_MPC, DISCORD_WEBHOOK_FM1
 A missing secret: that area is skipped. Without the old file (first run, or
 the site unreachable) nothing is posted, so nothing is announced twice.
 
@@ -18,7 +18,7 @@ import html as htmlmod, json, os, re, sys, urllib.request
 
 SITE = "https://swtdr34mz-afk.github.io/"
 OWNER = "swtdr34mz-afk"
-AREA = {"vst": "VST plugin", "mpc": "MPC plugin", "fm1": "FM-1 mod", "p0rt4l": "plugin hub"}
+AREA = {"vst": "VST plugin", "fx": "FX plugin", "mpc": "MPC plugin", "fm1": "FM-1 mod", "p0rt4l": "plugin hub"}
 HOOK = {"p0rt4l": "vst"}                # P0RT4L, the plugin hub: posted in the VST channel
 COLOR = 0x22E5FF                        # the cyan of the site
 # a release whose notes carry this (in CHANGES.md: an invisible HTML comment) is not posted on its own, e.g. when many
@@ -189,6 +189,8 @@ def main():
                        "content": ("🎉 New: the plugin hub is here!" if area == "p0rt4l" else "🎉 New instrument out now!") if first
                                   else "🎉 Out now!" if again else "🔧 New update out now!"}
             hook = os.environ.get(f"DISCORD_WEBHOOK_{HOOK.get(area, area).upper()}", "")
+            if not hook and area == "fx":          # (no FX channel yet: the VST one)
+                hook = os.environ.get("DISCORD_WEBHOOK_VST", "")
             if not hook and not dry:
                 print(f"  no webhook for {area}: skipped")
                 continue

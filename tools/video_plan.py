@@ -9,5 +9,5 @@ def cards(sec):
     return [{"repo": r, "img": i} for r, i in
             re.findall(r'data-repo="([^"]+)"[^>]*>\s*<div class="shot"><img src="([^"]+)"', html[a:b])]
 what = sys.argv[1] if len(sys.argv) > 1 else "all"
-out = {"vst": cards("vst"), "mpc": cards("mpc")}
+out = {"vst": cards("vst") + (cards("fx") if '<section id="fx"' in html else []), "mpc": cards("mpc")}   # (FX: made like the VST ones)
 print(json.dumps(out[what] if what in out else out))

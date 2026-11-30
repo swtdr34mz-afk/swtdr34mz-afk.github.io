@@ -108,6 +108,7 @@ jobs:
       - name: Post new releases in Discord
         env:
           DISCORD_WEBHOOK_VST: ${{ secrets.DISCORD_WEBHOOK_VST }}
+          DISCORD_WEBHOOK_FX: ${{ secrets.DISCORD_WEBHOOK_FX }}
           DISCORD_WEBHOOK_MPC: ${{ secrets.DISCORD_WEBHOOK_MPC }}
           DISCORD_WEBHOOK_FM1: ${{ secrets.DISCORD_WEBHOOK_FM1 }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
