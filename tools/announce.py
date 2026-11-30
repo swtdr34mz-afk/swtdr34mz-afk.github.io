@@ -24,6 +24,23 @@ COLOR = 0x22E5FF                        # the cyan of the site
 # a release whose notes carry this (in CHANGES.md: an invisible HTML comment) is not posted on its own, e.g. when many
 # plugins get the same small change and one joint post says it (tools/discord_post.py)
 QUIET = "<!-- no-announce -->"
+# a line of the notes that is not about the MPC / FM-1 version (e.g. the phone remote, only in the desktop plugin):
+# end it with this, and the post in the MPC (and FM-1) channel leaves it out. Lines about the phone remote are left
+# out there even without it. When nothing is left for that channel, it gets no post for this release.
+DESKTOP = "<!-- desktop-only -->"
+DESKTOP_WORDS = re.compile(r"phone remote|phone page|\bPHONE\b", re.I)
+
+def for_area(notes, area):
+    """the notes as the channel of this area gets them"""
+    if area not in ("mpc", "fm1") or not notes:
+        return notes
+    keep = [l for l in notes.split("\n") if DESKTOP not in l and not DESKTOP_WORDS.search(l)]
+    return "\n".join(keep)
+
+def has_news(notes):
+    """anything left besides headings, empty lines and comments"""
+    body = re.sub(r"<!--.*?-->", "", notes or "", flags=re.S)
+    return any(l.strip() and not l.lstrip().startswith("#") for l in body.split("\n"))
 
 def text(s):
     return htmlmod.unescape(re.sub(r"<[^>]+>", "", s)).strip()
@@ -158,16 +175,20 @@ def main():
             if only and area not in only:
                 continue
             c["what"], c["img"] = c["by"][area]["what"], c["by"][area]["img"]
+            raw = for_area(rel.get("notes"), area)
+            if not first and rel.get("notes") and not has_news(raw):
+                print(f"  {area}: nothing in these notes is about the {AREA[area]}: no post there")
+                continue
             lines = list(head)
             if first:
                 lines.append(c["what"])            # a new instrument: the whole description
-                notes = clean(rel.get("notes"))
+                notes = clean(raw)
                 if notes:
                     lines.append("")
                     lines.append(notes[:1500])
             else:
                 lines.insert(0, f"*{intro(c['what'])}*")   # one line for new readers, then what changed
-                notes = clean(rel.get("notes")) or changes(repo, was, rel["tag"])
+                notes = clean(raw) or changes(repo, was, rel["tag"])
                 lines.append("")
                 if notes:
                     if not notes.startswith("**"):        # the notes bring no heading of their own
