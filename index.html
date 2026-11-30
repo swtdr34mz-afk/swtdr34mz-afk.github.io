@@ -52,6 +52,11 @@
   nav ul{display:flex;gap:clamp(12px,3vw,32px);list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
   nav ul a{color:var(--muted);transition:color .2s}
   nav ul a:hover{color:var(--cyan)}
+  /* P0RT4L in the bar: a cyan frame that fades in and out */
+  nav ul a.hubglow{position:relative;color:var(--cyan);padding:5px 10px;margin:-5px -10px;border:1px solid var(--cyan);border-radius:2px;animation:hubglow 2.8s ease-in-out infinite}
+  nav ul a.hubglow:hover{animation-play-state:paused;border-color:var(--cyan);box-shadow:0 0 14px #00f6ff99,inset 0 0 8px #00f6ff44}
+  @keyframes hubglow{0%,100%{border-color:#00f6ff14;box-shadow:0 0 0 #00f6ff00}50%{border-color:var(--cyan);box-shadow:0 0 14px #00f6ff88,inset 0 0 6px #00f6ff33}}
+  @media (prefers-reduced-motion:reduce){nav ul a.hubglow{animation:none;border-color:var(--cyan)}}
 
   /* ---------- hero ---------- */
   .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -466,7 +471,7 @@
 <nav>
   <a class="brand" href="#top"><img src="img/logo.jpg" alt=""><img class="tagsm" src="img/tag.png" alt="SWTDR34MZ"></a>
   <ul>
-    <li><a href="#p0rt4l">P0RT4L</a></li>
+    <li><a class="hubglow" href="#p0rt4l">P0RT4L</a></li>
     <li><a href="#vst">VST</a></li>
     <li><a href="#fx">FX</a></li>
     <li><a href="#mpc">MPC</a></li>
