@@ -927,6 +927,52 @@ M['jd-nein'] = manual('jd-nein', 'JD-NEIN',
     save={'signs': [{'icon': 'save', 'title': 'WRITE', 'text': 'Give it a name, press Enter. It goes to <b>Documents / JD-NEIN / Patches</b> and shows up after the factory sounds.'}]},
     disclaimer='JD-NEIN by swtdr34mz. An independent tribute; JD-990 is a product of Roland, who have nothing to do with this plugin.')
 
+# ================================================================================================== C0PYC4T ===
+M['c0pyc4t'] = manual('c0pyc4t', 'C0PYC4T',
+    'A synth profiler from SWTD AUDIO: it plays your hardware synth through a test plan by MIDI, records it, measures filter, envelopes, LFO and tuning, and packs it all into one ZIP to send.',
+    'Hi. I\'m <b>P0TI</b>. This one doesn\'t make sound. It <b>listens</b>. It plays your synth for you, writes down everything it hears and packs it into a ZIP. Finally someone measures something other than me.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put C0PYC4T on the <b>audio track</b> your synth comes in on (input monitoring on). MIDI goes to the synth through the DAW, or straight to a port: <b>MIDI OUT</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick your synth', 'text': 'The bar on top: PROPHET REV2, or GENERIC CC for synths with the standard CCs. Anything missing: <b>LEARN</b>.', 'img': 'sec0'},
+     {'no': 'STEP 3', 'title': 'CHECK, then START', 'text': '<b>CHECK</b> plays one note: aim for -12 to -6 dB. Then <b>START</b>. At the end the ZIP is made by itself. Send it on the Discord.'}],
+    [S('SYNTH', 'The synth', 'orange', 'sec0', 'Who gets measured and how C0PYC4T reaches it.', [
+        ['SYNTH NAME', 'Its name in the package. Which one, if you have two.'], ['MIDI OUT', 'Through the DAW, or straight to a MIDI port (SysEx and timing work best there).'],
+        ['CHANNEL', 'The synth\'s MIDI channel.'], ['MIDI IN', 'Where the synth\'s own knobs come in, for LEARN.'],
+        ['NOTES', 'What to set on the synth first (its global MIDI settings).'], ['LOAD', 'Another device, or a device file a friend sent you.'],
+        ['WAVE', 'The oscillator\'s wave switch. Waves... in its menu names them.'], ['NOISE', 'The noise level (the filter is also measured on noise).'],
+        ['CUTOFF', 'The filter\'s cutoff. The one thing C0PYC4T really needs.'], ['RESONANCE', 'The filter\'s resonance.'], ['KEY TRACK', 'How much the cutoff follows the keys.'],
+        ['FILTER ENV AMOUNT', 'How far the filter envelope opens the filter.'], ['FILTER ATTACK', 'The filter envelope\'s attack.'], ['FILTER DECAY', 'The filter envelope\'s decay.'],
+        ['FILTER SUSTAIN', 'The filter envelope\'s sustain.'], ['FILTER RELEASE', 'The filter envelope\'s release.'], ['AMP ATTACK', 'How fast the volume rises.'],
+        ['AMP DECAY', 'How fast it falls to sustain.'], ['AMP SUSTAIN', 'The volume while a key is held.'], ['AMP RELEASE', 'How long it rings after the key.'],
+        ['LFO RATE', 'The LFO\'s speed (it wobbles the pitch for the test).'], ['LFO AMOUNT', 'How much the LFO wobbles.'], ['DRIVE', 'Overdrive or distortion, if the synth has it.'],
+        ['REST', 'Where the knob rests between tests. Mouse wheel changes it.'], ['LEARN', 'Click, then turn that knob on the synth all the way down and up.']]),
+     S('TESTS', 'The tests', 'teal', 'sec1', 'Which tests run. A red LED: the synth lacks what that test needs.', [
+        ['WAVES', 'Every wave at six notes: tuning and harmonics.'], ['FILTER', 'The cutoff in steps, at several resonances, on a saw and on noise.'],
+        ['SWEEP', 'The cutoff turned slowly from closed to open while a note plays.'], ['KEY TRACK', 'The filter at low and high notes.'],
+        ['FILTER ENV', 'The filter envelope\'s attack and decay times.'], ['AMP ENV', 'Attack, decay and release times, knob by knob.'],
+        ['LFO', 'The LFO\'s real speed at every knob position.'], ['VELOCITY', 'One note, soft to hard.'], ['DRIFT', 'The same note again and again: how much it wanders.'],
+        ['DRIVE', 'The drive knob in steps.'], ['DETAIL', 'QUICK, NORMAL or FINE: how many steps. The time it takes is on the right.'],
+        ['HOLD, SETTLE', 'Longer or shorter notes; the wait after each setting, before the note.'], ['MAX TAIL', 'The longest it waits for a slow envelope to finish.']]),
+     S('INPUT', 'The input', 'green', 'sec2', 'What C0PYC4T hears.', [
+        ['LEVEL', 'The synth\'s level. Best between -12 and -6 dB.'], ['LEVEL CHECK', 'One note: loud enough, and in tune'], ['FLOOR', 'The noise floor, and the peak now.'],
+        ['MONITOR', 'Hear the synth through C0PYC4T, or not.'], ['CLIP', 'Lights when it was too loud.']]),
+     S('RUN', 'The run', 'purple', 'sec3', 'Start, watch, send.', [
+        ['SCREEN', 'LIVE: the input and the last result. CURVES: what was measured so far. STEPS: the plan.'], ['PROGRESS', 'The step, how far, how long is left.'],
+        ['START', 'Plays the whole plan.'], ['PAUSE', 'Waits after the step.'], ['SKIP', 'Leaves this step out.'], ['STOP', 'Stops. The finished steps are packed anyway.'],
+        ['GO', 'After you turned a knob by hand.'], ['PACK', 'Makes the ZIP again.'], ['FOLDER', 'Shows the ZIP.'], ['LAST PACKAGE', 'The last ZIP. Click: show it.']])],
+    [{'icon': 'list', 'title': 'The package', 'text': 'A folder and a ZIP in <b>Documents / SWTD AUDIO / C0PYC4T</b>: every recording, <b>profile.json</b> with every number, <b>report.html</b> with the curves.'},
+     {'icon': 'hand', 'title': 'BY HAND', 'text': 'A knob the synth can\'t get by MIDI: set it to BY HAND. C0PYC4T says what to turn, you press GO (or on your phone).'},
+     {'icon': 'save', 'title': 'SAVE your device', 'text': 'After LEARN: SAVE in the bar. Send the .c0pyc4t file to a friend with the same synth.'}, PHONE, ZOOM, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Resonance at full', 'text': 'The filter test turns resonance all the way up. It screams. Turn your speakers down. Or MONITOR off.'},
+     {'icon': 'eye', 'warn': True, 'title': 'Effects off', 'text': 'Reverb, delay, chorus on the synth: off. They\'d be measured too. As part of the synth. Awkward.'},
+     {'icon': 'clock', 'title': 'Let it run', 'text': 'NORMAL takes about ten minutes. Don\'t touch the synth. I know. Hard. I\'m a knob, I know.'}],
+    [{'summary': 'What gets measured', 'rows': [['Filter', 'The cutoff in Hz for every knob position and resonance; the resonance peak'], ['Envelopes', 'Attack (start to 90 %), decay and release (to 60 dB) in ms'], ['LFO', 'Its rate in Hz'], ['Pitch', 'Every note\'s tuning in cents, its harmonics'], ['Level', 'Peak, level, the noise floor, how late the sound starts']]},
+     {'summary': 'Your own synth', 'rows': [['1', 'GENERIC CC, or the closest device'], ['2', 'Every row: LEARN, CC, NRPN or BY HAND (the synth\'s manual has the numbers)'], ['3', 'SAVE, then START']]}],
+    concept={'nav': 'How it works', 'title': 'MIDI out, audio in', 'text': 'C0PYC4T sends the synth a setting and a note, records what comes back, and does it again. Hundreds of times. Then it packs everything.',
+             'cards': [{'l': 'MIDI', 'small': 'to the synth', 'c': C['orange']}, {'l': 'SYNTH', 'small': 'plays', 'c': C['teal']}, {'l': 'AUDIO', 'small': 'back in', 'c': C['green']}, {'l': 'ZIP', 'small': 'to send', 'c': C['purple']}],
+             'say': 'It does the boring part a few hundred times. I\'d have quit after three.'},
+    env=None, sec_text='Four sections, left to right: the synth, the tests, the input, the run.',
+    disclaimer='C0PYC4T by swtdr34mz (SWTD AUDIO). Not affiliated with any synth maker; Prophet Rev2 is a product of Sequential.')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
