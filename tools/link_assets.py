@@ -43,6 +43,10 @@ def better(m):
                 return url
     if name in assets:
         return m.group(0)                      # (the same name: "latest" finds it)
+    if s and not assets.get(name):
+        # a new release whose files are still being built (a site build right in between): its release page
+        # instead of a file that is not there yet - the next build points at the file again
+        return "https://github.com/%s/%s/releases/latest" % (m.group(1), repo)
     return m.group(0)
 
 
