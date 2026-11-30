@@ -449,7 +449,7 @@
   #p0rt4l .card .first{font-size:12.5px;color:var(--muted);border-left:2px solid var(--cyan-dim);padding-left:10px}
   #p0rt4l .card .first b{color:var(--text);font-weight:500}
   @media (max-width:900px){#p0rt4l .card{flex-direction:column}#p0rt4l .card .shot{flex:none;width:100%;border-right:0;border-bottom:1px solid var(--line)}}
-  /* the categories of the VST plugins (data-cat on each card: synth, drum, fx) */
+  /* the categories of the VST plugins (data-cat on each card: synth, drum, fx, seq) */
   .cats{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 26px}
   .cats button{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;padding:8px 14px;background:#000a;color:var(--muted);
     border:1px solid var(--line);border-radius:2px;cursor:pointer;transition:all .2s}
@@ -553,6 +553,7 @@
     <button type="button" data-cat="synth">SYNTHS<i></i></button>
     <button type="button" data-cat="drum">DRUMS<i></i></button>
     <button type="button" data-cat="fx">FX<i></i></button>
+    <button type="button" data-cat="seq">SEQUENCERS<i></i></button>
   </div>
   <div class="grid plugins">
     <article class="card" data-repo="PROBLEM-6-VST" data-was="PROPHET-67-VST" data-cat="synth">
@@ -877,6 +878,20 @@
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/DAMPF/releases/latest/download/DAMPF-macOS.zip" target="_blank" rel="noopener">&darr; Mac</a>
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/DAMPF/releases/latest/download/DAMPF-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
           <a class="btn ghost" href="https://github.com/swtdr34mz-afk/DAMPF" target="_blank" rel="noopener">Details</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="T0X1C" data-cat="seq">
+      <div class="shot"><img src="img/t0x1c.jpg" alt="T0X1C sequencer panel" loading="lazy"></div>
+      <div class="body">
+        <h3>T0X1C<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
+        <p>Performance step sequencer in the spirit of the OXI Instruments One MKII, made for the DAW: 8 tracks, chords the others follow, ratchets, accumulators, STOCH and FLOW. Drag patterns into your DAW as MIDI clips.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/T0X1C/releases/latest/download/T0X1C-1.0.0-Windows-VST3.zip" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/T0X1C/releases/latest/download/T0X1C-1.0.0-macOS.pkg" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/T0X1C/releases/latest/download/T0X1C-1.0.0-Linux-x64.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
+          <a class="btn ghost" href="https://github.com/swtdr34mz-afk/T0X1C" target="_blank" rel="noopener">Details</a>
         </div>
       </div>
     </article>
