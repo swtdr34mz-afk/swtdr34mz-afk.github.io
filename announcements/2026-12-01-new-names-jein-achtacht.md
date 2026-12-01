@@ -1,8 +1,13 @@
-# Two plugins have new names
+# New names and new looks
 
 **JD-NEIN is now JEIN** and **JP8888 is now ACHTACHT**. Same synths, same sounds - your projects and saved patches load as before.
 
 **When you update:** delete the old plugin file (JD-NEIN / JP8888), otherwise the plugin shows up twice in your DAW. Your own patches and settings move over by themselves.
+
+**New looks**
+• JEIN: an amber display and amber sections
+• ACHTACHT: deep green with brass print and aluminium knobs
+• GALA SH-1T: new section colours; the hand pad is now called AIR PAD
 
 **Also new names on the panels, same sounds**
 • T000R!: the two circuit models are now ACHT and NEUN, the step modes STEP REC, PAD PLAY and PAD REC
