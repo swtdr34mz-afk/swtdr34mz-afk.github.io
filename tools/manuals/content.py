@@ -287,13 +287,13 @@ M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FIKH-ST on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick an algorithm', 'text': 'Click the red display for the list, or scroll on it. 22 different machines in one.', 'img': 'center'},
      {'no': 'STEP 3', 'title': 'Hold a key, press HOLD', 'text': 'Then turn <b>MORPH</b> and <b>FIELD</b> slowly. Go make a coffee. It keeps going. That\'s the point.'}],
-    [S('SOURCE', 'The sound source', 'red', 'source', 'Left: what the algorithm makes. Each algorithm uses these knobs its own way; the display tells you which one you\'re in.', [
+    [S('GENERATOR', 'The sound source', 'red', 'source', 'Left: what the algorithm makes. Each algorithm uses these knobs its own way; the display tells you which one you\'re in.', [
         ['WARP, SPAN', 'Bend and spread the sound.'], ['MORPH', 'The big one: moves through the algorithm\'s sounds. Mod wheel pushes it up.'],
-        ['FUSE', 'Blends the parts together.'], ['DRIFT', 'Slow, analog-style wandering.']]),
+        ['FIELD', 'Filter and shaper. CC 74 moves it.'], ['FUSE', 'Blends the parts together.'], ['DRIFT', 'Slow, analog-style wandering.']]),
      S('ALGORITHM', 'The middle', 'red', 'center', 'Pick the machine, roll the dice.', [
-        ['Two toggles + three lamps', 'Like the hardware: toggles = algorithm 1-9, lamps = bank.'], ['SEED', 'A random "throw" (#000-#127): a new variation.'],
-        ['SCAN', 'Moves through the variation.'], ['FIELD', 'Filter and shaper. CC 74 moves it.']]),
-     S('PROCESSOR', 'The processor', 'orange', 'proc', 'Right: a stereo delay with a frequency shifter in the loop. Weird in a good way.', [
+        ['SELECT', 'The rotary switch: algorithm 1-9 in its bank. Drag, scroll or click a number.'], ['BANK 1-3', 'Bank 1, 2 or 3. Bank 3 has four algorithms.'],
+        ['SEED', 'A random "throw" (#000-#127): a new variation.'], ['SCAN', 'Moves through the variation.']]),
+     S('PROCESSOR', 'The processor', 'orange', 'proc', 'Right: a stereo delay with a frequency shifter in the loop. Weird in a good way. The lamps show which processor the algorithm uses.', [
         ['MIX, FEED', 'How much, and how often it repeats.'], ['FORM', 'The big one: the character, from metal to fog.'],
         ['TIME', 'Delay time.'], ['CELL', 'The frequency shift: fine in the middle, wild at the ends.']]),
      S('VCA / MOTION', 'Volume', 'green', 'sec0', 'How notes start and stop.', [
@@ -313,7 +313,7 @@ M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
      {'icon': 'clock', 'warn': True, 'title': 'HOLD never stops', 'text': 'That\'s a feature. Press HOLD again to let go.'}, LOST],
     [{'summary': 'MIDI', 'rows': [['Notes', 'All channels, mono, the last one wins'], ['Pitch bend', '±2 semitones'], ['Mod wheel', 'Pushes MORPH up'], ['CC 74', 'Moves FIELD around its knob']]},
      {'summary': 'LFO shapes', 'rows': [['SINE, TRIANGLE, SAW, RAMP, SQUARE', 'The classics'], ['S&amp;H', 'Random steps'], ['DRIFT', 'Slow random wandering'], ['RATE', '0.02-20 Hz, or synced: 16 bars to 1/32']]}],
-    sec_text='Top: source, algorithm, processor. Below: volume, perform, reverb, then four LFOs.',
+    sec_text='Top: generator, algorithm, processor. Below: volume, perform, reverb, then four LFOs.',
     env=None, disclaimer='FIKH-ST by swtdr34mz. Not by Forge TME or Walrus Audio; no code, sound or artwork of theirs is in it.')
 
 # ================================================================================================ SCH1T ===
