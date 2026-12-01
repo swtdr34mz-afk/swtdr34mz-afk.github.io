@@ -413,30 +413,36 @@ M['hexenkessel'] = manual('hexenkessel', 'HEXENKESSEL',
     env=None, cc74=False, disclaimer='HEXENKESSEL by swtdr34mz. Unofficial and independent: not affiliated with, endorsed or supported by Erica Synths or Hexinverter. HexDrums is a product of Erica Synths and Hexinverter.')
 
 # ================================================================================================== HYDRATE ===
-M['hydrate'] = manual('hydrate', 'HYDRATE',
-    'A wave-morphing polysynth in the spirit of the ASM Hydrasynth, 8 or 16 voices: three oscillators with 219 waves, four Mutants, two filters, five envelopes, five LFOs, an arp and effects.',
-    'Hi. I\'m <b>P0TI</b>. This one has 219 waves, 4 Mutants and a 32-slot mod matrix. I have one LED. And it\'s tired.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HYDRATE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
-     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the big <b>PATCH</b> knob, press <kbd>◀</kbd> <kbd>▶</kbd>, or <b>BROWSE</b> by category.', 'img': 'main'},
-     {'no': 'STEP 3', 'title': 'Turn the macros', 'text': 'The eight knobs around the display are <b>macros</b>: each one changes the sound in a nice way. Someone thought about it. Not me.'}],
-    [S('LEFT', 'Spread and volume', 'grey', 'left', 'Top left.', [['VOICE SPREAD', 'Each voice its own place in stereo, a little detune. Wide.'], ['MASTER VOLUME', 'Loudness.']]),
-     S('SETUP', 'Setup', 'grey', 'setup', 'Set it once, forget it.', [['8 / 16 VOICES', 'Voice count.'], ['ECO / HIGH', 'CPU saver or best sound.'], ['HOST SYNC', 'Arp and LFOs follow the DAW.'], ['PANIC', 'All notes off. For emergencies. I have one daily.']]),
-     S('MAIN SYSTEMS', 'Main systems', 'orange', 'main', 'Patches.', [['PATCH, ◀ ▶', 'Step through sounds.'], ['BROWSE, SAVE', 'List by category; save your own.'], ['INIT, RANDOM', 'Start empty; roll a new sound (SHIFT: only the open module).'], ['HOME', 'Back to the macros.'], ['LOW SPLIT', 'Below a key you play: a mono bass of its own.']]),
-     S('MASTER CONTROL', 'Master control', 'cyan', 'master', 'The display and its eight knobs. This is where you edit everything.', [
-        ['8 encoders', 'Turn the 8 fields in the display.'], ['Buttons 1-8', 'Do what the field\'s button says (on/off, Edit …).'],
-        ['▲ ▼ PAGE', 'More pages of the open module.'], ['VOICE, MACRO ASSIGN, MOD MATRIX', 'Their pages.'], ['Click a field', 'Opens its list: waves, sources, types.']]),
-     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'arp', 'Hold a chord, it plays the notes.', [['TEMPO, RATCHET, CHANCE, GATE', 'Speed, repeats, probability, note length.'], ['MODE, OCTAVE, DIVISION, SWING', 'Order, range, note value, groove.'], ['ON, LATCH, TRIPLET, TAP TEMPO', 'On; keep playing; triplets; click the tempo.'], ['EDIT', 'More arp settings.']]),
-     S('FILTER', 'Filter controls', 'orange', 'filter', 'For Filter 1 or Filter 2 (buttons on the right).', [['CUTOFF, RESONANCE', 'Bright or dark; the whistle.'], ['DRIVE / MORPH', 'Filter 1: drive. Filter 2: morphs LP-BP-HP.'], ['ENV 1, LFO 1', 'How much they move the filter.']]),
-     S('MODULE SELECT', 'Module select', 'orange', 'module', 'The map of the synth. Click a box: its pages open in the display.', [
-        ['OSC 1-3', '219 waves; WaveScan through up to eight.'], ['MUTANT 1-4', 'FM, sync, pulse warps, harmonics: they bend the waves.'],
-        ['RING-NOISE, MIXER', 'Ring mod and noise; levels and pans.'], ['FILTER 1, 2, AMP', 'The filters and the volume.'], ['PRE-FX, DELAY, REVERB, POST-FX', 'Effects.'], ['ENV 1-5, LFO 1-5', 'Five envelopes, five LFOs.']])],
+M['hydrate'] = manual('hydrate', 'DURST',
+    'A wave-morphing polysynth in the spirit of the ASM Hydrasynth, 8 or 16 voices: three oscillators with 219 waves, four Mutants, two filters, five envelopes, five LFOs, eight macros, an arp and effects.',
+    'Hi. I\'m <b>P0TI</b>. This one has 219 waves, 4 Mutants and a 32-slot mod matrix. It used to be called HYDRATE. Now it\'s DURST. I\'m thirsty too. For meaning.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DURST on an instrument track. It\'s under the maker <b>swtdr34mz</b>. A song made with HYDRATE opens with DURST: same plugin, new name.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the big <b>SELECT</b> encoder, press <kbd>◀</kbd> <kbd>▶</kbd>, or <b>BROWSE</b> by category.', 'img': 'patch'},
+     {'no': 'STEP 3', 'title': 'Turn the macros', 'text': 'The eight <b>MACROS</b> at the bottom right: each one changes the sound in a nice way. Someone thought about it. Not me.', 'img': 'macros'}],
+    [S('SETUP', 'Setup', 'grey', 'setup', 'Set it once, forget it.', [['8 VOICES, 16 VOICES', 'Fewer notes at once, less CPU; more notes at once'], ['ECO, HIGH', 'CPU saver; best sound'], ['HOST SYNC', 'Arp and LFOs follow the DAW.'], ['PANIC', 'All notes off. For emergencies. I have one daily.'], ['LOW SPLIT', 'Below a key you play: a mono bass of its own.'], ['VOICE SPREAD', 'Each voice its own place in stereo, a little detune. Wide.'], ['MASTER VOLUME', 'Loudness.']]),
+     S('PATCH', 'Patch', 'cyan', 'patch', 'The sounds.', [['SELECT', 'Step through sounds.'], ['PREV ◀, NEXT ▶', 'The sound before; the next sound'], ['BROWSE, SAVE', 'List by category; save your own'], ['INIT, RANDOM', 'Start empty; roll a new sound (SHIFT: only the open module)']]),
+     S('MODULES', 'Modules', 'cyan', 'modules', 'One button per part of the synth. Click one: its pages open in CONTROL.', [
+        ['OSC 1, OSC 2, OSC 3', '219 waves and WaveScan; the same, a second time; a third oscillator'],
+        ['MUTANT 1, MUTANT 2, MUTANT 3, MUTANT 4', 'Bend osc 1: FM, sync, pulse warps, harmonics; bend it more; bend osc 2; bend it more'],
+        ['RING-NOISE, MIXER', 'Ring mod and noise; levels, pans, filter routing'], ['FILTER 1, FILTER 2, AMP', 'The first filter; the second filter; the volume'],
+        ['PRE-FX, DELAY, REVERB, POST-FX', 'An effect before; echoes; rooms; an effect at the end'],
+        ['ENV 1, ENV 2, ENV 3, ENV 4, ENV 5', 'Envelope 1, on the filter; envelope 2, the volume; envelope 3; envelope 4; envelope 5'],
+        ['LFO 1, LFO 2, LFO 3, LFO 4, LFO 5', 'LFO 1, on the filter; LFO 2; LFO 3; LFO 4; LFO 5']]),
+     S('CONTROL', 'Control', 'cyan', 'control', 'The display and its eight knobs. This is where you edit everything.', [
+        ['FIELD', 'One setting of the open page. Click it: its list of values.'], ['KNOB', 'Turns the field above it.'], ['BUTTON', 'Does what the field\'s button says (on/off, Edit …, Tap).'],
+        ['HOME, EXIT', 'The macros; one step back'], ['PAGE UP, PAGE DOWN', 'The page before; the next page'], ['VOICE', 'Poly, mono, unison, glide, vibrato, scale.'],
+        ['MACRO ASSIGN, MOD MATRIX', 'What the macros move; 32 mod slots'], ['PHONE', 'Your phone as a remote. Same Wi-Fi.']]),
+     S('ARP', 'Arpeggiator', 'yellow', 'arp', 'Hold a chord, it plays the notes.', [['TEMPO, RATCHET, CHANCE, GATE', 'Speed, repeats, probability, note length.'], ['MODE, OCTAVE, DIVISION, SWING', 'Order, range, note value, groove.'], ['ON, LATCH, TRIPLET, TAP TEMPO', 'On; keep playing; triplets; click the tempo.'], ['EDIT', 'More arp settings.']]),
+     S('FILTER', 'Filter', 'orange', 'filter', 'For Filter 1 or Filter 2 (buttons on the right). The line on top: its type, cutoff and resonance.', [['CUTOFF, RESONANCE', 'Bright or dark; the whistle.'], ['DRIVE / MORPH', 'Filter 1: drive. Filter 2: morphs LP-BP-HP.'], ['ENV 1, LFO 1', 'How much envelope 1 moves the cutoff; how much LFO 1 moves the cutoff'], ['FILTER 1 BUTTON, FILTER 2 BUTTON', 'The knobs turn filter 1; the knobs turn filter 2']]),
+     S('MACROS', 'Macros', 'purple', 'macros', 'Eight knobs, each moving up to eight settings. The names come with the patch.', [['KNOB', 'The macro: turn it.'], ['BUTTON', 'Switches the macro\'s button value on or off.']])],
     [{'icon': 'dice', 'title': 'RANDOM', 'text': 'Every press a new sound, always playable. Instant inspiration. I tried pressing it on myself. Nothing.'}, ZOOM, SIZE, PHONE],
     [{'icon': 'ear', 'warn': True, 'title': 'Mutant feedback 150 %', 'text': 'It screams. On purpose. Turn down first.'},
-     {'icon': 'voices', 'warn': True, 'title': '16 voices + HIGH', 'text': 'Lovely sound, hungry CPU. ECO helps.'}, LOST, SAVEIT],
+     {'icon': 'voices', 'warn': True, 'title': '16 voices + HIGH', 'text': 'Lovely sound, hungry CPU. ECO helps.'},
+     {'icon': 'hand', 'title': 'Was HYDRATE', 'text': 'Delete the old HYDRATE plugin, or your DAW lists it twice. The Mac installer does it for you. Your patches move over by themselves.'}, LOST, SAVEIT],
     [{'summary': 'Filter 1 types', 'rows': [['Ladder, Fat', 'LP 12 / 24 dB: warm'], ['MS20', 'LP / HP: aggressive'], ['3-Ler, Stn12', 'LP / BP / HP'], ['1 Pole, 8 Pole', 'Gentle / very steep'], ['Vowel', 'Talks: a, e, i, o, u']]},
      {'summary': 'Effects', 'rows': [['PRE-FX, POST-FX', 'Chorus, flanger, rotary, phaser, lo-fi, tremolo, EQ, compressor, distort'], ['DELAY', 'Mono, stereo, pan, LRC, reverse'], ['REVERB', 'Hall, room, plate, cloud; freeze']]}],
-    sec_text='Six areas. Click a section\'s name to zoom.',
-    disclaimer='HYDRATE by swtdr34mz. An independent tribute; Hydrasynth is a product of Ashun Sound Machines, who have nothing to do with this plugin.')
+    sec_text='Seven areas. Click a section\'s name to zoom.',
+    disclaimer='DURST by swtdr34mz. An independent tribute; Hydrasynth is a product of Ashun Sound Machines, who have nothing to do with this plugin.')
 
 # ============================================================================================ KONSEQUENT 37 ===
 M['konsequent-37'] = manual('konsequent-37', 'KONSEQUENT 37',
