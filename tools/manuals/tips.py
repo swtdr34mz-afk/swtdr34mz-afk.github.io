@@ -38,8 +38,8 @@ for ch in m['chapters']:
     for sec in ch.get('sections', []):
         for label, text in sec.get('rows', []):
             label, text = clean(label), clean(text)
-            if re.search(r'\b(click|drag|hold|press|shift|right-click|double-click|keys?)\b', label, re.I) and ',' not in label:
-                continue                         # (how-to rows, not controls)
+            if re.search(r'\b([Cc]lick|[Dd]rag|[Hh]old|[Pp]ress|[Ss]hift|[Rr]ight-click|[Dd]ouble-click|[Kk]eys?)\b', label) and ',' not in label:
+                continue                         # (how-to rows, not controls: a control's label is in capitals, KEY HOLD)
             labels = [l.strip() for l in re.split(r',| / ', label) if l.strip()]
             parts = [p.strip() for p in re.split(r';\s*', text.rstrip('.')) if p.strip()]
             tag = clean(sec.get('tag', ''))
