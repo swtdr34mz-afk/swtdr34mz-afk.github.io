@@ -170,6 +170,11 @@
   .dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{display:flex}
   nav .ddm a{display:block;padding:10px 20px;white-space:nowrap;text-align:left}
   nav .ddm a:hover{background:#00f6ff12;color:var(--cyan)}
+  .nnew{position:relative;top:-7px;margin-left:5px;padding:1px 4px 0;font:700 8.5px var(--mono);letter-spacing:.1em;color:#000;background:#ff2bd6;
+      box-shadow:0 0 10px #ff2bd699;animation:nnew 2.4s ease-in-out infinite}
+  @keyframes nnew{50%{box-shadow:0 0 3px #ff2bd644}}
+  @media (prefers-reduced-motion:reduce){.nnew{animation:none}}
+  @media (max-width:640px){nav.open .nnew{top:-2px}}
   /* the symbols on the right: Discord, Ko-fi, YouTube, 90s MODE; the name shows on hover */
   .ext .dc,.ext .kofi,.ext .yt,.ext .m90{position:relative;font-size:0;gap:0;padding:0;width:38px;height:32px;justify-content:center;letter-spacing:0}
   .ext .yt i{border-width:6px 0 6px 10px}
@@ -521,7 +526,7 @@
         <li><a href="#fm1">FM-1</a></li>
         <li><a href="manuals/">MANUALS</a></li>
       </ul></li>
-    <li><a href="https://swtdr34mz-afk.github.io/SWTD.audio/" target="_blank" rel="noopener" title="SWTD AUDIO: my own tools, made from scratch">SWTD AUDIO &#8599;</a></li>
+    <li><a href="https://swtdr34mz-afk.github.io/SWTD.audio/" target="_blank" rel="noopener" title="SWTD AUDIO: my own tools, made from scratch">SWTD AUDIO &#8599;<b class="nnew">NEW</b></a></li>
   </ul>
   <div class="ext">
   <a class="dc tip" data-l="Discord" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener" title="Join the Discord"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M2.5 1h11A1.5 1.5 0 0 1 15 2.5v6.5a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3v-3h-1A1.5 1.5 0 0 1 1 9V2.5A1.5 1.5 0 0 1 2.5 1z" fill="currentColor"/><circle cx="5.3" cy="5.8" r="1.1" fill="#000"/><circle cx="8" cy="5.8" r="1.1" fill="#000"/><circle cx="10.7" cy="5.8" r="1.1" fill="#000"/></svg>Discord</a>
