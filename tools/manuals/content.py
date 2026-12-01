@@ -864,27 +864,27 @@ M['treegone'] = manual('treegone', 'TREEGONE',
     disclaimer='TREEGONE by swtdr34mz. An independent tribute; Trigon-6 is a product of Sequential, who have nothing to do with this plugin. No Trigon programs included.')
 
 # ================================================================================================ ULIS-DMNA ===
-M['ulis-dmna'] = manual('ulis-dmna', 'ULIS-DMNA',
-    'An 8-voice binaural hybrid synth in the spirit of the UDO DMNO: two four-voice modules, each voice two oscillators with six sisters spread in stereo, a dual-core OTA filter, eight play modes.',
-    'Hi. I\'m <b>P0TI</b>. This one wears black leather. Very cool. Binaural. Two modules. I wear dust. One module.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put ULIS-DMNA on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Headphones help: it\'s binaural.'},
-     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<kbd>PREV</kbd> / <kbd>NEXT</kbd> under the display. Right-click the display: the full list by bank.', 'img': 'sec2'},
-     {'no': 'STEP 3', 'title': 'Try PLAY MODE', 'text': 'Turn the PLAY MODE knob: SINGLE, DUAL, SPLIT, ROTATE, CHAOS … The two modules play together in different ways. Teamwork. Not my thing.'}],
-    [S('MIXER', 'Mixer', 'grey', 'sec0', 'The two modules, [1] and [2].', [['VOLUME', 'Loudness.'], ['FX SEND, PAN, LEVEL', 'Per module: effects, place, loudness.']]),
-     S('TEMPO', 'Tempo', 'grey', 'sec1', 'For arp and delay when the DAW is stopped.', [['TAP, CLOCK', 'Click it in; or turn.']]),
-     S('CONTROL', 'Control', 'cyan', 'sec2', 'The brain.', [
-        ['Display + A-D', 'The menu keys pick a menu; A turns pages, B-D change values.'], ['PERF/PATCH, VOICE/VCF, MOD, ARP/SEQ, FX/EQ', 'The menus.'],
-        ['[1] [2]', 'Which module the knobs on the right edit. SHIFT: SWAP, COPY.'], ['1-8', 'Performances. SHIFT: banks A-H.'],
-        ['PLAY MODE', 'How the two modules play.'], ['MANUAL, HOLD, ARP ON / MODE / RANGE', 'Init; hold; the arpeggiator.']]),
-     S('OSC 1 / 2', 'Oscillators', 'blue', 'sec3', 'Two per voice, each with six sisters spread in stereo.', [['The wave ring', 'Pick a wave.'], ['TUNE, FINE', 'Pitch.'], ['SYNC', 'Osc 2 synced to osc 1.']]),
-     S('MOD', 'Oscillator mod', 'purple', 'sec5', 'How the sisters move.', [['DETUNE', 'Spread of the sisters: from tight to huge.'], ['WAVE / PWM', 'Shape; source: manual, ENV 1 or LFO 1.'], ['PITCH MOD', 'ENV 1, LFO 1 or cross.']]),
-     S('VCF', 'Filter', 'orange', 'sec6', 'Dual-core OTA, stereo.', [['CUTOFF, RESONANCE', 'Brightness; whistle.'], ['KEYTRACK', 'Off, half, full.'], ['MODULATION, Δ-CUTOFF', 'Movement; offset between the two cores.'], ['ST, PAR, SER', 'Stereo, parallel, series.'], ['O.DRIVE, OSC 1, OSC 2, EXT', 'The filter\'s mixer. EXT: the audio input.']]),
-     S('LFO / ENV', 'LFO 1 and envelopes', 'green', 'lfoenv', 'Bottom right, sliders.', [['LFO 1: RATE, DELAY, shape', 'FREE, ONCE or RST.'], ['ENV 1: A D S', 'Pitch / filter envelope. NORM, INV, LOOP.'], ['ENV 2: A D S', 'The VCA.'], ['SHIFT', 'Shows [H] hold, [R] release, [PHASE].']])],
+M['ulis-dmna'] = manual('ulis-dmna', 'HERRIN',
+    'An 8-voice binaural hybrid synth in the spirit of the UDO DMNO: two four-voice modules, each voice two oscillators with six sisters spread in stereo, a dual-core OTA filter, eight play modes. Formerly ULIS-DMNA.',
+    'Hi. I\'m <b>P0TI</b>. This one wears black leather. New name, new seat for everyone. I stayed a knob.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HERRIN on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Old projects with ULIS-DMNA open with it. Headphones help: it\'s binaural.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<kbd>PREV</kbd> / <kbd>NEXT</kbd> beside the encoders. Right-click the display: the full list by bank.', 'img': 'sec5'},
+     {'no': 'STEP 3', 'title': 'Try PLAY MODE', 'text': 'Turn the PLAY MODE knob, bottom right: SINGLE, DUAL, SPLIT, ROTATE, CHAOS … The two modules play together in different ways. Teamwork. Not my thing.'}],
+    [S('OSC', 'Oscillators', 'blue', 'sec0', 'Two per voice, each with six sisters spread in stereo.', [['OSC 1, OSC 2', 'The wave ring: pick a wave.'], ['TUNE, FINE', 'Pitch.'], ['SYNC', 'Osc 2 synced to osc 1.']]),
+     S('MOD', 'Oscillator mod', 'purple', 'sec1', 'How the sisters move.', [['DETUNE', 'Spread of the sisters: from tight to huge.'], ['WAVE / PWM', 'Shape; source: manual, ENV 1 or LFO 1.'], ['PITCH MOD', 'ENV 1, LFO 1 or cross.'], ['OSC 1 BOTH 2', 'Which oscillator the mod moves.']]),
+     S('INPUT', 'Filter input', 'grey', 'sec2', 'What goes into the filter.', [['OSC 1', 'How much of osc 1 goes into the filter. Past the middle: O.DRIVE.'], ['OSC 2', 'How much of osc 2 goes into the filter. Past the middle: O.DRIVE.'], ['EXT', 'The audio input into the filter (or ULIS 1 in CASCADE).']]),
+     S('VCF', 'Filter', 'orange', 'sec3', 'Dual-core OTA, stereo.', [['CUTOFF, RESONANCE', 'Brightness; whistle.'], ['KEYTRACK', 'Off, half, full.'], ['MODULATION, Δ-CUTOFF', 'Movement; offset between the two cores.'], ['ST, PAR, SER', 'Stereo, parallel, series.']]),
+     S('MIXER', 'Mixer', 'grey', 'sec4', 'The two modules, [1] and [2].', [['VOLUME', 'Loudness.'], ['LEVEL, PAN, FX SEND', 'Per module: loudness, place, effects.']]),
+     S('CONTROL', 'Control', 'cyan', 'sec5', 'The brain.', [
+        ['Display + A-D', 'The page keys pick a menu; A turns pages, B-D change values.'], ['PERF/PATCH, VOICE/VCF, MOD, ARP/SEQ, FX/EQ', 'The menus.'],
+        ['[1] [2]', 'Which module the knobs edit. SHIFT: SWAP, COPY.'], ['1-8', 'Performances. SHIFT: banks A-H.'], ['TAP, CLOCK', 'Tempo for arp and delay when the DAW is stopped.']]),
+     S('LFO / ENV', 'LFO 1 and envelopes', 'green', 'sec6', 'Faders.', [['LFO 1: RATE, DELAY, shape', 'FREE, ONCE or RST.'], ['ENV 1: A D S', 'Pitch / filter envelope. NORM, INV, LOOP.'], ['ENV 2: A D S', 'The VCA.'], ['SHIFT', 'Shows [H] hold, [R] release, [PHASE].']]),
+     S('PLAY', 'Play', 'yellow', 'sec7', 'How it plays.', [['PLAY MODE', 'How the two modules play.'], ['MANUAL, HOLD', 'Init the module; hold notes.'], ['ARP ON / MODE / RANGE', 'The arpeggiator.']])],
     [{'icon': 'ear', 'title': 'Binaural', 'text': 'The sisters spread across stereo. On headphones it\'s all around you. Like my thoughts at 3 am.'}, ZOOM, SIZE, PHONE],
     [{'icon': 'fire', 'warn': True, 'title': 'CHAOS mode', 'text': 'Does what it says.'}, LOST, SAVEIT],
     [{'summary': 'The eight play modes', 'rows': [['SINGLE', 'One module plays'], ['DUAL', 'Both on every key'], ['SPLIT', 'Low keys ULIS 2, high keys ULIS 1'], ['ONE-TWO', 'Notes alternate'], ['ROTATE', 'Voices rotate across both'], ['RANDOM', 'Random module per note'], ['CHAOS', 'Chaos'], ['CASCADE', 'ULIS 1 becomes an oscillator of ULIS 2']]}],
-    env='adsr', sec_text='One panel for both modules. Click a section\'s name to zoom.',
-    disclaimer='ULIS-DMNA by swtdr34mz. An independent tribute; DMNO is a product of UDO Audio, who have nothing to do with this plugin.')
+    env='adsr', sec_text='One panel for both modules: the sound runs left to right along the top. Click a section\'s name to zoom.',
+    disclaimer='HERRIN by swtdr34mz. Unofficial and independent - not affiliated with UDO Audio; DMNO is their product.')
 
 # ============================================================================================== UNFASSBAR M ===
 M['unfassbar-m'] = manual('unfassbar-m', 'UNFASSBAR M',
