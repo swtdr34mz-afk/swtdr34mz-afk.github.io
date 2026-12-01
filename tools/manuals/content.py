@@ -316,17 +316,17 @@ M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
     sec_text='Top: source, algorithm, processor. Below: volume, perform, reverb, then four LFOs.',
     env=None, disclaimer='FIKH-ST by swtdr34mz. Not by Forge TME or Walrus Audio; no code, sound or artwork of theirs is in it.')
 
-# ================================================================================================ GALA SH-1T ===
-M['gala_sh-1t'] = manual('gala_sh-1t', 'GALA SH-1T',
-    'A three-tone virtual analog synth in the spirit of the Roland GAIA SH-01, rebuilt as a trance machine: super saws, a 32-step trance gate, D BEAM, a phrase recorder. No SHIFT key.',
+# ================================================================================================ SCH1T ===
+M['gala_sh-1t'] = manual('gala_sh-1t', 'SCH1T',
+    'A three-tone virtual analog synth in the spirit of the Roland GAIA SH-01, rebuilt as a trance machine: super saws, a 32-step trance gate, AIR PAD, a phrase recorder. No SHIFT key.',
     'Hi. I\'m <b>P0TI</b>. This one is for trance. Everyone hands up, euphoria, the drop. I\'ll be over here. Not dropping.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GALA SH-1T on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SCH1T on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'BANK A-H and NUMBER 1-8 at the top, or <kbd>&lt;</kbd> <kbd>&gt;</kbd>. 64 sounds: leads, super saws, pads, gates.', 'img': 'top'},
      {'no': 'STEP 3', 'title': 'Hold a chord', 'text': 'Start your DAW and hold a chord. With TRANCE GATE on, it chops in time. Instant 1999.'}],
     [S('TOP', 'Circuit mod and programs', 'orange', 'top', 'The top row.', [
         ['CIRCUIT MOD', 'Makes it an old machine: each voice a bit off, hiss, hum. AGE, DRIFT, NOISE.'], ['BANK, NUMBER', 'Pick a patch.'],
         ['WRITE, INIT', 'Save your sound; start from an empty one.'], ['32 VOICES, HOST SYNC', 'Voice count; follow the DAW\'s tempo.']]),
-     S('D BEAM', 'D BEAM', 'red', 'sec0', 'Move the mouse over the black pad: it\'s your hand.', [['PITCH, VOLUME, ASSIGN', 'What your hand changes.'], ['ASSIGN TARGET', '33 choices: cutoff, resonance …'], ['POLARITY', 'Up or down.']]),
+     S('AIR PAD', 'AIR PAD', 'red', 'sec0', 'Move the mouse over the black pad: it\'s your hand.', [['PITCH, VOLUME, ASSIGN', 'What your hand changes.'], ['ASSIGN TARGET', '33 choices: cutoff, resonance …'], ['POLARITY', 'Up or down.']]),
      S('TONE', 'Three tones', 'green', 'sec1', 'Three complete synths per voice. SELECT picks which one the knobs change.', [
         ['SELECT', 'Which tone you edit. Shift-click: several at once.'], ['ON', 'Switch a tone on or off.'], ['COPY', 'Copy one tone to another.']]),
      S('LFO', 'The LFO', 'blue', 'sec2', 'Wobble for the selected tone.', [['SHAPE, RATE', 'Wave and speed.'], ['TEMPO SYNC, KEY TRIG', 'In time; restart with each note.'], ['FADE TIME', 'Fades in.'], ['PITCH, FILTER, AMP, PAN', 'How much it moves each.']]),
@@ -349,9 +349,9 @@ M['gala_sh-1t'] = manual('gala_sh-1t', 'GALA SH-1T',
     [{'icon': 'ear', 'warn': True, 'title': 'SUPER SAW × 3 tones', 'text': 'Three tones of super saw in 32 voices. Big. Very big. Turn down first.'},
      {'icon': 'voices', 'warn': True, 'title': '64 voices', 'text': 'Possible. Your CPU might have feelings about it.'}, LOST, SAVEIT],
     [{'summary': 'Filter modes', 'rows': [['LPF', 'Warm (most sounds)'], ['HPF', 'Thin'], ['BPF', 'Nasal'], ['PKG', 'A peak'], ['BYPASS', 'No filter']]},
-     {'summary': 'Patch banks', 'rows': [['A-H', 'Leads, super saws, pads, basses, plucks and arps, trance gate, keys and bells, FX and retro'], ['Your own', 'WRITE saves to Documents / GALA SH-1T / Patches']]}],
+     {'summary': 'Patch banks', 'rows': [['A-H', 'Leads, super saws, pads, basses, plucks and arps, trance gate, keys and bells, FX and retro'], ['Your own', 'WRITE saves to Documents / SCH1T / Patches']]}],
     env='adsr', sec_text='Each box is a section. Click its name to zoom.',
-    disclaimer='GALA SH-1T by swtdr34mz. An independent tribute; GAIA SH-01 is a product of Roland, who have nothing to do with this plugin.')
+    disclaimer='SCH1T by swtdr34mz. An independent tribute; GAIA SH-01 is a product of Roland, who have nothing to do with this plugin.')
 
 # =============================================================================================== HARTERMIST ===
 M['hartermist'] = manual('hartermist', 'HARTERMIST',
