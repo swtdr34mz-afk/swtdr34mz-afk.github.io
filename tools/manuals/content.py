@@ -730,7 +730,7 @@ M['schall-raum'] = manual('schall-raum', 'SCHALL&RAUM',
 # ================================================================================================== SCHULTZ ===
 M['schultz'] = manual('schultz', 'SCHULTZ',
     'A mono analog-modelling synth in the spirit of the Waldorf Pulse: three oscillators, an overdriving mixer, a 24 dB ladder, four mod units, an arpeggiator. Plus PARA mode for up to 8 keys.',
-    'Hi. I\'m <b>P0TI</b>. A mono synth dressed as a 90s car radio. Backlit LCD, preset keys, one big knob. I\'d have bought one at the petrol station.',
+    'Hi. I\'m <b>P0TI</b>. A mono synth dressed as a late-90s car stereo. Gloss, chrome, a display in four colours. Peak petrol-station luxury.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SCHULTZ on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The bar at the top: <kbd>◀</kbd> <kbd>▶</kbd> or click the name for the list.', 'img': 'bar'},
      {'no': 'STEP 3', 'title': 'Use the faders', 'text': 'Below the radio, every parameter has its own fader. Grab <b>CUTOFF</b> in VCF. The radio and the faders always show the same values.'}],
