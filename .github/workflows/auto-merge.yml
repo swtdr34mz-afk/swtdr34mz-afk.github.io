@@ -1,0 +1,26 @@
+# Merges a pull request by itself when it gets the label "automerge" (the PRs Claude prepares, checked before).
+# Then it starts "Update website" (a merge made by this workflow does not start other workflows by itself).
+name: auto merge
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  merge:
+    if: github.event.label.name == 'automerge' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: merge, then build the website
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr merge "$PR" --repo "$REPO" --merge
+          echo "merged #$PR"
+          gh workflow run pages.yml --repo "$REPO" --ref main
