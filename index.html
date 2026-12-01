@@ -157,13 +157,54 @@
   .copyBtn{font:inherit;font-size:12px;background:#0b1718;color:var(--cyan,#22e6f0);border:1px solid #1d4a4d;padding:0 12px;cursor:pointer;white-space:nowrap}
   .copyBtn:hover{border-color:var(--cyan,#22e6f0)}
 
+  /* ---------- the bar: logo, three menu points, four symbols ---------- */
+  nav .menu{display:flex;align-items:center;gap:clamp(18px,3vw,36px)}
+  .dd{position:relative}
+  .ddb{background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted);display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+  .ddb span{font-size:10px;transition:transform .2s}
+  .dd:hover .ddb,.dd.open .ddb,.ddb:focus-visible{color:var(--cyan)}
+  .dd:hover .ddb span,.dd.open .ddb span{transform:rotate(180deg)}
+  nav .ddm{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:14px;min-width:180px;flex-direction:column;gap:0;
+      padding:8px 0;background:#000f;border:1px solid var(--line);box-shadow:0 12px 30px #000c,0 0 20px #00f6ff1f}
+  nav .ddm::before{content:"";position:absolute;left:0;right:0;top:-15px;height:15px}
+  .dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{display:flex}
+  nav .ddm a{display:block;padding:10px 20px;white-space:nowrap;text-align:left}
+  nav .ddm a:hover{background:#00f6ff12;color:var(--cyan)}
+  /* the symbols on the right: Discord, Ko-fi, YouTube, 90s MODE; the name shows on hover */
+  .ext .dc,.ext .kofi,.ext .yt,.ext .m90{position:relative;font-size:0;gap:0;padding:0;width:38px;height:32px;justify-content:center;letter-spacing:0}
+  .ext .yt i{border-width:6px 0 6px 10px}
+  .ext .kofi svg,.ext .dc svg{width:17px;height:15px}
+  .ext .m90 svg{width:16px;height:16px}
+  .ext .m90 i{display:none}
+  .tip::after{content:attr(data-l);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:4px 8px;background:#000;border:1px solid currentColor;
+      font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+  @media (hover:hover){.tip:hover::after{opacity:1}}
+  .ext .yt.tip::after{color:#ff7a92}.ext .kofi.tip::after{color:#ffb627}.ext .dc.tip::after{color:var(--cyan)}.ext .m90.tip::after{color:var(--cyan);text-transform:none}
+  .burger{display:none;width:38px;height:32px;padding:0;background:#000;border:1px solid #2b5c60;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+  .burger i{display:block;width:16px;height:2px;background:var(--cyan);transition:transform .2s,opacity .2s}
+  nav.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  nav.open .burger i:nth-child(2){opacity:0}
+  nav.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  @media (max-width:640px){
+    .burger{display:flex}
+    nav.open .menu{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+        padding:6px clamp(16px,4vw,48px) 14px;background:#000f;border-bottom:1px solid #0d1d1f;font-size:13px}
+    nav.open .menu > li > a,nav.open .ddb{display:block;padding:12px 0;width:100%;text-align:left}
+    nav.open .menu a.hubglow{margin:6px 0;padding:10px 12px;text-align:center}
+    nav.open .ddb{color:var(--text);pointer-events:none}
+    nav.open .ddb span{display:none}
+    nav.open .ddm{display:flex;position:static;transform:none;margin:0 0 4px;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 0 14px;border-left:1px solid var(--line)}
+    nav.open .ddm::before{display:none}
+    nav.open .ddm a{padding:10px 8px}
+  }
+  @media (max-width:420px){.ext .dc,.ext .kofi,.ext .yt,.burger{width:36px}}
   /* ---------- footer ---------- */
   footer{border-top:1px solid #0d1d1f;padding:44px clamp(16px,4vw,48px) 60px;text-align:center;color:var(--muted);font-size:13px}
   footer .tag{width:min(320px,70vw);margin:0 auto 20px;opacity:.85}
   footer p{max-width:720px;margin:8px auto}
 
   @media (max-width:640px){
-    nav ul{display:none}
+    nav .menu{display:none}
     .sec-head{flex-wrap:wrap}
     .sec-head p{margin:0;text-align:left}
     .grid.plugins{grid-template-columns:1fr}
@@ -350,7 +391,7 @@
           box-shadow:0 0 14px #ff2bd699,0 0 26px #00f6ff66;animation:m90 4s linear infinite;font-weight:800}
   .m90.on i{background:#fff;box-shadow:0 0 8px #fff}
   @keyframes m90{to{background-position:300% 0}}
-  @media (max-width:799px){.m90li{display:none}}
+  @media (max-width:799px){.m90{display:none!important}}
 
   /* ---------- logo looks: a different one on every visit ---------- */
   .hero h1{position:relative}
@@ -468,22 +509,26 @@
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <a class="brand" href="#top"><img src="img/logo.jpg" alt=""><img class="tagsm" src="img/tag.png" alt="SWTDR34MZ"></a>
-  <ul>
+  <ul class="menu" id="menu">
     <li><a class="hubglow" href="#p0rt4l">P0RT4L</a></li>
-    <li><a href="#vst">VST</a></li>
-    <li><a href="#fx">FX</a></li>
-    <li><a href="#mpc">MPC</a></li>
-    <li><a href="#fm1">FM-1</a></li>
-    <li><a href="https://swtdr34mz-afk.github.io/SWTD.audio/" target="_blank" rel="noopener" title="SWTD.audio: the audio tools">AUDIO TOOLS</a></li>
-    <li><a href="manuals/">MANUALS</a></li>
-    <li class="m90li"><button class="m90" id="m90" type="button" aria-pressed="false" title="Pop-ups, ICQ and ads like it's 1999"><i></i>90s MODE</button></li>
+    <li class="dd" id="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddm">PLUGINS <span aria-hidden="true">&#9662;</span></button>
+      <ul class="ddm" id="ddm">
+        <li><a href="#vst">VST</a></li>
+        <li><a href="#fx">FX</a></li>
+        <li><a href="#mpc">MPC</a></li>
+        <li><a href="#fm1">FM-1</a></li>
+        <li><a href="manuals/">MANUALS</a></li>
+      </ul></li>
+    <li><a href="https://swtdr34mz-afk.github.io/SWTD.audio/" target="_blank" rel="noopener" title="SWTD.audio: the audio tools">AUDIO TOOLS &#8599;</a></li>
   </ul>
   <div class="ext">
-  <a class="dc" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener" title="Join the Discord"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M2.5 1h11A1.5 1.5 0 0 1 15 2.5v6.5a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3v-3h-1A1.5 1.5 0 0 1 1 9V2.5A1.5 1.5 0 0 1 2.5 1z" fill="currentColor"/><circle cx="5.3" cy="5.8" r="1.1" fill="#000"/><circle cx="8" cy="5.8" r="1.1" fill="#000"/><circle cx="10.7" cy="5.8" r="1.1" fill="#000"/></svg>Discord</a>
-  <a class="kofi" href="https://ko-fi.com/swtdr34mz" target="_blank" rel="noopener" title="Buy me a coffee on Ko-fi"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 3h11v5a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M12 4.5h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 9.6 4.6 7.8a1.1 1.1 0 0 1 1.9-1.4 1.1 1.1 0 0 1 1.9 1.4z" fill="#000"/></svg>Ko-fi</a>
-  <a class="yt" href="https://youtube.com/@errorkit" target="_blank" rel="noopener" title="ERROR KIT on YouTube"><i aria-hidden="true"></i>YouTube</a>
+  <a class="dc tip" data-l="Discord" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener" title="Join the Discord"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M2.5 1h11A1.5 1.5 0 0 1 15 2.5v6.5a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3v-3h-1A1.5 1.5 0 0 1 1 9V2.5A1.5 1.5 0 0 1 2.5 1z" fill="currentColor"/><circle cx="5.3" cy="5.8" r="1.1" fill="#000"/><circle cx="8" cy="5.8" r="1.1" fill="#000"/><circle cx="10.7" cy="5.8" r="1.1" fill="#000"/></svg>Discord</a>
+  <a class="kofi tip" data-l="Ko-fi" href="https://ko-fi.com/swtdr34mz" target="_blank" rel="noopener" title="Buy me a coffee on Ko-fi"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 3h11v5a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M12 4.5h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 9.6 4.6 7.8a1.1 1.1 0 0 1 1.9-1.4 1.1 1.1 0 0 1 1.9 1.4z" fill="#000"/></svg>Ko-fi</a>
+  <a class="yt tip" data-l="YouTube" href="https://youtube.com/@errorkit" target="_blank" rel="noopener" title="ERROR KIT on YouTube"><i aria-hidden="true"></i>YouTube</a>
+  <button class="m90 tip" id="m90" type="button" aria-pressed="false" data-l="90s MODE" title="90s MODE: pop-ups, ICQ and ads like it's 1999"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5h10.2l2.8 2.8v10.2h-13z" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="4" y="1.5" width="6.5" height="4.3" fill="currentColor"/><rect x="8.2" y="2.3" width="1.4" height="2.6" fill="#000"/><rect x="3.6" y="8.6" width="8.8" height="5.9" rx=".4" fill="currentColor" opacity=".55"/></svg></button>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </nav>
 
@@ -2391,6 +2436,18 @@ document.addEventListener('click', e => {
     });
   });
 })();
+</script>
+<script>
+{ /* the bar: the PLUGINS menu opens on a tap too, and the menu behind ☰ on the phone */
+  const nav = document.getElementById('nav'), dd = document.getElementById('dd'), burger = document.getElementById('burger');
+  const ddb = dd.querySelector('.ddb');
+  ddb.addEventListener('click', e => { e.stopPropagation(); const o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', String(o)); });
+  burger.addEventListener('click', e => { e.stopPropagation(); const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
+  const close = () => { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+  nav.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
 </script>
 </body>
 </html>
