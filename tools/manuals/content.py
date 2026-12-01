@@ -581,7 +581,7 @@ M['pilsner-23'] = manual('pilsner-23', 'PILSNER-23',
 
 # =================================================================================================== T000R! ===
 M['t000r'] = manual('t000r', 'T000R!',
-    'A ten-channel rhythm machine in the spirit of the Roland TR-1000: 808- and 909-style circuits (four channels with both, layered), the TR step sequencer with variations, probability, HAT TRICK and OFFSIDE, fills that score goals, effects and a STUDIO view.',
+    'A ten-channel rhythm machine in the spirit of the Roland TR-1000: ACHT and NEUN circuits after the classic 808 and 909 (four channels with both, layered), the step sequencer with variations, probability, HAT TRICK and OFFSIDE, fills that score goals, effects and a STUDIO view.',
     'Hi. I\'m <b>P0TI</b>. T000R! Like the stadium screams. Nobody ever screamed for a knob. I checked.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put T000R! on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a kit', 'text': 'The bar at the top: <kbd>◀</kbd> <kbd>▶</kbd> or click the name. Start with KICK OFF.', 'img': 'topbar'},
@@ -591,18 +591,18 @@ M['t000r'] = manual('t000r', 'T000R!',
      S('DELAY', 'Delay', 'teal', 'sec2', 'Echoes in time with the beat.', [['DELAY LEVEL', 'How loud the echoes are.'], ['DELAY TIME', '1/16 to 1/2, dotted and triplet too.'], ['FEEDBACK', 'How many come back. Each channel sends with C6.']]),
      S('MASTER FX', 'Master FX', 'purple', 'sec3', 'One effect over the whole mix.', [['ON, TYPE', 'On / off; isolator, crusher, saturator, flanger, phaser or vinyl.'], ['CTRL 1, CTRL 2, CTRL 3', 'The type\'s first knob; its second; its third (the display names them).']]),
      S('ANALOG FX', 'Analog FX', 'orange', 'sec4', 'A filter and dirt, last in line.', [['ON', 'On / off.'], ['FILTER', 'Left: low-pass closes. Right: high-pass opens. Middle: nothing.'], ['DRIVE', 'Dirt.']]),
-     S('BD', 'Bass drum', 'red', 'sec5', 'A layer channel: an 808 and a 909 kick at once.', [['TUNE, DECAY', 'Pitch; length.'], ['MIX', 'Left the 808, right the 909, in between both.'], ['ATTACK, TONE, DRIVE', 'The click; brightness and punch; dirt.'], ['LEVEL', 'The fader: its loudness.']]),
+     S('BD', 'Bass drum', 'red', 'sec5', 'A layer channel: an ACHT and a NEUN kick at once.', [['TUNE, DECAY', 'Pitch; length.'], ['MIX', 'Left the ACHT, right the NEUN, in between both.'], ['ATTACK, TONE, DRIVE', 'The click; brightness and punch; dirt.'], ['LEVEL', 'The fader: its loudness.']]),
      S('SD', 'Snare drum', 'red', 'sec6', 'Layer channel: two snares in one.', [['SNAPPY, TONE, SNAP DEC', 'The snares\' level; the heads\' colour; the snares\' length.']]),
      S('LT', 'Low tom', 'red', 'sec7', 'Layer channel.', [['BEND, NOISE, DRIVE', 'Pitch sweep; a breath of noise; dirt.']]),
      S('HT', 'High tom', 'red', 'sec8', 'Layer channel, higher.', [['BEND, NOISE, DRIVE', 'Pitch sweep; a breath of noise; dirt.']]),
-     S('RS', 'Rim shot', 'yellow', 'sec9', 'Single channel: 808 or 909 (the 808/909 key).', [['TUNE, DECAY, TONE', 'Pitch; length; body or click.']]),
+     S('RS', 'Rim shot', 'yellow', 'sec9', 'Single channel: ACHT or NEUN (the ACHT/NEUN key).', [['TUNE, DECAY, TONE', 'Pitch; length; body or click.']]),
      S('HC', 'Hand clap', 'yellow', 'sec10', 'Single channel. The fader cap is gone. Stage life.', [['SPREAD', 'The claps\' spacing and the room after them.']]),
      S('CH', 'Closed hat', 'yellow', 'sec11', 'Six square waves, filtered. It chokes the open hat.', [['TONE', 'Brightness.']]),
      S('OH', 'Open hat', 'yellow', 'sec12', 'The same metal, longer.', [['TONE', 'Brightness.']]),
      S('CC', 'Crash', 'yellow', 'sec13', 'The goal\'s crash, too.', [['TONE', 'Brightness.']]),
-     S('RC', 'Ride', 'yellow', 'sec14', '808: a ping. 909: a bell on top.', [['TONE', 'Brightness.']]),
-     S('SELECTED CHANNEL', 'The selected channel', 'cyan', 'sec15', 'C1-C6 work on the channel you picked with its key.', [['FILTER CUTOFF, FILTER RESONANCE', 'C1: its low-pass filter; C2: the filter\'s whistle.'], ['COMPRESSOR', 'C3: squash and punch.'], ['PAN, REVERB SEND, DELAY SEND', 'C4: left / right; C5: to the reverb; C6: to the delay.'], ['CHANNEL SELECT', 'Selects the channel (after MUTE: mutes it).'], ['TRACK ◀ ▶', 'The previous / next channel.'], ['808 909', 'Single channels: the model. Layer channels: 808, both, 909.'], ['STUDIO', 'Every channel, every parameter at once.'], ['TAP, TEMPO', 'Tap the tempo or turn it (when the DAW is stopped).'], ['FILL IN', 'A fill in the next bar: STOPPAGE TIME.']]),
-     S('STEP SEQUENCER', 'The step keys', 'red', 'sec16', 'The TR way. Pick a channel, tap its steps.', [['TR-REC', 'The keys switch the selected channel\'s steps.'], ['INST PLAY, INST REC', 'The keys become drum pads; record what you play into the pattern.'], ['PROB', 'Tap a step: 100, 75, 50, 25 % chance.'], ['HAT TRICK', 'Tap a step: 2, 3 or 4 hits in it.'], ['OFFSIDE', 'Tap a step: early or late. Shift: the other way.'], ['LAST', 'Tap the channel\'s last step. Different lengths drift.'], ['VARIATION', 'A-H: eight variations of the pattern.'], ['CHAIN', 'Then A-H build a row of variations, played in turn.'], ['COPY, PASTE', 'Copies the variation; pastes it over this one.'], ['CLEAR, RANDOM', 'Clears the channel\'s steps; throws them anew.'], ['INIT SOUND', 'The channel\'s knobs back to the start.'], ['SEQUENCER STEP', 'Switches a step (or does what PROB, HAT TRICK, OFFSIDE, LAST say).'], ['OFFSIDE (TIMING)', 'The whole channel early or late (STUDIO).'], ['MUTE', 'Then a channel key mutes it.'], ['KICK OFF, TIME OUT', 'Start, stop (with the DAW stopped).'], ['MORPH, STORE MORPH', 'Keep a sound, then blend into it with the fader.'], ['EVERY', 'A fill every 2, 4, 8, 16 bars. The crash after it: a goal.']])],
+     S('RC', 'Ride', 'yellow', 'sec14', 'ACHT: a ping. NEUN: a bell on top.', [['TONE', 'Brightness.']]),
+     S('SELECTED CHANNEL', 'The selected channel', 'cyan', 'sec15', 'C1-C6 work on the channel you picked with its key.', [['FILTER CUTOFF, FILTER RESONANCE', 'C1: its low-pass filter; C2: the filter\'s whistle.'], ['COMPRESSOR', 'C3: squash and punch.'], ['PAN, REVERB SEND, DELAY SEND', 'C4: left / right; C5: to the reverb; C6: to the delay.'], ['CHANNEL SELECT', 'Selects the channel (after MUTE: mutes it).'], ['TRACK ◀ ▶', 'The previous / next channel.'], ['ACHT NEUN', 'Single channels: the model. Layer channels: ACHT, both, NEUN.'], ['STUDIO', 'Every channel, every parameter at once.'], ['TAP, TEMPO', 'Tap the tempo or turn it (when the DAW is stopped).'], ['FILL IN', 'A fill in the next bar: STOPPAGE TIME.']]),
+     S('STEP SEQUENCER', 'The step keys', 'red', 'sec16', 'The classic way. Pick a channel, tap its steps.', [['STEP REC', 'The keys switch the selected channel\'s steps.'], ['PAD PLAY, PAD REC', 'The keys become drum pads; record what you play into the pattern.'], ['PROB', 'Tap a step: 100, 75, 50, 25 % chance.'], ['HAT TRICK', 'Tap a step: 2, 3 or 4 hits in it.'], ['OFFSIDE', 'Tap a step: early or late. Shift: the other way.'], ['LAST', 'Tap the channel\'s last step. Different lengths drift.'], ['VARIATION', 'A-H: eight variations of the pattern.'], ['CHAIN', 'Then A-H build a row of variations, played in turn.'], ['COPY, PASTE', 'Copies the variation; pastes it over this one.'], ['CLEAR, RANDOM', 'Clears the channel\'s steps; throws them anew.'], ['INIT SOUND', 'The channel\'s knobs back to the start.'], ['SEQUENCER STEP', 'Switches a step (or does what PROB, HAT TRICK, OFFSIDE, LAST say).'], ['OFFSIDE (TIMING)', 'The whole channel early or late (STUDIO).'], ['MUTE', 'Then a channel key mutes it.'], ['KICK OFF, TIME OUT', 'Start, stop (with the DAW stopped).'], ['MORPH, STORE MORPH', 'Keep a sound, then blend into it with the fader.'], ['EVERY', 'A fill every 2, 4, 8, 16 bars. The crash after it: a goal.']])],
     [{'icon': 'seq', 'title': 'Goals', 'text': 'After every fill the crash hits and the scoreboard screams TOOOR!. It counts. Nobody counts my goals.'},
      {'icon': 'knob', 'title': 'STUDIO', 'text': 'Every channel\'s filter, comp, pan, sends, OFFSIDE and mute in one grid. For DAW people.'},
      {'icon': 'cc', 'title': 'Ten outputs', 'text': 'Switch BD Out ... RC Out on in your DAW: that channel leaves the mix.'},
@@ -875,7 +875,7 @@ M['unfassbar-m'] = manual('unfassbar-m', 'UNFASSBAR M',
     env='adsr', sec_text='Each blue box is a section. Click its name to zoom.',
     disclaimer='UNFASSBAR M by swtdr34mz. An independent tribute; M is a product of Waldorf, who have nothing to do with this plugin.')
 
-# ================================================================================================== JD-NEIN ===
+# ================================================================================================== JEIN ===
 _JD_TYPES = """<div class="types">
 <div class="type"><h4>TYPE 1</h4><div class="flow"><i class="a">A</i><em>→</em><i class="f">filter</i><em>and</em><i class="a">B</i><em>→</em><i class="f">filter</i></div><p class="small">Two separate tones. The normal one.</p></div>
 <div class="type"><h4>TYPE 2</h4><div class="flow"><i class="a">A + B</i><em>→</em><i class="f">filter</i><em>→</em><i class="f">filter</i></div><p class="small">Both filters in a row: steeper, darker.</p></div>
@@ -893,10 +893,10 @@ def _jd_pages():
     return pages
 _jp = _jd_pages()
 _jw = json.load(open('/tmp/man/waves.json'))
-M['jd-nein'] = manual('jd-nein', 'JD-NEIN',
-    'A 24-voice synth in the spirit of the Roland JD-990 "Super JD". Four synths in every sound, 89 waves, the JD\'s shiny effects. Free.',
+M['jd-nein'] = manual('jd-nein', 'JEIN',
+    'A 24-voice synth in the spirit of the Roland JD-990. Four synths in every sound, 89 waves, shiny effects. Free.',
     'Hi. I\'m <b>P0TI</b>. A knob. I\'ve explained 30 synths this week and played none of them. No hands, you see. Anyway. Let\'s get this over with.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put JD-NEIN on an instrument track in your DAW. It\'s under the maker <b>swtdr34mz</b>.'},
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put JEIN on an instrument track in your DAW. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn the big <b>VALUE</b> wheel, press <kbd>INC</kbd> / <kbd>DEC</kbd>, or click the green display for a list by category.', 'img': 'lcd_PLAY'},
      {'no': 'STEP 3', 'title': 'Play', 'text': 'Play your keyboard. Then grab the <b>CUTOFF</b> slider in the orange TVF section. That\'s it. You\'re a synth player now. Some of us never will be.'}],
     [S('WG', 'The wave generator', 'teal', 'sec0', 'Where the sound starts.', [['WAVEFORM', 'Pick one of 89 waves. The display shows its name.'], ['COARSE', 'Tune in semitones.'], ['FINE', 'Tune in cents. A little detune = instant 90s.'], ['RANDOM', 'Every note a bit out of tune. Like a real old synth.'], ['LFO 1 / LFO 2', 'Vibrato: how much each LFO wobbles the pitch.']]),
@@ -929,8 +929,8 @@ M['jd-nein'] = manual('jd-nein', 'JD-NEIN',
           {'type': 'html', 'id': 'effects', 'nav': 'Effects', 'title': 'Effects and STRUCTURE',
            'text': 'Two effect groups, like the JD-990: <b>A</b> (distortion with 7 types, phaser, a 6-band spectrum, enhancer, in any of 24 orders) and <b>B</b> (chorus, a three-tap delay, reverb with ten types, in 6 orders). <b>DRY/FX A : FX B</b> balances them. And in <b>COMMON</b>, A&amp;B and C&amp;D can team up:',
            'html': _JD_TYPES}],
-    save={'signs': [{'icon': 'save', 'title': 'WRITE', 'text': 'Give it a name, press Enter. It goes to <b>Documents / JD-NEIN / Patches</b> and shows up after the factory sounds.'}]},
-    disclaimer='JD-NEIN by swtdr34mz. An independent tribute; JD-990 is a product of Roland, who have nothing to do with this plugin.')
+    save={'signs': [{'icon': 'save', 'title': 'WRITE', 'text': 'Give it a name, press Enter. It goes to <b>Documents / JEIN / Patches</b> and shows up after the factory sounds.'}]},
+    disclaimer='JEIN by swtdr34mz. An independent tribute; JD-990 is a product of Roland, who have nothing to do with this plugin.')
 
 # ================================================================================================== C0PYC4T ===
 M['c0pyc4t'] = manual('c0pyc4t', 'C0PYC4T',
