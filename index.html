@@ -228,10 +228,10 @@
   .what .box a{border-bottom:1px solid #00f6ff55}
   .stats-only{padding-top:0;padding-bottom:clamp(16px,3vw,32px)}
   .stats-only .stats{margin-top:0}
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border:1px solid var(--line);background:var(--panel)}
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:22px;border:1px solid var(--line);background:var(--panel)}
   .stats div{padding:30px 10px;text-align:center;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
   .stats div:first-child{border-left:0}
-  .stats b{display:block;font:800 clamp(28px,5vw,48px)/1 var(--mono);color:#fff;text-shadow:0 0 16px #00f6ff88}
+  .stats b{display:block;font:800 clamp(22px,3.2vw,46px)/1 var(--mono);color:#fff;text-shadow:0 0 16px #00f6ff88}
   .stats span{display:block;margin-top:8px;font:11px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
   .stats .dlbox b{color:var(--cyan)}
   /* live downloads: LED in the box, "+N today", the feed, the 24-hour curve, HOT on the cards */
@@ -256,7 +256,7 @@
   @media (max-width:700px){.live{grid-template-columns:minmax(0,1fr)}}
   .stats .dlbox b.bump{animation:bump 1.6s ease-out}
   @keyframes bump{0%{text-shadow:0 0 18px var(--cyan),0 0 40px var(--cyan)}100%{text-shadow:none}}
-  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(odd){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:clamp(26px,8vw,40px)}.stats div:nth-child(odd){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 
 
   /* ---------- newest releases ticker ---------- */
@@ -554,6 +554,16 @@
   </div>
 </header>
 <div id="prog"></div>
+<section id="what" class="stats-only">
+  <div class="stats">
+    <div><b data-count="0" data-of="vst">0</b><span>VST plugins</span></div>
+    <div><b data-count="0" data-of="fx">0</b><span>FX plugins</span></div>
+    <div><b data-count="0" data-of="mpc">0</b><span>MPC plugins</span></div>
+    <div><b data-count="0" data-of="fm1">0</b><span>FM-1 mods</span></div>
+    <div class="dlbox"><span class="lv"><i></i>LIVE</span><b id="dl-total">&ndash;</b><span>Downloads</span><span class="today" id="dl-today"></span></div>
+    <div><b>FREE</b><span>For all</span></div>
+  </div>
+</section>
 
 <section id="p0rt4l">
   <div class="sec-head">
