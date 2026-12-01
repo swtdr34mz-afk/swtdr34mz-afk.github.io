@@ -238,11 +238,11 @@ M['drumfruit'] = manual('drumfruit', 'DRUMFRUIT INSECT',
     sec_text='From the top: the transport, the modes and steps, the drums, the pads, and the plate underneath.',
     env=None, cc74=False, disclaimer='DRUMFRUIT INSECT by swtdr34mz. An independent tribute; DrumBrute Impact is a product of Arturia, who have nothing to do with this plugin.')
 
-# ==================================================================================================== FAKE5 ===
-M['fake5'] = manual('fake5', 'FAKE 5',
+# ==================================================================================================== F1VE ===
+M['fake5'] = manual('fake5', 'F1VE',
     'A 5 or 10-voice polysynth in the spirit of the Sequential Take 5: two shape-morphing oscillators, FM, a ladder filter, an effect and a plate reverb. Reads and writes Take 5 SysEx.',
     'Hi. I\'m <b>P0TI</b>. This one is a Take 5. Five voices. I have one voice, and nobody hears it. Let\'s go.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FAKE5 on an instrument track. It\'s under the maker <b>swtdr34mz</b>. There are no keys on the panel: play it from your keyboard or the DAW.'},
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put F1VE on an instrument track. It\'s under the maker <b>swtdr34mz</b>. There are no keys on the panel: play it from your keyboard or the DAW.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Press <kbd>&lt; preset &gt;</kbd> above the display, or the number buttons at the bottom.', 'img': 'sec2'},
      {'no': 'STEP 3', 'title': 'Turn CUTOFF', 'text': 'The big orange knob. Everybody turns it first. I would too, if I could turn things.'}],
     [S('LEFT', 'Big knobs on the left', 'grey', 'left', 'For the whole synth.', [
@@ -278,7 +278,7 @@ M['fake5'] = manual('fake5', 'FAKE 5',
     [{'summary': 'The 12 effect types', 'rows': [['Delays', 'Delay Stereo, BBD, Tape 1, Tape 2'], ['Modulation', 'Chorus, Flanger, Phaser, Rotating Speaker'], ['Other', 'HP Filter, Distortion, Ring Mod, Lo-Fi']]},
      {'summary': 'ENV ROUTING', 'rows': [['Filter / Amp', 'ENV 1 filter, ENV 2 volume'], ['Aux / Filter+Amp', 'ENV 2 does both, ENV 1 is free for the mod matrix'], ['Aux / Filter+Gate', 'ENV 2 on the filter, volume just on/off']]}],
     env='adsr', sec_text='The panel of the Take 5 desktop module. Click a section\'s name to zoom.',
-    disclaimer='FAKE5 by swtdr34mz. An independent tribute; Take 5 is a product of Sequential, who have nothing to do with this plugin. No Sequential sounds included.')
+    disclaimer='F1VE by swtdr34mz. An independent tribute; Take 5 is a product of Sequential, who have nothing to do with this plugin. No Sequential sounds included.')
 
 # ================================================================================================== FIKH-ST ===
 M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
@@ -287,13 +287,13 @@ M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FIKH-ST on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick an algorithm', 'text': 'Click the red display for the list, or scroll on it. 22 different machines in one.', 'img': 'center'},
      {'no': 'STEP 3', 'title': 'Hold a key, press HOLD', 'text': 'Then turn <b>MORPH</b> and <b>FIELD</b> slowly. Go make a coffee. It keeps going. That\'s the point.'}],
-    [S('SOURCE', 'The sound source', 'red', 'source', 'Left: what the algorithm makes. Each algorithm uses these knobs its own way; the display tells you which one you\'re in.', [
+    [S('GENERATOR', 'The sound source', 'red', 'source', 'Left: what the algorithm makes. Each algorithm uses these knobs its own way; the display tells you which one you\'re in.', [
         ['WARP, SPAN', 'Bend and spread the sound.'], ['MORPH', 'The big one: moves through the algorithm\'s sounds. Mod wheel pushes it up.'],
-        ['FUSE', 'Blends the parts together.'], ['DRIFT', 'Slow, analog-style wandering.']]),
+        ['FIELD', 'Filter and shaper. CC 74 moves it.'], ['FUSE', 'Blends the parts together.'], ['DRIFT', 'Slow, analog-style wandering.']]),
      S('ALGORITHM', 'The middle', 'red', 'center', 'Pick the machine, roll the dice.', [
-        ['Two toggles + three lamps', 'Like the hardware: toggles = algorithm 1-9, lamps = bank.'], ['SEED', 'A random "throw" (#000-#127): a new variation.'],
-        ['SCAN', 'Moves through the variation.'], ['FIELD', 'Filter and shaper. CC 74 moves it.']]),
-     S('PROCESSOR', 'The processor', 'orange', 'proc', 'Right: a stereo delay with a frequency shifter in the loop. Weird in a good way.', [
+        ['SELECT', 'The rotary switch: algorithm 1-9 in its bank. Drag, scroll or click a number.'], ['BANK 1-3', 'Bank 1, 2 or 3. Bank 3 has four algorithms.'],
+        ['SEED', 'A random "throw" (#000-#127): a new variation.'], ['SCAN', 'Moves through the variation.']]),
+     S('PROCESSOR', 'The processor', 'orange', 'proc', 'Right: a stereo delay with a frequency shifter in the loop. Weird in a good way. The lamps show which processor the algorithm uses.', [
         ['MIX, FEED', 'How much, and how often it repeats.'], ['FORM', 'The big one: the character, from metal to fog.'],
         ['TIME', 'Delay time.'], ['CELL', 'The frequency shift: fine in the middle, wild at the ends.']]),
      S('VCA / MOTION', 'Volume', 'green', 'sec0', 'How notes start and stop.', [
@@ -313,7 +313,7 @@ M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
      {'icon': 'clock', 'warn': True, 'title': 'HOLD never stops', 'text': 'That\'s a feature. Press HOLD again to let go.'}, LOST],
     [{'summary': 'MIDI', 'rows': [['Notes', 'All channels, mono, the last one wins'], ['Pitch bend', '±2 semitones'], ['Mod wheel', 'Pushes MORPH up'], ['CC 74', 'Moves FIELD around its knob']]},
      {'summary': 'LFO shapes', 'rows': [['SINE, TRIANGLE, SAW, RAMP, SQUARE', 'The classics'], ['S&amp;H', 'Random steps'], ['DRIFT', 'Slow random wandering'], ['RATE', '0.02-20 Hz, or synced: 16 bars to 1/32']]}],
-    sec_text='Top: source, algorithm, processor. Below: volume, perform, reverb, then four LFOs.',
+    sec_text='Top: generator, algorithm, processor. Below: volume, perform, reverb, then four LFOs.',
     env=None, disclaimer='FIKH-ST by swtdr34mz. Not by Forge TME or Walrus Audio; no code, sound or artwork of theirs is in it.')
 
 # ================================================================================================ SCH1T ===
@@ -444,26 +444,26 @@ M['hydrate'] = manual('hydrate', 'DURST',
     sec_text='Seven areas. Click a section\'s name to zoom.',
     disclaimer='DURST by swtdr34mz. An independent tribute; Hydrasynth is a product of Ashun Sound Machines, who have nothing to do with this plugin.')
 
-# ============================================================================================ KONSEQUENT 37 ===
-M['konsequent-37'] = manual('konsequent-37', 'KONSEQUENT 37',
+# ============================================================================================ KONSEQUENT 73 ===
+M['konsequent-37'] = manual('konsequent-37', 'KONSEQUENT 73',
     'A mono bass synth in the spirit of the Moog Subsequent 37, paraphonic when you want: two oscillators and a sub, a ladder filter with MULTIDRIVE, looping envelopes, an arp, a sequencer and a big reverb.',
     'Hi. I\'m <b>P0TI</b>. This one makes bass. Heavy, warm, the kind you feel in your stomach. I have no stomach. I checked.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put KONSEQUENT 37 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put KONSEQUENT 73 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<kbd>PREV</kbd> / <kbd>NEXT</kbd> at the top right, or click the display for the list.', 'img': 'display'},
      {'no': 'STEP 3', 'title': 'Play low', 'text': 'Play the low keys and turn <b>CUTOFF</b> and <b>MULTIDRIVE</b>. Your neighbours will hear it. Their problem.'}],
-    [S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'sec0', 'Hold keys, it plays them in turn.', [['ON, LATCH', 'On; keep playing after you let go.'], ['RATE, SYNC', 'Speed, or in time with the DAW.'], ['RANGE, BACK/FORTH, INVERT', 'Octaves; direction; upside down.'], ['PATTERN', 'UP, DWN, ORDR, RND, REC, SEQ.']]),
-     S('GLIDE', 'Glide', 'grey', 'sec1', 'Notes slide.', [['TIME', 'How long.'], ['OSC, TYPE', 'Which oscillators; the curve.'], ['GATED, LEGATO, ON', 'Only while held; only when notes overlap; on/off.']]),
-     S('MOD 1 / 2', 'Two mod busses', 'purple', 'sec2', 'Wobble with a choice of target.', [['LFO RATE, SOURCE', 'Speed; TRI, SQR, SAW, RAMP, S+H or EG/PGM.'], ['PITCH AMT, PITCH OSC', 'Vibrato on OSC 1, both or OSC 2.'], ['FILTER AMT', 'Wah.'], ['DEST, MOD AMT', 'A third target of your choice.']]),
-     S('OSCILLATORS', 'Oscillators', 'blue', 'sec4', 'Two of them, with a wave that turns smoothly.', [['OCTAVE, WAVE', 'Range; the wave from triangle to pulse.'], ['HARD SYNC', 'OSC 2 follows OSC 1: ripping.'], ['FREQUENCY, BEAT FREQ', 'OSC 2 tuning; slow beating.'], ['DUO MODE, KB CTRL', 'OSC 2 plays its own note: two-note chords.']]),
-     S('MIXER', 'Mixer', 'blue', 'sec5', 'Push it past 10: warm saturation.', [['OSC 1, SUB, OSC 2, NOISE', 'Levels and on/off.'], ['FDBK', 'The mixer feeds back into itself. Growl.']]),
-     S('FILTER', 'The ladder filter', 'orange', 'sec6', 'The heart of the bass.', [['CUTOFF, RESONANCE', 'Bright or dark; the whistle.'], ['MULTIDRIVE', 'Dirt. Lots of it.'], ['SLOPE', '6, 12, 18 or 24 dB: soft to steep.'], ['EG AMT, KB TRACK', 'Envelope amount; high notes brighter.']]),
-     S('ENVELOPES', 'Envelope generators', 'green', 'sec7', 'FILTER on top, AMP below.', [['ATTACK DECAY SUSTAIN RELEASE', 'The usual four.'], ['KNOB SHIFT', 'The knobs become DELAY, HOLD, VEL AMT, KB TRACK (orange labels).'], ['LOOP, SYNC, MULTI TRIG, RESET, LATCH', 'Loop like an LFO; in time; retrigger.']]),
+    [S('OSCILLATORS', 'Oscillators', 'blue', 'sec0', 'Two of them, with a wave that turns smoothly.', [['OCTAVE, WAVE', 'Range; the wave from triangle to pulse.'], ['HARD SYNC', 'OSC 2 follows OSC 1: ripping.'], ['FREQUENCY, BEAT FREQ', 'OSC 2 tuning; slow beating.'], ['DUO MODE, KB CTRL', 'OSC 2 plays its own note: two-note chords.']]),
+     S('MIXER', 'Mixer', 'blue', 'sec1', 'Push it past 10: warm saturation.', [['OSC 1, SUB, OSC 2, NOISE', 'Levels and on/off.'], ['FDBK', 'The mixer feeds back into itself. Growl.']]),
+     S('FILTER', 'The ladder filter', 'orange', 'sec2', 'The heart of the bass.', [['CUTOFF, RESONANCE', 'Bright or dark; the whistle.'], ['MULTIDRIVE', 'Dirt. Lots of it.'], ['SLOPE', '6, 12, 18 or 24 dB: soft to steep.'], ['EG AMT, KB TRACK', 'Envelope amount; high notes brighter.']]),
+     S('ENVELOPES', 'Envelope generators', 'green', 'sec3', 'FILTER on top, AMP below.', [['ATTACK DECAY SUSTAIN RELEASE', 'The usual four.'], ['KNOB SHIFT', 'The knobs become DELAY, HOLD, VEL AMT, KB TRACK (blue labels).'], ['LOOP, SYNC, MULTI TRIG, RESET, LATCH', 'Loop like an LFO; in time; retrigger.']]),
+     S('MOD 1 / 2', 'Two mod busses', 'purple', 'sec4', 'Wobble with a choice of target.', [['LFO RATE, SOURCE', 'Speed; TRI, SQR, SAW, RAMP, S+H or EG/PGM.'], ['PITCH AMT, PITCH OSC', 'Vibrato on OSC 1, both or OSC 2.'], ['FILTER AMT', 'Wah.'], ['DEST, MOD AMT', 'A third target of your choice.']]),
+     S('GLIDE', 'Glide', 'grey', 'sec6', 'Notes slide.', [['TIME', 'How long.'], ['OSC, TYPE', 'Which oscillators; the curve.'], ['GATED, LEGATO, ON', 'Only while held; only when notes overlap; on/off.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'sec7', 'Hold keys, it plays them in turn.', [['ON, LATCH', 'On; keep playing after you let go.'], ['RATE, SYNC', 'Speed, or in time with the DAW.'], ['RANGE, BACK/FORTH, INVERT', 'Octaves; direction; upside down.'], ['PATTERN', 'UP, DWN, ORDR, RND, REC, SEQ.']]),
      S('OUTPUT', 'Output', 'grey', 'sec8', 'The end.', [['VOLUME, FINE TUNE', 'Loudness, tuning.'], ['KB OCTAVE', 'Shift your keyboard.'], ['ALL OFF', 'Stops every note.']]),
-     S('ARP / SEQ', 'The sequencer', 'yellow', 'sec9', '64 steps.', [['REC', 'Keys you play become steps (on the arp, PATTERN = REC).'], ['REST, TIE, CLEAR', 'A pause; a held note; start over.'], ['GATE LENGTH, SWING, CLOCK DIV', 'Note length, groove, speed.'], ['SEQ + ON', 'Plays it; a key transposes.']]),
-     S('MOD CONTROL', 'Mod 1 / 2 control', 'purple', 'sec10', 'Who scales the mod busses.', [['MOD WHEEL, VELOCITY, AFTERTOUCH', 'How much each opens the bus.'], ['PGM SOURCE, PGM DEST', 'The programmable source and target.']]),
-     S('EG EXTRAS', 'Envelope extras', 'green', 'sec12', 'Fine print.', [['EXP ATTACK', 'A curved attack.'], ['CLOCK DIV', 'Envelope times in note values when synced.']]),
-     S('KEYBOARD', 'Keyboard', 'grey', 'sec13', 'Note priority and bend.', [['PRIORITY', 'LAST, LOW or HIGH note wins.'], ['BEND UP / DOWN, BEND DEST', 'Range; which oscillators.']]),
-     S('REVERB', 'Reverb', 'teal', 'sec14', 'Not on the original. Big.', [['ON, SPACE', 'PLATE or CATHEDRAL.'], ['DECAY', 'At full: HOLD. It never ends.'], ['MODULATE, TONE, MIX', 'Shimmer; dark or bright; amount.']])],
+     S('ARP / SEQ', 'The sequencer', 'yellow', 'sec14', '64 steps.', [['REC', 'Keys you play become steps (on the arp, PATTERN = REC).'], ['REST, TIE, CLEAR', 'A pause; a held note; start over.'], ['GATE LENGTH, SWING, CLOCK DIV', 'Note length, groove, speed.'], ['SEQ + ON', 'Plays it; a key transposes.']]),
+     S('MOD CONTROL', 'Mod 1 / 2 control', 'purple', 'sec12', 'Who scales the mod busses.', [['MOD WHEEL, VELOCITY, AFTERTOUCH', 'How much each opens the bus.'], ['PGM SOURCE, PGM DEST', 'The programmable source and target.']]),
+     S('EG EXTRAS', 'Envelope extras', 'green', 'sec9', 'Fine print.', [['EXP ATTACK', 'A curved attack.'], ['CLOCK DIV', 'Envelope times in note values when synced.']]),
+     S('KEYBOARD', 'Keyboard', 'grey', 'sec10', 'Note priority and bend.', [['PRIORITY', 'LAST, LOW or HIGH note wins.'], ['BEND UP / DOWN, BEND DEST', 'Range; which oscillators.']]),
+     S('REVERB', 'Reverb', 'teal', 'sec11', 'Not on the original. Big.', [['ON, SPACE', 'PLATE or CATHEDRAL.'], ['DECAY', 'At full: HOLD. It never ends.'], ['MODULATE, TONE, MIX', 'Shimmer; dark or bright; amount.']])],
     [{'icon': 'hand', 'title': 'Buttons with a value', 'text': 'Click: next value. Shift-click: back.'},
      {'icon': 'save', 'title': 'QUALITY', 'text': 'Top right: ECO to RENDER 8X. HIGH 2X is the default and plenty.'}, ZOOM, SIZE, PHONE],
     [{'icon': 'ear', 'warn': True, 'title': 'MULTIDRIVE + FDBK + RESONANCE', 'text': 'All up: it roars. Your subwoofer will file a complaint.'},
@@ -471,7 +471,7 @@ M['konsequent-37'] = manual('konsequent-37', 'KONSEQUENT 37',
     [{'summary': 'DUO MODE', 'rows': [['KB CTRL HI', 'OSC 2 plays the higher key'], ['KB CTRL LO', 'OSC 2 plays the lower key'], ['KB CTRL OFF', 'OSC 2 stays as a drone (FREQUENCY ±3 octaves)']]},
      {'summary': 'QUALITY', 'rows': [['ECO 1X', 'Least CPU'], ['HIGH 2X', 'Default'], ['ULTRA 4X, MAX 8X', 'More'], ['RENDER 8X', 'For the final mixdown']]}],
     env='adsr', sec_text='Top: the hardware panel. Bottom (EDIT): what the hardware hides in menus. Click a section\'s name to zoom.',
-    disclaimer='KONSEQUENT 37 by swtdr34mz. An independent tribute; Subsequent 37 is a product of Moog Music, who have nothing to do with this plugin.')
+    disclaimer='KONSEQUENT 73 (formerly KONSEQUENT 37) by swtdr34mz. An independent tribute; Subsequent 37 is a product of Moog Music, who have nothing to do with this plugin.')
 
 # ============================================================================================== MF FRANZBAER ===
 M['mf-franzb-r'] = manual('mf-franzb-r', 'MF FRANZBÄR',
@@ -870,27 +870,27 @@ M['treegone'] = manual('treegone', 'TREEGONE',
     disclaimer='TREEGONE by swtdr34mz. An independent tribute; Trigon-6 is a product of Sequential, who have nothing to do with this plugin. No Trigon programs included.')
 
 # ================================================================================================ ULIS-DMNA ===
-M['ulis-dmna'] = manual('ulis-dmna', 'ULIS-DMNA',
-    'An 8-voice binaural hybrid synth in the spirit of the UDO DMNO: two four-voice modules, each voice two oscillators with six sisters spread in stereo, a dual-core OTA filter, eight play modes.',
-    'Hi. I\'m <b>P0TI</b>. This one wears black leather. Very cool. Binaural. Two modules. I wear dust. One module.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put ULIS-DMNA on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Headphones help: it\'s binaural.'},
-     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<kbd>PREV</kbd> / <kbd>NEXT</kbd> under the display. Right-click the display: the full list by bank.', 'img': 'sec2'},
-     {'no': 'STEP 3', 'title': 'Try PLAY MODE', 'text': 'Turn the PLAY MODE knob: SINGLE, DUAL, SPLIT, ROTATE, CHAOS … The two modules play together in different ways. Teamwork. Not my thing.'}],
-    [S('MIXER', 'Mixer', 'grey', 'sec0', 'The two modules, [1] and [2].', [['VOLUME', 'Loudness.'], ['FX SEND, PAN, LEVEL', 'Per module: effects, place, loudness.']]),
-     S('TEMPO', 'Tempo', 'grey', 'sec1', 'For arp and delay when the DAW is stopped.', [['TAP, CLOCK', 'Click it in; or turn.']]),
-     S('CONTROL', 'Control', 'cyan', 'sec2', 'The brain.', [
-        ['Display + A-D', 'The menu keys pick a menu; A turns pages, B-D change values.'], ['PERF/PATCH, VOICE/VCF, MOD, ARP/SEQ, FX/EQ', 'The menus.'],
-        ['[1] [2]', 'Which module the knobs on the right edit. SHIFT: SWAP, COPY.'], ['1-8', 'Performances. SHIFT: banks A-H.'],
-        ['PLAY MODE', 'How the two modules play.'], ['MANUAL, HOLD, ARP ON / MODE / RANGE', 'Init; hold; the arpeggiator.']]),
-     S('OSC 1 / 2', 'Oscillators', 'blue', 'sec3', 'Two per voice, each with six sisters spread in stereo.', [['The wave ring', 'Pick a wave.'], ['TUNE, FINE', 'Pitch.'], ['SYNC', 'Osc 2 synced to osc 1.']]),
-     S('MOD', 'Oscillator mod', 'purple', 'sec5', 'How the sisters move.', [['DETUNE', 'Spread of the sisters: from tight to huge.'], ['WAVE / PWM', 'Shape; source: manual, ENV 1 or LFO 1.'], ['PITCH MOD', 'ENV 1, LFO 1 or cross.']]),
-     S('VCF', 'Filter', 'orange', 'sec6', 'Dual-core OTA, stereo.', [['CUTOFF, RESONANCE', 'Brightness; whistle.'], ['KEYTRACK', 'Off, half, full.'], ['MODULATION, Δ-CUTOFF', 'Movement; offset between the two cores.'], ['ST, PAR, SER', 'Stereo, parallel, series.'], ['O.DRIVE, OSC 1, OSC 2, EXT', 'The filter\'s mixer. EXT: the audio input.']]),
-     S('LFO / ENV', 'LFO 1 and envelopes', 'green', 'lfoenv', 'Bottom right, sliders.', [['LFO 1: RATE, DELAY, shape', 'FREE, ONCE or RST.'], ['ENV 1: A D S', 'Pitch / filter envelope. NORM, INV, LOOP.'], ['ENV 2: A D S', 'The VCA.'], ['SHIFT', 'Shows [H] hold, [R] release, [PHASE].']])],
+M['ulis-dmna'] = manual('ulis-dmna', 'HERRIN',
+    'An 8-voice binaural hybrid synth in the spirit of the UDO DMNO: two four-voice modules, each voice two oscillators with six sisters spread in stereo, a dual-core OTA filter, eight play modes. Formerly ULIS-DMNA.',
+    'Hi. I\'m <b>P0TI</b>. This one wears black leather. New name, new seat for everyone. I stayed a knob.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HERRIN on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Old projects with ULIS-DMNA open with it. Headphones help: it\'s binaural.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<kbd>PREV</kbd> / <kbd>NEXT</kbd> beside the encoders. Right-click the display: the full list by bank.', 'img': 'sec5'},
+     {'no': 'STEP 3', 'title': 'Try PLAY MODE', 'text': 'Turn the PLAY MODE knob, bottom right: SINGLE, DUAL, SPLIT, ROTATE, CHAOS … The two modules play together in different ways. Teamwork. Not my thing.'}],
+    [S('OSC', 'Oscillators', 'blue', 'sec0', 'Two per voice, each with six sisters spread in stereo.', [['OSC 1, OSC 2', 'The wave ring: pick a wave.'], ['TUNE, FINE', 'Pitch.'], ['SYNC', 'Osc 2 synced to osc 1.']]),
+     S('MOD', 'Oscillator mod', 'purple', 'sec1', 'How the sisters move.', [['DETUNE', 'Spread of the sisters: from tight to huge.'], ['WAVE / PWM', 'Shape; source: manual, ENV 1 or LFO 1.'], ['PITCH MOD', 'ENV 1, LFO 1 or cross.'], ['OSC 1 BOTH 2', 'Which oscillator the mod moves.']]),
+     S('INPUT', 'Filter input', 'grey', 'sec2', 'What goes into the filter.', [['OSC 1', 'How much of osc 1 goes into the filter. Past the middle: O.DRIVE.'], ['OSC 2', 'How much of osc 2 goes into the filter. Past the middle: O.DRIVE.'], ['EXT', 'The audio input into the filter (or ULIS 1 in CASCADE).']]),
+     S('VCF', 'Filter', 'orange', 'sec3', 'Dual-core OTA, stereo.', [['CUTOFF, RESONANCE', 'Brightness; whistle.'], ['KEYTRACK', 'Off, half, full.'], ['MODULATION, Δ-CUTOFF', 'Movement; offset between the two cores.'], ['ST, PAR, SER', 'Stereo, parallel, series.']]),
+     S('MIXER', 'Mixer', 'grey', 'sec4', 'The two modules, [1] and [2].', [['VOLUME', 'Loudness.'], ['LEVEL, PAN, FX SEND', 'Per module: loudness, place, effects.']]),
+     S('CONTROL', 'Control', 'cyan', 'sec5', 'The brain.', [
+        ['Display + A-D', 'The page keys pick a menu; A turns pages, B-D change values.'], ['PERF/PATCH, VOICE/VCF, MOD, ARP/SEQ, FX/EQ', 'The menus.'],
+        ['[1] [2]', 'Which module the knobs edit. SHIFT: SWAP, COPY.'], ['1-8', 'Performances. SHIFT: banks A-H.'], ['TAP, CLOCK', 'Tempo for arp and delay when the DAW is stopped.']]),
+     S('LFO / ENV', 'LFO 1 and envelopes', 'green', 'sec6', 'Faders.', [['LFO 1: RATE, DELAY, shape', 'FREE, ONCE or RST.'], ['ENV 1: A D S', 'Pitch / filter envelope. NORM, INV, LOOP.'], ['ENV 2: A D S', 'The VCA.'], ['SHIFT', 'Shows [H] hold, [R] release, [PHASE].']]),
+     S('PLAY', 'Play', 'yellow', 'sec7', 'How it plays.', [['PLAY MODE', 'How the two modules play.'], ['MANUAL, HOLD', 'Init the module; hold notes.'], ['ARP ON / MODE / RANGE', 'The arpeggiator.']])],
     [{'icon': 'ear', 'title': 'Binaural', 'text': 'The sisters spread across stereo. On headphones it\'s all around you. Like my thoughts at 3 am.'}, ZOOM, SIZE, PHONE],
     [{'icon': 'fire', 'warn': True, 'title': 'CHAOS mode', 'text': 'Does what it says.'}, LOST, SAVEIT],
     [{'summary': 'The eight play modes', 'rows': [['SINGLE', 'One module plays'], ['DUAL', 'Both on every key'], ['SPLIT', 'Low keys ULIS 2, high keys ULIS 1'], ['ONE-TWO', 'Notes alternate'], ['ROTATE', 'Voices rotate across both'], ['RANDOM', 'Random module per note'], ['CHAOS', 'Chaos'], ['CASCADE', 'ULIS 1 becomes an oscillator of ULIS 2']]}],
-    env='adsr', sec_text='One panel for both modules. Click a section\'s name to zoom.',
-    disclaimer='ULIS-DMNA by swtdr34mz. An independent tribute; DMNO is a product of UDO Audio, who have nothing to do with this plugin.')
+    env='adsr', sec_text='One panel for both modules: the sound runs left to right along the top. Click a section\'s name to zoom.',
+    disclaimer='HERRIN by swtdr34mz. Unofficial and independent - not affiliated with UDO Audio; DMNO is their product.')
 
 # ============================================================================================== UNFASSBAR M ===
 M['unfassbar-m'] = manual('unfassbar-m', 'UNFASSBAR M',
