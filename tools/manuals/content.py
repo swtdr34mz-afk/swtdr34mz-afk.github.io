@@ -527,14 +527,14 @@ M['nique-d0'] = manual('nique-d0', 'NIQUE D0',
     sec_text='Left to right like the A1. Click a section\'s name to zoom.',
     env=None, disclaimer='NIQUE D0 by swtdr34mz. An independent tribute; Nord Lead A1 is a product of Clavia, who have nothing to do with this plugin.')
 
-# ===================================================================================================== PEEK ===
-M['peek'] = manual('peek', 'PEEK',
+# ===================================================================================================== PIPAPO ===
+M['pipapo'] = manual('pipapo', 'PIPAPO',
     'An 8 or 16-voice polysynth in the spirit of the Novation Peak: three oscillators with 60 wavetables, overdrive, filter, post drive and distortion, two Animate buttons, a 16-slot mod matrix.',
-    'Hi. I\'m <b>P0TI</b>. This one is called PEEK. Like a peek into my soul. You won\'t find much. Let\'s look at the synth instead.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PEEK on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys on the panel: play it from your keyboard or the DAW.'},
+    'Hi. I\'m <b>P0TI</b>. This one is called PIPAPO. German for "with all the trimmings". Three oscillators, a filter, four effects, the lot. I came with nothing.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PIPAPO on an instrument track (until version 1.4 it was called PEEK). It\'s under the maker <b>swtdr34mz</b>. No keys on the panel: play it from your keyboard or the DAW.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'PATCH <kbd>-</kbd> <kbd>+</kbd>, or the big knob next to the display.', 'img': 'menu'},
-     {'no': 'STEP 3', 'title': 'Press ANIMATE', 'text': 'The big buttons 1 and 2 on the left: each patch does something special while you hold them. Animate me. Go on. No? Thought so.'}],
-    [S('MASTER', 'Master and Animate', 'grey', 'master', 'Top left.', [['Volume', 'Loudness.'], ['ANIMATE 1, 2', 'Hold: the patch changes in a planned way. HOLD keeps it on.']]),
+     {'no': 'STEP 3', 'title': 'Press ANIMATE', 'text': 'The big buttons 1 and 2, bottom right next to the patch buttons: each patch does something special while you hold them. Animate me. Go on. No? Thought so.'}],
+    [S('MASTER', 'Master and Animate', 'grey', 'master', 'Bottom right, next to PATCH.', [['Volume', 'Loudness.'], ['ANIMATE 1, 2', 'Hold: the patch changes in a planned way. HOLD keeps it on.']]),
      S('PATCH', 'Patch', 'grey', 'patch', 'Your sounds.', [['Initialise, Save', 'Start empty; save your own.'], ['Compare, Audition', 'Hear the saved version; hear a demo.'], ['Big knob, - +', 'Step through patches.']]),
      S('MENU', 'Menu and display', 'cyan', 'menu', 'The deep stuff lives here.', [['Osc, Env, LFO, Arp/Clock, Mod, Voice, FX, Settings', 'Open their pages.'], ['Page/Select', 'Next page.'], ['Three buttons left', 'Pick a row.'], ['Big knob, Value - +', 'Change it. Mouse wheel on the display works too.']]),
      S('ARP', 'Arpeggiator', 'yellow', 'arp', 'More in Arp/Clock.', [['Gate', 'Note length.'], ['Key Latch, On', 'Keep playing; on/off.']]),
@@ -552,8 +552,8 @@ M['peek'] = manual('peek', 'PEEK',
      {'icon': 'voices', 'warn': True, 'title': '16 voices', 'text': 'More CPU. QUALITY ECO in Settings helps.'}, LOST, SAVEIT],
     [{'summary': 'MIDI', 'rows': [['CC 1, 11', 'Mod wheel; expression'], ['CC 64', 'Sustain'], ['CC 80 / 81', 'ANIMATE 1 / 2'], ['Pressure', 'Channel and poly']]},
      {'summary': 'Voice modes', 'rows': [['POLY, POLY2', 'Chords'], ['MONO, MONOLG, MONO2', 'One note'], ['UNISON 1-8', 'Fat, with detune and spread']]}],
-    env='adsr', sec_text='Each section, as on the Peak.',
-    disclaimer='PEEK by swtdr34mz. An independent tribute; Peak is a product of Novation, who have nothing to do with this plugin.')
+    env='adsr', sec_text='The sound on top, from the oscillators to the effects. Movement and the menu below.',
+    disclaimer='PIPAPO by swtdr34mz (until version 1.4 called PEEK). Unofficial and independent - not affiliated with Novation.')
 
 # =============================================================================================== PILSNER-23 ===
 M['pilsner-23'] = manual('pilsner-23', 'PILSNER-23',
