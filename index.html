@@ -513,12 +513,6 @@
     <div class="dlbox"><span class="lv"><i></i>LIVE</span><b id="dl-total">&ndash;</b><span>Downloads</span><span class="today" id="dl-today"></span></div>
     <div><b>FREE</b><span>For all</span></div>
   </div>
-  <div class="live" id="live" hidden>
-    <div class="feed"><div class="hd"><span>DOWNLOAD FEED</span><span class="on">&#9679; LIVE</span></div><div id="feed"></div></div>
-    <div class="spk"><div class="hd"><span>DOWNLOADS &middot; 24H</span><b id="spk-n"></b></div>
-      <svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path id="spk-a" fill="#00f6ff18"/><path id="spk-l" fill="none" stroke="#00f6ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-      <div class="ax"><span>24h ago</span><span>now</span></div></div>
-  </div>
 </section>
 
 <section id="p0rt4l">
@@ -2333,32 +2327,8 @@
     document.querySelectorAll('.hot').forEach(e => e.remove());
     if (hot) document.querySelectorAll('article.card[data-repo="' + hot + '"] .vers').forEach(v => {
       const s = document.createElement('span'); s.className = 'hot'; s.textContent = 'HOT'; v.prepend(s); });
-    // the feed: the newest downloads, newest first
-    const ev = [];
-    for (let i = H.length - 1; i > 0 && ev.length < 5; i--)
-      for (const r of Object.keys(H[i].r)) {
-        const v = delta(H[i - 1], H[i], r);
-        for (const k of [0, 1]) if (v[k] > 0) ev.push({t: H[i].t, n: v[k], who: name(r, k)});
-      }
-    const ago = t => { const m = Math.round((now - t) / 60);
-      return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
-    const esc = t => String(t).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
-    document.getElementById('feed').innerHTML = ev.length
-      ? ev.slice(0, 5).map(e => `<div class="${now - e.t < 900 ? 'new' : ''}"><b>${e.n}&times;</b> ${esc(e.who)} <i>&middot; ${ago(e.t)}</i></div>`).join('')
-      : '<div><i>waiting for the next download</i><span class="cur"></span></div>';
-    // the 24-hour curve: all downloads together
-    const t0 = now - 86400, pts = [[0, sum(H[0], d24)]];
-    for (const h of H) if (h.t > t0) pts.push([(h.t - t0) / 86400 * 400, sum(H[0], h)]);
-    pts.push([400, sum(H[0], last)]);
-    const lo = pts[0][1], hi = Math.max(...pts.map(p => p[1]));
-    const y = v => hi > lo ? 54 - (v - lo) / (hi - lo) * 48 : 54;
-    let dd = '', pv = null;
-    for (const [x, v] of pts) { if (pv !== null) dd += ' L' + x.toFixed(1) + ',' + y(pv).toFixed(1); dd += (dd ? ' L' : 'M') + x.toFixed(1) + ',' + y(v).toFixed(1); pv = v; }
-    document.getElementById('spk-l').setAttribute('d', dd);
-    document.getElementById('spk-a').setAttribute('d', dd + ' L400,60 L0,60Z');
-    const n24 = sum(d24, last);
-    document.getElementById('spk-n').textContent = '+' + n24.toLocaleString('en-US');
-    document.getElementById('live').hidden = false;
+    // (the download feed and the 24-hour curve were removed from the page)
+
   }
   let liveOn = false;
   function liveDownloads() {
