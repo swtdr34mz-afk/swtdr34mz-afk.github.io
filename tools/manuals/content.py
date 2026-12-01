@@ -1006,6 +1006,61 @@ M['c0pyc4t'] = manual('c0pyc4t', 'C0PYC4T',
     env=None, sec_text='Four sections, left to right: the synth, the tests, the input, the run.',
     disclaimer='C0PYC4T by swtdr34mz (SWTD AUDIO). Not affiliated with any synth maker; Prophet Rev2 is a product of Sequential.')
 
+# ===================================================================================================== H4ND ===
+M['h4nd'] = manual('h4nd', 'H4ND LINK',
+    'H4ND turns your webcam into a theremin for every synth: hand height is the filter, distance the volume, the side picks the chord, your fingers play it, a fist freezes it. H4ND LINK brings your hands into the DAW.',
+    'Hi. I\'m <b>P0TI</b>. A knob. You know my thing: <b>no hands</b>. And now this. A plugin that is <b>only</b> hands. Yours. Waving at a webcam. I\'m fine. Totally fine. Let\'s go.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put <b>H4ND LINK</b> on an instrument or MIDI track (maker <b>SWTD AUDIO</b>). It makes no sound itself: route its MIDI to your synth, or pick a port in <b>MIDI TO</b>.'},
+     {'no': 'STEP 2', 'title': 'Open the app', 'text': 'Click <b>OPEN H4ND</b>. The app opens in Chrome or Edge: <b>START CAMERA</b>. The LINK lamp lights up by itself.', 'img': 'sec0'},
+     {'no': 'STEP 3', 'title': 'Wave', 'text': 'Open hand: a chord. Up: brighter. Nearer: louder. Fist: <b>FREEZE</b>. You\'re a theremin player now. I\'m happy for you. Really.'}],
+    [S('SENSOR', 'The sensor', 'cyan', 'sec0', 'Your hands as the app sees them, live. If it\'s empty, the app isn\'t open.', [
+        ['SENSOR', 'Your hands as the H4ND app sees them, live. The line: the height and its CC.'],
+        ['LINK', 'Whether the H4ND app is linked, how many pictures a second, which track.'],
+        ['OPEN H4ND', 'Opens the H4ND app in your browser. START CAMERA there and this lights up.']]),
+     S('HEIGHT', 'Height', 'pink', 'sec1', 'How high your hand is moves one CC. Cutoff, to start with.', [
+        ['HEIGHT CC', 'What the hand\'s height moves. Click: cutoff, volume or any CC.'],
+        ['HEIGHT ON', 'The height sends its CC, or not.'],
+        ['LOW', 'The CC\'s value with the hand down low.'], ['HIGH', 'The CC\'s value with the hand up high.'],
+        ['INVERT', 'Turns it round: up is less, near is less.']]),
+     S('DISTANCE', 'Distance', 'purple', 'sec2', 'How near your hand is to the camera moves another CC. Volume, to start with.', [
+        ['DISTANCE CC', 'What the distance moves. Nearer is more.'], ['DISTANCE ON', 'The distance sends its CC, or not.'],
+        ['FAR', 'The CC\'s value with the hand far away.'], ['NEAR', 'The CC\'s value with the hand near the camera.']]),
+     S('CHORD', 'The chord', 'teal', 'sec3', 'The side of your hand picks the root on the scale, your fingers build the chord on it.', [
+        ['CHORD', 'The chord playing now, and its notes.'],
+        ['SCALE', 'Which notes the hand plays. Click the arrows, or the name for the list.'],
+        ['KEY', 'The scale\'s root note.'], ['OCTAVE', 'The octave the lowest root starts in.'],
+        ['RANGE', 'How many octaves the hand\'s side covers, left to right.'],
+        ['VELOCITY', 'How hard the notes play, when it is fixed.'],
+        ['VELOCITY FROM', 'FIXED: always the same. DISTANCE: nearer plays harder.'],
+        ['CHORDS', 'Chords from the fingers, or only the CCs.']]),
+     S('FREEZE', 'Freeze', 'blue', 'sec4', 'Make a fist and everything stays as it is. Even when your hand leaves. Very theatrical.', [
+        ['FREEZE', 'Everything stays as it is: the chord rings, the CCs hold. Click it, or make a fist.'],
+        ['FIST', 'What a fist does. OFF: silence. HOLD: frozen while closed. LATCH: one fist on, the next off.']]),
+     S('HANDS', 'Hands', 'green', 'sec5', 'Which hand plays, and what the other one does.', [
+        ['PLAYS', 'Which hand plays: the first one seen, or always the left or the right. The other is hand 2.'],
+        ['HAND 2', 'The other hand moves two more CCs, or nothing.'],
+        ['HAND 2 HEIGHT', 'What hand 2\'s height moves.'], ['HAND 2 SIDE', 'What hand 2\'s side moves, left to right.'],
+        ['SEEN', 'Which hands the app sees right now.']]),
+     S('OUTPUT', 'Output', 'orange', 'sec6', 'Where the MIDI goes, and how smooth.', [
+        ['SMOOTH', 'How softly the CCs follow the hand. 0: at once, every jitter.'],
+        ['CHANNEL', 'The MIDI channel H4ND LINK plays on.'],
+        ['MIDI TO', 'Through the DAW (route this track\'s MIDI to your synth), or straight to a MIDI port.'],
+        ['PANIC', 'All notes off.'], ['MIDI MONITOR', 'The last MIDI H4ND LINK sent, newest on top.']])],
+    [{'icon': 'eye', 'title': 'The app on its own', 'text': 'No DAW? The app plays a MIDI port itself: pick it at the top, <b>MAP</b> sets the CCs and the chord. <b>STAGE</b> (or <kbd>F</kbd>): only the show, full screen.'},
+     {'icon': 'list', 'title': 'Several synths', 'text': 'One H4ND LINK per synth. Each gets your hands and plays them its own way: cutoff on the pad, chords on the keys, volume on the drone.'},
+     {'icon': 'hand', 'title': 'CALIBRATE', 'text': 'In the app: hold your hand far, click FAR; near, click NEAR. Now distance fits your room. I fit in a 6 mm hole.'},
+     {'icon': 'save', 'title': 'SAVE', 'text': 'In the bar: your own preset in <b>Documents / SWTD AUDIO / H4ND LINK Presets</b>. Channel and output stay with the project.'}, ZOOM, SIZE],
+    [{'icon': 'eye', 'title': 'Light on the hand', 'text': 'A lamp in front of you, not a window behind you. The camera needs to see your fingers. So do I. Envious, mostly.'},
+     {'icon': 'hand', 'title': 'Arm\'s length', 'text': 'Hand and forearm in the picture, palm to the camera. Too close and your fingers leave the frame.'},
+     {'icon': 'fire', 'warn': True, 'title': 'A fist is a command', 'text': 'Scratching your nose with a fist freezes the chord. LATCH: the next fist lets go. Or PANIC.'}],
+    [{'summary': 'How it talks', 'rows': [['The app', 'Camera and tracking (Google MediaPipe) in your browser; nothing is uploaded'], ['The link', 'A socket on this computer only: 127.0.0.1, ports 47861 to 47868, one per H4ND LINK'], ['Who may connect', 'H4ND\'s own page and pages on your computer; other websites are turned away'], ['Rate', 'Up to 60 hands a second; CCs at most every 4 ms, only when they change']]},
+     {'summary': 'The chord, by fingers', 'rows': [['1', 'The root'], ['2', 'Root and fifth (on the scale)'], ['3', 'A triad'], ['4', 'A seventh chord'], ['5', 'A ninth chord (pentatonic: a stacked chord with no wrong note)']]}],
+    concept={'nav': 'How it works', 'title': 'Camera, browser, DAW', 'text': 'The app sees your hand and sends it to every open H4ND LINK. Each one turns it into MIDI with its own settings.',
+             'cards': [{'l': 'HAND', 'small': 'in the air', 'c': C['pink']}, {'l': 'APP', 'small': 'camera, browser', 'c': C['cyan']}, {'l': 'H4ND LINK', 'small': 'in the DAW', 'c': C['teal']}, {'l': 'MIDI', 'small': 'to any synth', 'c': C['orange']}],
+             'say': 'Your hand goes in, MIDI comes out. I go nowhere. I\'m screwed to a panel.'},
+    env=None, sec_text='Seven sections: the sensor, height, distance, the chord, freeze, hands, output.', cc74=False,
+    disclaimer='H4ND and H4ND LINK by swtdr34mz (SWTD AUDIO). Hand tracking by Google MediaPipe (Apache 2.0).')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
