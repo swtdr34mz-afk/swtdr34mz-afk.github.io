@@ -238,11 +238,11 @@ M['drumfruit'] = manual('drumfruit', 'DRUMFRUIT INSECT',
     sec_text='From the top: the transport, the modes and steps, the drums, the pads, and the plate underneath.',
     env=None, cc74=False, disclaimer='DRUMFRUIT INSECT by swtdr34mz. An independent tribute; DrumBrute Impact is a product of Arturia, who have nothing to do with this plugin.')
 
-# ==================================================================================================== FAKE5 ===
-M['fake5'] = manual('fake5', 'FAKE 5',
+# ==================================================================================================== F1VE ===
+M['fake5'] = manual('fake5', 'F1VE',
     'A 5 or 10-voice polysynth in the spirit of the Sequential Take 5: two shape-morphing oscillators, FM, a ladder filter, an effect and a plate reverb. Reads and writes Take 5 SysEx.',
     'Hi. I\'m <b>P0TI</b>. This one is a Take 5. Five voices. I have one voice, and nobody hears it. Let\'s go.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FAKE5 on an instrument track. It\'s under the maker <b>swtdr34mz</b>. There are no keys on the panel: play it from your keyboard or the DAW.'},
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put F1VE on an instrument track. It\'s under the maker <b>swtdr34mz</b>. There are no keys on the panel: play it from your keyboard or the DAW.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Press <kbd>&lt; preset &gt;</kbd> above the display, or the number buttons at the bottom.', 'img': 'sec2'},
      {'no': 'STEP 3', 'title': 'Turn CUTOFF', 'text': 'The big orange knob. Everybody turns it first. I would too, if I could turn things.'}],
     [S('LEFT', 'Big knobs on the left', 'grey', 'left', 'For the whole synth.', [
@@ -278,7 +278,7 @@ M['fake5'] = manual('fake5', 'FAKE 5',
     [{'summary': 'The 12 effect types', 'rows': [['Delays', 'Delay Stereo, BBD, Tape 1, Tape 2'], ['Modulation', 'Chorus, Flanger, Phaser, Rotating Speaker'], ['Other', 'HP Filter, Distortion, Ring Mod, Lo-Fi']]},
      {'summary': 'ENV ROUTING', 'rows': [['Filter / Amp', 'ENV 1 filter, ENV 2 volume'], ['Aux / Filter+Amp', 'ENV 2 does both, ENV 1 is free for the mod matrix'], ['Aux / Filter+Gate', 'ENV 2 on the filter, volume just on/off']]}],
     env='adsr', sec_text='The panel of the Take 5 desktop module. Click a section\'s name to zoom.',
-    disclaimer='FAKE5 by swtdr34mz. An independent tribute; Take 5 is a product of Sequential, who have nothing to do with this plugin. No Sequential sounds included.')
+    disclaimer='F1VE by swtdr34mz. An independent tribute; Take 5 is a product of Sequential, who have nothing to do with this plugin. No Sequential sounds included.')
 
 # ================================================================================================== FIKH-ST ===
 M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
