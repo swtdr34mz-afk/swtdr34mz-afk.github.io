@@ -24,5 +24,4 @@ superlova Superlova SN_JUCE_DIR
 treegone Treegone TREEGONE_JUCE_DIR
 ulis-dmna UlisDmna UD_JUCE_DIR
 unfassbar-m UnfassbarM UM_JUCE_DIR
-torte-s-n TorteSN TS_JUCE_DIR
 t000r Toor TOOR_JUCE_DIR

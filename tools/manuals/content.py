@@ -875,36 +875,6 @@ M['unfassbar-m'] = manual('unfassbar-m', 'UNFASSBAR M',
     env='adsr', sec_text='Each blue box is a section. Click its name to zoom.',
     disclaimer='UNFASSBAR M by swtdr34mz. An independent tribute; M is a product of Waldorf, who have nothing to do with this plugin.')
 
-# ================================================================================================ TORTE S-N ===
-M['torte-s-n'] = manual('torte-s-n', 'TORTE S-N',
-    'A sculpting sampler in the spirit of the Torso Electronics S-4: four tracks, each a chain of five devices (sample, granular, resonator, deform, space), four modulators per track, and your own samples.',
-    'Hi. I\'m <b>P0TI</b>. This one sculpts sound. Takes a sample and bends it into something else. Like life does to knobs.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put TORTE S-N on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
-     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The bar at the top: <kbd>&lt;</kbd> <kbd>&gt;</kbd> or click the name. Or drag your own WAV, AIFF, FLAC, OGG or MP3 onto the window.'},
-     {'no': 'STEP 3', 'title': 'Play, then sculpt', 'text': 'Play some keys. Then press <b>MOSAIC</b> or <b>RING</b> and turn the eight encoders. The display shows what each one does.'}],
-    [S('DISPLAY', 'The display', 'cyan', 'sec0', 'The selected track, its chain of five devices and eight values: the same layout as the eight encoders.', [
-        ['T1-T4', 'Which track.'], ['MATERIAL → MOSAIC → RING → DEFORM → VAST', 'The chain. Click one to see it.'], ['The waveform', 'Drag: start. Shift-drag: end.'],
-        ['Eight values', 'Drag them, or use the encoders.'], ['The four keys below', 'Their job is written above them (pages, sample &lt; &gt;, FREEZE …).']]),
-     S('ENCODERS', 'Encoders and devices', 'orange', 'sec1', 'Eight knobs, five device buttons.', [
-        ['1-8', 'The eight values in the display. A coloured dot: where a modulator moves it.'],
-        ['MATERIAL', 'The source: DISC (sample player), TAPE (loop recorder), POLY (8-voice sampler), LIVE (the input).'],
-        ['MOSAIC', 'Live granular: tiny pieces, rearranged.'], ['RING', 'Filters and a 48-band tuned resonator.'],
-        ['DEFORM', 'Drive, bit crush, rate reduction, compression, noise.'], ['VAST', 'Delay and reverb with freeze.'], ['Press again', 'Next page. Shift + button: device on/off.']]),
-     S('TRACKS', 'Tracks and keys', 'grey', 'sec2', 'Bottom row.', [
-        ['1 2 3 4', 'Pick a track (Shift: mute). Its light shows how loud it plays.'], ['MOD', 'The track\'s four modulators: wave, random, ADSR, follow.'],
-        ['MIX', 'Levels, pan, DJ filters, MIDI channels, master.'], ['ON, SHIFT', 'Device on/off; second functions.'],
-        ['PROJ, LOAD', 'Sounds and STORE; load a sample (Shift: factory samples).'], ['REC', 'Record the input onto a TAPE loop (again: stop). Shift + REC: erase.'],
-        ['PLAY', 'Hold: hear the track on its root key.'], ['VOLUME', 'Loudness.']])],
-    [{'icon': 'drag', 'title': 'Drag and drop', 'text': 'Drop a file on the window (selected track) or on a track key (that track).'},
-     {'icon': 'knob', 'title': 'FADERS', 'text': 'Top right: every parameter of a track as a fader. PANEL goes back.'},
-     {'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the RING cutoff around its knob.'}, ZOOM, SIZE],
-    [{'icon': 'ear', 'warn': True, 'title': 'RING resonator + DEFORM drive', 'text': 'It can ring and scream. Turn down first.'},
-     {'icon': 'clock', 'warn': True, 'title': 'VAST freeze', 'text': 'The space holds still forever. I relate.'}, LOST, SAVEIT],
-    [{'summary': 'MATERIAL play modes', 'rows': [['KEYS', 'Tuned to your keys (ROOT = the key where it sounds as recorded)'], ['GATE', 'Plays while a key is held'], ['FREE', 'Runs while the DAW plays']]},
-     {'summary': 'Inputs', 'rows': [['LIVE, TAPE', 'Use the plugin\'s audio input: set it as a sidechain in your DAW'], ['TAPE loops', 'Up to 20 s, overdub (SOS sets how much stays), saved with the project']]}],
-    env=None, sec_text='Display left, encoders right, tracks below. Click an area\'s name to zoom.',
-    disclaimer='TORTE S-N by swtdr34mz. An independent tribute; S-4 is a product of Torso Electronics, who have nothing to do with this plugin.')
-
 # ================================================================================================== JD-NEIN ===
 _JD_TYPES = """<div class="types">
 <div class="type"><h4>TYPE 1</h4><div class="flow"><i class="a">A</i><em>→</em><i class="f">filter</i><em>and</em><i class="a">B</i><em>→</em><i class="f">filter</i></div><p class="small">Two separate tones. The normal one.</p></div>
