@@ -26,6 +26,7 @@ def get(url):
         return None
 
 data = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "repos": {}}
+history = {}   # (written next to it as <name>-history.json: not part of the page, only for hub.json)
 for repo in repos:
     rel = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases/latest")
     if not rel or "tag_name" not in rel:
@@ -36,6 +37,9 @@ for repo in repos:
     page = 1
     while True:
         rels = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=100&page={page}") or []
+        if page == 1:   # the notes of the last releases (newest first), for P0RT4L's RELEASE NOTES
+            history[repo] = [{"tag": r.get("tag_name"), "date": r.get("published_at"), "notes": (r.get("body") or "")[:4000]}
+                             for r in rels if not r.get("draft") and not r.get("prerelease")][:12]
         for r in rels:
             for a in r.get("assets", []):
                 name = a["name"].lower()
@@ -57,3 +61,5 @@ for repo in repos:
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(data, f, indent=1)
+with open(OUT[:-5] + "-history.json" if OUT.endswith(".json") else OUT + "-history", "w", encoding="utf-8") as f:
+    json.dump(history, f)
