@@ -12,7 +12,7 @@ With the SWTD.audio page (its checkout) the SWTD AUDIO tools come in "tools": ev
 data-repo="REPO" (its newest release asked from GitHub) or data-web="URL" (a tool that runs in the browser). Their
 pictures (webp there, which P0RT4L cannot read) are written as JPEGs to <site>/img/tools/<id>.jpg.
 """
-import html as htmllib, json, os, re, sys, urllib.request
+import hashlib, html as htmllib, json, os, re, sys, urllib.request
 from datetime import datetime, timezone
 
 SITE = "https://swtdr34mz-afk.github.io/"
@@ -31,6 +31,17 @@ try:
     history = {k.lower(): v for k, v in json.load(open(rel_file[:-5] + "-history.json", encoding="utf-8")).items()}
 except Exception:
     history = {}
+
+
+def picture(path, where):
+    """The picture's address with a fingerprint of its content (?v=...): P0RT4L keeps every picture it loaded, by
+    address - a new GUI under the same file name changes the address, so every P0RT4L loads the new one."""
+    url = SITE + path
+    try:
+        with open(os.path.join(where, path.split("?")[0]), "rb") as f:
+            return url.split("?")[0] + "?v=" + hashlib.sha1(f.read()).hexdigest()[:10]
+    except OSError:
+        return url
 
 
 def clean(notes):
@@ -101,7 +112,7 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', (vst.group
         "id": repo,
         "name": name,
         "description": text(desc.group(1)) if desc else "",
-        "image": SITE + img.group(1) if img else "",
+        "image": picture(img.group(1), os.path.dirname(os.path.abspath(page_file))) if img else "",
         "tags": tags,
         "category": (re.search(r'data-cat="([^"]+)"', attrs) or [None, "synth"])[1],   # synth, drum or fx
         "version": version(rel.get("tag")),
@@ -173,7 +184,7 @@ if tools_page and os.path.exists(tools_page):
                     im = im.resize((1200, im.height * 1200 // im.width), Image.LANCZOS)
                 os.makedirs(os.path.join(site_dir, "img/tools"), exist_ok=True)
                 im.save(os.path.join(site_dir, "img/tools", tid.lower() + ".jpg"), quality=86)
-                image = SITE + "img/tools/" + tid.lower() + ".jpg"
+                image = picture("img/tools/" + tid.lower() + ".jpg", site_dir)
             except Exception as e:
                 print(f"{tid}: no picture ({e})")
         entry = {"id": tid, "name": name, "subtitle": text(sub.group(1)) if sub else "", "description": desc,
