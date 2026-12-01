@@ -26,6 +26,29 @@ site_dir = sys.argv[5] if len(sys.argv) > 5 else ""
 page = open(page_file, encoding="utf-8").read()
 releases = json.load(open(rel_file, encoding="utf-8")).get("repos", {})
 by_lower = {k.lower(): v for k, v in releases.items()}
+# the notes of the last releases of each project (update_releases.py writes them next to releases.json)
+try:
+    history = {k.lower(): v for k, v in json.load(open(rel_file[:-5] + "-history.json", encoding="utf-8")).items()}
+except Exception:
+    history = {}
+
+
+def clean(notes):
+    """release notes for reading in P0RT4L: without the lines the bots add"""
+    notes = re.sub(r"🤖 Generated with.*", "", notes or "", flags=re.S)
+    notes = re.sub(r"https://claude\.ai/\S+", "", notes)
+    notes = re.sub(r"^(Co-Authored-By|Claude-Session):.*$", "", notes, flags=re.M | re.I)
+    notes = re.sub(r"<!--.*?-->", "", notes, flags=re.S)
+    return re.sub(r"\n{3,}", "\n\n", notes).strip()
+
+
+def releases_of(repo, rel):
+    """[{version, date, notes}], newest first - at least the newest release"""
+    out = [{"version": version(h.get("tag")), "date": h.get("date") or "", "notes": clean(h.get("notes"))}
+           for h in history.get(repo.lower(), []) if h.get("tag")]
+    if not out and rel.get("tag"):
+        out = [{"version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": clean(rel.get("notes"))}]
+    return out
 
 
 def text(s):
@@ -83,7 +106,8 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', (vst.group
         "category": (re.search(r'data-cat="([^"]+)"', attrs) or [None, "synth"])[1],   # synth, drum or fx
         "version": version(rel.get("tag")),
         "date": rel.get("date") or "",
-        "notes": rel.get("notes") or "",
+        "notes": clean(rel.get("notes")),
+        "releases": releases_of(repo, rel),
         "page": f"https://github.com/{OWNER}/{repo}",
         "downloads": (rel.get("downloads") or {}).get("main", 0),   # (for MOST DOWNLOADED; the MPC files not counted)
         "files": pick(rel.get("assets", {})),
@@ -102,8 +126,11 @@ def newest(repo):
     j = api(f"{repo}/releases/latest")
     n = 0
     try:
-        for r in api(f"{repo}/releases?per_page=100"):
+        rels = api(f"{repo}/releases?per_page=100")
+        for r in rels:
             n += sum(a.get("download_count", 0) for a in r.get("assets", []) if not a["name"].lower().endswith(".json"))
+        history.setdefault(repo.lower(), [{"tag": r.get("tag_name"), "date": r.get("published_at"), "notes": (r.get("body") or "")[:4000]}
+                                          for r in rels if not r.get("draft") and not r.get("prerelease")][:12])
     except Exception:
         pass
     return {"tag": j.get("tag_name"), "date": j.get("published_at"), "url": j.get("html_url"), "notes": (j.get("body") or "")[:900],
@@ -159,7 +186,8 @@ if tools_page and os.path.exists(tools_page):
             except Exception as e:
                 print(f"{tid}: no release yet ({e})")
                 rel = {}
-            entry.update({"version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": rel.get("notes") or "",
+            entry.update({"version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": clean(rel.get("notes")),
+                          "releases": releases_of(repo.group(1), rel),
                           "page": f"https://github.com/{OWNER}/{repo.group(1)}", "files": pick(rel.get("assets", {})),
                           "downloads": (rel.get("downloads") or {}).get("main", 0)})
         tools.append(entry)
