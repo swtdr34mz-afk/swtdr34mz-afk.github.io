@@ -5,6 +5,11 @@ name: P0RT4L picture
 
 on:
   workflow_dispatch:
+    inputs:
+      first:
+        description: "Names to show at the top of the list, comma-separated (empty: the newest)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +32,22 @@ jobs:
       - name: The picture
         run: |
           mkdir -p shot/home shot/data
-          timeout 120 xvfb-run -a -s "-screen 0 1600x1100x24" "$BIN" --home "$PWD/shot/home" --data "$PWD/shot/data" --tab all --shot "$PWD/shot/window.png"
+          # the live list; with "first" those plugins go to the top (newest first) and into the SYNTHS tab
+          curl -sSL -o shot/hub.json https://swtdr34mz-afk.github.io/hub.json
+          FIRST="${{ github.event.inputs.first }}" python3 - <<'PY'
+          import json, os
+          d = json.load(open("shot/hub.json"))
+          want = [w.strip().lower() for w in os.environ.get("FIRST", "").split(",") if w.strip()]
+          norm = lambda t: "".join(c for c in t.lower() if c.isalnum())
+          for p in d.get("plugins", []):
+              for i, w in enumerate(want):
+                  if norm(w) in (norm(p.get("name", "")), norm(p.get("id", ""))):
+                      p["date"] = f"2099-12-{31 - i:02d}T00:00:00Z"; p["category"] = "synth"
+                      for r in p.get("releases", []) or []: r["date"] = p["date"]
+          json.dump(d, open("shot/hub.json", "w"))
+          print("on top:", [p["name"] for p in d["plugins"] if p.get("date", "").startswith("2099")])
+          PY
+          timeout 120 xvfb-run -a -s "-screen 0 1600x1100x24" "$BIN" --catalog "$PWD/shot/hub.json" --home "$PWD/shot/home" --data "$PWD/shot/data" --tab all --shot "$PWD/shot/window.png"
           test -s shot/window.png
           convert shot/window.png -quality 88 img/p0rt4l.jpg
           identify img/p0rt4l.jpg
