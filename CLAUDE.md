@@ -16,3 +16,9 @@ Every new card and every release that touches a card follows these rules, so all
 - Tags (`.tags`) and buttons (`.actions`) are pinned to the bottom of the card by the CSS; don't add spacing.
 - Linux download buttons are added by the page itself when the release has a Linux file; a hand-written one is fine
   too (it is not doubled).
+
+## Plugin repos: merge and release by themselves
+
+Since 2.12.2026 a plugin PR merges itself once its build is green (`automerge.yml`) and the release follows
+(`auto-release.yml`, notes under `## Unreleased`, never edit VERSION). Don't poll plugin PRs; the rules are in each
+plugin's CLAUDE.md ("Working rules").
