@@ -108,7 +108,9 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', (vst.group
     img = re.search(r'<img src="([^"]+)"', body)
     tags = [text(t) for t in re.findall(r"<span>(.*?)</span>", (re.search(r'<div class="tags">(.*?)</div>', body, re.S) or [None, ""])[1])]
     rel = by_lower.get(repo.lower(), {})
+    was = re.search(r'data-was="([^"]+)"', attrs)   # (a renamed plugin: its old repo names, so P0RT4L keeps it)
     plugins.append({
+        "was": [w.strip() for w in was.group(1).split(",") if w.strip()] if was else [],
         "id": repo,
         "name": name,
         "description": text(desc.group(1)) if desc else "",
