@@ -99,6 +99,22 @@
   .btn.solid:hover{box-shadow:0 0 24px #00f6ffaa}
   .btn.ghost{background:#000a;color:var(--cyan)}
   .btn.ghost:hover{background:var(--cyan-dim)}
+  /* narrow cards (four in a row): the download buttons share one row, evenly */
+  article.card .body{container-type:inline-size}
+  @container (max-width:330px){
+    .actions{flex-wrap:nowrap;gap:6px}
+    .actions .btn{flex:1 1 0;justify-content:center;padding:10px 6px;font-size:10px;letter-spacing:.06em;gap:5px;white-space:nowrap;min-width:0}
+    .body .cfoot{flex-wrap:nowrap}
+    .body .cfoot .dls{min-width:0;font-size:11px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .body .more{gap:12px;flex:none}
+    .body .dls .pl{margin-left:6px}
+    .body .dls .dw{display:none}
+  }
+  .cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px}
+  .cfoot .dls{margin:0}
+  .more{display:flex;gap:18px;margin-left:auto}
+  .more .lnk{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid #00f6ff55;padding:2px 0;transition:all .2s}
+  .more .lnk:hover{border-color:var(--cyan);text-shadow:0 0 10px #00f6ff}
   .btn.off{border-color:#2a3a3b;color:var(--muted);pointer-events:none}
 
   /* ---------- sections ---------- */
@@ -231,7 +247,8 @@
   .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:22px;border:1px solid var(--line);background:var(--panel)}
   .stats div{padding:30px 10px;text-align:center;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
   .stats div:first-child{border-left:0}
-  .stats b{display:block;font:800 clamp(22px,3.2vw,46px)/1 var(--mono);color:#fff;text-shadow:0 0 16px #00f6ff88}
+  .stats div{container-type:inline-size}
+  .stats b{display:block;font:800 clamp(20px,17cqi,46px)/1 var(--mono);white-space:nowrap;color:#fff;text-shadow:0 0 16px #00f6ff88}
   .stats span{display:block;margin-top:8px;font:11px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
   .stats .dlbox b{color:var(--cyan)}
   /* live downloads: LED in the box, "+N today", the feed, the 24-hour curve, HOT on the cards */
@@ -256,7 +273,7 @@
   @media (max-width:700px){.live{grid-template-columns:minmax(0,1fr)}}
   .stats .dlbox b.bump{animation:bump 1.6s ease-out}
   @keyframes bump{0%{text-shadow:0 0 18px var(--cyan),0 0 40px var(--cyan)}100%{text-shadow:none}}
-  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:clamp(26px,8vw,40px)}.stats div:nth-child(odd){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:clamp(22px,17cqi,40px)}.stats div:nth-child(odd){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 
 
   /* ---------- newest releases ticker ---------- */
@@ -2254,8 +2271,15 @@
     });
   }
   // a line under the buttons of every card for the download count (empty until known)
+  // ...in one row with MANUAL and DETAILS as quiet links on the right, so the buttons above are only the
+  // downloads and every card's buttons fit in one row
   document.querySelectorAll('article.card .actions').forEach(acts => {
-    const d = document.createElement('div'); d.className = 'dls'; acts.after(d);
+    const foot = document.createElement('div'); foot.className = 'cfoot';
+    const d = document.createElement('div'); d.className = 'dls';
+    const more = document.createElement('div'); more.className = 'more';
+    [...acts.querySelectorAll('a.btn.ghost')].filter(a => /^(manual|details)$/i.test(a.textContent.trim()))
+      .forEach(a => { a.className = 'lnk'; more.append(a); });
+    foot.append(d, more); acts.after(foot);
   });
   /* a Linux build in the release: a third download button (and the LINUX tag), on its own */
   function addLinux(card, url) {
@@ -2296,7 +2320,7 @@
         if (rel.downloads) {
           const isMpc = !!card.closest('#mpc');
           const n = isMpc ? rel.downloads.mpc : rel.downloads.main;
-          if (n > 0) card.querySelector('.dls').textContent = '↓ ' + n.toLocaleString('en-US') + (n === 1 ? ' download' : ' downloads');
+          if (n > 0) card.querySelector('.dls').innerHTML = '↓ ' + n.toLocaleString('en-US') + '<span class="dw">' + (n === 1 ? ' download' : ' downloads') + '</span>';
         }
         // download names with a version in them (e.g. NAME-1.0.2-Windows.zip): point the buttons at the file in this release
         if (rel.assets) {
@@ -2345,7 +2369,7 @@
      GitHub Action; read again every 2 minutes while the page is open. A number that grew
      counts up and glows briefly. */
   const LIVE = 'https://raw.githubusercontent.com/swtdr34mz-afk/swtdr34mz-afk.github.io/stats/downloads.json';
-  const label = n => '↓ ' + n.toLocaleString('en-US') + (n === 1 ? ' download' : ' downloads');
+  const label = n => '↓ ' + n.toLocaleString('en-US') + '<span class="dw">' + (n === 1 ? ' download' : ' downloads') + '</span>';
   /* the live displays, from the counter's history (a snapshot whenever a download came in, 26 hours) */
   function renderLive(d) {
     const H = d.hist || [];
@@ -2396,7 +2420,7 @@
             const c = d.repos[card.dataset.repo], el = card.querySelector('.dls');
             if (!c || !el) continue;
             const n = card.closest('#mpc') ? c.mpc : c.main;
-            if (n > 0) el.textContent = label(n);
+            if (n > 0) el.innerHTML = label(n);
             if (c.linux) addLinux(card, c.linux);
           }
           renderLive(d);
