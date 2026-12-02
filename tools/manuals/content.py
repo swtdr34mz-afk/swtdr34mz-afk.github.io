@@ -727,6 +727,28 @@ M['schall-raum'] = manual('schall-raum', 'SCHALL&RAUM',
     sec_text='The chain, left to right, like the arrows on the panel.',
     env=None, disclaimer='SCHALL&amp;RAUM by swtdr34mz. Built on an idea from a user of the plugins.')
 
+# =================================================================================================== STR34M1X ===
+M['str34m1x'] = manual('str34m1x', 'STR34M1X',
+    'Your mix bus, live on your phone. Scan the QR code, same WiFi, no app: the phone plays the mix as you mix. Car check, what Spotify and TikTok do to your loudness, a reference track, notes from the couch.',
+    'Hi. I\'m <b>P0TI</b>. Most people will hear your song on a phone. Through one tiny speaker. Next to a fridge. This plugin lets you suffer that in real time.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put STR34M1X <b>last on the mix bus</b> (master). It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Scan the code', 'text': 'Phone on the <b>same WiFi</b> as the computer, camera on the QR code, open the link.', 'img': 'sec0'},
+     {'no': 'STEP 3', 'title': 'Tap TO LISTEN', 'text': 'Play your song. The phone plays along, about a tenth of a second late. iPhone: silent switch off.'}],
+    [S('PHONE', 'Phone', 'orange', 'sec0', 'The way in.', [['QR CODE', 'Scan it with the phone\'s camera (same WiFi): the phone plays the mix live.'], ['LIVE', 'Lit while at least one phone listens. Several can.'], ['NET', 'Next network address, if the computer has more than one (WiFi and LAN).'], ['COPY', 'Copies the address, to type it in by hand.']]),
+     S('LOUDNESS', 'Loudness', 'yellow', 'sec1', 'The needle: short-term loudness against the platform\'s target. 0 = target.', [['READOUT', 'ST short-term, INT integrated (since play), PK peak, and what the platform does to it.'], ['RESET', 'Starts the integrated loudness again (it also restarts on every play).']]),
+     S('TRANSLATION', 'Translation', 'red', 'sec2', 'What the phone throws away.', [['BASS LOST', 'How much of the mix lies below what a phone speaker can play.'], ['MONO LOSS', 'How much of the mix vanishes when left and right are summed.']]),
+     S('LISTEN', 'Listen', 'blue', 'sec3', 'What you hear, on the monitors and the phone.', [['SOURCE', 'MIX: your mix. REF: the reference track, on the monitors and the phone.'], ['MONO', 'MONO sums left and right, like one phone speaker.'], ['PLAYS ON', 'What the platform\'s normalisation does: turned down to its target (Apple also up). TikTok and Instagram also lose the top.'], ['SPEAKER SIM', 'A rough phone, laptop, earbuds or car on your monitors. The phone never gets it.']]),
+     S('REFERENCE', 'Reference', 'green', 'sec4', 'A song you like, for comparing.', [['LOAD', 'Load a reference track (WAV, AIFF, FLAC, MP3, OGG).'], ['FROM TOP', 'The reference from its start.'], ['MATCH', 'The reference at your mix\'s loudness, so you compare the sound, not the volume.'], ['TRIM', 'The reference up or down by hand (-12 to +12 dB), on top of MATCH.']]),
+     S('NOTES', 'Notes from the phone', 'purple', 'sec5', 'Ideas from the couch.', [['NOTES', 'What you tapped on the phone, at the song position it happened.'], ['COPY, CLEAR', 'The notes as text; gone.']])],
+    [{'icon': 'phone', 'title': 'Car check', 'text': 'Connect the phone to the car\'s Bluetooth first, then scan. Your mix in the car while you mix. Bring a laptop and a long cable. Or a very big WiFi.'},
+     {'icon': 'hand', 'title': 'Everything automates', 'text': 'Every knob and switch. Right-click: MIDI learn.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'No sound on the iPhone?', 'text': 'The silent switch. It mutes web audio. And turn off auto-lock while you listen.'},
+     {'icon': 'clock', 'warn': True, 'title': 'Not for recording', 'text': 'The phone is about 0.1 s late. Fine for listening. Useless for playing along. Like me.'},
+     {'icon': 'hand', 'warn': True, 'title': 'Firewall', 'text': 'The first time, Windows or macOS asks whether your DAW may use the network. Say yes (private network).'}],
+    [{'summary': 'The platforms\' targets', 'rows': [['SPOTIFY', '-14 LUFS, turned down only'], ['YOUTUBE', '-14 LUFS, turned down only'], ['APPLE MUSIC', '-16 LUFS, down and up'], ['TIKTOK, INSTAGRAM', 'about -14 LUFS (not published), the top cut']]}],
+    sec_text='From the phone on the left to what you hear on the right.', env=None, cc74=False,
+    disclaimer='STR34M1X by swtdr34mz, a SWTD AUDIO tool. Built on an idea from Mywpmusic, a user of the plugins. Platform targets are what they publish or what is commonly measured; they change now and then.')
+
 # ================================================================================================== SCHULTZ ===
 M['schultz'] = manual('schultz', 'SCHULTZ',
     'A mono analog-modelling synth in the spirit of the Waldorf Pulse: three oscillators, an overdriving mixer, a 24 dB ladder, four mod units, an arpeggiator. Plus PARA mode for up to 8 keys.',
