@@ -505,11 +505,11 @@ M['mf-franzb-r'] = manual('mf-franzb-r', 'MF FRANZBÄR',
     sec_text='Instruments on top, function keys left and right, steps below, the mixer underneath. Click a section\'s name to zoom.',
     env=None, cc74=False, disclaimer='MF FRANZBÄR by swtdr34mz. Its own instrument; not made, endorsed or supported by MFB.')
 
-# ================================================================================================= NIQUE D0 ===
-M['nique-d0'] = manual('nique-d0', 'NIQUE D0',
+# ================================================================================================= SÜDPOL 1A ===
+M['nique-d0'] = manual('nique-d0', 'SÜDPOL 1A',
     'A virtual-analog lead synth in the spirit of the Nord Lead A1: 47 waveforms, OSC CONFIG, four filter types, MORPH on wheel and velocity, MUTATE, RANDOM and LIKE. 24 voices, 57 programs.',
     'Hi. I\'m <b>P0TI</b>. This one is red. Bright red. Cheerful. I\'m sure it\'s nice. For someone.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put NIQUE D0 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SÜDPOL 1A on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The arrows next to the program name, or click the name for the list. 57 programs.', 'img': 'top'},
      {'no': 'STEP 3', 'title': 'Turn FREQ', 'text': 'The big red knob. It\'s the filter. Then press <b>MUTATE</b> a few times. Each press: a close cousin of the sound.'}],
     [S('TOP', 'The top bar', 'red', 'top', 'Programs and ideas.', [['STORE', 'Save your own.'], ['LIKE, LIKES', 'Keep the sound as it is now (up to 50). Arrows go back to them.'], ['INIT, MUTATE, RANDOM', 'Plain saw; a near relative; anything.'], ['PANIC', 'All notes off.'], ['OVERSAMPLING, 4:3', 'Quality; a layout for smaller screens.'], ['The long display', 'Touch a control: its name and value.']]),
@@ -531,7 +531,7 @@ M['nique-d0'] = manual('nique-d0', 'NIQUE D0',
     [{'summary': 'The 47 waves', 'rows': [['PULSE, SAW, TRI, SINE', 'Classic'], ['A1-A7, P1-P3', 'Extended analog; fixed pulse widths'], ['O1-O9', 'Drawbar organs'], ['B1-B5', 'Bells and metal'], ['D1-D8', 'Digital spectra'], ['E1-E4', 'E-pianos, clavinets'], ['F1-F7', 'Vowels']]},
      {'summary': 'OSC CONFIG', 'rows': [['PITCH, DETUNE', 'Tuning of the second part'], ['SHAPE', 'Pulse width, second saw, folding, phase distortion'], ['SYNC', 'Hard sync'], ['MIXES', 'A second wave on a harmonic'], ['FM, AM', 'A sine at 13 ratios'], ['NOISE', 'Hiss']]}],
     sec_text='Left to right like the A1. Click a section\'s name to zoom.',
-    env=None, disclaimer='NIQUE D0 by swtdr34mz. An independent tribute; Nord Lead A1 is a product of Clavia, who have nothing to do with this plugin.')
+    env=None, disclaimer='SÜDPOL 1A by swtdr34mz. An independent tribute; Nord Lead A1 is a product of Clavia, who have nothing to do with this plugin.')
 
 # ===================================================================================================== PIPAPO ===
 M['pipapo'] = manual('pipapo', 'PIPAPO',
