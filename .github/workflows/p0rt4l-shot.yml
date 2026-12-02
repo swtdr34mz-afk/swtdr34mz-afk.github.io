@@ -18,9 +18,11 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb libfreetype6 libfontconfig1 libcurl4 imagemagick >/dev/null
       - name: The newest P0RT4L
         run: |
-          curl -sSL -o p.tar.gz https://github.com/swtdr34mz-afk/P0RT4L/releases/latest/download/P0RT4L-Linux.tar.gz
+          gh release download -R swtdr34mz-afk/P0RT4L -p '*Linux*.tar.gz' -O p.tar.gz
           mkdir app && tar -xzf p.tar.gz -C app
           echo "BIN=$(find app -type f -name P0RT4L -perm -u+x | head -1)" >> $GITHUB_ENV
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: The picture
         run: |
           mkdir -p shot/home shot/data
