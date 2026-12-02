@@ -1,0 +1,40 @@
+# A fresh picture of the P0RT4L window for the page (img/p0rt4l.jpg): the newest P0RT4L for Linux,
+# started with the live list (hub.json of this page) and asked for a picture of its window (--shot).
+# Run by hand (Actions -> P0RT4L picture -> Run workflow), e.g. after new synths came out.
+name: P0RT4L picture
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libfreetype6 libfontconfig1 libcurl4 imagemagick >/dev/null
+      - name: The newest P0RT4L
+        run: |
+          curl -sSL -o p.tar.gz https://github.com/swtdr34mz-afk/P0RT4L/releases/latest/download/P0RT4L-Linux.tar.gz
+          mkdir app && tar -xzf p.tar.gz -C app
+          echo "BIN=$(find app -type f -name P0RT4L -perm -u+x | head -1)" >> $GITHUB_ENV
+      - name: The picture
+        run: |
+          mkdir -p shot/home shot/data
+          timeout 120 xvfb-run -a -s "-screen 0 1600x1100x24" "$BIN" --home "$PWD/shot/home" --data "$PWD/shot/data" --tab all --shot "$PWD/shot/window.png"
+          test -s shot/window.png
+          convert shot/window.png -quality 88 img/p0rt4l.jpg
+          identify img/p0rt4l.jpg
+      - name: Save
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add img/p0rt4l.jpg
+          git diff --cached --quiet && exit 0
+          git commit -q -m "P0RT4L: a fresh picture of the window"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          gh workflow run pages.yml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
