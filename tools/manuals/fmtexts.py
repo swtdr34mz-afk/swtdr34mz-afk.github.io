@@ -231,7 +231,7 @@ M['stranger_synth'] = fm_manual('stranger_synth', 'STRANGER SYNTH',
      {'icon': 'updown', 'title': 'SELECT, ALGORITHM', 'text': 'TONE (darker / brighter) and SIZE (bigger).'}, OCT],
     [LOUDFM, {'icon': 'fire', 'warn': True, 'title': 'FILTER at SCREAM', 'text': 'It screams. The name was a warning.'},
      {'icon': 'hand', 'title': 'Lost? Hold HOME 1 s', 'text': 'The preset\'s knobs back as they came.'}],
-    [{'summary': 'The 13 presets', 'rows': [['1-4', 'THEME SEQUENCE, KIDS ON BIKES, LAZY NIGHT, NOIR TAPE'], ['5-8', 'CHAOS, FIVE BRASS, CHORUS STRINGS, MODEL BASS'], ['9-13', 'OB BRASS, SIX PAD, MONO ARP BASS, SYNC LEAD, MIRROR CHOIR']]}],
+    [{'summary': 'MIDI CC (since 0.10.0)', 'rows': [['MAIN K1-K4', 'CC 20-23'], ['SPLIT', 'CC 24-27'], ['PRESSURE', 'CC 28-31'], ['GLIDE', 'CC 32-35'], ['PERFORM (= MAIN)', 'CC 36-39'], ['CHORD', 'CC 40-43'], ['ARP', 'CC 44-47'], ['HEART', 'CC 48-51'], ['PROGRAM CHANGE', 'The preset (0 = the first)'], ['CC 120 / 123', 'All notes off']]}, {'summary': 'The 13 presets', 'rows': [['1-4', 'THEME SEQUENCE, KIDS ON BIKES, LAZY NIGHT, NOIR TAPE'], ['5-8', 'CHAOS, FIVE BRASS, CHORUS STRINGS, MODEL BASS'], ['9-13', 'OB BRASS, SIX PAD, MONO ARP BASS, SYNC LEAD, MIRROR CHOIR']]}],
     play=EMU.format('STRANGER_SYNTH'),
     disclaimer='STRANGER SYNTH by swtdr34mz, for the M-VAVE FM-1. Unofficial: not made or supported by M-VAVE.')
 
