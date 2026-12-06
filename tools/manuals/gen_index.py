@@ -54,9 +54,7 @@ page = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manuals | swtdr34mz</title>
 <meta name="description" content="Short manuals with pictures for every swtdr34mz plugin, read by a tired knob called P0TI.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Comic+Neue:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css" rel="stylesheet">
 {css}
 {extra}
 </head>
@@ -78,6 +76,7 @@ page = f'''<!DOCTYPE html>
     <a class="btn" href="https://discord.gg/QEp8KqBcdG">Discord</a>
     <a class="btn" href="https://ko-fi.com/swtdr34mz">Buy me a coffee</a>
   </div>
+<p style="margin:14px 0 0;font-size:13px;opacity:.75"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz / Privacy</a></p>
 </footer>
 </body>
 </html>
