@@ -27,6 +27,15 @@ CARDS = {
     "SCHALL-RAUM": ("schall-raum.jpg", "panel.png"),
     "TIMEZONE": ("timezone.jpg", "panel-0.png"),
 }
+# repo -> card picture: no render in their own build, so drawn here (cards.yml, job "shot") at each new release
+RENDER = {
+    "PROBLEM-6-VST": "prophet-67-vst.jpg", "ARIA": "aria.jpg", "SOLARIUM-23A": "solarium-23a.jpg",
+    "SUEDPOL-1A": "nique-d0.jpg", "REEVES": "reeves.jpg", "FAKE5": "fake5.jpg", "PIPAPO": "pipapo.jpg",
+    "GALA_SH-1T": "gala-sh-1t.jpg", "TREEGONE": "treegone.jpg", "HYDRATE": "durst.jpg",
+    "HARTERMIST": "hartermist.jpg", "PROBLEM-12": "problem-12.jpg", "DRUMFRUIT": "drumfruit.jpg",
+    "HEXENKESSEL": "hexenkessel.jpg", "HD-0815": "hd-0815.jpg", "PILSNER-23": "pilsner-23.jpg", "T000R": "t000r.jpg",
+}
+SHOTS = "shots"   # shot-<repo>.png from the "shot" job
 W, H = 1200, 600
 STATE = "img/cards.json"
 
@@ -49,6 +58,25 @@ def card(png):
     s = max(W / im.width, H / im.height)   # fill 1200x600, then the top left
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     return im.crop((0, 0, W, H))
+
+
+def put(html, pic, png, tag):
+    card(png).save(f"img/{pic}", quality=86, optimize=True, progressive=True)
+    # a new ?v= so browsers fetch the new picture
+    return re.sub(r'src="img/' + re.escape(pic) + r'(\?v=[^"]*)?"', f'src="img/{pic}?v={tag}"', html)
+
+
+def plan(state):
+    """the RENDER repos with a release newer than their picture: [{repo, tag}]"""
+    todo = []
+    for repo in RENDER:
+        try:
+            tag = api(f"repos/{OWNER}/{repo}/releases/latest")["tag_name"]
+        except subprocess.CalledProcessError:
+            continue
+        if state.get(repo) != tag:
+            todo.append({"repo": repo, "tag": tag})
+    return todo
 
 
 def main():
@@ -74,13 +102,20 @@ def main():
                 print(f"{repo}: {member} not downloadable from {a['name']}")
                 continue
             png = open(f, "rb").read()
-        card(png).save(f"img/{pic}", quality=86, optimize=True, progressive=True)
         tag = a["workflow_run"]["head_branch"]
-        # a new ?v= so browsers fetch the new picture
-        html = re.sub(r'src="img/' + re.escape(pic) + r'(\?v=[^"]*)?"', f'src="img/{pic}?v={tag}"', html)
+        html = put(html, pic, png, tag)
         state[repo] = a["id"]
         changed.append(f"{repo} {tag}")
         print(f"{repo}: new picture from {tag}")
+    for t in json.loads(os.environ.get("RENDERED") or "[]"):
+        f = os.path.join(SHOTS, f"shot-{t['repo']}.png")
+        if not os.path.exists(f):
+            print(f"{t['repo']}: no picture drawn for {t['tag']}")
+            continue
+        html = put(html, RENDER[t["repo"]], open(f, "rb").read(), t["tag"])
+        state[t["repo"]] = t["tag"]
+        changed.append(f"{t['repo']} {t['tag']}")
+        print(f"{t['repo']}: new picture from {t['tag']}")
     if changed:
         open("index.html", "w", encoding="utf-8").write(html)
         json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
@@ -88,4 +123,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["--plan"]:
+        st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+        print(json.dumps(plan(st)))
+    else:
+        main()

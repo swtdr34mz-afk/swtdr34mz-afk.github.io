@@ -1,5 +1,7 @@
 # Card pictures: after a plugin release, its card on the page shows the new GUI (tools/cards.py).
-# Looks every 3 hours; only plugins with a new release render are fetched. Run by hand: Actions -> Card pictures.
+# Looks every 3 hours. Plugins that render their panel in their own build: that picture is fetched.
+# The others (RENDER in cards.py): drawn here with tools/panel_shot.sh at their newest release tag.
+# Run by hand: Actions -> Card pictures.
 name: Card pictures
 
 on:
@@ -16,16 +18,71 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      render: ${{ steps.p.outputs.render }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "render=$(python3 tools/cards.py --plan)" >> "$GITHUB_OUTPUT"
+
+  shot:
+    needs: plan
+    if: needs.plan.outputs.render != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        t: ${{ fromJSON(needs.plan.outputs.render) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: swtdr34mz-afk/${{ matrix.t.repo }}
+          ref: ${{ matrix.t.tag }}
+          submodules: recursive
+          path: src
+      - name: JUCE's Linux parts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build xvfb libasound2-dev libfreetype-dev libfontconfig1-dev libx11-dev \
+            libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev \
+            libglu1-mesa-dev mesa-common-dev libcurl4-openssl-dev >/dev/null
+      - name: The panel
+        env:
+          SCALE: "2"
+        run: site/tools/panel_shot.sh src "shot-${{ matrix.t.repo }}.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-${{ matrix.t.repo }}
+          path: shot-${{ matrix.t.repo }}.png
+          retention-days: 3
+
   cards:
+    needs: [plan, shot]
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shot-*
+          merge-multiple: true
+          path: shots
+        continue-on-error: true
       - name: Tools
         run: pip install -q pillow
       - name: New pictures
         id: cards
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENDERED: ${{ needs.plan.outputs.render }}
         run: python3 tools/cards.py
       - name: Commit and publish
         if: steps.cards.outputs.changed != ''
