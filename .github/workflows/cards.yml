@@ -57,10 +57,12 @@ jobs:
             libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev \
             libglu1-mesa-dev mesa-common-dev libcurl4-openssl-dev >/dev/null
       - name: The panel
+        continue-on-error: true   # (a release without a picture tool: it waits for the next one)
         env:
           SCALE: "2"
         run: site/tools/panel_shot.sh src "shot-${{ matrix.t.repo }}.png"
       - uses: actions/upload-artifact@v4
+        if: hashFiles('shot-*.png') != ''
         with:
           name: shot-${{ matrix.t.repo }}
           path: shot-${{ matrix.t.repo }}.png
