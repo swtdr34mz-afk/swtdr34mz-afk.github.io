@@ -1,0 +1,36 @@
+# Beta builds for the supporters (Discord #beta-builds), for all plugins from here: a plugin PR with the labels
+# 'beta' and 'hold' gets its downloads posted as NAME-<version>-beta<n>-<OS> once its build is green with the Mac
+# (the label 'mac' starts that). Every 15 minutes, or by hand. Needs the secret DISCORD_WEBHOOK_BETA (a webhook of
+# #beta-builds). What was posted is kept on the branch 'beta-state'. Details: tools/beta.py
+name: beta
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: beta
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: what was posted
+        run: git fetch -q --depth=1 origin beta-state && git show origin/beta-state:beta-posted.txt > /tmp/posted.txt || touch /tmp/posted.txt
+      - name: new betas -> #beta-builds
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOOK: ${{ secrets.DISCORD_WEBHOOK_BETA }}
+          EXTRA: Matratze
+        run: python3 tools/beta.py /tmp/posted.txt
+      - name: keep the list
+        run: |
+          mkdir /tmp/st && cd /tmp/st && git init -q -b beta-state && cp /tmp/posted.txt beta-posted.txt && git add . &&
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Betas posted" &&
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" beta-state
