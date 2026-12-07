@@ -5,7 +5,6 @@ img/cards.json remembers which artifact each picture came from, so only new rele
 Run by .github/workflows/cards.yml; needs GH_TOKEN."""
 import io, json, os, re, subprocess, tempfile
 
-from PIL import Image
 
 OWNER = "swtdr34mz-afk"
 # repo -> (card picture, file in the panel artifact)
@@ -54,6 +53,7 @@ def newest_panel(repo):
 
 
 def card(png):
+    from PIL import Image   # (not needed for --plan)
     im = Image.open(io.BytesIO(png)).convert("RGB")
     s = max(W / im.width, H / im.height)   # fill 1200x600, then the top left
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)

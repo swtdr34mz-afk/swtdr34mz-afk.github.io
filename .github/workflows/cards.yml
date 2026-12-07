@@ -27,7 +27,9 @@ jobs:
       - id: p
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: echo "render=$(python3 tools/cards.py --plan)" >> "$GITHUB_OUTPUT"
+        run: |
+          r=$(python3 tools/cards.py --plan)
+          echo "render=$r" >> "$GITHUB_OUTPUT"
 
   shot:
     needs: plan
