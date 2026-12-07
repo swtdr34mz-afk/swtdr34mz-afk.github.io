@@ -27,7 +27,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOOK: ${{ secrets.DISCORD_WEBHOOK_BETA }}
-          EXTRA: Matratze
         run: python3 tools/beta.py /tmp/posted.txt
       - name: keep the list
         run: |
