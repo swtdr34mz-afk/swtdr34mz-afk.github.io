@@ -238,6 +238,46 @@ M['drumfruit'] = manual('drumfruit', 'DRUMFRUIT INSECT',
     sec_text='From the top: the transport, the modes and steps, the drums, the pads, and the plate underneath.',
     env=None, cc74=False, disclaimer='DRUMFRUIT INSECT by swtdr34mz. An independent tribute; DrumBrute Impact is a product of Arturia, who have nothing to do with this plugin.')
 
+# ================================================================================================= COLLAPSE ===
+M['collapse-vst'] = manual('collapse-vst', 'COLLAPSE',
+    'A physics drum machine: eight bodies of mass, springs and metal that get struck, ring and push each other through a web. No samples. 64 steps, PERFORM pads, MUTATE. It started life as a mod for the M-Vave FM-1.',
+    'Hi. I\'m <b>P0TI</b>. This one doesn\'t play drums. It builds them. Out of springs and weights and metal. Then it hits them. Nobody builds me anything.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put COLLAPSE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Press play', 'text': 'The big triangle top left, or just start your DAW: COLLAPSE plays along with it.', 'img': 'transport'},
+     {'no': 'STEP 3', 'title': 'Turn MASS', 'text': 'The dial next to the big glass. Light: nervous. Heavy: slow, deep, dirty. Then CHAOS. Then you\'re lost. Welcome.'}],
+    [S('TRANSPORT', 'Play and patterns', 'red', 'transport', 'The little pod top left.', [
+        ['▶ / ■', 'Play and stop (the DAW\'s transport wins while it plays).'], ['◀ ▶', 'The 16 pattern slots. A new one starts on the next beat.'],
+        ['PERFORM', 'The steps turn into live pads. Hold one, its effect lasts while you hold.']]),
+     S('LENS', 'The big glass', 'green', 'lens', 'The brain of it. It floats. I sink.', [
+        ['Top', 'The pattern, the tempo, playing or not.'], ['Bottom', 'The knob you just turned, its sweet spot in big letters. Otherwise MASS and CHAOS.']]),
+     S('MACROS', 'MASS and CHAOS', 'teal', 'macros', 'Two dials for the whole web of springs.', [
+        ['MASS', 'The web\'s weight. Light: fast, nervous jumps. Heavy: slow swings, deeper, dirtier.'],
+        ['CHAOS', 'Who is tied to whom (chain, ring, star, mesh) and how hard every hit pushes the others.']]),
+     S('POD', 'The tabs and their knobs', 'cyan', 'pod', 'Pick a tab, get four knobs. For the picked instrument, or the whole beat.', [
+        ['SOUND', 'The body: KICK tune, punch, decay, dirt; SNARE snap; HATS metal; GLITCH rate, crush; BASS and STRING play notes; PLATE size and warp.'],
+        ['ENGINE', 'After the body: FM, GRAIN, FILTER and its own CHAOS.'], ['EXCITE', 'How it\'s struck: mallet, pluck, bow or brush. Hardness, position, bounce.'],
+        ['MOTION', 'A slow movement on one of its knobs, or its pitch.'], ['WEB', 'The springs themselves: tension, damping, reach, and drift off the grid.'],
+        ['MASTER', 'The whole beat: drive, space, pitch, glitch.'], ['MUTATE', 'Live surgery on the pattern: erode, morph, entangle, ripple.'],
+        ['MIX', 'WIDTH (real stereo from the physics), GLUE (bus compressor and tape), WEIGHT (warm low end), VOLUME.'], ['CLOCK', 'Tempo when the DAW is stopped, and swing.']]),
+     S('SIDE', 'LEVEL, LENGTH, LINK', 'grey', 'side', 'The three small eyes on the right. For the picked instrument.', [
+        ['LEVEL', 'How loud it is.'], ['LENGTH', 'Its track: 1 to 64 steps. Different lengths per track: polymeter.'], ['LINK', 'How firmly it\'s tied into the web. APART: nothing pushes it.']]),
+     S('INSTRUMENTS', 'The eight bodies', 'orange', 'instruments', 'Click one to pick it: the steps and the knobs follow.', [
+        ['KICK, SNARE, HATS', 'The usual suspects. Built from springs.'], ['GLITCH, PERC', 'Stutter and tick, toms and bells.'],
+        ['BASS, STRING', 'They play notes: BASS on the steps, STRING from MIDI too.'], ['PLATE', 'A struck metal sheet. Gong to bell.'], ['MUTE', 'Under each one. Silence. I know it well.']]),
+     S('STEPS', 'The sequencer', 'yellow', 'steps', 'The picked instrument\'s track.', [
+        ['Click', 'A hit on or off. Right-click: an accent (brighter).'], ['1-16 … 49-64', 'The four pages of a long track.'], ['Cyan', 'The step playing now.']]),
+     S('PATTERN', 'Pattern window', 'purple', 'pattern', 'Bottom right.', [
+        ['Name', 'Click it for the list of all 16 slots.'], ['SAVE / LOAD', 'Pattern files in Documents/COLLAPSE/Patterns.'], ['RESET', 'This slot back to its factory pattern.']])],
+    [{'icon': 'drum', 'title': 'MIDI notes', 'text': 'General MIDI drums: kick 36, snare 38, hats 42 … STRING plays from note 60 up.'},
+     {'icon': 'save', 'title': 'Your project keeps it', 'text': 'All 16 patterns and every knob are saved with your DAW project.'},
+     {'icon': 'list', 'title': '8 outputs', 'text': 'Every instrument on its own stereo out, for your mixer.'}, SIZE, ZOOM],
+    [{'icon': 'ear', 'warn': False, 'title': 'Ears first', 'text': 'Nothing keeps ringing after STOP, harsh highs get tamed, the output stays under -3 dBFS. Your ears are safe. Mine are decorative.'},
+     {'icon': 'fire', 'warn': True, 'title': 'CHAOS at full', 'text': 'Everything pushes everything. Wonderful mess. Start quiet.'}, LOST],
+    [{'summary': 'What the physics is', 'rows': [['Bodies', 'Masses on springs, computed sample by sample at 44.1 kHz, then resampled to your rate'], ['The web', 'Every hit pushes the bodies it is tied to'], ['Saturation', '16x oversampled, no aliasing']]},
+     {'summary': 'Where it comes from', 'rows': [['Origin', 'COLLAPSE, a firmware mod for the M-Vave FM-1 by swtdr34mz'], ['The plugin', 'The same engine, sample for sample, plus PLATE, STRING and a mix section']]}],
+    sec_text='From the top left: the transport, the big glass, MASS and CHAOS, the tabs with their knobs, then the instruments and the sequencer.',
+    env=None, cc74=False, disclaimer='COLLAPSE by swtdr34mz. An original creation, born as an FM-1 mod.')
+
 # ==================================================================================================== F1VE ===
 M['fake5'] = manual('fake5', 'F1VE',
     'A 5 or 10-voice polysynth in the spirit of the Sequential Take 5: two shape-morphing oscillators, FM, a ladder filter, an effect and a plate reverb. Reads and writes Take 5 SysEx.',
