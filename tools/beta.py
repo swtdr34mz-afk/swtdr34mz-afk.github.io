@@ -59,7 +59,7 @@ for repo in repos:
         n = sum(1 for k in done | set(new) if k.startswith(f"{repo}#{num}@")) + 1
         d = tempfile.mkdtemp()
         subprocess.run(["gh", "run", "download", str(run["id"]), "-R", f"{OWNER}/{repo}", "-D", d,
-                        "-p", "*-Windows", "-p", "*-macOS", "-p", "*-Linux"], check=False)
+                        "-p", "*-Windows", "-p", "*-Windows-Standalone", "-p", "*-macOS", "-p", "*-Linux"], check=False)
         out = tempfile.mkdtemp()
         for f in glob.glob(f"{d}/*/*"):
             b = os.path.basename(f)
