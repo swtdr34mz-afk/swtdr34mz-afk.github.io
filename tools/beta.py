@@ -29,7 +29,8 @@ def post(content=None, path=None):
     return subprocess.run(cmd + [HOOK], capture_output=True).returncode == 0
 
 
-repos = sorted(set(re.findall(r'data-repo="([^"]+)"', open("index.html", encoding="utf-8").read())) | set(EXTRA))
+repos = sorted(set(re.findall(r'data-repo="([^"]+)"', open("index.html", encoding="utf-8").read())) | set(EXTRA) | {"COLLAPSE-VST"})
+NO_MAC = time.gmtime() < time.strptime("2027-01-01", "%Y-%m-%d")   # no Mac builds until 2027: a green Windows build is enough
 done = set(open(STATE).read().split()) if os.path.exists(STATE) else set()
 new = []
 for repo in repos:
@@ -46,11 +47,11 @@ for repo in repos:
             if r["name"] != "build" or r["conclusion"] != "success":
                 continue
             jobs = (gh(f"repos/{OWNER}/{repo}/actions/runs/{r['id']}/jobs?per_page=50") or {}).get("jobs", [])
-            if any("macOS" in j["name"] and j["conclusion"] == "success" for j in jobs):
+            if any(("macOS" in j["name"] or (NO_MAC and "Windows" in j["name"])) and j["conclusion"] == "success" for j in jobs):
                 run = r
                 break
         if not run:
-            print(f"{key}: no green build with the Mac yet")
+            print(f"{key}: no green build yet" + ("" if NO_MAC else " with the Mac"))
             continue
         if not HOOK:
             print("::warning::secret DISCORD_WEBHOOK_BETA missing - nothing posted")
@@ -84,8 +85,12 @@ for repo in repos:
         files = sorted(os.listdir(out))
         m = re.search(r"-(\d+\.\d+\.\d+-beta\d+)-", files[0])
         name = files[0][:m.start()] if m else repo
-        msg = f"**{name} {m.group(1) if m else 'beta'}** - beta for supporters, not public yet.\n{pr['title']}\n" \
-              "Mac: the .pkg installs it. Bugs and feedback right here, please."
+        own = re.search(r"<!-- beta -->(.*?)<!-- /beta -->", pr.get("body") or "", re.S)   # the PR's own post text, if it has one
+        if own:
+            msg = f"**{name} {m.group(1) if m else 'beta'}**\n" + own.group(1).strip()
+        else:
+            msg = f"**{name} {m.group(1) if m else 'beta'}** - beta for supporters, not public yet.\n{pr['title']}\n" + \
+                  ("Bugs and feedback right here, please." if NO_MAC else "Mac: the .pkg installs it. Bugs and feedback right here, please.")
         big = [f for f in files if os.path.getsize(os.path.join(out, f)) > LIMIT]
         if big:
             msg += "\nToo big for Discord, ask here: " + ", ".join(big)
