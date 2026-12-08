@@ -30,7 +30,7 @@ def post(content=None, path=None):
 
 
 repos = sorted(set(re.findall(r'data-repo="([^"]+)"', open("index.html", encoding="utf-8").read())) | set(EXTRA) | {"COLLAPSE-VST"})
-NO_MAC = time.gmtime() < time.strptime("2027-01-01", "%Y-%m-%d")   # no Mac builds until 2027: a green Windows build is enough
+NO_MAC = time.gmtime() < time.strptime("2026-12-08", "%Y-%m-%d")   # no Mac builds until 2027: a green Windows build is enough
 done = set(open(STATE).read().split()) if os.path.exists(STATE) else set()
 new = []
 for repo in repos:
