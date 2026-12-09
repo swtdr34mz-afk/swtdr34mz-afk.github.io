@@ -175,22 +175,22 @@ def main():
             continue
         first = repo not in old
         title = f"{c['name']} {rel['tag']}"
-        lines = []
-        again = not first and was == rel["tag"]   # by hand (--force): the same release once more
-        if first:
-            lines.append(f"**New {', '.join(AREA[a] for a in c['areas'])}!**")
-        elif again:
-            lines.append(f"**Out now** ({', '.join(AREA[a] for a in c['areas'])})")
-        elif was:
-            lines.append(f"**Update:** {was} → {rel['tag']}")
-        print(f"{title}: {'new' if first else 'update'} -> {', '.join(c['areas'])}")
-        head = lines
         areas = list(c["areas"])
         notes0 = rel.get("notes") or ""
         if "mpc" not in areas and "vst" in areas and any(mpc_only(l) for l in notes0.split("\n")):
             areas.append("mpc")                    # MPC news of a plugin without an MPC card yet: still the MPC channel
             c["by"]["mpc"] = c["by"]["vst"]
             print(f"  (MPC news without an MPC card: posted in the MPC channel too)")
+        lines = []
+        again = not first and was == rel["tag"]   # by hand (--force): the same release once more
+        if first:
+            lines.append(f"**New {', '.join(AREA[a] for a in areas)}!**")
+        elif again:
+            lines.append(f"**Out now** ({', '.join(AREA[a] for a in areas)})")
+        elif was:
+            lines.append(f"**Update:** {was} → {rel['tag']}")
+        print(f"{title}: {'new' if first else 'update'} -> {', '.join(c['areas'])}")
+        head = lines
         for area in areas:
             if only and area not in only:
                 continue
