@@ -1,15 +1,15 @@
 {
- "BA-55": "img/anim/BA-55.webp?v=cd32a09",
- "CHORD_RUN": "img/anim/CHORD_RUN.webp?v=c06f9a2",
- "COLLAPSE": "img/anim/COLLAPSE.webp?v=55c5be6",
+ "BA-55": "img/anim/BA-55.webp?v=0d2bdaa",
+ "CHORD_RUN": "img/anim/CHORD_RUN.webp?v=20cffd0",
+ "COLLAPSE": "img/anim/COLLAPSE.webp?v=db13885",
  "FIKH-S": "img/anim/FIKH-S.webp?v=100a0c1",
- "GARGOYLE": "img/anim/GARGOYLE.webp?v=607260c",
+ "GARGOYLE": "img/anim/GARGOYLE.webp?v=b3114ff",
  "GRAIN_PIANO": "img/anim/GRAIN_PIANO.webp?v=39d05db",
- "INSERT_COIN": "img/anim/INSERT_COIN.webp?v=484cb91",
- "MONSUN": "img/anim/MONSUN.webp?v=0c27157",
+ "INSERT_COIN": "img/anim/INSERT_COIN.webp?v=1c88df3",
+ "MONSUN": "img/anim/MONSUN.webp?v=c361f3d",
  "OFFWORLD": "img/anim/OFFWORLD.webp?v=c201f38",
- "PROBLEM-6": "img/anim/PROBLEM-6.webp?v=08ff96a",
+ "PROBLEM-6": "img/anim/PROBLEM-6.webp?v=e795c95",
  "RAND": "img/anim/RAND.webp?v=0d33b6d",
  "SIX_MACHINES": "img/anim/SIX_MACHINES.webp?v=fa3b02a",
- "STRANGER_SYNTH": "img/anim/STRANGER_SYNTH.webp?v=afaeb6a"
+ "STRANGER_SYNTH": "img/anim/STRANGER_SYNTH.webp?v=70e3005"
 }
