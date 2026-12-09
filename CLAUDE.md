@@ -22,3 +22,4 @@ Every new card and every release that touches a card follows these rules, so all
 Since 2.12.2026 a plugin PR merges itself once its build is green (`automerge.yml`) and the release follows
 (`auto-release.yml`, notes under `## Unreleased`, never edit VERSION). Don't poll plugin PRs; the rules are in each
 plugin's CLAUDE.md ("Working rules").
+- No GitHub "Details" link on the cards (removed 9 Dec 2026); a MANUAL link is fine.
