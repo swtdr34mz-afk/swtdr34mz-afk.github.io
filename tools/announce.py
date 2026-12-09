@@ -30,9 +30,23 @@ QUIET = "<!-- no-announce -->"
 DESKTOP = "<!-- desktop-only -->"
 DESKTOP_WORDS = re.compile(r"phone remote|phone page|\bPHONE\b", re.I)
 
+# a line only about the MPC version (e.g. "New: X for the MPC - 11 touch pages ..."): left out of the VST/FX post, so a
+# release that only brings the MPC version is posted in the MPC channel alone. Mark it by hand with this, or it is
+# found by its words (MPC, Q-Link, touch page) when the line names nothing of the desktop plugin.
+MPC_ONLY = "<!-- mpc-only -->"
+MPC_WORDS = re.compile(r"\bMPC\b|Q-Links?\b|touch pages?", re.I)
+DESKTOP_NAMES = re.compile(r"\bVST3?\b|desktop|\bDAW\b|\bPC\b|Windows|\bmac\s?OS\b|\bMac\b|Linux|plugin window|both versions|all versions", re.I)
+
+def mpc_only(line):
+    return MPC_ONLY in line or (MPC_WORDS.search(line) and not DESKTOP_NAMES.search(line))
+
 def for_area(notes, area):
     """the notes as the channel of this area gets them"""
-    if area not in ("mpc", "fm1") or not notes:
+    if not notes:
+        return notes
+    if area in ("vst", "fx", "p0rt4l"):
+        return "\n".join(l for l in notes.split("\n") if not mpc_only(l))
+    if area not in ("mpc", "fm1"):
         return notes
     keep = [l for l in notes.split("\n") if DESKTOP not in l and not DESKTOP_WORDS.search(l)]
     return "\n".join(keep)
@@ -171,7 +185,13 @@ def main():
             lines.append(f"**Update:** {was} → {rel['tag']}")
         print(f"{title}: {'new' if first else 'update'} -> {', '.join(c['areas'])}")
         head = lines
-        for area in c["areas"]:
+        areas = list(c["areas"])
+        notes0 = rel.get("notes") or ""
+        if "mpc" not in areas and "vst" in areas and any(mpc_only(l) for l in notes0.split("\n")):
+            areas.append("mpc")                    # MPC news of a plugin without an MPC card yet: still the MPC channel
+            c["by"]["mpc"] = c["by"]["vst"]
+            print(f"  (MPC news without an MPC card: posted in the MPC channel too)")
+        for area in areas:
             if only and area not in only:
                 continue
             c["what"], c["img"] = c["by"][area]["what"], c["by"][area]["img"]
