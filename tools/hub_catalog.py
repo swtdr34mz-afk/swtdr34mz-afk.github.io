@@ -122,7 +122,7 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', (vst.group
         "notes": clean(rel.get("notes")),
         "releases": releases_of(repo, rel),
         "page": f"https://github.com/{OWNER}/{repo}",
-        "downloads": (rel.get("downloads") or {}).get("main", 0),   # (for MOST DOWNLOADED; the MPC files not counted)
+        "downloads": 0,   # (for MOST DOWNLOADED; the MPC files not counted)
         "files": pick(rel.get("assets", {})),
     })
 
@@ -202,7 +202,7 @@ if tools_page and os.path.exists(tools_page):
             entry.update({"version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": clean(rel.get("notes")),
                           "releases": releases_of(repo.group(1), rel),
                           "page": f"https://github.com/{OWNER}/{repo.group(1)}", "files": pick(rel.get("assets", {})),
-                          "downloads": (rel.get("downloads") or {}).get("main", 0)})
+                          "downloads": 0})
         tools.append(entry)
 
 out = {
