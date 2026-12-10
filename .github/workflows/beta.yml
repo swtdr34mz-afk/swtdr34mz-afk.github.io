@@ -2,6 +2,7 @@
 # 'beta' and 'hold' gets its downloads posted as NAME-<version>-beta<n>-<OS> once its build is green with the Mac
 # (the label 'mac' starts that). Every 15 minutes, or by hand. Needs the secret DISCORD_WEBHOOK_BETA (a webhook of
 # #beta-builds). What was posted is kept on the branch 'beta-state'. Details: tools/beta.py
+# Files too big for Discord (over 10 MB) become a pre-release here (beta-<plugin>-<version>), linked in the post.
 name: beta
 on:
   schedule:

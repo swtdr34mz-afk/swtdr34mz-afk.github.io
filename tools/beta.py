@@ -20,6 +20,35 @@ def gh(*a):
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
 
 
+SITE = "swtdr34mz-afk.github.io"   # big betas are kept as pre-releases here (the workflow's own token may write it)
+KEEP = 3                           # (per plugin: the newest few, older ones removed)
+
+
+def shelve(repo, label, paths):
+    """Files too big for Discord: a pre-release 'beta-<label>' in this repository, its files public. -> {name: url}"""
+    tag = f"beta-{label}"
+    rel = gh(f"repos/{OWNER}/{SITE}/releases/tags/{tag}") or gh(
+        f"repos/{OWNER}/{SITE}/releases", "-f", f"tag_name={tag}", "-f", "target_commitish=main", "-f", f"name={label}",
+        "-F", "prerelease=true", "-f", "body=Beta build for supporters (Discord #beta-builds). Not a release.")
+    if not rel:
+        return {}
+    urls = {}
+    tok = os.environ.get("GH_TOKEN", "")
+    for p in paths:
+        n = os.path.basename(p)
+        r = subprocess.run(["curl", "-sf", "-X", "POST", "-H", f"Authorization: Bearer {tok}", "-H", "Content-Type: application/octet-stream",
+                            "--data-binary", f"@{p}", f"https://uploads.github.com/repos/{OWNER}/{SITE}/releases/{rel['id']}/assets?name={n}"],
+                           capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            urls[n] = json.loads(r.stdout).get("browser_download_url", "")
+    # the older betas of this plugin go
+    mine = [x for x in (gh(f"repos/{OWNER}/{SITE}/releases?per_page=100") or []) if x["tag_name"].startswith(f"beta-{repo}-")]
+    for old in sorted(mine, key=lambda x: x["created_at"], reverse=True)[KEEP:]:
+        gh("-X", "DELETE", f"repos/{OWNER}/{SITE}/releases/{old['id']}")
+        gh("-X", "DELETE", f"repos/{OWNER}/{SITE}/git/refs/tags/{old['tag_name']}")
+    return urls
+
+
 def post(content=None, path=None):
     cmd = ["curl", "-sf", "-X", "POST"]
     if path:
@@ -93,7 +122,10 @@ for repo in repos:
                   ("Bugs and feedback right here, please." if NO_MAC else "Mac: the .pkg installs it. Bugs and feedback right here, please.")
         big = [f for f in files if os.path.getsize(os.path.join(out, f)) > LIMIT]
         if big:
-            msg += "\nToo big for Discord, ask here: " + ", ".join(big)
+            urls = shelve(repo, f"{repo}-{m.group(1) if m else sha[:7]}", [os.path.join(out, f) for f in big])
+            for f in big:
+                osn = re.search(r"-(Windows|macOS|Linux)", f)
+                msg += f"\n{osn.group(1) if osn else f}: " + (urls.get(f) or f"{f} (too big for Discord, ask here)")
         if not post(content=msg):
             print(f"::warning::{key}: the post failed")
             continue
