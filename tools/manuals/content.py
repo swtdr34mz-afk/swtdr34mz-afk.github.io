@@ -849,6 +849,49 @@ M['solaris-23'] = manual('solaris-23', 'SOLARIUM-23A',
     sec_text='Drones on the left, effects and filters in the middle, VCOs and chaos drones on the right, modulation below, touch plates at the bottom.',
     disclaimer='SOLARIUM-23A by swtdr34mz. Inspired by the drone machines of the 2020s; not made, endorsed or supported by any of their makers.')
 
+# ================================================================================================= DROHNE ===
+M['drohne'] = manual('drohne', 'DROHNE',
+    'A drone synth in the spirit of the Neutral Labs Queen Elmyra: eight voices that drift and beat like analog, touch plates, a patch field, a stereo tube and filter with component cards, a step sequencer and three living tubes.',
+    'Hi. I\'m <b>P0TI</b>. This one only does drones. Long, warm, endless ones. Finally a synth that understands how I feel on a Monday.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DROHNE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a program', 'text': 'Turn <b>SELECT</b> on the home page of the display, or click the name for the list. 12 drones.', 'img': 'display'},
+     {'no': 'STEP 3', 'title': 'Touch a plate', 'text': 'Hold a <b>touch plate</b> (or keys C3 to G3): its voice swells in. Press <b>SEL/DRONE</b> and it keeps going without you. Like me.', 'img': 'plates'}],
+    [S('VOICES', 'Eight voices', 'red', 'voice', 'Each column is one voice: three oscillators, its own envelope, its own two effects.', [
+        ['AMP', 'The voice\'s level (the fader).'], ['MOD', 'Up: the voice goes silent and becomes a modulation source for the matrix.'],
+        ['PAN', 'Its place left to right.'], ['TUNE', 'Its pitch, quantised to the scale set in OPT/CFG (or free).'],
+        ['WAV', 'The wave: sine, triangle, saw, square, morphing. In CHORD: the chord. In NOISE: its colour.'],
+        ['CTL1', 'WAVE, SUPER: how far the oscillators beat apart. FM: index. RESO: resonance. CHORD: the wave. NOISE: the band.'],
+        ['CTL2', 'WAVE, SUPER: the sub. FM: feedback. RESO: noise against saw. CHORD: drift. NOISE: crush.'],
+        ['LED', 'Lights while the voice sounds.'], ['SEL/DRONE', 'Click: the voice holds by itself (DRONE). It also selects it for the display.'],
+        ['ENV', 'Fade in and out, together: left is quick, right is slow and endless.']]),
+     S('TOUCH', 'Touch plates', 'cyan', 'plates', 'Two plates per voice, the grille between them glows while it sounds.', [
+        ['Click and hold', 'Plays the voice; lower on the plate is stronger.'], ['Keys, pads', 'In KEYS = VOICE, C3 to G3 play voices 1 to 8. In PITCH: eight mono synths across the keyboard.']]),
+     S('CHAIN', 'Left and right chain', 'orange', 'chain', 'The voices go through a tube, a filter and an effect, left and right on their own.', [
+        ['BITE', 'The tube: warm, then hot, then angry.'], ['RESO, CUTOFF', 'The filter (LP, BP or HP in OPT/CFG); a component CARD flavours its resonance.'],
+        ['CTL1, CTL2', 'The effect\'s two settings (it is chosen in OPT/CFG).'], ['MIX', 'Dry to wet.'],
+        ['LINK', 'The toggles on the right: up, that knob follows the left.'], ['VOLUME', 'All of it.']]),
+     S('PATCH FIELD', 'Patch field', 'teal', 'patch', 'The jacks at the top. Click one: the modulation matrix opens with that route.', [
+        ['GATE PAN ENV OUT', 'A voice\'s outputs: its gate, its pan, its envelope, its sound.'], ['TUNE WAV CTL1 CTL2', 'A voice\'s inputs.'],
+        ['BITE, VCF, FX', 'The chain\'s inputs and outputs in the middle.'], ['CARD', 'The filter\'s component card: DIODE, GERMANIUM, CAP, LED, LDR, ZENER.']]),
+     S('DISPLAY', 'Display and keys', 'purple', 'display', 'Everything that has no knob lives here.', [
+        ['SELECT, VALUE', 'Choose a line; change it. On the home page SELECT changes the program.'],
+        ['FX/SEQ', 'The selected voice: mode, its effects, mod shape, its sequence.'], ['BACK/MULT', 'The modulation matrix (8 slots). Again: back home.'],
+        ['OPT/CFG', 'Scale, keys, glide, filter type, card, routing, the effects, sequencer, LFOs and their sync, outputs.'],
+        ['P01', 'The program number.']]),
+     S('SEQUENCER', 'Step sequencer', 'yellow', 'display', 'Each voice records its own TUNE steps. Different lengths drift against each other.', [
+        ['Record', 'FX/SEQ, then the line SEQ. Set TUNE, press FX/SEQ: one step (the key blinks). Again and again, up to 128.'],
+        ['Store', 'BACK/MULT. SEQ CLEAR empties it.'], ['Play', 'OPT/CFG: SEQ PLAY. SEQ RATE: 4 bars to 1/16, to your DAW\'s tempo and bars.']]),
+     S('TUBES', 'The three tubes', 'pink', 'tubes', 'They breathe, flicker and crackle by themselves. The more you play, the more they crackle.', [
+        ['The lamp below', 'Behind the brass mesh: a slow warm breath.']])],
+    [ZOOM, SIZE, {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the program name: save your own, open a folder, import patches.'}],
+    [{'icon': 'ear', 'warn': True, 'title': 'BITE and RESO at full', 'text': 'Loud and rough. A guard keeps it under -3 dBFS, your ears still deserve better.'},
+     {'icon': 'clock', 'warn': True, 'title': 'DRONE', 'text': 'A voice on DRONE never stops. That\'s the point. Press it again to let go.'}, LOST, SAVEIT],
+    [{'summary': 'The six modes', 'rows': [['WAVE', 'Two waves a hair apart and a sub: slow beating'], ['FM', 'Soft FM, glassy to metallic'], ['RESO', 'Resonators bowed by noise'], ['CHORD', 'Chords in just intonation'], ['SUPER', 'Seven saws a voice'], ['NOISE', 'Wind: coloured, crushed noise']]},
+     {'summary': 'Made for drones', 'rows': [['Drift', 'Every oscillator drifts a little, like an analog one'], ['Width', 'The oscillators spread left and right; mono stays whole'], ['Warmth', 'Lows up, highs down, a soft tape-like saturation']]}],
+    concept=None, env=None, cc74=False,
+    sec_text='Patch field on top, the chain below it, eight voices left and right, the tubes, display and keys in the middle, touch plates at the bottom.',
+    disclaimer='DROHNE by swtdr34mz. Inspired by the drone synths of Neutral Labs; not made, endorsed or supported by them.')
+
 # ================================================================================================ SUPERLOVA ===
 M['superlova'] = manual('superlova', 'SUPERLOVA',
     'A polysynth in the spirit of the Novation Supernova II, in lime: three oscillators with HARDNESS and virtual sync, ring mod, special dual filters, three envelopes, seven effects. Up to 32 voices.',
