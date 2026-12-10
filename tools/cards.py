@@ -28,7 +28,7 @@ CARDS = {
 }
 # repo -> card picture: no render in their own build, so drawn here (cards.yml, job "shot") at each new release
 RENDER = {
-    "PROBLEM-6-VST": "prophet-67-vst.jpg", "ARIA": "aria.jpg", "SOLARIUM-23A": "solarium-23a.jpg",
+    "PROBLEM-6-VST": "prophet-67-vst.jpg", "CRUISE": "cruise.jpg", "ARIA": "aria.jpg", "SOLARIUM-23A": "solarium-23a.jpg",
     "SUEDPOL-1A": "nique-d0.jpg", "REEVES": "reeves.jpg", "FAKE5": "fake5.jpg", "PIPAPO": "pipapo.jpg",
     "GALA_SH-1T": "gala-sh-1t.jpg", "TREEGONE": "treegone.jpg", "HYDRATE": "durst.jpg",
     "HARTERMIST": "hartermist.jpg", "PROBLEM-12": "problem-12.jpg", "DRUMFRUIT": "drumfruit.jpg",
