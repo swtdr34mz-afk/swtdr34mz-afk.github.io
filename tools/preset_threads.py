@@ -20,6 +20,13 @@ todo = [(r, c) for r, c in sorted(cards().items(), key=lambda x: x[1]["name"].lo
 if not hook and not dry:
     print("no DISCORD_WEBHOOK_PRESETS: nothing posted")
     sys.exit(0)
+if hook and not dry:   # which channel the webhook posts in (no secret printed)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(hook, headers={"User-Agent": "swtdr34mz-site"}), timeout=30) as r:
+            w = json.load(r)
+            print(f"webhook '{w.get('name')}' posts in channel {w.get('channel_id')}")
+    except Exception as e:
+        print(f"webhook: {e}")
 for repo, c in todo:
     what = c["by"].get("vst", c["by"].get("fx", {}))
     payload = {
