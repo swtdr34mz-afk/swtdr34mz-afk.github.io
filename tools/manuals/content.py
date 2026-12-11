@@ -662,6 +662,58 @@ M['t000r'] = manual('t000r', 'T000R!',
     sec_text='The scoreboard on top, the effects on the left, the line-up and the mixer in the middle, the selected channel on the right, the step keys at the bottom.',
     env=None, cc74=True, disclaimer='T000R! by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Roland.')
 
+# ================================================================================================ HERZRASEN ===
+M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
+    'A twelve-track drum computer and sampler in the spirit of the Elektron Analog Rytm MKII: 33 analog-style machines on eight voices, a sample layer per track, parameter locks, trig conditions, scenes and performance macros. Plus what Rytm owners keep asking for.',
+    'Hi. I\'m <b>P0TI</b>. HERZRASEN. German for a racing heart. Mine doesn\'t race. Mine doesn\'t beat. I\'m a knob.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HERZRASEN on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a project', 'text': 'The bar at the top: <kbd>◀</kbd> <kbd>▶</kbd> or click the name. Start with HERZSCHLAG.', 'img': 'topbar'},
+     {'no': 'STEP 3', 'title': 'Press play', 'text': 'Start your DAW (or the green <b>PLAY</b> key). Click a pad: it plays and becomes the selected track. The step keys show its beat - click them. That\'s it. I\'ll be here, not clicking.'}],
+    [S('PADS', 'The twelve pads', 'cyan', 'pads', 'One pad per track: BD SD RS CP, BT LT MT HT, CH OH CY CB. Higher on a pad: louder.', [
+        ['PLAY', 'Pads play and select their track. With FUNC: the kit is saved.'], ['MUTE', 'Pads mute tracks.'],
+        ['CHRO', 'Pads play the selected track chromatically.'], ['SCNE', 'A held pad: its scene. Hold it and turn an encoder: that knob goes into the scene. FUNC + pad keeps it on.'],
+        ['PERF, QPER', 'A held pad pushes its macro; drag up for more. Hold it and turn an encoder: that knob goes into the macro. QUICK PERF scales all of them.'],
+        ['|| between pads', 'These two share a voice and cut each other. SETUP &gt; VCE SPLIT: they don\'t.']]),
+     S('TOP', 'Knobs and modes', 'grey', 'top', 'Along the top.', [
+        ['MAIN VOLUME, TRACK LEVEL', 'Everything; the selected track.'], ['QUICK PERF AMOUNT', 'How far the macros push.'],
+        ['DAW', 'Off: the sequencer plays with your DAW. Lit: it is quiet, MIDI notes play the pads.'],
+        ['Gear', 'SETUP: voices, swing, accent, tempo, pattern change, DAW, separate outs.'], ['FX', 'The FX track\'s pages.'], ['Heart', 'Tap the tempo.']]),
+     S('DISPLAY', 'The display', 'cyan', 'display', 'Pattern and tempo on top, the page\'s eight values, the track at the bottom.', [
+        ['Inverted value', 'A parameter lock on the held step.'], ['GR (COMP page)', 'How hard the compressor squeezes.']]),
+     S('ENCODERS', 'Encoders and pages', 'orange', 'encoders', 'Eight encoders A-H. The page keys decide what they do.', [
+        ['TRIG', 'The track\'s trig defaults, length, speed, machine; on a held step: NOTE VEL LEN, CONDITION, its value, MICRO TIMING, RETRIG, SOUND.'],
+        ['SRC', 'The machine\'s own knobs.'], ['SMPL', 'The sample under the machine. YES here: load your own.'],
+        ['FLTR, AMP, LFO', 'Filter and envelope; amp envelope, drive, sends, pan, volume; the LFO.'],
+        ['FUNC + TRIG', 'EUCLID (or TRIG 2 on a held step: retrig length and fade, accent, which parts trig).'],
+        ['FUNC + SMPL', 'SMPL 2: a second sample, sample-rate reduction, slicing (SLC slices, SLI which one).'],
+        ['FUNC + FLTR', 'FLTR 2: a clean HP and LP, before or after the filter.'], ['FUNC + AMP', 'The compressor.'], ['FUNC + LFO', 'LFO 2. TRK sends it to another track.'],
+        ['Drag', 'Alt: fine. Ctrl/Cmd: CONTROL ALL - the same knob on all twelve tracks. Double click: default.']]),
+     S('LEFT', 'FUNC, TRK, RTRG', 'grey', 'left', 'The left column.', [
+        ['FUNC', 'Second functions: click to latch, or hold Shift.'], ['TRK', 'Pads select without playing.'], ['RTRG', 'A held pad repeats in 1/16.']]),
+     S('NAV', 'YES, NO and the arrows', 'grey', 'nav', 'Small keys, big jobs.', [
+        ['YES', 'Saves the kit. On a held step: the step becomes a sound in the pool. On SMPL: load a sample.'],
+        ['NO', 'Lets go of the held step. FUNC + NO: the kit as it was saved. Tweak wildly, then this.'],
+        ['Arrows', 'On a held step: micro timing and retrig. Otherwise: track and pattern.']]),
+     S('PATTERNS', 'Patterns and chains', 'red', 'patterns', '128 patterns: eight banks of 16.', [
+        ['A-H', 'A bank. Then a step key picks the pattern.'], ['MODE', 'Sequential, direct start, direct jump, temp jump.'],
+        ['FUNC + E-H on a held step', 'Trig mute, accent, swing, retrig on that step.']]),
+     S('TRANSPORT', 'Rec, play, stop', 'green', 'transport', 'And the chain.', [
+        ['REC', 'While it plays: pads you hit are recorded.'], ['FUNC + REC / PLAY / STOP', 'COPY / CLEAR / PASTE: the held step, the track, or the pattern (after A-H).'],
+        ['Chain key', 'Then patterns in turn, then the key again.'], ['Broom key', 'Clears the chain.'], ['FILL', 'Held: fills. FUNC + FILL keeps it on.']]),
+     S('STEPS', 'The step keys', 'purple', 'steps', 'Sixteen at a time; PAGE for the next sixteen.', [
+        ['Click', 'A trig on or off.'], ['Right click, long press', 'The step is held: every encoder now writes a lock for it. A dot: the step has locks.'],
+        ['FUNC + click', 'A trigless lock: it changes the sound that plays, starts nothing.'], ['FUNC + PAGE', 'The track\'s length: 16, 32, 48, 64.']])],
+    [{'icon': 'seq', 'title': 'New trig conditions', 'text': 'FIL% (a chance only in fills), &gt;=N (from loop N on), &lt;N (only before it). Build a track up, let it fade. The hardware doesn\'t. I don\'t either. I just sit here.'},
+     {'icon': 'knob', 'title': 'Two LFOs, one more filter', 'text': 'LFO 2 can move another track - or LFO 1. FLTR 2 keeps the low end of a sample out of the kick\'s way.'},
+     {'icon': 'cc', 'title': 'Eight outputs', 'text': 'One stereo pair per voice, like the back of the hardware. SEP in SETUP takes them out of the main mix.'},
+     {'icon': 'cc', 'title': 'CC 74', 'text': 'Moves every filter around its knob.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Delay feedback up, overdrive up', 'text': 'It gets loud before it gets ugly. A limiter is in there. Your ears aren\'t replaceable. Mine were never installed.'}, LOST, SAVEIT],
+    [{'summary': 'Factory projects', 'rows': [['INIT', 'The classic kit, nothing programmed'], ['HERZSCHLAG', 'A groove: locks, conditions, the bass tom as a bassline'], ['KAMMERFLIMMERN', 'Fast and broken: euclid, retrig rolls'], ['STOLPERHERZ', 'Split voices, LFO 2 across tracks, a sliced sample']]},
+     {'summary': 'MIDI', 'rows': [['36 BD, 38 SD, 37 RS, 39 CP, 41 BT', 'General MIDI drum notes'], ['43 LT, 45 MT, 50 HT, 42 CH, 46 OH, 49 CY, 56 CB', '...and the rest'], ['60 and up', 'The selected track, chromatic'], ['CC 74', 'Every filter'], ['Right-click an encoder', 'MIDI learn, automation']]}],
+    sec_text='The pads on the left, the display and encoders on the right, the step keys along the bottom. Like the hardware, minus the weight.',
+    sec_say='No section zoom here: the panel is one big instrument. Drag the window bigger. I would, if I had hands.',
+    env=None, cc74=True, disclaimer='HERZRASEN by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Elektron. Analog Rytm is a trademark of Elektron.')
+
 # =============================================================================================== PROBLEM 12 ===
 M['problem-12'] = manual('problem-12', 'PROBLEM 12',
     'A 12-voice bi-timbral hybrid polysynth in the spirit of the Sequential Prophet 12, on a panel of its own: four oscillators with wavetables, CHARACTER, feedback, two filters, four delays per voice. Split or stack.',
