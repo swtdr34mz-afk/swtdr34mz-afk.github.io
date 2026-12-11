@@ -34,9 +34,12 @@ for repo in repos:
         continue
     # downloads of every release ever made: MPC files apart from the rest, data files not counted
     dl = {"mpc": 0, "main": 0}
+    rels_first = []
     page = 1
     while True:
         rels = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=100&page={page}") or []
+        if page == 1:
+            rels_first = rels
         if page == 1:   # the notes of the last releases (newest first), for P0RT4L's RELEASE NOTES
             history[repo] = [{"tag": r.get("tag_name"), "date": r.get("published_at"), "notes": (r.get("body") or "")[:4000]}
                              for r in rels if not r.get("draft") and not r.get("prerelease")][:12]
@@ -49,6 +52,24 @@ for repo in repos:
         if len(rels) < 100:
             break
         page += 1
+    # a release still being built (its files arrive one by one, the Mac last) is not shown yet: the page, P0RT4L and
+    # the Discord post keep the last release that has the files of every platform the one before it had
+    def kinds(r):
+        k = set()
+        for a in r.get("assets", []):
+            n = a["name"].lower()
+            for w in ("windows", "macos", "linux", "mpc"):
+                if w in n:
+                    k.add(w)
+        return k
+    full = [r for r in (rels_first or []) if not r.get("draft") and not r.get("prerelease")]
+    if len(full) >= 2 and full[0].get("tag_name") == rel.get("tag_name"):
+        need = kinds(full[1])
+        if not need <= kinds(full[0]):
+            done = next((r for r in full[1:] if need <= kinds(r)), None)
+            if done is not None:
+                print(f"{repo}: {rel['tag_name']} still being built (has {sorted(kinds(full[0]))}, needs {sorted(need)}): showing {done['tag_name']}")
+                rel = done
     data["repos"][repo] = {
         "downloads": dl,
         "tag": rel["tag_name"],
