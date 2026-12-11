@@ -46,7 +46,7 @@ for repo, c in todo:
             if e.code == 429:   # (Discord's rate limit: wait as told)
                 time.sleep(float(json.load(e).get("retry_after", 5)) + 0.5)
                 continue
-            print(f"{c['name']}: {e}")
+            print(f"{c['name']}: {e} {e.read()[:300]!r}")
             break
     time.sleep(2.5)
 if not dry:
