@@ -924,6 +924,7 @@ M['fr4nky'] = manual('fr4nky', 'FR4NKY',
      S('GLOBAL', 'Global', 'grey', 'global', 'The whole instrument.', [
         ['VOLUME', 'Loudness.'], ['GLIDE', 'Notes slide into each other.'], ['VINTAGE', 'Age: the voices drift and differ like old analog cards.'],
         ['VOICES', '8 or 16.'], ['UNISON', 'All voices on one note: huge.'], ['DETUNE', 'How far the unison voices spread.'], ['BEND', 'The pitch bend range.'],
+        ['-1 OCT', 'LOW SPLIT: the bass an octave down.'], ['SPLIT', 'LOW SPLIT: keys under this note play the bass (C3 to start).'], ['LEVEL', 'LOW SPLIT: the bass\'s level; at zero it\'s off and every key plays the pad.'],
         ['SAVE', 'Your own preset, kept through every update.'], ['SHARE', 'The patch and its last 10 seconds into a folder, and Discord\'s user-patches channel opens: drag both in.']]),
      S('FX', 'The effect slots', 'teal', 'fx', 'Seven slots in a row: each one empty or fitted with an effect from a donor. The arrows move a slot left or right in the chain.', [
         ['DIST AMOUNT', 'Grit.'], ['CHORUS RATE, CHORUS DEPTH, CHORUS MIX', 'Speed; width; how much.'],
