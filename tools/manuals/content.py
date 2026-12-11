@@ -892,6 +892,63 @@ M['drohne'] = manual('drohne', 'DROHNE',
     sec_text='Patch field on top, the chain below it, eight voices left and right, the tubes, display and keys in the middle, touch plates at the bottom.',
     disclaimer='DROHNE by swtdr34mz. Inspired by the drone synths of Neutral Labs; not made, endorsed or supported by them.')
 
+# ================================================================================================ FR4NKY ===
+M['fr4nky'] = manual('fr4nky', 'FR4NKY',
+    'The monster synth lab: one polysynth stitched together from the parts of other swtdr34mz synths. Every section is a slot; pick which synth donates it, swap parts while you play, and earn new parts by using the lab.',
+    'Hi. I\'m <b>P0TI</b>. Someone took a dozen synths apart and sewed them back together into one. Now it\'s alive. I\'m not sure that was a good idea. Nobody asked me.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FR4NKY on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The arrows next to the name step through the presets; click the name for the list. <b>Init Patch</b> is the blank start.', 'img': 'header'},
+     {'no': 'STEP 3', 'title': 'Swap a part', 'text': 'Click a section\'s <b>FROM</b> plate and choose another donor. The sound and the look change. While you play. Monsters don\'t wait.', 'img': 'osc'}],
+    [S('OSC', 'Oscillators', 'orange', 'osc', 'Two oscillators from the donor in the FROM plate. Names follow the donor: its waves, its character knob.', [
+        ['WAVE A', 'Oscillator A\'s waveform (the screen below names it).'], ['WAVE B', 'Oscillator B\'s waveform.'], ['CHARACTER', 'The donor\'s own knob (SLOP, DETUNE, ...): what makes it that synth.'],
+        ['TUNE B, FINE B', 'Oscillator B in semitones; and a hair beside A.'], ['OCTAVE', 'Both oscillators up or down.'],
+        ['MIX A/B', 'A to B.'], ['FM A>B', 'A bends B: metal, bells.'], ['SUB', 'An octave below.'], ['NOISE', 'Hiss.'], ['SYNC B>A', 'B restarts with A: tearing leads.'],
+        ['FROM', 'The plate at a section\'s top right: which synth donates the part. Click it for another, or EMPTY.']]),
+     S('POLY MOD', 'Poly Mod', 'red', 'polymod', 'Prophet-style: the filter envelope and oscillator B move oscillator A and the filter, per voice.', [
+        ['FILT ENV', 'How much the filter envelope moves the destinations.'], ['OSC B', 'How much oscillator B moves them.'],
+        ['FREQ A', 'Destination: A\'s pitch.'], ['WAVE A', 'Destination: A\'s wave.'], ['FILTER', 'Destination: the cutoff.'], ['PAN SPREAD', 'The voices spread left and right.']]),
+     S('FILTER', 'Filter', 'green', 'filter', 'The donor\'s filter, with its own types.', [
+        ['TYPE', 'The donor\'s own filter types.'], ['CUTOFF', 'Bright or dark.'], ['RESONANCE', 'The whistle at the cutoff.'],
+        ['ENV AMOUNT', 'How much the filter envelope opens it.'], ['KEY TRACK', 'High notes brighter.'], ['VELOCITY', 'Play harder: brighter.'],
+        ['DRIVE', 'Dirt into the filter.'], ['POST DRIVE', 'Dirt after it (PIPAPO).'], ['STEREO', 'Left and right filters apart (CRUISE).']]),
+     S('ENV', 'Envelopes', 'yellow', 'env', 'Left the filter envelope, right the amp envelope.', [
+        ['FILTER ENV ATTACK, FILTER ENV DECAY, FILTER ENV SUSTAIN, FILTER ENV RELEASE', 'How fast the filter opens; how fast it falls back; where it stays while you hold; how it closes after.'],
+        ['AMP ENV ATTACK, AMP ENV DECAY, AMP ENV SUSTAIN, AMP ENV RELEASE', 'How fast it fades in; how fast it falls; the level while you hold; how long it rings after.'],
+        ['AMP VELOCITY', 'Play harder: louder.']]),
+     S('LFO', 'LFO 1', 'blue', 'lfo', 'A slow wobble for every voice.', [
+        ['RATE', 'Its speed.'], ['SHAPE', 'Triangle, saw, square or random'], ['RETRIG', 'On: it starts from zero with every key.'],
+        ['PITCH', 'Vibrato.'], ['FILTER', 'Wah.'], ['WAVE', 'Moves the waveform.']]),
+     S('MOD', 'Mod matrix', 'purple', 'mod', 'Four routes: a source moves a destination by an amount.', [
+        ['LFO 2 RATE', 'The second LFO\'s speed (its shape below).'], ['RETRIG', 'LFO 2 starts from zero with every key.'],
+        ['SOURCE', 'What moves: LFO, envelopes, velocity, mod wheel or key'], ['DESTINATION', 'What gets moved.'], ['AMOUNT', 'How much, either way.']]),
+     S('GLOBAL', 'Global', 'grey', 'global', 'The whole instrument.', [
+        ['VOLUME', 'Loudness.'], ['GLIDE', 'Notes slide into each other.'], ['VINTAGE', 'Age: the voices drift and differ like old analog cards.'],
+        ['VOICES', '8 or 16.'], ['UNISON', 'All voices on one note: huge.'], ['DETUNE', 'How far the unison voices spread.'], ['BEND', 'The pitch bend range.']]),
+     S('FX', 'The effect slots', 'teal', 'fx', 'Seven slots in a row: each one empty or fitted with an effect from a donor. The arrows move a slot left or right in the chain.', [
+        ['DIST AMOUNT', 'Grit.'], ['CHORUS RATE, CHORUS DEPTH, CHORUS MIX', 'Speed; width; how much.'],
+        ['LO-FI WOW, LO-FI DEPTH, LO-FI DRIVE', 'Tape wobble; how old the tape is; tape saturation.'],
+        ['DELAY TIME, DELAY FEEDBACK, DELAY MIX', 'The echo\'s time; how often it repeats; how loud.'], ['DIFFUSION', 'Echoes smear into a cloud.'], ['DELAY CHARACTER', 'Clean digital to dark tape.'], ['DELAY CHORUS', 'The echoes wobble.'],
+        ['REVERB MIX, REVERB DECAY, PRE-DELAY', 'How much room; how long; a gap before it.'], ['ERA', 'TIMEZONE\'s five rooms through time.'], ['MORPH', 'TIMEZONE: the room changes shape.'], ['SIZE', 'The hall\'s size.'], ['BRIGHT', 'The plate\'s brightness.'],
+        ['CHORUS TYPE, CHORUS MODE, CHORUS FEEDBACK', 'PIPAPO\'s chorus kinds; its modes; its feedback.'],
+        ['THRESHOLD, RATIO, GAIN', 'The compressor: when it squeezes; how hard; make-up.'], ['RESPONSE', 'Slow, medium, fast.'], ['DJ FILTER', 'Left low-pass, right high-pass.'], ['BLEND', 'Dry to processed.'],
+        ['SOLARIUM FX LEFT, SOLARIUM FX RIGHT', 'SOLARIUM\'s two effects; their knobs change with the effect.']]),
+     S('DRONE', 'Drone', 'pink', 'drone', 'A second instrument that never stops: a drone from DROHNE, SOLARIUM or FIKH-ST under everything.', [
+        ['PITCH', 'Its pitch in semitones.'], ['TONE', 'Its colour.'], ['MOTION', 'How much it moves by itself.'], ['CUTOFF', 'A soft low-pass, made for drones.'], ['LEVEL', 'How loud.'], ['PROGRAM', 'Which drone of the donor.'], ['RUN', 'On: it sounds. Off: silence.']]),
+     S('PLATES', 'Touch plates', 'cyan', 'plates', 'Twelve plates: one octave of SOLARIUM\'s oscillators to play with the mouse.', [
+        ['TOUCH PLATES', 'Click and hold a plate: it plays its note.'], ['OCTAVE', 'Which octave.'], ['WAVE A', 'The first oscillator\'s wave.'], ['WAVE B', 'The second oscillator\'s wave.'], ['RELEASE', 'How long it rings.'], ['LEVEL', 'How loud.']])],
+    [ZOOM, SIZE, {'icon': 'save', 'title': 'Your sounds', 'text': '<b>SAVE</b> next to the name: your own presets, kept through every update.'},
+     {'icon': 'hand', 'title': 'The lab\'s loot', 'text': 'Some parts are locked. Fit parts, save presets, spend time on a patch: they unlock. A banner tells you. The menus show what\'s left.'}],
+    [{'icon': 'fire', 'warn': True, 'title': 'RESONANCE and DRIVE at full', 'text': 'Loud and rough. A guard keeps it under the ceiling, your ears still deserve better.'},
+     {'icon': 'clock', 'warn': True, 'title': 'DRONE', 'text': 'A drone never stops. That\'s the point. Set its slot to EMPTY to let it go.'}, LOST, SAVEIT],
+    [{'summary': 'The donors', 'rows': [['Oscillators', 'PROBLEM 6, TREEGONE, PIPAPO, KONSEQUENT 73, DURST, YR-1998, SOLARIUM-23A'], ['Filters', 'PROBLEM 6, TREEGONE, PIPAPO, KONSEQUENT 73, DURST, F1VE, CRUISE'], ['Effects', 'DRUMFRUIT, PIPAPO, PROBLEM 6, F1VE, CRUISE, TIMEZONE, SOLARIUM-23A, HEXENKESSEL']]},
+     {'summary': 'Analog on top', 'rows': [['Voice cards', 'Every voice slightly different, like real analog cards (VINTAGE)'], ['Output', 'A gentle EQ, exciter and console saturation at the end']]}],
+    concept={'nav': 'The idea', 'title': 'Slots and donors', 'text': 'Every section is a <b>slot</b>. The plate at its top right says <b>FROM</b> which synth the part comes. Click it: another synth donates the part, with its sound and its look.',
+             'cards': [{'l': 'OSC', 'small': 'the source', 'c': C['orange']}, {'l': 'VCF', 'small': 'the colour', 'c': C['green']}, {'l': 'FX', 'small': 'seven slots', 'c': C['teal']}, {'l': 'HUM', 'small': 'the drone', 'c': C['pink']}],
+             'signs': [{'icon': 'hand', 'title': 'FROM', 'text': 'Click: the donors for this slot. EMPTY takes the part out.'}, {'icon': 'ear', 'title': 'Locked parts', 'text': 'Greyed out in the menu, with what unlocks them.'}],
+             'say': 'Mix a PROBLEM 6 oscillator with a KONSEQUENT filter and a TIMEZONE hall. In real life that costs a fortune and a soldering iron. Here it costs a click. Life is unfair. Mostly to knobs.'},
+    sec_text='Sound sections on top, the effect slots in a row below them, the drone and the touch plates at the bottom.',
+    disclaimer='FR4NKY by swtdr34mz.')
+
 # ================================================================================================ SUPERLOVA ===
 M['superlova'] = manual('superlova', 'SUPERLOVA',
     'A polysynth in the spirit of the Novation Supernova II, in lime: three oscillators with HARDNESS and virtual sync, ring mod, special dual filters, three envelopes, seven effects. Up to 32 voices.',
