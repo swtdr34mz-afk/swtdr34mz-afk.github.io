@@ -19,5 +19,10 @@ else
   echo "no picture tool in this repo"; exit 3
 fi
 echo "running $BIN"
-xvfb-run -a "$BIN" "$OUT" "$SCALE"
+# the card picture shows the synth, not the one-time welcome card (SwtdWelcome.h): a fresh home where it is already "seen"
+SHOT_HOME=$(mktemp -d)
+for KEY in $(grep -rhoE 'welcome::(pending|firstRun)\("[^"]+"' src 2>/dev/null | sed -E 's/.*\("//; s/"$//' | sort -u); do
+  mkdir -p "$SHOT_HOME/.config/$KEY" && printf seen > "$SHOT_HOME/.config/$KEY/welcome.txt"
+done
+HOME="$SHOT_HOME" XDG_CONFIG_HOME="$SHOT_HOME/.config" xvfb-run -a "$BIN" "$OUT" "$SCALE"
 ls -la "$OUT"
