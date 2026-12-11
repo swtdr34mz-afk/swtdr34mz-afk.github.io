@@ -1,0 +1,28 @@
+# The Discord forum #presets: one post per instrument (tools/preset_threads.py). Runs when a card changes on the
+# page (a new instrument gets its post) and by hand: Actions -> "Preset posts" -> Run workflow.
+name: Preset posts
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'tools/preset_threads.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: preset-posts
+  cancel-in-progress: false
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: post the missing ones
+        env:
+          DISCORD_WEBHOOK_PRESETS: ${{ secrets.DISCORD_WEBHOOK_PRESETS }}
+        run: python3 tools/preset_threads.py
+      - name: keep which ones have their post
+        run: |
+          git add presets/threads.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -m "Preset posts: done [skip ci]"
+          git pull --rebase -q && git push -q

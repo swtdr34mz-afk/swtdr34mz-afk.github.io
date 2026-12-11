@@ -240,4 +240,5 @@ def main():
             except Exception as e:
                 print(f"  {area}: {e}")
 
-main()
+if __name__ == "__main__":
+    main()
