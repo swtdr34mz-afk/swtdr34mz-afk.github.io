@@ -78,6 +78,11 @@ for repo in repos:
         "assets": {a["name"]: a["browser_download_url"] for a in rel.get("assets", [])},
         "notes": (rel.get("body") or "")[:900],
     }
+    # notes written for the site instead of the release's own (a first release whose notes are a beta's log):
+    # announcements/release-notes/<repo>-<tag>.md
+    over = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "announcements", "release-notes", f"{repo}-{rel['tag_name']}.md")
+    if os.path.exists(over):
+        data["repos"][repo]["notes"] = open(over, encoding="utf-8").read()[:900]
     print(f"{repo}: {rel['tag_name']}")
 
 with open(OUT, "w", encoding="utf-8") as f:

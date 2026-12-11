@@ -1,0 +1,5 @@
+- Every slot takes a donor: oscillators, poly mod, filter, mods and effects from PROBLEM 6, TREEGONE, PIPAPO, KONSEQUENT 73, DURST, YR-1998, SOLARIUM-23A, DR34MLESS, F1VE, CRUISE, MATRATZE, TIMEZONE, SCHALL&RAUM, HEXENKESSEL and more
+- Effects in any order, a DRONE slot (COLLAPSE's physics drums at your tempo), TOUCH PLATES, LOW SPLIT
+- The lab's loot: start with ten parts and three presets, unlock the rest by playing, saving, sharing
+- SHARE: your patch plus its last 10 seconds, straight to #user-patches - Patch of the Month is waiting
+- Tooltips, built-in manual, MIDI learn, no CPU while idle
