@@ -923,7 +923,8 @@ M['fr4nky'] = manual('fr4nky', 'FR4NKY',
         ['SOURCE', 'What moves: LFO, envelopes, velocity, mod wheel or key'], ['DESTINATION', 'What gets moved.'], ['AMOUNT', 'How much, either way.']]),
      S('GLOBAL', 'Global', 'grey', 'global', 'The whole instrument.', [
         ['VOLUME', 'Loudness.'], ['GLIDE', 'Notes slide into each other.'], ['VINTAGE', 'Age: the voices drift and differ like old analog cards.'],
-        ['VOICES', '8 or 16.'], ['UNISON', 'All voices on one note: huge.'], ['DETUNE', 'How far the unison voices spread.'], ['BEND', 'The pitch bend range.']]),
+        ['VOICES', '8 or 16.'], ['UNISON', 'All voices on one note: huge.'], ['DETUNE', 'How far the unison voices spread.'], ['BEND', 'The pitch bend range.'],
+        ['SAVE', 'Your own preset, kept through every update.'], ['SHARE', 'The patch and its last 10 seconds into a folder, and Discord\'s user-patches channel opens: drag both in.']]),
      S('FX', 'The effect slots', 'teal', 'fx', 'Seven slots in a row: each one empty or fitted with an effect from a donor. The arrows move a slot left or right in the chain.', [
         ['DIST AMOUNT', 'Grit.'], ['CHORUS RATE, CHORUS DEPTH, CHORUS MIX', 'Speed; width; how much.'],
         ['LO-FI WOW, LO-FI DEPTH, LO-FI DRIVE', 'Tape wobble; how old the tape is; tape saturation.'],
@@ -937,6 +938,7 @@ M['fr4nky'] = manual('fr4nky', 'FR4NKY',
      S('PLATES', 'Touch plates', 'cyan', 'plates', 'Twelve plates: one octave of SOLARIUM\'s oscillators to play with the mouse.', [
         ['TOUCH PLATES', 'Click and hold a plate: it plays its note.'], ['OCTAVE', 'Which octave.'], ['WAVE A', 'The first oscillator\'s wave.'], ['WAVE B', 'The second oscillator\'s wave.'], ['RELEASE', 'How long it rings.'], ['LEVEL', 'How loud.']])],
     [ZOOM, SIZE, {'icon': 'save', 'title': 'Your sounds', 'text': '<b>SAVE</b> next to the name: your own presets, kept through every update.'},
+     {'icon': 'ear', 'title': 'SHARE', 'text': 'Play your patch, press <b>SHARE</b>: the patch and its last 10 seconds land in a folder, and Discord\'s <b>#user-patches</b> opens. Drag both in. Patch of the Month is waiting.'},
      {'icon': 'hand', 'title': 'The lab\'s loot', 'text': 'Some parts are locked. Fit parts, save presets, spend time on a patch: they unlock. A banner tells you. The menus show what\'s left.'}],
     [{'icon': 'fire', 'warn': True, 'title': 'RESONANCE and DRIVE at full', 'text': 'Loud and rough. A guard keeps it under the ceiling, your ears still deserve better.'},
      {'icon': 'clock', 'warn': True, 'title': 'DRONE', 'text': 'A drone never stops. That\'s the point. Set its slot to EMPTY to let it go.'}, LOST, SAVEIT],
