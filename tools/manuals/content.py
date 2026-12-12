@@ -678,7 +678,7 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
         ['MAIN VOLUME, TRACK LEVEL', 'Everything; the selected track.'], ['MACRO AMOUNT', 'How far the macros push.'],
         ['DAW', 'Off: the sequencer plays with your DAW. Lit: it is quiet, MIDI notes play the pads.'],
         ['Gear', 'SETUP: voices, swing, accent, tempo, pattern change, DAW, separate outs. Twice: SETUP 2 - fixed velocity, click track, live rec quantize, AGE (the circuit\'s age).'],
-        ['FX', 'The page keys become SETUP, DELAY, REVERB, DIST, COMP, FX LFO.'], ['Heart', 'Tap the tempo.'],
+        ['FX', 'The page keys become SETUP, DELAY, REVERB, DIST, COMP, FX LFO.'], ['Heart', 'Tap the tempo. While the DAW plays, its tempo leads; stopped, HERZRASEN plays at the tapped one. FUNC + Heart: the DAW\'s tempo again.'],
         ['FUNC + MUTE / KEYS / SCENE', 'SOUND (the pool: save, load, clear), TRACK (speed, length), PATTERN (length, pattern change, clear).']]),
      S('DISPLAY', 'The display', 'cyan', 'display', 'Pattern and tempo on top, the page\'s eight values, the track at the bottom.', [
         ['Inverted value', 'A parameter lock on the held step.'], ['GR (COMP page)', 'How hard the compressor squeezes.']]),
