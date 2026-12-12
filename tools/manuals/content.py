@@ -334,7 +334,7 @@ M['fikh-st'] = manual('fikh-st', 'FIKH-ST',
         ['FIELD', 'Filter and shaper. CC 74 moves it.'], ['FUSE', 'Blends the parts together.'], ['DRIFT', 'Slow, analog-style wandering.']]),
      S('ALGORITHM', 'The middle', 'red', 'center', 'Pick the machine, roll the dice.', [
         ['SELECT', 'The rotary switch: algorithm 1-9 in its bank. Drag, scroll or click a number.'], ['BANK 1-3', 'Bank 1, 2 or 3. Bank 3 has four algorithms.'],
-        ['SEED', 'A random "throw" (#000-#127): a new variation.'], ['SCAN', 'Moves through the variation.']]),
+        ['SEED', 'A random "throw" (#000-#127): a new variation.'], ['SCAN', 'Moves through the variation. The voice box above it pulses with the sound.']]),
      S('PROCESSOR', 'The processor', 'orange', 'proc', 'Right: a stereo delay with a frequency shifter in the loop. Weird in a good way. The lamps show which processor the algorithm uses.', [
         ['MIX, FEED', 'How much, and how often it repeats.'], ['FORM', 'The big one: the character, from metal to fog.'],
         ['TIME', 'Delay time.'], ['CELL', 'The frequency shift: fine in the middle, wild at the ends.']]),
