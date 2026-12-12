@@ -117,6 +117,16 @@
   .more .lnk{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid #00f6ff55;padding:2px 0;transition:all .2s}
   .more .lnk:hover{border-color:var(--cyan);text-shadow:0 0 10px #00f6ff}
   .btn.off{border-color:#2a3a3b;color:var(--muted);pointer-events:none}
+  /* plugin cards: one big DOWNLOAD (via P0RT4L), the direct files small underneath */
+  .getit{margin-top:auto;padding-top:6px}
+  .tags ~ .getit{margin-top:0;padding-top:0}
+  .tags ~ .getit + .actions{margin-top:0}
+  .getit .btn.big{width:100%;justify-content:center;padding:13px 16px;font-size:13px;letter-spacing:.16em}
+  .getit .via{display:block;margin-top:5px;font:500 10.5px var(--mono);letter-spacing:.06em;color:var(--muted);text-align:center}
+  .actions.direct{gap:14px;padding-top:8px;align-items:center}
+  .actions.direct::before{content:'Files:';font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--muted)}
+  .actions.direct .btn.solid{background:none;border:0;border-bottom:1px solid #00f6ff55;border-radius:0;color:var(--cyan);padding:2px 0;font-size:10.5px;flex:none;box-shadow:none}
+  .actions.direct .btn.solid:hover{border-color:var(--cyan);text-shadow:0 0 10px #00f6ff}
 
   /* ---------- sections ---------- */
   section{padding:clamp(56px,9vw,110px) clamp(16px,4vw,48px);max-width:1240px;margin:0 auto}
@@ -2393,6 +2403,30 @@
       .forEach(a => { a.className = 'lnk'; more.append(a); });
     foot.append(d, more); acts.after(foot);
   });
+  /* plugin cards (VST and FX): a big DOWNLOAD that gets P0RT4L for this computer; the direct files stay, small */
+  const UA = navigator.userAgent || '';
+  const OS = /android|iphone|ipad|ipod/i.test(UA) ? null
+           : /windows/i.test(UA) ? 'win' : /macintosh|mac os/i.test(UA) ? 'mac' : /linux|x11|cros/i.test(UA) ? 'linux' : null;
+  const hubBtns = [];
+  document.querySelectorAll('#vst article.card[data-repo] .actions, #fx article.card[data-repo] .actions').forEach(acts => {
+    if (!acts.querySelector('.btn.solid')) return;
+    const box = document.createElement('div'); box.className = 'getit';
+    const a = document.createElement('a');
+    a.className = 'btn solid big'; a.href = '#p0rt4l'; a.textContent = '↓ Download';
+    a.title = 'Installs and updates this plugin with P0RT4L';
+    const via = document.createElement('span'); via.className = 'via'; via.textContent = 'with P0RT4L · installs & updates';
+    box.append(a, via); acts.before(box); acts.classList.add('direct');
+    hubBtns.push(a);
+  });
+  // the P0RT4L file for this computer, from its newest complete release (releases.json); unknown system: the P0RT4L section
+  function hubLinks(rel) {
+    if (!OS || !rel || !rel.assets) return;
+    const names = Object.keys(rel.assets);
+    const pick = OS === 'mac' ? (names.find(n => /macos.*\.pkg$/i.test(n)) || names.find(n => /mac/i.test(n)))
+               : OS === 'win' ? names.find(n => /windows/i.test(n)) : names.find(n => /linux/i.test(n));
+    if (!pick) return;
+    for (const a of hubBtns) { a.href = rel.assets[pick]; a.target = '_blank'; a.rel = 'noopener'; }
+  }
   /* a Linux build in the release: a third download button (and the LINUX tag), on its own */
   function addLinux(card, url) {
     if (!card.closest('#vst')) return;
@@ -2416,6 +2450,7 @@
     .then(r => r.ok ? r.json() : null)
     .then(data => {
       if (!data || !data.repos) return;
+      hubLinks(data.repos.P0RT4L);
       for (const card of document.querySelectorAll('[data-repo]')) {
         const rel = data.repos[card.dataset.repo];
         if (!rel || !rel.tag) continue;

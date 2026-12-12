@@ -1,0 +1,19 @@
+# Nightly check of every download link on the live site: the run turns red when a link is dead,
+# so a broken download shows up here before anyone has to write it in a comment.
+name: Link check
+
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every download link
+        run: python3 tools/check_links.py https://swtdr34mz-afk.github.io/
