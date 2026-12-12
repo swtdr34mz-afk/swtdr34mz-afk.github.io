@@ -16,6 +16,10 @@ on:
         description: "Post these projects in Discord again (repo names, comma-separated, e.g. RAND)"
         required: false
         default: ""
+      as_new:
+        description: "Post them as a new instrument (after a wrong first post was deleted)"
+        type: boolean
+        default: false
       areas:
         description: "Only in these channels (vst, mpc, fm1; comma-separated; empty: all of the project's)"
         required: false
@@ -117,4 +121,5 @@ jobs:
         run: |
           F=""; if [ -n "${{ github.event.inputs.announce }}" ]; then F="--force ${{ github.event.inputs.announce }}"; fi
           if [ -n "${{ github.event.inputs.areas }}" ]; then F="$F --only ${{ github.event.inputs.areas }}"; fi
+          if [ "${{ github.event.inputs.as_new }}" = "true" ]; then F="$F --as-new"; fi
           python3 tools/announce.py diff/old-releases.json diff/releases.json $F
