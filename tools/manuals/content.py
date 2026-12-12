@@ -1619,6 +1619,65 @@ M['ba-55-vst'] = manual('ba-55-vst', 'BA-55',
      {'summary': 'MIDI', 'rows': [['Notes', 'The voice (mono)'], ['Pitch bend', 'The voice'], ['Right-click a knob', 'MIDI learn, automation']]}],
     env=None, cc74=False, disclaimer='BA-55 by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Erica Synths. GROOVE drums: OpenElixir-02 LXR engine (GPL-3.0).')
 
+# ================================================================================================== SAUNA ===
+M['sauna'] = manual('sauna', 'SAUNA',
+    'A physical modelling synth in the spirit of the Erica Synths Steampipe: steam blown into a pipe with feedback, four exciters (steam, reed, jet, lips), a bell, MPE, and the REVERBERATOR for huge halls.',
+    'Hi. I\'m <b>P0TI</b>. This one has no oscillators. It blows hot air into a pipe until the pipe starts to sing. Like a meeting. Only it sounds good.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SAUNA on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Turn <b>PROGRAM</b> or click the display for the list. It opens with <b>KESSELDRUCK</b>; <b>Init</b> is the blank start.', 'img': 'head'},
+     {'no': 'STEP 3', 'title': 'Change the exciter', 'text': 'Turn <b>EXCITER</b>: STEAM, REED, JET or LIPS. Same pipe, a different mouth. Try LIPS on a bass note. Brass. From a knob. Respect.', 'img': 'head'}],
+    [S('ENVELOPE', 'Envelope', 'orange', 'envelope', 'How the steam comes and goes: how hard you blow over time.', [
+        ['ATTACK', 'How long the steam takes to fade in.'], ['DECAY', 'How fast the steam falls to SUSTAIN after the attack.'],
+        ['SUSTAIN', 'The steam\'s level while the key is held.'], ['RELEASE', 'How long the steam takes to fade after the key.'],
+        ['KEYTRACK', 'Higher notes: shorter times.'], ['VELOCITY', 'How much playing harder blows harder.'],
+        ['LEGATO', 'Bound notes do not restart the envelope (MONO, UNISON).']]),
+     S('GENERATOR', 'Generator', 'yellow', 'generator', 'The steam itself: steady air pressure and breath noise, through a small filter.', [
+        ['DC/NOISE', 'Air pressure against breath noise.'], ['CUTOFF', 'The breath noise\'s low-pass.'],
+        ['RESONANCE', 'The noise filter\'s resonance (2-pole only).'], ['KEYTRACK', 'Higher notes: a brighter noise filter.'], ['ENV AMT', 'How far the envelope opens the noise filter.'],
+        ['GAIN', 'How hard the steam blows.'], ['MPE', 'One note per channel: bend, pressure and slide per note.'], ['1-POLE', 'A gentler noise filter (no resonance).']]),
+     S('PIPE', 'Feedback, saturation, patch', 'red', 'pipe', 'The pipe: a delay that feeds back into itself. Its length is the note.', [
+        ['PUSH', 'The steam pushed or pulled by what is in the pipe: this makes it oscillate.'],
+        ['DECAY', 'How long the pipe rings while the key is held.'], ['RELEASE', 'How long it rings after the key.'],
+        ['SOFT / HARD', 'The saturator in the pipe: round or edgy.'], ['SYMMETRY', 'Bends the saturator out of shape: even harmonics, growl.'],
+        ['VOLUME', 'The patch\'s level.']]),
+     S('DELAY BOX', 'Delay box', 'teal', 'delaybox', 'The pipe\'s length and shape.', [
+        ['TUNE, FINE', 'The pipe\'s pitch in semitones; and a hair beside.'], ['HARMONICS', 'Stiffness in the pipe: the overtones drift away from the note, metal and bells.'],
+        ['SPLIT', 'Splits the pipe in two with a second length: two notes from one breath.'], ['SPLITPOINT', 'Where the pipe splits.'],
+        ['POLARITY', 'The return arrives inverted: the pipe sounds an octave lower and hollow, like a clarinet.'],
+        ['PLAY', 'Holds a C3 without a keyboard.'], ['AUTO TUNE', 'The TUNE key: the pipe listens to itself and stays in tune when the filters pull it.']]),
+     S('REVERBERATOR', 'Reverberator', 'purple', 'reverb', 'A big plate hall, from a room to forty-five seconds of sky.', [
+        ['MIX', 'Dry to wet.'], ['SIZE', 'From a room to a cathedral.'], ['BASS, TREBLE', 'The hall\'s lows; its highs.'],
+        ['SPIN', 'Slow movement in the tail: lush, never static.'], ['SPREAD', 'How wide the voices sit.'], ['MASTER VOLUME', 'Everything.']]),
+     S('FILTER', 'Filter and voice', 'green', 'filtervoice', 'Two filters inside the pipe, and how the voices play.', [
+        ['HIGHPASS, LOWPASS', 'In the loop: thin the pipe; darken it. They also pull the pitch a little (AUTO TUNE fixes that).'],
+        ['DRIFT', 'Every voice drifts a little, like breath.'], ['GLIDE T', 'How long a glide takes.'], ['GLIDE', 'Notes slide into each other.'],
+        ['MODE', 'POLY, MONO or UNISON.']]),
+     S('LFO', 'LFO', 'blue', 'lfo', 'One slow wobble, with a destination of its own.', [
+        ['LFO SELECT', 'What the LFO moves (the LEDs show it).'], ['SYNC', 'The speed locks to your DAW\'s tempo.'],
+        ['DELAY', 'How long after the key it starts.'], ['SPEED', 'How fast.'], ['SHAPE', 'Sine to square to random.'], ['AMOUNT', 'How much.']]),
+     S('STUDIO', 'The STUDIO page', 'pink', 'head', 'Press <b>STUDIO</b>: everything the original hides behind menus, plus the new realism.', [
+        ['STEAM, REED, JET, LIPS', 'The exciter: plain steam; a clarinet reed; a flute\'s air jet; brass lips.'],
+        ['EMBOUCHURE', 'How the mouth sits: for LIPS the register, for JET the overblow, for REED the bite.'],
+        ['BELL', 'A brass bell at the end: brighter and louder.'], ['BRASSINESS', 'Blow harder and the pipe gets brighter, like a real trumpet.'],
+        ['CHIFF', 'A breath click at the start of every note.'], ['DIFFUSION', 'Air scattering off the pipe\'s walls.'],
+        ['DECAY KEYTRK', 'High notes ring shorter.'], ['HP COMP, LP COMP', 'How much AUTO TUNE corrects each filter.'],
+        ['VIBRATO, VIB RATE', 'A player\'s vibrato: how deep; how fast.'], ['BEND, MPE BEND', 'Pitch bend range; per note with MPE.'],
+        ['WHEEL, PRESSURE, BREATH, SLIDE', 'The four expression sources of the matrix.'],
+        ['STEAM, PITCH, LOWPASS, HIGHPASS, REVERB, EMBOUCH', 'Where each source goes: one knob per crossing.']])],
+    [ZOOM, SIZE, {'icon': 'cc', 'title': 'MPE and breath', 'text': 'Pressure blows harder, slide moves the embouchure, a breath controller (CC 2) breathes. Bring your expressive controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display: save your own, open the folder, import. They survive every update.'}],
+    [{'icon': 'ear', 'warn': True, 'title': 'PUSH, SATURATION, big halls', 'text': 'A pipe can scream. A guard keeps it under -3 dBFS and rides the harsh highs. Your ears still deserve better.'},
+     {'icon': 'clock', 'warn': True, 'title': 'DECAY at full', 'text': 'The pipe rings almost forever. Like me, but in tune.'}, LOST, SAVEIT],
+    [{'summary': 'How the pipe works', 'rows': [['Steam', 'Pressure and noise from the GENERATOR, shaped by the envelope'], ['Pipe', 'A delay line feeding back: its length is the pitch'], ['Exciter', 'The mouth where steam and pipe meet: reed, jet and lips each have their own physics'], ['Oversampling', 'Every voice runs at twice the rate: smooth, soft and detailed']]},
+     {'summary': 'The SIGNATURE sounds', 'rows': [['KESSELDRUCK', 'LIPS bass with glide'], ['HOT STONES', 'A split, bell-like poly'], ['AUFGUSS', 'A slow steam pad in a huge hall']]}],
+    concept={'nav': 'The idea', 'title': 'Steam, pipe, mouth', 'text': 'There are no oscillators. The <b>GENERATOR</b> blows steam, the <b>pipe</b> feeds it back to itself, and the <b>exciter</b> is the mouth between them. When the feedback is strong enough, the pipe starts to sing. Its length is the note.',
+             'cards': [{'l': 'STEAM', 'small': 'the breath', 'c': C['yellow']}, {'l': 'PIPE', 'small': 'the note', 'c': C['red']}, {'l': 'MOUTH', 'small': 'the exciter', 'c': C['pink']}, {'l': 'HALL', 'small': 'the space', 'c': C['purple']}],
+             'signs': [{'icon': 'knob', 'title': 'PUSH', 'text': 'Turn it up until the pipe oscillates. Then a bit back. That\'s the sweet spot.'}, {'icon': 'ear', 'title': 'Listen', 'text': 'Small moves, big changes. It reacts like a real instrument.'}],
+             'say': 'Physics, but it sounds nice. I didn\'t know that was allowed.'},
+    env='adsr', cc74=False,
+    sec_text='Envelope and generator on top left, feedback, saturation and patch in the middle, the delay box below, filter, voice and LFO at the bottom, display and REVERBERATOR on the right.',
+    disclaimer='SAUNA by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Erica Synths.')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
