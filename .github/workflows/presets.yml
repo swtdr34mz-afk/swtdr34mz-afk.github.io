@@ -1,11 +1,17 @@
 # The Discord forum #presets: one post per instrument (tools/preset_threads.py). Runs when a card changes on the
 # page (a new instrument gets its post) and by hand: Actions -> "Preset posts" -> Run workflow.
 name: Preset posts
+# Guards (12.12.2026, after the forum got every post three times): only main, git identity set before anything is
+# posted, the record pushed right after, and an automatic run posts at most 3 at once (more only by hand with "max").
 on:
   push:
     branches: [main]
     paths: ['index.html', 'tools/preset_threads.py']
   workflow_dispatch:
+    inputs:
+      max:
+        description: 'most posts in this run'
+        default: '3'
 permissions:
   contents: write
 concurrency:
@@ -13,16 +19,24 @@ concurrency:
   cancel-in-progress: false
 jobs:
   posts:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: git identity and the newest record
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git pull -q --rebase origin main
       - name: post the missing ones
         env:
           DISCORD_WEBHOOK_PRESETS: ${{ secrets.DISCORD_WEBHOOK_PRESETS }}
+          PRESETS_MAX: ${{ inputs.max || '3' }}
         run: python3 tools/preset_threads.py
       - name: keep which ones have their post
         run: |
           git add presets/threads.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
-          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -m "Preset posts: done [skip ci]"
-          git pull --rebase -q && git push -q
+          git commit -q -m "Preset posts: done [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          echo "::error::record not pushed - the next run would post again"; exit 1
