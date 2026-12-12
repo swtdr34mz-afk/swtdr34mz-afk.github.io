@@ -9,7 +9,7 @@ from PIL import Image
 site = sys.argv[1]
 ORDER = ['ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'nique-d0', 'reeves', 'fake5', 'pipapo', 'gala_sh-1t', 'treegone',
          'hydrate', 'hartermist', 'konsequent-37', 'ulis-dmna', 'fikh-st', 'jd-nein', 'dr34mless', 'schultz', 'kirre', 'matratze', 'super-gemein', 'yr-1998',
-         'problem-12', 'unfassbar-m', 'superlova', 'oase', 'fr4nky',
+         'problem-12', 'unfassbar-m', 'superlova', 'oase', 'oberbuergermeister', 'fr4nky',
          'mf-franzb-r', 'drumfruit', 'hexenkessel', 'dampf', 'pilsner-23', 't000r', 'herzrasen', 'hd-0815', 'collapse-vst',
          'schall-raum',
          'c0pyc4t', 'h4nd', 'str34m1x',
