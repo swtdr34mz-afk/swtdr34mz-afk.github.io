@@ -1147,6 +1147,52 @@ _JD_TYPES = """<div class="types">
 <div class="type"><h4>TYPE 2</h4><div class="flow"><i class="a">A + B</i><em>→</em><i class="f">filter</i><em>→</em><i class="f">filter</i></div><p class="small">Both filters in a row: steeper, darker.</p></div>
 <div class="type"><h4>TYPE 3 / 4</h4><div class="flow"><i class="a">A</i><i class="r">× ring</i><i class="a">B</i><em>→</em><i class="f">filters</i></div><p class="small">Ring modulator first: bells, metal, robots.</p></div>
 <div class="type"><h4>TYPE 5 / 6</h4><div class="flow"><i class="a">A</i><em>→</em><i class="f">filter</i><i class="r">× ring</i><i class="f">filter</i><em>←</em><i class="a">B</i></div><p class="small">Filters first, then the ring modulator.</p></div></div>"""
+# ======================================================================================== OBERBÜRGERMEISTER ===
+M['oberbuergermeister'] = manual('oberbuergermeister', 'OBERBÜRGERMEISTER',
+    'A 6 or 12-voice polysynth in the spirit of the Sequential OB-6: two shape-morphing VCOs, the SEM-style state-variable filter, X-MOD, aftertouch and LFO routing, two effect slots, VINTAGE.',
+    'Hi. I\'m <b>P0TI</b>. This one is the OB. In Swabia that also means the mayor. Big chain, big office. I got a small cap.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put OBERBÜRGERMEISTER on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys on the panel: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The number keys 0-9 at the bottom, or click the display on the right for the list. Three SIGNATURE sounds to learn from.', 'img': 'bottom'},
+     {'no': 'STEP 3', 'title': 'Turn FREQUENCY', 'text': 'In the FILTER. Then MODE below it: low-pass, notch, high-pass. That filter is the whole point.'}],
+    [S('MODULATION', 'Modulation', 'purple', 'sec0', 'Left: aftertouch, X-MOD and the LFO, each with its buttons for where it goes. Press more than one.', [
+        ['AFTERTOUCH AMOUNT', 'How much pressing harder does, both ways.'], ['VCO 1 … FILTR MODE', 'Where the pressure goes.'],
+        ['X-MOD FILTER ENV, VCO 2', 'The OB-6\'s secret: the filter envelope and VCO 2 bend other things. Fast.'],
+        ['VCO 1, SHAPE 1, PW 1', 'X-MOD on VCO 1: FM, its wave. With SYNC: the classic sweep.'], ['FILTR FREQ, FILTR MODE, NORM-BP', 'X-MOD on the filter. At audio speed: growl.'],
+        ['FREQUENCY, SHAPE', 'The LFO: speed and wave (sine, saw, reverse saw, square, random). Random at full speed: noise.'],
+        ['LFO SYNC, INITIAL AMT', 'In time with the tempo; how much without the wheel. The mod wheel adds to it.'],
+        ['VCO 1 … FILTR MODE (LFO)', 'Where the LFO goes. PULSE WIDTH: 1, 2, both.']]),
+     S('CLOCK', 'Clock', 'red', 'sec1', 'Tempo for arp, sequencer, LFO and delays.', [['TAP TEMPO, BPM', 'Click it in, or turn it.'], ['VALUE', 'Note length: half to 32nd, dotted, swing, triplets.']]),
+     S('ARP', 'Arpeggiator and sequencer', 'yellow', 'sec2', 'Hold a chord, it plays the notes one by one.', [
+        ['ON/OFF, OCTAVES, MODE', 'On; how far; which order.'], ['RECORD, PLAY', 'Up to 64 steps. PROGRAM = rest, WRITE = tie while recording.']]),
+     S('EFFECTS', 'Effects', 'teal', 'sec3', 'Two slots, A then B. EFFECT picks which one the knobs edit, the digits show both.', [
+        ['TYPE', 'BBD, digital delay, chorus, two flangers, three phasers, ring mod; B: hall, room, plate, spring.'],
+        ['MIX, 1, 2', 'Dry to wet; the two parameters depend on the type.'], ['CLK SYNC', 'Delays in time.'], ['ON/OFF', 'All effects on or off.']]),
+     S('OSCILLATORS', 'The two VCOs', 'blue', 'sec4', 'Where the sound starts.', [
+        ['FREQUENCY', 'In semitones. 0 in the middle.'], ['SHAPE', 'VCO 1: saw into pulse. VCO 2: triangle into saw into pulse. Smoothly.'],
+        ['PULSE WIDTH', 'Square in the middle, thin pulse at both ends.'], ['DETUNE', 'VCO 2 a little off. Fat.'],
+        ['SYNC', 'VCO 1 restarts with VCO 2: the hard, ripping sound.'], ['LOW FREQ, KEYBOARD', 'VCO 2 as a slow LFO for X-MOD; VCO 2 ignores the keys.']]),
+     S('MIXER', 'The mixer', 'blue', 'sec5', 'Who is how loud.', [['VCO 1, VCO 2', 'Levels.'], ['SUB OCTAVE', 'A square one octave under VCO 1.'], ['NOISE', 'White noise.']]),
+     S('FILTER', 'The filter', 'orange', 'sec6', 'The SEM filter: 12 dB, smooth, it rings but never whistles on its own.', [
+        ['FREQUENCY', 'Bright or dark.'], ['RESONANCE', 'The ring.'], ['MODE', 'LP, NOTCH, HP on one knob. In between too.'],
+        ['BP', 'Band-pass instead.'], ['TRACK', 'Off, HALF, FULL: high notes open the filter.']]),
+     S('ENVELOPES', 'The envelopes', 'green', 'sec7', 'FILTER ENVELOPE on top, LOUDNESS ENVELOPE below.', [
+        ['ATTACK DECAY SUSTAIN RELEASE', 'The usual four. Picture below.'], ['AMOUNT', 'Filter: up or down (it goes both ways). Loudness: how loud.'],
+        ['VELOCITY', 'Play harder, it does more.']]),
+     S('OUTPUT', 'Output', 'grey', 'sec8', 'The end.', [['PAN SPREAD', 'Every other voice left or right.'], ['PRGM VOL, MASTER VOLUME', 'The program\'s level; the plugin\'s.'], ['VOICES', '6 or 12.']]),
+     S('BOTTOM', 'The bottom strip', 'grey', 'bottom', 'Play and programs.', [
+        ['TRANSPOSE, WHL RANGE', 'Shift the keyboard; the bend\'s range (2, 5, 7, 12).'], ['HOLD', 'Notes keep playing.'],
+        ['RATE, PORTAMENTO', 'Notes slide. Its mode is in the program menu.'], ['KEY MODE, DETUNE, UNISON', 'Unison\'s note priority; drift and the stack\'s detune; all voices on one note (hold a chord first: chord memory).'],
+        ['VINTAGE', 'Every voice a bit different, for good. Like old hardware.'], ['LOW SPLIT', 'Keys under C3 one or two octaves lower.'],
+        ['BANK, TENS, 0-9', 'Factory or yours; the next ten; the program.'], ['WRITE, GLOBALS, PROGRAM', 'Save; the plugin\'s settings; the program\'s own (portamento mode, unison, bend, split point, MPE).'],
+        ['The display, SELECT, VALUE', 'Name, values, the menus. Click it for the list.']])],
+    [{'icon': 'voices', 'title': '12 voices', 'text': 'The OB-6 has six. Here VOICES switches to twelve. Two OB-6es for the price of zero.'}, ZOOM, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'X-MOD + RESONANCE + DISTORTION', 'text': 'All up: it screams. There is a limiter. Your neighbours have none.'},
+     {'icon': 'voices', 'warn': True, 'title': 'UNISON with 12 voices', 'text': 'Twelve voices on one key, 24 oscillators. Bass for days. CPU too.'}, LOST, SAVEIT],
+    [{'summary': 'The effects', 'rows': [['A and B', 'bbd, ddL, CHO, FL1, FL2, PH1, PH2, PH3, Rin'], ['B only', 'HAL, rOO, PLA, SPr'], ['Rin', 'Parameter 2 up: follows the lowest key'], ['Distortion', 'In the program menu: before the effects']]},
+     {'summary': 'The program menu', 'rows': [['Portamento mode', 'Fixed rate or time; A: only legato'], ['Unison', 'Voices 1-12, key mode, retrigger'], ['Pitch bend', 'Its range'], ['Low split point', 'C3 to start']]}],
+    env='adsr', sec_text='MODULATION on the left; along the top clock, arp, sequencer and effects; under them the sound. Click a section\'s name to zoom.',
+    disclaimer='OBERBÜRGERMEISTER by swtdr34mz. An independent tribute; the OB-6 is a product of Sequential, who have nothing to do with this plugin. No Sequential or Oberheim sounds included.')
+
 def _jd_pages():
     pages, cur = {}, None
     for line in open('/tmp/man/jd/pages.txt'):
