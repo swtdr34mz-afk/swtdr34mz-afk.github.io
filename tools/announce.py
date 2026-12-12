@@ -12,7 +12,7 @@ The channels are Discord webhooks, kept as repository secrets:
 A missing secret: that area is skipped. Without the old file (first run, or
 the site unreachable) nothing is posted, so nothing is announced twice.
 
-  python3 tools/announce.py OLD.json NEW.json [--force REPO,REPO] [--only vst,mpc,fm1] [--dry]
+  python3 tools/announce.py OLD.json NEW.json [--force REPO,REPO [--as-new]] [--only vst,mpc,fm1] [--dry]
 """
 import html as htmlmod, json, os, re, sys, urllib.request
 
@@ -151,6 +151,7 @@ def main():
     force = []
     if "--force" in args:
         force = [x.strip() for x in args[args.index("--force") + 1].split(",") if x.strip()]
+    as_new = "--as-new" in args            # (with --force: posted as a new instrument, e.g. after a wrong post was deleted)
     only = []                           # (by hand: post only in these areas' channels)
     if "--only" in args:
         only = [x.strip().lower() for x in args[args.index("--only") + 1].split(",") if x.strip()]
@@ -176,7 +177,7 @@ def main():
         if QUIET in (rel.get("notes") or "") and repo not in force:
             print(f"{c['name']} {rel['tag']}: release notes say no announcement ({QUIET}): skipped")
             continue
-        first = repo not in old
+        first = repo not in old or (as_new and repo in force)
         title = f"{c['name']} {rel['tag']}"
         areas = list(c["areas"])
         notes0 = rel.get("notes") or ""
