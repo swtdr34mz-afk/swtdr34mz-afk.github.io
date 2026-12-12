@@ -20,6 +20,11 @@ todo = [(r, c) for r, c in sorted(cards().items(), key=lambda x: x[1]["name"].lo
 if not hook and not dry:
     print("no DISCORD_WEBHOOK_PRESETS: nothing posted")
     sys.exit(0)
+most = int(os.environ.get("PRESETS_MAX", "3"))
+if len(todo) > most:   # (a lost record must never post the whole forum again)
+    print(f"{len(todo)} missing, more than {most}: nothing posted. By hand: Run workflow with a higher max.")
+    for r, c in todo: print("  missing:", c["name"])
+    sys.exit(0 if dry else 1)
 for repo, c in todo:
     what = c["by"].get("vst", c["by"].get("fx", {}))
     payload = {
@@ -41,6 +46,7 @@ for repo, c in todo:
             with urllib.request.urlopen(req, timeout=30) as r:
                 print(f"{c['name']}: posted {r.status}")
             done.append(repo)
+            json.dump(sorted(done), open(STATE, "w"), indent=1)   # (written at once, not only at the end)
             break
         except urllib.error.HTTPError as e:
             if e.code == 429:   # (Discord's rate limit: wait as told)
