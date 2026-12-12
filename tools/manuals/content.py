@@ -1154,37 +1154,43 @@ M['oberbuergermeister'] = manual('oberbuergermeister', 'OBERBÜRGERMEISTER',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put OBERBÜRGERMEISTER on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys on the panel: play it from your keyboard or the DAW.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The number keys 0-9 at the bottom, or click the display on the right for the list. Three SIGNATURE sounds to learn from.', 'img': 'bottom'},
      {'no': 'STEP 3', 'title': 'Turn FREQUENCY', 'text': 'In the FILTER. Then MODE below it: low-pass, notch, high-pass. That filter is the whole point.'}],
-    [S('MODULATION', 'Modulation', 'purple', 'sec0', 'Left: aftertouch, X-MOD and the LFO, each with its buttons for where it goes. Press more than one.', [
-        ['AFTERTOUCH AMOUNT', 'How much pressing harder does, both ways.'], ['VCO 1 … FILTR MODE', 'Where the pressure goes.'],
-        ['X-MOD FILTER ENV, VCO 2', 'The OB-6\'s secret: the filter envelope and VCO 2 bend other things. Fast.'],
-        ['VCO 1, SHAPE 1, PW 1', 'X-MOD on VCO 1: FM, its wave. With SYNC: the classic sweep.'], ['FILTR FREQ, FILTR MODE, NORM-BP', 'X-MOD on the filter. At audio speed: growl.'],
-        ['FREQUENCY, SHAPE', 'The LFO: speed and wave (sine, saw, reverse saw, square, random). Random at full speed: noise.'],
-        ['LFO SYNC, INITIAL AMT', 'In time with the tempo; how much without the wheel. The mod wheel adds to it.'],
-        ['VCO 1 … FILTR MODE (LFO)', 'Where the LFO goes. PULSE WIDTH: 1, 2, both.']]),
-     S('CLOCK', 'Clock', 'red', 'sec1', 'Tempo for arp, sequencer, LFO and delays.', [['TAP TEMPO, BPM', 'Click it in, or turn it.'], ['VALUE', 'Note length: half to 32nd, dotted, swing, triplets.']]),
-     S('ARP', 'Arpeggiator and sequencer', 'yellow', 'sec2', 'Hold a chord, it plays the notes one by one.', [
-        ['ON/OFF, OCTAVES, MODE', 'On; how far; which order.'], ['RECORD, PLAY', 'Up to 64 steps. PROGRAM = rest, WRITE = tie while recording.']]),
-     S('EFFECTS', 'Effects', 'teal', 'sec3', 'Two slots, A then B. EFFECT picks which one the knobs edit, the digits show both.', [
+    [S('EFFECTS', 'Effects', 'teal', 'sec0', 'Top left, after VOLUME. Two slots, A then B. EFFECT picks which one the knobs edit; the digits show both types and the chosen one\'s two values.', [
         ['TYPE', 'BBD, digital delay, chorus, two flangers, three phasers, ring mod; B: hall, room, plate, spring.'],
         ['MIX, 1, 2', 'Dry to wet; the two parameters depend on the type.'], ['CLK SYNC', 'Delays in time.'], ['ON/OFF', 'All effects on or off.']]),
-     S('OSCILLATORS', 'The two VCOs', 'blue', 'sec4', 'Where the sound starts.', [
-        ['FREQUENCY', 'In semitones. 0 in the middle.'], ['SHAPE', 'VCO 1: saw into pulse. VCO 2: triangle into saw into pulse. Smoothly.'],
-        ['PULSE WIDTH', 'Square in the middle, thin pulse at both ends.'], ['DETUNE', 'VCO 2 a little off. Fat.'],
-        ['SYNC', 'VCO 1 restarts with VCO 2: the hard, ripping sound.'], ['LOW FREQ, KEYBOARD', 'VCO 2 as a slow LFO for X-MOD; VCO 2 ignores the keys.']]),
-     S('MIXER', 'The mixer', 'blue', 'sec5', 'Who is how loud.', [['VCO 1, VCO 2', 'Levels.'], ['SUB OCTAVE', 'A square one octave under VCO 1.'], ['NOISE', 'White noise.']]),
-     S('FILTER', 'The filter', 'orange', 'sec6', 'The SEM filter: 12 dB, smooth, it rings but never whistles on its own.', [
-        ['FREQUENCY', 'Bright or dark.'], ['RESONANCE', 'The ring.'], ['MODE', 'LP, NOTCH, HP on one knob. In between too.'],
-        ['BP', 'Band-pass instead.'], ['TRACK', 'Off, HALF, FULL: high notes open the filter.']]),
-     S('ENVELOPES', 'The envelopes', 'green', 'sec7', 'FILTER ENVELOPE on top, LOUDNESS ENVELOPE below.', [
-        ['ATTACK DECAY SUSTAIN RELEASE', 'The usual four. Picture below.'], ['AMOUNT', 'Filter: up or down (it goes both ways). Loudness: how loud.'],
-        ['VELOCITY', 'Play harder, it does more.']]),
-     S('OUTPUT', 'Output', 'grey', 'sec8', 'The end.', [['PAN SPREAD', 'Every other voice left or right.'], ['PRGM VOL, MASTER VOL', 'The program\'s level; the plugin\'s.'], ['VOICES', '6 or 12.'],
+     S('CLOCK', 'Clock', 'red', 'sec1', 'Tempo for arp, sequencer, LFO and delays.', [['TAP TEMPO, BPM', 'Click it in, or turn it.'], ['VALUE', 'Note length: half to 32nd, dotted, swing, triplets.']]),
+     S('ARP', 'Arpeggiator and sequencer', 'yellow', 'sec2', 'Hold a chord, it plays the notes one by one. SEQUENCER beside it.', [
+        ['ON/OFF, OCTAVES, MODE', 'On; how far (the three LEDs); which order.'], ['RECORD, PLAY', 'Up to 64 steps. PROGRAM = rest, WRITE = tie while recording.']]),
+     S('LFO', 'The LFO', 'purple', 'sec3', 'One slow wobble for all voices, with buttons for where it goes. Press more than one.', [
+        ['FREQUENCY, SHAPE', 'Speed and wave (sine, saw, reverse saw, square, random). Random at full speed: noise.'],
+        ['LFO SYNC, AMOUNT', 'In time with the tempo; how much without the wheel. The mod wheel adds to it.'],
+        ['VCO 1 … F MODE', 'Where it goes. PW: 1, 2, both.']]),
+     S('X-MOD', 'X-MOD', 'purple', 'sec4', 'The OB-6\'s secret: the filter envelope and VCO 2 bend other things. Fast.', [
+        ['FILTER ENV, VCO 2', 'The two sources, both ways.'],
+        ['VCO 1, SHAPE 1, PW 1', 'On VCO 1: FM, its wave. With SYNC: the classic sweep.'], ['F FREQ, F MODE, NORM-BP', 'On the filter. At audio speed: growl.']]),
+     S('AFTERTOUCH', 'Aftertouch', 'purple', 'sec5', 'Press a held key harder.', [['AMOUNT', 'How much, both ways.'], ['VCO 1 … F MODE', 'Where the pressure goes.']]),
+     S('MISC', 'Misc parameters', 'grey', 'sec6', 'The odds and ends, as on the OB-6 desktop.', [
+        ['DETUNE', 'Drift, and the unison stack\'s spread.'], ['PAN SPREAD', 'Every other voice left or right.'],
+        ['WHL RANGE, KEY MODE', 'The bend\'s range (2, 5, 7, 12); unison\'s note priority.'], ['VOICES', '6 or 12.'],
+        ['VINTAGE', 'Every voice a bit different, for good. Like old hardware.'], ['PRGM VOL', 'The program\'s level. VOLUME top left: the plugin\'s.'],
         ['VCM', 'Each of the twelve voices its own small character: a few cents off, a filter a shade brighter or darker. Like real voice cards. 0 = all the same. In the PROGRAM menu and in STUDIO.'],
         ['FINISH', 'A hint of a good mixing desk at the end, with an exciter that listens: a bass gets its overtones, chords stay clean. On by default; off in the PROGRAM menu or STUDIO.']]),
+     S('VCO 1', 'VCO 1', 'blue', 'sec7', 'Where the sound starts.', [
+        ['FREQUENCY', 'In semitones. 0 in the middle.'], ['SYNC', 'VCO 1 restarts with VCO 2: the hard, ripping sound.'],
+        ['SHAPE', 'Saw into pulse. Smoothly.'], ['PULSE WIDTH', 'Square in the middle, thin pulse at both ends.']]),
+     S('VCO 2', 'VCO 2', 'blue', 'sec8', 'The second one.', [
+        ['FREQUENCY, DETUNE', 'Semitones; a little off. Fat.'], ['SHAPE', 'Triangle into saw into pulse.'], ['PULSE WIDTH', 'As on VCO 1.'],
+        ['LOW FREQ, KEYBOARD', 'VCO 2 as a slow LFO for X-MOD; VCO 2 ignores the keys.']]),
+     S('MIXER', 'The mixer', 'blue', 'sec9', 'Who is how loud.', [['VCO 1, VCO 2', 'Levels.'], ['SUB OCTAVE', 'A square one octave under VCO 1.'], ['NOISE', 'White noise.']]),
+     S('FILTER', 'The filter', 'orange', 'sec10', 'The SEM filter: 12 dB, smooth, it rings but never whistles on its own.', [
+        ['FREQUENCY', 'Bright or dark.'], ['RESONANCE', 'The ring.'], ['MODE', 'LP, NOTCH, HP on one knob. In between too.'],
+        ['BP', 'Band-pass instead.'], ['TRACK', 'Off, HALF, FULL: high notes open the filter.']]),
+     S('ENVELOPES', 'The envelopes', 'green', 'sec11', 'FILTER on top, LOUDNESS below.', [
+        ['ATTACK DECAY SUSTAIN RELEASE', 'The usual four. Picture below.'], ['AMOUNT', 'Filter: up or down (it goes both ways). Loudness: how loud.'],
+        ['VELOCITY', 'Play harder, it does more.']]),
      S('BOTTOM', 'The bottom strip', 'grey', 'bottom', 'Play and programs.', [
-        ['TRANSPOSE, WHL RANGE', 'Shift the keyboard; the bend\'s range (2, 5, 7, 12).'], ['HOLD', 'Notes keep playing.'],
-        ['RATE, PORTAMENTO', 'Notes slide. Its mode is in the program menu.'], ['KEY MODE, DETUNE, UNISON', 'Unison\'s note priority; drift and the stack\'s detune; all voices on one note (hold a chord first: chord memory).'],
-        ['VINTAGE', 'Every voice a bit different, for good. Like old hardware.'], ['LOW SPLIT', 'Keys under C3 one or two octaves lower.'],
+        ['TRANSPOSE', 'Shift the keyboard.'], ['HOLD', 'Notes keep playing.'],
+        ['RATE, PORTAMENTO', 'Notes slide. Its mode is in the program menu.'], ['UNISON', 'All voices on one note (hold a chord first: chord memory).'],
+        ['LOW SPLIT', 'Keys under C3 one or two octaves lower.'],
         ['BANK, TENS, 0-9', 'Factory or yours; the next ten; the program.'], ['WRITE, GLOBALS, PROGRAM', 'Save; the plugin\'s settings; the program\'s own (portamento mode, unison, bend, split point, MPE).'],
         ['The display, SELECT, VALUE', 'Name, values, the menus. Click it for the list.']])],
     [{'icon': 'voices', 'title': '12 voices', 'text': 'The OB-6 has six. Here VOICES switches to twelve. Two OB-6es for the price of zero.'},
@@ -1193,7 +1199,7 @@ M['oberbuergermeister'] = manual('oberbuergermeister', 'OBERBÜRGERMEISTER',
      {'icon': 'voices', 'warn': True, 'title': 'UNISON with 12 voices', 'text': 'Twelve voices on one key, 24 oscillators. Bass for days. CPU too.'}, LOST, SAVEIT],
     [{'summary': 'The effects', 'rows': [['A and B', 'bbd, ddL, CHO, FL1, FL2, PH1, PH2, PH3, Rin'], ['B only', 'HAL, rOO, PLA, SPr'], ['Rin', 'Parameter 2 up: follows the lowest key'], ['Distortion', 'In the program menu: before the effects']]},
      {'summary': 'The program menu', 'rows': [['Portamento mode', 'Fixed rate or time; A: only legato'], ['Unison', 'Voices 1-12, key mode, retrigger'], ['Pitch bend', 'Its range'], ['Low split point', 'C3 to start']]}],
-    env='adsr', sec_text='MODULATION on the left; along the top clock, arp, sequencer and effects; under them the sound. Click a section\'s name to zoom.',
+    env='adsr', sec_text='Laid out as the OB-6 desktop: effects, clock and arp on top; LFO, X-MOD and aftertouch below; then the voice. Click a section\'s name to zoom.',
     disclaimer='OBERBÜRGERMEISTER by swtdr34mz. An independent tribute; the OB-6 is a product of Sequential, who have nothing to do with this plugin. No Sequential or Oberheim sounds included.')
 
 def _jd_pages():
