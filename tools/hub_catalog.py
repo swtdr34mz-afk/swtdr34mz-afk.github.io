@@ -81,7 +81,7 @@ PICK = {
 
 def pick(assets):
     out = {}
-    names = [n for n in assets if "mpc" not in n.lower() and not n.lower().endswith(".json")]
+    names = [n for n in assets if "mpc" not in n.lower() and "standalone" not in n.lower() and not n.lower().endswith(".json")]   # (a separate standalone zip is never the hub's download)
     for system, patterns in PICK.items():
         for p in patterns:
             hits = sorted(n for n in names if re.search(p, n, re.I))
