@@ -137,10 +137,13 @@ def post(hook, payload, dry):
     if dry:
         print(json.dumps(payload, indent=1, ensure_ascii=False))
         return
-    req = urllib.request.Request(hook, data=json.dumps(payload).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "User-Agent": "swtdr34mz-site"})
+    req = urllib.request.Request(hook + ("&" if "?" in hook else "?") + "wait=true", data=json.dumps(payload).encode(),
+                                 method="POST", headers={"Content-Type": "application/json", "User-Agent": "swtdr34mz-site"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        print("  posted", r.status)
+        try:      # the message's id in the log: "Discord edit" can change the post later
+            print("  posted", r.status, "message", json.loads(r.read() or b"{}").get("id", "?"))
+        except Exception:
+            print("  posted", r.status)
 
 def main():
     args = sys.argv[1:]
