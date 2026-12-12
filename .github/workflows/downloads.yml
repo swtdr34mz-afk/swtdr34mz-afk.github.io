@@ -2,6 +2,9 @@
 # projects and puts them on the "stats" branch as downloads.json. The page reads
 # that file directly (no rebuild of the website needed), so the numbers move by
 # themselves. The branch keeps only the newest count (no long history).
+# GitHub runs scheduled workflows only every few hours when it is busy, so one run counts
+# every 10 minutes for almost 6 hours and then starts the next run itself; the schedule
+# only restarts the chain if it ever breaks.
 name: Download counter
 
 on:
@@ -11,29 +14,41 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: downloads
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   count:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - name: The last count (for the history)
-        run: |
-          git fetch -q --depth=1 origin stats && git show origin/stats:downloads.json > /tmp/prev.json || echo '{}' > /tmp/prev.json
-      - name: Count
+      - name: Count every 10 minutes, for almost 6 hours
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PREV: /tmp/prev.json
-        run: python3 tools/downloads.py /tmp/downloads.json
-      - name: Publish on the stats branch
+          REPO: ${{ github.repository }}
         run: |
-          mkdir /tmp/stats && cd /tmp/stats
-          git init -q -b stats
-          cp /tmp/downloads.json .
-          git add downloads.json
-          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Download count"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" stats
+          end=$(( $(date +%s) + 340*60 ))
+          while :; do
+            git fetch -q --depth=1 origin stats && git show origin/stats:downloads.json > /tmp/prev.json || echo '{}' > /tmp/prev.json
+            if python3 tools/downloads.py /tmp/downloads.json; then
+              rm -rf /tmp/stats && mkdir /tmp/stats && cd /tmp/stats
+              git init -q -b stats
+              cp /tmp/downloads.json .
+              git add downloads.json
+              git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Download count"
+              git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git" stats || true
+              cd "$GITHUB_WORKSPACE"
+            fi
+            [ $(( $(date +%s) + 600 )) -lt $end ] || break
+            sleep 600
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run downloads.yml -R ${{ github.repository }} || true
