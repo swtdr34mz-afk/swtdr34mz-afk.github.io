@@ -136,8 +136,10 @@
   .sec-head p{margin:0 0 0 auto;color:var(--muted);font-size:14px;max-width:380px;text-align:right}
 
   .grid{display:grid;gap:22px}
-  .grid.plugins{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
-  .grid.fw{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+  .grid.plugins{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+  .grid.fw{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+  /* the card sections are wider: up to four cards side by side on big screens */
+  #vst,#mpc,#fm1{max-width:1680px}
   .ver.new{color:#000;background:var(--cyan);border-color:var(--cyan);margin-left:auto}
   .body h3 .vers{display:flex;gap:6px}
   .note{font-size:13px;color:#9fc9cb}
