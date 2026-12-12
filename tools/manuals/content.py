@@ -1574,6 +1574,51 @@ M['doppelkopf'] = manual('doppelkopf', 'DOPPELKOPF',
     env='adsr', sec_text='Four strips side by side, the programming section on the right.',
     disclaimer='DOPPELKOPF by swtdr34mz. Unofficial and independent - not affiliated with VERMONA / HDB electronic; PERfourMER is their product.')
 
+# ==================================================================================================== BA-55 ===
+M['ba-55-vst'] = manual('ba-55-vst', 'BA-55',
+    'A monophonic bass machine in the spirit of the Erica Synths Bassline DB-01: one fat voice, a 64-step sequencer with accents, slides and modulation, GROOVE drums with a sidechain pump, a filterbank FX and a reverb. Low end first.',
+    'Hi. I\'m <b>P0TI</b>. BA-55. A bass machine. It moves air. I move nothing. I\'m a knob.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put BA-55 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a patch', 'text': 'Bottom left: <kbd>&lt;</kbd> <kbd>&gt;</kbd>. 16 of them. Each brings its own pattern and groove.', 'img': 'patch'},
+     {'no': 'STEP 3', 'title': 'Press play', 'text': 'Start your DAW. The sequencer follows it. Or play keys: BA-55 is a mono synth too. That\'s it. I\'ll be here, not playing.'}],
+    [S('VOICE', 'The voice', 'orange', 'voice', 'One oscillator, a sub and noise, an FM oscillator, a drive.', [
+        ['DRIVE', 'Saturation before the filter. Up: dirty. Further: dirtier.'], ['DETUNE', 'A second oscillator, detuned. Fat, then wobbly.'],
+        ['FM LVL', 'The FM oscillator into the main one: grit, bells, growl.'], ['SUB LVL', 'An octave down. The fundament.'], ['NOISE LVL', 'Hiss into the mix. Hats, breath, air.'],
+        ['Wave toggle', 'Square, saw, triangle.']]),
+     S('CENTER', 'Envelopes, display, encoders', 'cyan', 'center', 'In the middle.', [
+        ['VCA ENV', 'How long a note rings.'], ['VCF ENV', 'How fast the filter closes. Short: the acid blip.'],
+        ['Filter toggle', 'LP: the classic. BP: thin and nasal.'], ['Display', 'Tempo, values, modes.'],
+        ['SELECT/GATE', 'Picks the step; in a mode: its value. Gate length of the step.'], ['BACK/NOTE', 'The step\'s note.']]),
+     S('FILTER', 'Filter and LFO', 'purple', 'filter', 'Where acid lives.', [
+        ['CUTOFF', 'Open, close. It glides now: no zipper.'], ['RESONANCE', 'Up: it screams. Accents make it scream more.'],
+        ['ENV LVL', 'How far the envelope opens the filter.'], ['LFO RATE, LFO LVL', 'Speed and depth of the LFO on the filter.']]),
+     S('SEQUENCER', 'The sequencer', 'green', 'seq', '64 steps, four bars of 16. SHIFT + a step key: a mode.', [
+        ['Step keys', 'A step on or off; in a mode: that mode for the step.'],
+        ['ACC, SLIDE, MOD, PITCH ENV', 'Accent (louder, sharper), slide (glide into the next note), modulation, a pitch drop per step.'],
+        ['LAST STEP, PLAY MODE', 'The pattern\'s length; forward, backward, ping-pong, random.'],
+        ['TRANSP, SCALE', 'Transpose; a scale the notes snap to.'], ['ARPEGG, LFO, RND PATT', 'Arpeggiator, LFO settings, a random pattern.'],
+        ['CLEAR, COPY, PASTE', 'Steps and bars.'], ['BANK, PATTERN', 'Pick another pattern.'],
+        ['BAR ◀ ▶, -1 OCT, +1 OCT', 'Which bar you edit; the octave.'], ['REC, PLAY/STOP', 'Record from your keys; start and stop when the DAW is stopped.']]),
+     S('PATCH', 'Patches', 'grey', 'patch', 'The strip at the bottom.', [
+        ['&lt; &gt;', 'Previous, next.'], ['SAVE, LOAD', 'Patch files: sound, pattern and groove in one file (Documents / BA-55 / Patches).'], ['INIT', 'A plain start.']]),
+     S('LFO + OUT', 'LFO and output', 'cyan', 'lfo', 'The LFO\'s shape, and what leaves the box.', [
+        ['SHAPE, SYNC, RESET', 'The wave; free or synced to the tempo; restart on each note.'], ['GLIDE', 'Slide time.'],
+        ['SHUFFLE', 'Swing for the sequencer.'], ['WEIGHT', 'More low end under the bass.'],
+        ['EXCITE', 'Overtones from the lows: the bass reads on laptop and phone speakers.'], ['VOLUME', 'Everything.']]),
+     S('GROOVE', 'The drums', 'red', 'groove', 'A drum machine that plays along. The LXR engine of OpenElixir-02.', [
+        ['ON', 'Drums on or off.'], ['STYLE', 'The beat.'], ['KICK, DRUMS, HATS', 'Their levels.'],
+        ['PUMP, RELEASE', 'The bass ducks under the kick: how much, how fast it comes back.'], ['TUNE', 'The drums\' pitch.'], ['VAR', 'Variation.']]),
+     S('FX', 'Filterbank and reverb', 'orange', 'fx', 'Twelve filterbank effects, then a reverb.', [
+        ['FX, AMOUNT, MOTION', 'Which effect, how much, how it moves.'], ['REVERB', 'Its level.'],
+        ['FILTER, MOD, DRIVE', 'The reverb\'s colour, movement and dirt.'], ['DUCK', 'The reverb steps aside while the bass plays.']])],
+    [{'icon': 'seq', 'title': 'DAW sync', 'text': 'Play in the DAW: the sequencer follows its tempo and position. Stopped: PLAY/STOP runs it on its own clock.'},
+     {'icon': 'knob', 'title': 'Acid', 'text': 'RESONANCE up, VCF ENV short, ACC and SLIDE on a few steps. You know the rest. I know it too. I\'ve never heard it.'},
+     {'icon': 'cc', 'title': 'Keys', 'text': 'MIDI notes play the voice; with REC on, they go into the steps.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Low end, resonance, drive', 'text': 'It gets loud down there. A limiter sits at the end. Your speakers have cones. Your ears have one pair.'}, LOST, SAVEIT],
+    [{'summary': 'Factory patches', 'rows': [['ACIDLIN, SQRACID, PSYROLL', 'Acid, square acid, psy'], ['DRONE, SWARM, WOBBLER', 'Long and moving'], ['DIRTY, ROLLER, FMGRIT', 'Driven, rolling, FM'], ['BPZAP, BOOMKCK, NOIZHAT', 'The voice as a zap, a kick, a hat'], ['MODTRAK, RANDOM, PROBPAT', 'Modulation, random, probability']]},
+     {'summary': 'MIDI', 'rows': [['Notes', 'The voice (mono)'], ['Pitch bend', 'The voice'], ['Right-click a knob', 'MIDI learn, automation']]}],
+    env=None, cc74=False, disclaimer='BA-55 by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Erica Synths. GROOVE drums: OpenElixir-02 LXR engine (GPL-3.0).')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
