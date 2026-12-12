@@ -1,0 +1,33 @@
+# Changes the top line of a post our webhook made, by hand: Actions -> "Discord edit" -> Run workflow
+# (tools/discord_edit.py; the link: in Discord right-click the post -> Copy Message Link)
+name: Discord edit
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "The post's link (Copy Message Link) or its id"
+        required: true
+      area:
+        description: "The channel: vst, mpc or fm1"
+        required: true
+        default: vst
+      text:
+        description: "The new top line"
+        required: true
+        default: "🎉 New instrument out now!"
+permissions:
+  contents: read
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: edit
+        env:
+          DISCORD_WEBHOOK_VST: ${{ secrets.DISCORD_WEBHOOK_VST }}
+          DISCORD_WEBHOOK_MPC: ${{ secrets.DISCORD_WEBHOOK_MPC }}
+          DISCORD_WEBHOOK_FM1: ${{ secrets.DISCORD_WEBHOOK_FM1 }}
+          MESSAGE: ${{ github.event.inputs.message }}
+          AREA: ${{ github.event.inputs.area }}
+          TEXT: ${{ github.event.inputs.text }}
+        run: python3 tools/discord_edit.py "$MESSAGE" "$AREA" "$TEXT"
