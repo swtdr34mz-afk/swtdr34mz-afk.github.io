@@ -51,4 +51,4 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run downloads.yml -R ${{ github.repository }} || true
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/downloads.yml/dispatches -f ref=main || true
