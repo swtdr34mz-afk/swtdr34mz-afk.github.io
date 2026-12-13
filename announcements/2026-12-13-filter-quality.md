@@ -1,6 +1,8 @@
 # Filters and drive: smoother, cleaner, louder where it counts
 
-One sound-quality update for 13 synths at once. Grab it in P0RT4L or on the website.
+This one started with a YouTube review that put our filters under the microscope and found things nobody had noticed before. We took every point as a bug report, measured all our synths and fixed them in one day. Big thanks for the sharp ears.
+
+One sound-quality update for 13 synths at once (KONSEQUENT 73 got its own post). Grab it in P0RT4L or on the website.
 
 **Filter knobs glide**
 • cutoff and resonance now sweep in one smooth glide, also from DAW automation and MIDI controllers, with no audible steps
