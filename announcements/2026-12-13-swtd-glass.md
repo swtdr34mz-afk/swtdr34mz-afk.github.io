@@ -8,6 +8,6 @@ The SWTD AUDIO tools now share one dark glass look. Rolling out tonight, grab th
 • knobs as rings of light, switches as lit slots
 • same layout and functions as before: nothing to relearn
 
-**In it:** BR41NROD, SYNC0P, SL1D3, R3W1ND, V0LN4, CL0N3, H4ND LINK, R3PL1C4, plus the web apps W1R3D, 0MN1 and D1Y. STR34M1X, V0LT, PUMP3, M1CR0 and C0PYC4T got it earlier today.
+**In it:** BR41NROD, SYNC0P, SL1D3, R3W1ND, CL0N3, H4ND LINK, R3PL1C4, plus the web apps W1R3D, 0MN1 and D1Y. STR34M1X, V0LT, PUMP3, M1CR0 and C0PYC4T got it earlier today.
 
 Something looks off? Tell us in #bugs.
