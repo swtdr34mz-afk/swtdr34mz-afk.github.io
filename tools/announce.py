@@ -37,6 +37,43 @@ MPC_ONLY = "<!-- mpc-only -->"
 MPC_WORDS = re.compile(r"\bMPC\b|Q-Links?\b|touch pages?", re.I)
 DESKTOP_NAMES = re.compile(r"\bVST3?\b|desktop|\bDAW\b|\bPC\b|Windows|\bmac\s?OS\b|\bMac\b|Linux|plugin window|both versions|all versions", re.I)
 
+# a joint post (announcements/YYYY-MM-DD-*.md, tools/discord_post.py) already said it: a release line that a joint post
+# of the last JOINT_DAYS days covers - the post names the plugin and holds most of the line's words - is not posted
+# again on its own. Lines it does not cover are still posted; when none are left, the release gets no post.
+# A safety net for a forgotten <!-- no-announce -->.
+JOINT_DAYS = 7
+WORD = re.compile(r"[a-z0-9]{4,}")
+
+def joint_posts(today=None):
+    import datetime, glob
+    today = today or datetime.date.today()
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "announcements")
+    out = []
+    for f in sorted(glob.glob(os.path.join(here, "*.md"))):
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})-", os.path.basename(f))
+        if not m:
+            continue
+        if (today - datetime.date(*map(int, m.groups()))).days > JOINT_DAYS:
+            continue
+        out.append(open(f, encoding="utf-8").read())
+    return out
+
+def said_before(notes, names, posts):
+    """the notes without the lines a recent joint post naming this plugin already covers"""
+    if not notes or not posts:
+        return notes
+    mine = [p for p in posts if any(n and re.search(r"(?<![A-Za-z0-9])" + re.escape(n) + r"(?![A-Za-z0-9])", p, re.I) for n in names)]
+    if not mine:
+        return notes
+    known = set(WORD.findall(" ".join(mine).lower()))
+    keep = []
+    for l in notes.split("\n"):
+        w = set(WORD.findall(re.sub(r"<!--.*?-->", "", l).lower()))
+        if w and len(w & known) / len(w) >= 0.5 and not l.lstrip().startswith("#"):
+            continue
+        keep.append(l)
+    return "\n".join(keep)
+
 def mpc_only(line):
     return MPC_ONLY in line or (MPC_WORDS.search(line) and not DESKTOP_NAMES.search(line))
 
@@ -164,6 +201,7 @@ def main():
         return
     old = old or {}
     info = cards()
+    posts = joint_posts()
     for repo, c0 in info.items():           # a renamed repo: what the page showed under its old name
         if repo not in old and c0.get("was") in old:
             old[repo] = old[c0["was"]]
@@ -178,6 +216,12 @@ def main():
             print(f"{c['name']} {rel['tag']}: release notes say no announcement ({QUIET}): skipped")
             continue
         first = repo not in old or (as_new and repo in force)
+        if not first and repo not in force and rel.get("notes"):
+            rest = said_before(rel["notes"], [c["name"], repo, c.get("was")], posts)
+            if not has_news(rest):
+                print(f"{c['name']} {rel['tag']}: a recent joint post already said this: skipped")
+                continue
+            rel["notes"] = rest
         title = f"{c['name']} {rel['tag']}"
         areas = list(c["areas"])
         notes0 = rel.get("notes") or ""
