@@ -26,3 +26,4 @@ ulis-dmna UlisDmna UD_JUCE_DIR
 unfassbar-m UnfassbarM UM_JUCE_DIR
 t000r Toor TOOR_JUCE_DIR
 holzweg Holzweg HOLZWEG_JUCE_DIR
+uboot Uboot UBOOT_JUCE_DIR
