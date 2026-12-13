@@ -5,7 +5,7 @@ Every row of the manual's panel sections ('CUTOFF, RESONANCE' : 'Brightness; whi
 import html, json, re, sys
 
 slug, out = sys.argv[1], sys.argv[2]
-m = json.load(open(f'/tmp/man/json/{slug}.json'))
+m = json.loads(re.sub(r'\{\{(.)\}\}', r'\1', open(f'/tmp/man/json/{slug}.json').read()))   # (the glowing letters are the web manual's)
 
 def norm(s):
     s = s.upper()

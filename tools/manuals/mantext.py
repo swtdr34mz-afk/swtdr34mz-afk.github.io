@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen2 import ENV, MOUSE
 
 slug, out = sys.argv[1], sys.argv[2]
-m = json.load(open(f'/tmp/man/json/{slug}.json'))
+m = json.loads(re.sub(r'\{\{(.)\}\}', r'\1', open(f'/tmp/man/json/{slug}.json').read()))   # (the glowing letters are the web manual's)
 L = []
 
 def clean(t):

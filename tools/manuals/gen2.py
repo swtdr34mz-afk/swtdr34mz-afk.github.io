@@ -234,5 +234,6 @@ def build(m):
 if __name__ == '__main__':
     m = json.load(open(sys.argv[1]))
     page = build(m)
+    page = re.sub(r'\{\{(.)\}\}', r'<b class="glow">\1</b>', page)   # letters that glow a little hotter (hidden codes)
     open(sys.argv[2] + '/index.html', 'w').write(page)
     print('ok', m['slug'], len(page))

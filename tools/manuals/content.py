@@ -957,7 +957,7 @@ M['drohne'] = manual('drohne', 'DROHNE',
 # ================================================================================================ FR4NKY ===
 M['fr4nky'] = manual('fr4nky', 'FR4NKY',
     'The monster synth lab: one polysynth stitched together from the parts of other swtdr34mz synths. Every section is a slot; pick which synth donates it, swap parts while you play, and earn new parts by using the lab.',
-    'Hi. I\'m <b>P0TI</b>. Someone took a dozen synths apart and sewed them back together into one. Now it\'s alive. I\'m not sure that was a good idea. Nobody asked me.',
+    'Hi. I\'m <b>P0TI</b>. Someone took a dozen synths apart and sewed them back together into one. Now it\'s alive. I\'m not sure that was a good idea. Nobody asked me. And some letters in here glow hotter than the rest. Don\'t read them in order. I said DON\'T.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FR4NKY on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The arrows next to the name step through the presets; click the name for the list. <b>Init Patch</b> is the blank start.', 'img': 'header'},
      {'no': 'STEP 3', 'title': 'Swap a part', 'text': 'Click a section\'s <b>FROM</b> plate and choose another donor. The sound and the look change. While you play. Monsters don\'t wait.', 'img': 'osc'}],
@@ -988,7 +988,7 @@ M['fr4nky'] = manual('fr4nky', 'FR4NKY',
         ['VOICES', '8 or 16.'], ['UNISON', 'All voices on one note: huge.'], ['DETUNE', 'How far the unison voices spread.'], ['BEND', 'The pitch bend range.'],
         ['-1 OCT', 'LOW SPLIT: the bass an octave down.'], ['SPLIT', 'LOW SPLIT: keys under this note play the bass (C3 to start).'], ['LEVEL', 'LOW SPLIT: the bass\'s level; at zero it\'s off and every key plays the pad.'],
         ['SAVE', 'Your own preset, kept through every update.'], ['SHARE', 'The patch and its last 10 seconds into a folder, and the FR4NKY post in Discord\'s #presets forum opens: drag both in.']]),
-     S('FX', 'The effect slots', 'teal', 'fx', 'Seven slots in a row: each one empty or fitted with an effect from a donor. The arrows move a slot left or right in the chain.', [
+     S('FX', 'The effect slots', 'teal', 'fx', 'Seven slots in a row: each one empty or {{f}}itted with {{a}}n effec{{t}} from {{a}} donor. The arrows move a s{{l}}ot left or r{{i}}ght in {{t}}he chain. Choose wisel{{y}}.', [
         ['DIST AMOUNT', 'Grit.'], ['CHORUS RATE, CHORUS DEPTH, CHORUS MIX', 'Speed; width; how much.'],
         ['LO-FI WOW, LO-FI DEPTH, LO-FI DRIVE', 'Tape wobble; how old the tape is; tape saturation.'],
         ['DELAY TIME, DELAY FEEDBACK, DELAY MIX', 'The echo\'s time; how often it repeats; how loud.'], ['DIFFUSION', 'Echoes smear into a cloud.'], ['DELAY CHARACTER', 'Clean digital to dark tape.'], ['DELAY CHORUS', 'The echoes wobble.'],
@@ -996,13 +996,13 @@ M['fr4nky'] = manual('fr4nky', 'FR4NKY',
         ['CHORUS TYPE, CHORUS MODE, CHORUS FEEDBACK', 'PIPAPO\'s chorus kinds; its modes; its feedback.'],
         ['THRESHOLD, RATIO, GAIN', 'The compressor: when it squeezes; how hard; make-up.'], ['RESPONSE', 'Slow, medium, fast.'], ['DJ FILTER', 'Left low-pass, right high-pass.'], ['BLEND', 'Dry to processed.'],
         ['SOLARIUM FX LEFT, SOLARIUM FX RIGHT', 'SOLARIUM\'s two effects; their knobs change with the effect.']]),
-     S('DRONE', 'Drone', 'pink', 'drone', 'A second instrument that never stops: a drone from DROHNE, SOLARIUM or FIKH-ST, or COLLAPSE\'s physics drum machine running by itself, at your tempo.', [
+     S('DRONE', 'Drone', 'pink', 'drone', 'A second {{i}}nstrument {{t}}hat never {{s}}tops: {{a}} drone from DROHNE, SOLARIUM or FIKH-ST, or COLLAPSE\'s physics drum machine running by itse{{l}}f, {{i}}n time with your song. {{V}}ery much aliv{{e}}.', [
         ['PITCH', 'Its pitch in semitones.'], ['TONE', 'Its colour.'], ['MOTION', 'How much it moves by itself.'], ['MASS', 'COLLAPSE: light and nervous to heavy and slow.'], ['MUTATE', 'COLLAPSE: the pattern erodes, morphs and swarms.'], ['CUTOFF', 'A soft low-pass, made for drones.'], ['LEVEL', 'How loud.'], ['PROGRAM', 'Which drone of the donor.'], ['RUN', 'On: it sounds. Off: silence.']]),
-     S('PLATES', 'Touch plates', 'cyan', 'plates', 'Twelve plates: one octave of SOLARIUM\'s oscillators to play with the mouse.', [
+     S('PLATES', 'Touch plates', 'cyan', 'plates', '{{T}}welve plates: {{o}}ne octave of SOLARIUM\'s oscill{{a}}tors to play with the mou{{s}}e. {{T}}ouch them gentl{{y}}.', [
         ['TOUCH PLATES', 'Click and hold a plate: it plays its note.'], ['OCTAVE', 'Which octave.'], ['WAVE A', 'The first oscillator\'s wave.'], ['WAVE B', 'The second oscillator\'s wave.'], ['RELEASE', 'How long it rings.'], ['LEVEL', 'How loud.']])],
     [ZOOM, SIZE, {'icon': 'save', 'title': 'Your sounds', 'text': '<b>SAVE</b> next to the name: your own presets, kept through every update.'},
      {'icon': 'ear', 'title': 'SHARE', 'text': 'Play your patch, press <b>SHARE</b>: the patch and its last 10 seconds land in a folder, and the FR4NKY post in Discord\'s <b>#presets</b> forum opens. Drag both in. Patch of the Month is waiting.'},
-     {'icon': 'hand', 'title': 'The lab\'s loot', 'text': 'A fresh lab has ten parts: PROBLEM 6, PIPAPO and SOLARIUM oscillators, KONSEQUENT 73 filter, PROBLEM 6 chorus, PIPAPO hall and SCHALL&RAUM, DRUMFRUIT drive, HEXENKESSEL master, the COLLAPSE drone. Change a part, save a preset, use them all, SHARE, spend time: the rest unlocks, step by step. Each menu says how far you are. The factory presets too: INIT and three to start, one more with every second part.'}],
+     {'icon': 'hand', 'title': 'The lab\'s loot', 'text': '{{A}} fresh la{{b}} h{{a}}s ten parts: PROBLEM 6, PIPAPO and SOLARIUM os{{c}}illators, KONSEQUENT 73 filter, PROBLEM 6 chorus, PIP{{A}}PO hall and SCHALL&RAUM, DRUMFRUIT drive, HEXENKESSEL master, the COLLAPSE drone. Change a part, save a preset, use them all, SHARE, spend time: the rest unlocks, step {{b}}y step, {{b}}olt by bolt. Each menu says how far you are. The factory presets too: INIT and three to start, one more with every second part.'}],
     [{'icon': 'fire', 'warn': True, 'title': 'RESONANCE and DRIVE at full', 'text': 'Loud and rough. A guard keeps it under the ceiling, your ears still deserve better.'},
      {'icon': 'clock', 'warn': True, 'title': 'DRONE', 'text': 'A drone never stops. That\'s the point. Set its slot to EMPTY to let it go.'}, LOST, SAVEIT],
     [{'summary': 'The donors', 'rows': [['Oscillators', 'PROBLEM 6, TREEGONE, PIPAPO, KONSEQUENT 73, DURST, YR-1998, SOLARIUM-23A, DR34MLESS'], ['Filters', 'PROBLEM 6, TREEGONE, PIPAPO, KONSEQUENT 73, DURST, F1VE, CRUISE, MATRATZE'], ['Effects', 'DRUMFRUIT, PIPAPO, PROBLEM 6, F1VE, CRUISE, TIMEZONE, SCHALL&RAUM, SOLARIUM-23A, HEXENKESSEL'], ['Drones', 'DROHNE, SOLARIUM-23A, FIKH-ST, COLLAPSE']]},
