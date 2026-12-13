@@ -4,7 +4,8 @@
 # themselves. The branch keeps only the newest count (no long history).
 # GitHub runs scheduled workflows only every few hours when it is busy, so one run counts
 # every 10 minutes for almost 6 hours and then starts the next run itself; the schedule
-# only restarts the chain if it ever breaks.
+# only restarts the chain if it ever breaks. Each round also starts "Update website",
+# so new releases reach the site and Discord even when GitHub skips its schedule.
 name: Download counter
 
 on:
@@ -44,6 +45,10 @@ jobs:
               git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git" stats || true
               cd "$GITHUB_WORKSPACE"
             fi
+            # GitHub often skips the website's own 15-minute schedule for hours when it is busy,
+            # so new releases never reach the site and Discord; this chain runs reliably, so it
+            # starts "Update website" every 10 minutes too (a run without a new release posts nothing)
+            GH_TOKEN="$GITHUB_TOKEN" gh api -X POST "repos/${REPO}/actions/workflows/pages.yml/dispatches" -f ref=main || true
             [ $(( $(date +%s) + 600 )) -lt $end ] || break
             sleep 600
           done
