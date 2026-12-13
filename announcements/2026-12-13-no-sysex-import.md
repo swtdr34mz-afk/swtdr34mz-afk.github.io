@@ -4,7 +4,7 @@ The SysEx import is gone from REEVES, F1VE, TREEGONE, PROBLEM 6, PROBLEM 12, PIP
 
 **Why**
 • these synths are simulations with their own character, not copies of the hardware, so a hardware patch never sounded quite the same in them
-• build your own sounds with them instead, and share them in #presets
+• build your own sounds with them instead, and share them here on the Discord
 
 **What stays**
 • programs you imported before stay with your own programs, nothing is lost
