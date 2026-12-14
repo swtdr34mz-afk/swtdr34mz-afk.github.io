@@ -194,8 +194,8 @@ def build(m):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(m["name"])} manual</title>
-<meta name="description" content="The {E(m["name"])} manual: short, with pictures, and a tired knob called P0TI.">
+<title>{E(m["name"])}: free plugin manual | swtdr34mz</title>
+<meta name="description" content="{E((m["lead"] if len(m["lead"]) <= 158 else m["lead"][:155].rsplit(" ", 1)[0] + "..."))}">
 <link href="/fonts/fonts.css" rel="stylesheet">
 {css}
 {stack}

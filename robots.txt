@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://swtdr34mz-afk.github.io/sitemap.xml
