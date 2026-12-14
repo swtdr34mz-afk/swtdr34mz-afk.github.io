@@ -113,5 +113,5 @@ td:first-child{white-space:nowrap;color:var(--cyan);font-weight:700}
 .small{font-size:14px;color:var(--muted)}
 kbd{font-family:inherit;font-weight:700;background:#ffffff14;border:1px solid #ffffff30;border-bottom-width:3px;border-radius:6px;padding:0 6px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-weight:500}}
-</style>
 .glow{font-weight:inherit;color:#ffe2d6;text-shadow:0 0 4px #ff3b2a,0 0 9px #ff3b2a66}
+</style>

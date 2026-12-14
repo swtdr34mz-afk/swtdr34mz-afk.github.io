@@ -722,6 +722,44 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
     sec_say='No section zoom here: the panel is one big instrument. Drag the window bigger. I would, if I had hands.',
     env=None, cc74=True, disclaimer='HERZRASEN by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Elektron. Analog Rytm is a trademark of Elektron.')
 
+# ============================================================================================== DAUERWELLE ===
+M['dauerwelle'] = manual('dauerwelle', 'DAUERWELLE',
+    'A synthwave drum machine in the spirit of the Alesis SR-16: twelve pads, 100 patterns with A, B and fills, dry and mix-ready 80s drums with big toms, an ANALOG engine, GATE \'81, TAPE, your own samples on every pad and a stereo out per pad.',
+    'Hi. I\'m <b>P0TI</b>. DAUERWELLE. German for a perm. The 80s haircut. I never had hair. I had a pointer.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DAUERWELLE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a kit', 'text': '<b>KIT</b> under the display. Start with NEON HIGHWAY.', 'img': 'display'},
+     {'no': 'STEP 3', 'title': 'Press play', 'text': 'Start your DAW (or <b>PLAY</b>). <b>PAT -</b> / <b>PAT +</b> for another groove, <b>FILL</b> for a fill. Hit the pads. Big toms. I can\'t hit anything.'}],
+    [S('MASTER', 'Master', 'grey', 'master', 'Top left.', [['VOLUME', 'Everything.'], ['PITCH', 'Every drum up or down.'], ['WIDTH', 'Mono to wide.']]),
+     S('GROOVE', 'Groove', 'yellow', 'groove', 'How it feels.', [['SWING', '50 to 75 %.'], ['HUMAN', 'Small timing drifts, like a drummer.'], ['DYN', 'How much harder hits sound brighter.']]),
+     S('DISPLAY', 'Display and keys', 'red', 'display', 'Pattern, part, tempo, the pad you touched last.', [
+        ['PATTERN - +', '100 patterns: 00-49 grooves, 50-99 yours.'], ['TEMPO - +', 'The tempo. With the DAW playing, the DAW leads.'],
+        ['SOUND - +', 'The selected pad\'s sound. Click the name in the display for the list.'], ['KIT', 'The kits: load, save, import.'],
+        ['SWING', 'Steps through four swing amounts.'], ['QUANT', 'Recording lands on 1/8 or 1/16.'],
+        ['COPY', 'The pattern into the next free user slot (50-99). Edit the copy.'], ['ERASE', 'Clears the selected pad\'s track; with no pad touched, the part.'],
+        ['SEQ', 'The step grid. Again: the panel.']]),
+     S("GATE '81", "GATE '81", 'purple', 'gate', 'The 80s room: a gated reverb that stops dead, or a hall. Each pad sends with GATE.', [
+        ['SIZE, TIME', 'How big; how long before the gate shuts.'], ['PRE-DLY, TONE', 'A gap before it; dark to bright.'],
+        ['MIX, RELEASE', 'How much; how hard it shuts.'], ['HALL', 'Lit: a long hall instead of the gate.']]),
+     S('TAPE', 'Tape', 'orange', 'tape', 'The whole mix through an old deck.', [
+        ['WOW, VHS', 'Wobble; the dull top of a worn tape.'], ['DRIVE, PUNCH', 'Saturation; a compressor that pushes the hits.'],
+        ['HISS, LO-FI', 'Noise; fewer bits, a lower rate.']]),
+     S('TRANSPORT', 'Transport and the selected pad', 'green', 'transport', 'Bottom left.', [
+        ['A, B', 'The two main parts.'], ['FILL', 'A fill, then back.'], ['REC', 'While it plays: the pads you hit are recorded.'],
+        ['STOP, PLAY', 'Without the DAW.'], ['LEVEL PAN TUNE DECAY GATE TONE', 'The selected pad. GATE: its send into GATE \'81.']]),
+     S('PADS', 'The pads', 'cyan', 'pads', 'KICK SNARE CLAP CL HAT PD HAT OP HAT, TOM 1-4 CRASH PERC.', [
+        ['Click', 'Plays and selects it. Higher on the pad: louder.'], ['Right click', 'Its sound, your own sample, back to the kit\'s sound.'],
+        ['Drop a WAV', 'Your sample on that pad. It is saved with the project and the kit.']]),
+     S('SEQ', 'SEQ: the step grid', 'purple', 'seq', 'The SEQ key: all twelve pads with their mixer and the grid. Nothing hidden behind a tiny display. My display is a dot.', [
+        ['Click a step', 'On / off. Shift: accent. Alt: ghost. Drag along a row.'], ['Click a name', 'Hits it. Click the sound for the list.'],
+        ['LEN -, LEN +, PAGE', 'Up to 64 steps; the next 32.'], ['OUTS', 'Every pad on its own stereo out. Add the outputs in your DAW.']])],
+    [{'icon': 'drum', 'title': 'Two engines', 'text': 'SYNTHWAVE: recorded 80s drums, dry and ready. ANALOG: the sounds starting with A, synthesized. Mix them on one kit.'},
+     ZOOM, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'DRIVE and PUNCH up', 'text': 'Loud adds up. A limiter is in there. Your ears aren\'t replaceable. Mine were never installed.'}, LOST, SAVEIT],
+    [{'summary': 'Kits', 'rows': [['NEON HIGHWAY', 'Simmons toms, a fat snare, tambourine'], ['NIGHT AIR 1981', 'Dry and real, big toms'], ['MALL MEMORIES', 'Slow, warm, worn tape'], ['STADIUM BALLAD', 'Deep snare, huge toms'], ['INIT', 'A plain kit. Start here.']]},
+     {'summary': 'MIDI', 'rows': [['36 KICK, 38 SNARE, 39 CLAP', 'General MIDI drum notes'], ['42 CL HAT, 44 PD HAT, 46 OP HAT', '...the hats'], ['50 47 45 41 TOMS, 49 CRASH, 56 PERC', '...and the rest'], ['60-71', 'The twelve pads again'], ['Right-click a fader', 'MIDI learn, automation']]}],
+    sec_text='Master and groove on the left, the display in the middle, the effects on the right, transport and pads below.',
+    env=None, cc74=False, disclaimer='DAUERWELLE by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Alesis. SR-16 is a trademark of its owner. The drums come from CC0 recordings (Karoryfer Big Rusty Drums, Frankensnare) and synthesis.')
+
 # =============================================================================================== PROBLEM 12 ===
 M['problem-12'] = manual('problem-12', 'PROBLEM 12',
     'A 12-voice bi-timbral hybrid polysynth in the spirit of the Sequential Prophet 12, on a panel of its own: four oscillators with wavetables, CHARACTER, feedback, two filters, four delays per voice. Split or stack.',
