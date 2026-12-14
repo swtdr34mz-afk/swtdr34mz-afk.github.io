@@ -11,7 +11,7 @@ ORDER = ['ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg'
          'hydrate', 'hartermist', 'konsequent-37', 'ulis-dmna', 'fikh-st', 'jd-nein', 'dr34mless', 'schultz', 'kirre', 'matratze', 'super-gemein', 'yr-1998',
          'problem-12', 'unfassbar-m', 'superlova', 'oase', 'oberbuergermeister', 'fr4nky',
          'mf-franzb-r', 'drumfruit', 'hexenkessel', 'dampf', 'pilsner-23', 't000r', 'herzrasen', 'hd-0815', 'collapse-vst',
-         'schall-raum',
+         'schall-raum', 'dreckschleuder',
          'c0pyc4t', 'h4nd', 'str34m1x',
          'gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse',
          'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']
