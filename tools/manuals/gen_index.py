@@ -7,7 +7,7 @@ from gen2 import E, DEFS, say
 from PIL import Image
 
 site = sys.argv[1]
-ORDER = ['ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg', 'uboot', 'nique-d0', 'reeves', 'fake5', 'pipapo', 'gala_sh-1t', 'treegone',
+ORDER = ['d4wn', 'ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg', 'uboot', 'nique-d0', 'reeves', 'fake5', 'pipapo', 'gala_sh-1t', 'treegone',
          'hydrate', 'hartermist', 'konsequent-37', 'ulis-dmna', 'fikh-st', 'jd-nein', 'dr34mless', 'schultz', 'kirre', 'matratze', 'super-gemein', 'yr-1998',
          'problem-12', 'unfassbar-m', 'superlova', 'oase', 'oberbuergermeister', 'fr4nky',
          'mf-franzb-r', 'drumfruit', 'hexenkessel', 'dampf', 'pilsner-23', 't000r', 'herzrasen', 'hd-0815', 'collapse-vst',
@@ -15,10 +15,10 @@ ORDER = ['ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg'
          'c0pyc4t', 'h4nd', 'str34m1x',
          'gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse',
          'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']
-CAT = {'collapse-vst': 'drum', 'mf-franzb-r': 'drum', 'drumfruit': 'drum', 'hexenkessel': 'drum', 'dampf': 'drum', 'pilsner-23': 'drum', 't000r': 'drum', 'herzrasen': 'drum', 'hd-0815': 'drum',
+CAT = {'d4wn': 'daw', 'collapse-vst': 'drum', 'mf-franzb-r': 'drum', 'drumfruit': 'drum', 'hexenkessel': 'drum', 'dampf': 'drum', 'pilsner-23': 'drum', 't000r': 'drum', 'herzrasen': 'drum', 'hd-0815': 'drum',
        'schall-raum': 'fx', 'c0pyc4t': 'tool', 'h4nd': 'tool', 'str34m1x': 'tool'}
 CAT.update({k: 'fm1' for k in ['gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse', 'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']})
-GROUPS = [('synth', 'Synths'), ('drum', 'Drum machines'), ('fx', 'Effects'), ('tool', 'Audio tools'), ('fm1', 'FM-1 mods')]
+GROUPS = [('daw', 'The DAW'), ('synth', 'Synths'), ('drum', 'Drum machines'), ('fx', 'Effects'), ('tool', 'Audio tools'), ('fm1', 'FM-1 mods')]
 
 cards = {g: [] for g, _ in GROUPS}
 for slug in ORDER:
