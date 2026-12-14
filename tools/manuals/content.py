@@ -736,7 +736,7 @@ M['dauerwelle'] = manual('dauerwelle', 'DAUERWELLE',
         ['SOUND - +', 'The selected pad\'s sound. Click the name in the display for the list.'], ['KIT', 'The kits: load, save, import.'],
         ['SWING', 'Steps through four swing amounts.'], ['QUANT', 'Recording lands on 1/8 or 1/16.'],
         ['COPY', 'The pattern into the next free user slot (50-99). Edit the copy.'], ['ERASE', 'Clears the selected pad\'s track; with no pad touched, the part.'],
-        ['SEQ', 'The step grid. Again: the panel.']]),
+        ['SAMPLE', 'Your own sample on the selected pad.']]),
      S("GATE '81", "GATE '81", 'purple', 'gate', 'The 80s room: a gated reverb that stops dead, or a hall. Each pad sends with GATE.', [
         ['SIZE, TIME', 'How big; how long before the gate shuts.'], ['PRE-DLY, TONE', 'A gap before it; dark to bright.'],
         ['MIX, RELEASE', 'How much; how hard it shuts.'], ['HALL', 'Lit: a long hall instead of the gate.']]),
@@ -749,7 +749,11 @@ M['dauerwelle'] = manual('dauerwelle', 'DAUERWELLE',
      S('PADS', 'The pads', 'cyan', 'pads', 'KICK SNARE CLAP CL HAT PD HAT OP HAT, TOM 1-4 CRASH PERC.', [
         ['Click', 'Plays and selects it. Higher on the pad: louder.'], ['Right click', 'Its sound, your own sample, back to the kit\'s sound.'],
         ['Drop a WAV', 'Your sample on that pad. It is saved with the project and the kit.']]),
-     S('SEQ', 'SEQ: the step grid', 'purple', 'seq', 'The SEQ key: all twelve pads with their mixer and the grid. Nothing hidden behind a tiny display. My display is a dot.', [
+     S('SOUND', 'SOUND: the selected pad', 'orange', 'sound', 'The SOUND key up top. Every sound at once, no scrolling through a tiny display. I scroll for a living. I mean, I turn.', [
+        ['PAD', 'Pick the pad you work on. It plays.'], ['The list', 'Click a sound: it goes on the pad and plays. The A ones come from the ANALOG engine.'],
+        ['SHAPE', 'LEVEL PAN TUNE DECAY GATE TONE of that pad.'], ['CHOKE', 'Off, 1, 2: pads in the same group cut each other off. The hats are in 1.'],
+        ['LOAD, CLEAR, HIT', 'Your own sample; back to the kit\'s sound; play the pad.']]),
+     S('SEQ', 'SEQ: the step grid', 'purple', 'seq', 'The SEQ key up top: all twelve pads with their mixer and the grid. Nothing hidden behind a tiny display. My display is a dot.', [
         ['Click a step', 'On / off. Shift: accent. Alt: ghost. Drag along a row.'], ['Click a name', 'Hits it. Click the sound for the list.'],
         ['LEN -, LEN +, PAGE', 'Up to 64 steps; the next 32.'], ['OUTS', 'Every pad on its own stereo out. Add the outputs in your DAW.']])],
     [{'icon': 'drum', 'title': 'Two engines', 'text': 'SYNTHWAVE: recorded 80s drums, dry and ready. ANALOG: the sounds starting with A, synthesized. Mix them on one kit.'},
@@ -757,7 +761,7 @@ M['dauerwelle'] = manual('dauerwelle', 'DAUERWELLE',
     [{'icon': 'ear', 'warn': True, 'title': 'DRIVE and PUNCH up', 'text': 'Loud adds up. A limiter is in there. Your ears aren\'t replaceable. Mine were never installed.'}, LOST, SAVEIT],
     [{'summary': 'Kits', 'rows': [['NEON HIGHWAY', 'Simmons toms, a fat snare, tambourine'], ['NIGHT AIR 1981', 'Dry and real, big toms'], ['MALL MEMORIES', 'Slow, warm, worn tape'], ['STADIUM BALLAD', 'Deep snare, huge toms'], ['INIT', 'A plain kit. Start here.']]},
      {'summary': 'MIDI', 'rows': [['36 KICK, 38 SNARE, 39 CLAP', 'General MIDI drum notes'], ['42 CL HAT, 44 PD HAT, 46 OP HAT', '...the hats'], ['50 47 45 41 TOMS, 49 CRASH, 56 PERC', '...and the rest'], ['60-71', 'The twelve pads again'], ['Right-click a fader', 'MIDI learn, automation']]}],
-    sec_text='Master and groove on the left, the display in the middle, the effects on the right, transport and pads below.',
+    sec_text='Master and groove on the left, the display in the middle, the effects on the right, transport and pads below. Up top: PANEL, SOUND, SEQ switch the lower half.',
     env=None, cc74=False, disclaimer='DAUERWELLE by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Alesis. SR-16 is a trademark of its owner. The drums come from CC0 recordings (Karoryfer Big Rusty Drums, Frankensnare) and synthesis.')
 
 # =============================================================================================== PROBLEM 12 ===
