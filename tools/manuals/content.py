@@ -829,6 +829,28 @@ M['schall-raum'] = manual('schall-raum', 'SCHALL&RAUM',
     sec_text='The chain, left to right, like the arrows on the panel.',
     env=None, disclaimer='SCHALL&amp;RAUM by swtdr34mz. Built on an idea from a user of the plugins.')
 
+# ============================================================================================== DRECKSCHLEUDER ===
+M['dreckschleuder'] = manual('dreckschleuder', 'DRECKSCHLEUDER',
+    'A stereo overdrive pedal: first of all a tape machine, then an overdrive in five types, and a web of five masses that moves them. The harder you push it, the further the dirt is flung across the stereo field. The bass stays in the middle.',
+    'Hi. I\'m <b>P0TI</b>. This one is a pedal. It makes things dirty. Dreckschleuder: a dirt slinger. Also what Germans call an old car that smokes. I relate.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DRECKSCHLEUDER on a track or a bus (an <b>effect slot</b>). It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Turn PUSH', 'text': 'The big knob in the middle: more drive, more chaos, more spread at once. The level stays the same: more dirt, not more volume.', 'img': 'sec2'},
+     {'no': 'STEP 3', 'title': 'Hold COLLAPSE', 'text': 'The right footswitch, on the drop. Hold it: the web goes wild. Let go: it settles. Unlike me.', 'img': 'foot'}],
+    [S('TAPE MACHINE', 'Tape machine', 'orange', 'sec0', 'First of all, it\'s tape.', [['TAPE', 'How hard the tape is hit: saturation, glue, a fatter low end (a bump at 68 Hz) and warmth round 260 Hz.'], ['AGE', 'An older machine: wow, flutter and fewer highs.']]),
+     S('OVERDRIVE', 'Overdrive', 'yellow', 'sec1', 'After the tape. Five types on the switch.', [['DRIVE', 'How much.'], ['TONE', 'A tilt: left darker, middle open, right more presence. With RODENT: its filter.'], ['SCREAM', 'A modern screamer: the bass goes round it clean, the dirt is laid over it, not instead of it.'], ['OD', 'The first compact overdrive: bass cut first, focused mids, asymmetric.'], ['BLUES', 'Two soft stages leaning on each other. The polite one.'], ['GOLD', 'A clean and a dirty path, the gain mixes them. Germanium, very soft. More gain, more headroom.'], ['RODENT', 'All-out terror. Lots of gain, a hard clip, TONE tames the hiss.']]),
+     S('PUSH', 'Push', 'red', 'sec2', 'One knob for everything.', [['PUSH', 'Drive, chaos and spread together, on a curve. Turned up, every type focuses: a peak round 1 kHz, the dynamics evened out.'], ['LEDS', 'How hard it is driven right now.']]),
+     S('THE WEB', 'The web', 'green', 'sec3', 'Five masses on springs, as in COLLAPSE. Every hit in your audio pushes them; they move the drive, the bias, the tape\'s wobble and the stereo width.', [['MASS', 'Their weight. Light: nervous jumps. Heavy: slow swings, deeper and dirtier.'], ['CHAOS', 'How they are tied (a chain, a ring, a star, everyone with everyone) and how hard each hit pushes.']]),
+     S('OUTPUT', 'Output', 'blue', 'sec4', 'Where the dirt lands.', [['SPREAD', 'Placed by frequency: the bass in the middle, the low mids a little out, the mids halfway, the highs all the way out. Further with the drive.'], ['MIX', 'Dry to wet. The wet is level-matched.'], ['LEVEL', '-24 to +12 dB, after the level match.']]),
+     S('FOOTSWITCHES', 'The footswitches', 'grey', 'foot', 'Like a real pedal.', [['ON', 'On or a clean bypass.'], ['COLLAPSE', 'Hold: the web goes wild, the drive jumps. Let go: it settles over half a second.'], ['IN, OUT', 'The levels.']])],
+    [{'icon': 'hand', 'title': 'Learn them to pads', 'text': 'Right-click a knob or a footswitch: MIDI learn. COLLAPSE on a pad is the whole point.'},
+     {'icon': 'save', 'title': 'Programs', 'text': 'Click the display or turn PROGRAM. Save your own; a program leaves the footswitches as they are.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'RODENT + PUSH up', 'text': 'Terror, as promised. The level stays matched. Your ears are still yours to protect.'},
+     {'icon': 'clock', 'warn': True, 'title': 'The display', 'text': 'Shows the web live: five dots on springs. Staring at it is not mixing. I know.'}, LOST],
+    [{'summary': 'The chain', 'rows': [['1', 'TAPE (with AGE)'], ['2', 'OVERDRIVE (five types), TONE'], ['3', 'SPREAD by frequency'], ['4', 'Level match, MIX, LEVEL']]},
+     {'summary': 'The programs', 'rows': [['INIT', 'SCREAM, a start'], ['BANDSALAT', 'BLUES, tape first: a wobbly glue for drums or a synth line'], ['SCHLAMM', 'GOLD, heavy and thick, the low end in the middle'], ['ZENTRIFUGE', 'RODENT, a wild web: every hit throws the dirt somewhere else']]}],
+    sec_text='Left to right, as the sound flows: tape, overdrive, PUSH, the web, output.', env=None, cc74=False,
+    disclaimer='DRECKSCHLEUDER by swtdr34mz. The drive types are modelled on circuits every overdrive grew from; no brand\'s pedal is copied, and none of them have anything to do with this plugin.')
+
 # =================================================================================================== STR34M1X ===
 M['str34m1x'] = manual('str34m1x', 'STR34M1X',
     'Your mix bus, live on your phone. Scan the QR code, same WiFi, no app: the phone plays the mix as you mix. Car check, what Spotify and TikTok do to your loudness, a reference track, notes from the couch.',
