@@ -1846,6 +1846,71 @@ M['sauna'] = manual('sauna', 'SAUNA',
     sec_text='Envelope and generator on top left, feedback, saturation and patch in the middle, the delay box below, filter, voice and LFO at the bottom, display and REVERBERATOR on the right.',
     disclaimer='SAUNA by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Erica Synths.')
 
+# ===================================================================================================== D4WN ===
+M['d4wn'] = manual('d4wn', 'D4WN',
+    'A DAW for making music until the sun comes up: FL-style beats, Cubase-style arranging, a clip launcher that writes your song, CHORD MODE where every note fits, and mastering that listens. Every SWTD plugin is in it and found by itself.',
+    'Hi. I\'m <b>P0TI</b>. Usually I explain one synth. Today it\'s a whole studio. Thirty plugins, five rooms, one knob. Guess who\'s the knob.',
+    [{'no': 'STEP 1', 'title': 'Say what you make', 'text': 'At the first start: BEATS, SYNTHS, VOICE or GUITAR / BASS, and BEGINNER or PRO. D4WN sets up the tracks and shows only what you need.'},
+     {'no': 'STEP 2', 'title': 'Press Space', 'text': 'A beat and a synth are already there. It plays. <kbd>Space</kbd> stops it again.', 'img': 'top'},
+     {'no': 'STEP 3', 'title': 'Press F6', 'text': 'CHORD MODE. The white keys under C3 play eight chords that belong together, the keys above always fit. No wrong notes. I checked. Twice. I have time.'}],
+    [S('TOP', 'The top bar', 'cyan', 'top', 'Always there.', [
+        ['▶ ■ ● LOOP', 'Play, stop (again: back to the start), record, loop.'], ['R3W1ND', 'D4WN keeps the last minutes of every input. Played something good without REC? Click.'],
+        ['CLICK', 'The metronome (<kbd>C</kbd>). Right-click: count-in, only while recording, volume.'],
+        ['The display', 'Bar, beat, tick and tempo. Drag the BPM, double-click to type, <kbd>T</kbd> to tap. CPU next to it.'],
+        ['BEAT LIVE TRACK MIX', 'The rooms: <kbd>F1</kbd> <kbd>F5</kbd> <kbd>F2</kbd> <kbd>F3</kbd>.'], ['CHORDS', 'The CHORD MODE bar (<kbd>F6</kbd>).'],
+        ['Bug', 'A bug or an idea goes straight into the Discord. No login.'], ['FILE', 'New, open, save, save as, export the song, export stems.']]),
+     S('BEAT', 'BEAT: the step rack', 'red', 'beat', 'Like FL Studio\'s channel rack, a bit tidier.', [
+        ['Steps', 'Click to set. Lanes for VELOCITY, CHANCE and LENGTH.'], ['STEP PANEL', 'Click a step: its knobs, and sound locks - the instrument\'s knobs per step.'],
+        ['KIT', 'The built-in kit or a SWTD drum machine. Those link up by themselves: the lanes get their voices\' names.'],
+        ['PLAYS', 'Who plays the beat: the machine\'s own sequencer (opens in its SEQ view) or this rack.']]),
+     S('TRACK', 'TRACK: the arrangement', 'orange', 'arrange', 'Cubase manners.', [
+        ['ARRANGER', 'Double-click: INTRO, VERSE, DROP. Click: loop it. Right-click: duplicate, move, delete with everything in it.'],
+        ['CHORDS lane', 'Double-click: a chord. Right-click: a chord clip with smooth voicings, or fit MIDI clips to the chords.'],
+        ['Clips', '<kbd>Ctrl</kbd>+click or a frame selects more, <kbd>Alt</kbd>+drag copies, right-click for everything: split, glue, repeat, quantize, transpose ...'],
+        ['Track right-click', 'Duplicate, bounce to audio, rename, delete.'],
+        ['Key editor', 'The scale lights up, ghost notes show the other tracks. <kbd>Ctrl</kbd>+drag selects, arrows transpose, <kbd>Q</kbd> quantizes, right-click: humanize, move into the scale.']]),
+     S('SHELF', 'The plugin shelf', 'purple', 'shelf', 'Right of the arrangement. Instruments and effects as icons, not as a list of 400 names.', [
+        ['Click', 'An instrument: a new track. An effect: onto the selected track.'], ['Drag onto a track', 'Swaps the instrument / adds the effect.'],
+        ['★ and folders', 'Right-click a plugin: favourite, add to a folder (BASS, PADS, DRUM SYNTHS - yours), or hide it forever.'],
+        ['Drag onto a folder', 'Files it. Every plugin menu shows your folders first.']]),
+     S('CHORDS', 'CHORD MODE', 'yellow', 'chords', 'One finger, a whole chord. The melody follows.', [
+        ['The 8 pads', 'The chords of the SET, on the white keys under the split. Right-click one to change it.'],
+        ['SET', 'EMOTIONAL, DARK, SYNTHWAVE, HOUSE, TRAP, LO-FI, CINEMATIC, TRANCE, SOUL, TECHNO - and some that only open with a code.'],
+        ['FOLLOW', 'SCALE: above the split every key is in the key. CHORD: only the notes of the chord. Impossible to play wrong.'],
+        ['SETS / CODE', 'Save your set, copy it as text for Discord, type a code.']]),
+     S('LIVE', 'LIVE: clips and scenes', 'green', 'live', 'Ableton\'s idea, five more things on it.', [
+        ['Scene right-click', 'Store its mix, its chord set, its FLOW (N bars, then the next / a random / any scene).'],
+        ['A / B morph', 'Pick two scenes, the fader blends their mixes. GLIDE lets a mix arrive over bars.'],
+        ['PERFORM pads', 'Hold: FILTER, STUTTER, TAPE STOP, ECHO, WASH, RISER. Right-click: learn a pad of your controller.'],
+        ['REC SONG', 'Writes what you play into the arrangement, sections included.'], ['MUTATE', 'Right-click a clip: a variation in the next slot.']]),
+     S('MIX', 'MIX', 'teal', 'mix', 'Strips like a big console.', [
+        ['EQ', 'Grab the curve.'], ['COMP', 'GLUE, DRUMS, SYNTH, VOX/GTR. Drag a track\'s name onto it: this one ducks under that one.'],
+        ['PUMP', 'The EDM sidechain without a kick track: ducks in time. Right-click: 1/4, 1/8 ..., SOFT / HARD / CLUB, or PUMP all synths at once.'],
+        ['GATE', 'On voice and guitar tracks: breaths and hiss gone.'], ['VCA', 'Right-click a name: one fader for a group of tracks.']]),
+     S('MOD', 'MOD: modulators', 'pink', 'mod', 'Bitwig\'s best idea, borrowed politely.', [
+        ['+ LFO / STEPS / RANDOM', 'A moving hand for any knob. Draw the steps with the mouse.'], ['+ FOLLOW', 'The track\'s loudness moves a knob.'],
+        ['+ KEYS', 'The note played moves a knob.'], ['+ TARGET', 'Any knob on the track, each with its own amount. Left of the middle: the other way round.']]),
+     S('MASTER', 'MASTERING', 'blue', 'master', 'OPEN MASTERING on the master strip.', [
+        ['LISTEN AND MASTER', 'Plays your song, listens, sets everything. -14 (streaming), -10, -8 LUFS.'],
+        ['The six modules', 'EQ, DYNAMICS, GLUE, EXCITER, WIDTH (the bass stays mono), MAXIMIZER.'],
+        ['REFERENCE', 'Load a song you like. A / B switches at the same loudness - the honest comparison.'], ['PHONE', 'Hear the mix on your phone (STR34M1X).']])],
+    [{'icon': 'zoom', 'title': 'Ctrl+K: find anything', 'text': 'Type "reverb", "export", "herzrasen" - Enter does it. <kbd>?</kbd> lists every key.', 'img': 'find'},
+     {'icon': 'drum', 'title': 'Plug in your controller', 'text': 'Pads play the drum machine\'s voices, the 8 knobs follow the selected track\'s best knobs. A Launchkey MK4 is set up by itself; other controllers learn their knobs when you turn them once.'},
+     {'icon': 'save', 'title': 'Autosave', 'text': 'Every two minutes a copy. If the computer crashes, D4WN offers the song back. Which is more than anyone ever offered me.'},
+     {'icon': 'save', 'title': 'Export', 'text': 'FILE: the song as a mastered WAV (<kbd>Ctrl</kbd>+<kbd>E</kbd>), or stems, one WAV per track.'}, PHONE],
+    [{'icon': 'fire', 'warn': True, 'title': 'Ear protection', 'text': 'Whatever happens, D4WN never plays louder than -3 dBFS, and broken numbers become silence. Feedback loops welcome.'},
+     {'icon': 'hand', 'warn': True, 'title': 'Save before "one more thing"', 'text': '<kbd>Ctrl</kbd>+<kbd>S</kbd>. The first time it asks for a name. "asdf 2 FINAL" is a name. Not a good one.'}, LOST],
+    [{'summary': 'Keys', 'rows': [['Space / R / C / T', 'Play, record, metronome, tap tempo'], ['F1 F2 F3 F5 F6', 'BEAT, TRACK, MIX, LIVE, CHORD MODE'],
+        ['Ctrl+K, ?', 'Find anything, all keys'], ['Ctrl+S, Ctrl+Shift+S, Ctrl+E', 'Save, save as, export'], ['Ctrl+Z / Ctrl+Shift+Z', 'Undo, redo'],
+        ['Ctrl+C X V D, Del', 'Copy, cut, paste, duplicate, delete (clips and notes)'], ['Alt+X, G, Shift+M, Q', 'Split, glue, mute, quantize']]},
+     {'summary': 'Under the hood', 'rows': [['Engine', 'Tracktion Engine and JUCE, open source (GPL-3.0)'], ['Plugins', 'VST3 (and AU on the Mac); SWTD plugins are found in <VST3>/SWTDR34MZ'],
+        ['Files', 'Songs, autosaves, chord sets and plugin folders live in Documents/D4WN']]}],
+    hero='full', env=None, cc74=False,
+    sec_text='From the top: the bar, the five rooms, the shelf, CHORD MODE, the mixer, the modulators and the mastering.',
+    sec_say='Five rooms and a shelf. I\'ve been in all of them. Nobody offered me a chair.',
+    start_say='Three steps. The first song is two minutes away. I\'ve been waiting for mine since the factory.',
+    disclaimer='D4WN by swtdr34mz. Free and open source.')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
