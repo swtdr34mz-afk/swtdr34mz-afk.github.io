@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D4WN: free DAW manual | swtdr34mz</title>
+<meta name="description" content="The manual of D4WN, the free DAW with every SWTD instrument and effect built in: tools, racks, mixer, groups, takes, IDEA and more.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0a1012;--line:#1b3438;--cyan:#00f6ff;--text:#e6fbfc;--muted:#8fb0b2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Space Grotesk",system-ui,sans-serif}
+a{color:var(--cyan)}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,64px) max(5vw,16px)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.1}
+h1{font-size:clamp(44px,8vw,84px);margin:0 0 8px}
+h2{font-size:clamp(28px,4vw,40px);margin:48px 0 10px;color:var(--cyan)}
+img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+code{background:var(--panel);padding:1px 5px;border-radius:4px}
+.back{display:inline-block;margin-bottom:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/#d4wn">&larr; swtdr34mz</a>
+<img src="d4wn.jpg" alt="D4WN">
+<h1>D4WN - the manual</h1>
+<p>D4WN is a DAW for making music until the sun comes up. Every SWTD plugin is in it and found by itself.
+This page is the short tour; the help line at the bottom of the window always says what is under the mouse.</p>
+<h2>First start</h2>
+<p><strong>WHAT DO YOU WANT TO MAKE?</strong> Pick BEATS, SYNTHS, VOICE and/or GUITAR / BASS and BEGINNER or PRO. D4WN sets up
+the tracks and shows only what you need. Everything else can be added later.</p>
+<p>Keys: <strong>Space</strong> play/stop, <strong>R</strong> record, <strong>C</strong> metronome, <strong>T</strong> tap tempo, <strong>F1-F5</strong> workspaces, <strong>F6</strong> CHORD MODE, <strong>Ctrl+K</strong> find anything (<strong>?</strong> lists all keys), <strong>Ctrl+S</strong> save (<strong>Ctrl+Shift+S</strong> save as), <strong>Ctrl+E</strong> export, <strong>Ctrl+Z / Y</strong> undo / redo.</p>
+<p>Autosave: every two minutes a copy; after a crash D4WN offers the song back.</p>
+<p><strong>Controllers</strong>: plug one in and play. The pads play the selected drum machine's voices, the 8 knobs follow the selected track's best knobs (with pick-up). A Launchkey MK4 is set up by itself; other controllers learn their knobs when you turn them once (SETUP &gt; Teach the knobs again).</p>
+<h2>THE FRAME</h2>
+<p>Two parts stay while the view in the middle (BEAT, TRACK, MIX, LIVE) changes:
+- <strong>INSPECTOR</strong> (left, F7): whatever you clicked last - a rack lane (its SAMPLE, SHAPE and PLAY pages), a clip
+  (length, notes, QUANTIZE, HUMANIZE, DUPLICATE), notes selected in the key editor (VELOCITY for all of them,
+  HUMANIZE, OCT + / OCT -) or a track (VOLUME, PAN, PUMP). At its bottom <strong>NEXT STEP</strong>
+  offers the obvious next move as a button.
+- <strong>DEVICES</strong> (bottom, F8): the selected track's instrument and effects as cards, eight knobs each (&lt; &gt; for more).
+  Click a card's name: open it; its dot: bypass; right-click: move or remove; <strong>+</strong>: add an effect.
+- <strong>Plugins open inside D4WN</strong>: in TRACK's lower zone, in a tab with the plugin's name (the beat's machine in BEAT's
+  plugin view). <strong>OWN WINDOW</strong> takes it out, for a second screen. SETUP: "Plugins open inside D4WN" off = windows.</p>
+<p><strong>LEARN</strong> (key L, SETUP, or right-click a knob in DEVICES): move a knob in the plugin with the mouse, then turn a
+knob on your controller. From then on that controller knob turns it - saved with the track, for any plugin. D4WN
+owns the controller's knobs (they go to the selected track by themselves), so a plugin's own MIDI learn does not get
+them: LEARN is the way. SETUP: "Forget the learned knobs of this track".</p>
+<h2>SAFE BY ITSELF</h2>
+<ul>
+<li>Saving writes a copy first and swaps it in only when it reads back; the last 10 versions of each song are in
+  Documents/D4WN/Backups. After a crash the autosave is offered at the next start.</li>
+<li>Every sample a kit uses is copied to Documents/D4WN/Samples: moving or deleting the original changes nothing.</li>
+<li><strong>PANIC</strong> (Shift+Esc): every note off, everywhere.</li>
+<li>Audio interface gone: the help line says so, D4WN keeps trying to get it back.</li>
+</ul>
+<h2>BEAT</h2>
+<p>A step rack like FL Studio: narrow steps, lanes for STEPS, VELOCITY, CHANCE and LENGTH, a step panel on the right
+(click a step) with its knobs and <strong>sound locks</strong> (the instrument's knobs per step). KIT picks the sound: the
+built-in kit or one of the SWTD drum machines.</p>
+<p><strong>D4WN KIT</strong> (the built-in kit) gives every lane its own sound. Click a lane's name: the INSPECTOR shows its pages:
+- <strong>SAMPLE</strong>: the waveform with start and end (drag them), LOAD, REVERSE, NORMALIZE, FIT TO TEMPO, TUNE, FINE,
+  LEVEL, PAN, FADE IN / OUT.
+- <strong>SHAPE</strong>: ATTACK, DECAY, RELEASE; a filter (LP, HP, BP) with CUTOFF and RESO; DRIVE.
+- <strong>PLAY</strong>: CHOKE GROUP (a sound in the same group stops the others - closed hat cuts open hat), ONE SHOT or GATE,
+  SWING for this lane only, DUPLICATE, OWN TRACK (the lane moves to its own track with its own fader in MIX).</p>
+<p><strong>The slicer</strong>: drop a long drum loop onto the rack (or right-click a lane: Slice a loop...). D4WN finds the hits
+(SENS: how many) or cuts on a grid (1/4, 1/8, 1/16), and the loop's tempo from its length. REPLACE LANES or ADD
+LANES: every slice becomes a lane, and the pattern plays the loop as it was - at the song's tempo. Move steps to
+flip it, play the slices on the pads. A short sound dropped on a lane loads onto that lane.</p>
+<p>Right-click a lane's name: load, slice, <strong>Fill</strong> (every 2, 4, 8, 16 steps), rename, duplicate, own track, edit
+sound.</p>
+<p><strong>The SWTD drum machines</strong> (HERZRASEN, DRUMFRUIT, HEXENKESSEL, T000R!, HD-0815, PILSNER-23, COLLAPSE, MF FRANZBAER,
+DAUERWELLE, DAMPF)
+link up by themselves (SWTD Link): the rack's lanes get their voices' names and notes, the step panel shows each
+voice's own knobs. <strong>PLAYS</strong> on the top right decides who plays the beat: the machine's own sequencer (it opens in
+its SEQ view) or D4WN's rack.</p>
+<h2>TRACK</h2>
+<p>The arrangement with the <strong>ARRANGER</strong> lane (double-click: INTRO, VERSE, DROP ...; click: loop it; right-click:
+duplicate, move, rename, delete with everything in it) and the <strong>CHORDS</strong> lane (double-click: a chord; right-click:
+make a chord clip with smooth voicings, or fit MIDI clips to the chords).</p>
+<p>Editing like Cubase: Ctrl+click or drag a frame to select more, Alt+drag copies, right-click a clip for cut / copy /
+paste / duplicate / repeat / split / glue / mute / quantize / transpose / legato / rename / colour.
+Ctrl+C, X, V, <strong>D</strong>, Del, Alt+X (split), Shift+M (mute), Ctrl+J (glue), G / H / Z (zoom).</p>
+<p><strong>The tool bar</strong> above the arrangement, keys <strong>1-8</strong> like Cubase (Esc or 1: back to the arrow):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Arrow</td>
+<td>select, move, edges. Alt+click: cut there. Alt + right edge: <strong>time stretch</strong> (MIDI notes scale, audio keeps its pitch)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Range</td>
+<td>drag over time and tracks. Del: delete, Shift+Del: delete and close the gap, Ctrl+C / X, right-click: split at the edges, loop it</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scissors</td>
+<td>click a clip: cut it there (on the grid). Selected clips are cut together</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Glue</td>
+<td>click a clip: joins it with the next one. Two halves of a cut heal back into one</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Eraser</td>
+<td>click or sweep over clips: gone</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Zoom</td>
+<td>click: in, Alt-click or right-click: out</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mute</td>
+<td>click or sweep over clips: muted (grey)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Pencil</td>
+<td>drag on empty space: a new MIDI clip (a click: one bar)</td>
+</tr>
+</tbody>
+</table>
+<p>Next to it: <strong>SNAP</strong> and the grid (bar to 1/64, triplets), <strong>Q</strong> (the selected clips' notes onto the grid),
+<strong>COLOUR</strong> (paint the selected clips), <strong>FOLLOW</strong> (the view turns the page with the playhead - off by default, so
+nothing runs away while you zoom and edit). Bars, beats and the grid are drawn as lines over all tracks.</p>
+<p><strong>Groups</strong> (Cubase's folder with a group channel): right-click a track header &gt; Group &gt; New group with this
+track, then put more tracks in (Group &gt; Into ..., or drag a header next to a member). The group row closes and
+opens (triangle or double-click) and shows where its tracks play when closed; M and S work for all of them.
+In the mixer each group has its own channel - fader, pan, M/S and <strong>+ FX</strong> for an effect on the whole group.
+Right-click the group: rename, colour, ungroup (the tracks stay).</p>
+<p><strong>Audio clips:</strong> the squares in the top corners are the fades (drag them in), the dot in the middle is the clip's gain (drag up / down). Double-click one: back to none / 0 dB. Audio clips moved over each other crossfade by themselves.</p>
+<p><strong>IDEA</strong> (tool bar): type a genre and a part - "synthwave drums", "dnb bass", "house chords", "techno melody".
+D4WN makes a new rack or track with that part, all notes editable. Bass, chords and melody follow your chord lane
+(A minor without one). AGAIN: the next variation. Genres: house, techno, synthwave, dnb, hip hop, trap, trance, edm.</p>
+<p><strong>Takes (comping):</strong> right-click a track &gt; Takes (comping lanes). Each take gets a lane under the track (TAKE 1,
+TAKE 2 ...), the newest plays. Cut the takes with the scissors where you want to switch, then click a piece: that
+piece plays, the others at that time go quiet. The track row shows what plays.</p>
+<p><strong>Track presets:</strong> right-click a track &gt; Track preset &gt; Save this track as a preset: its instrument, effects and
+mixer settings (no clips). The same menu loads one as a new track.</p>
+<p><strong>Time machine:</strong> every save keeps the version before (the last 10). FILE &gt; Time machine: pick a time, the song
+goes back to it - save to keep it, the newer one stays in the list.</p>
+<p><strong>Swing:</strong> right-click MIDI clips &gt; Swing: the off-beat 16ths or 8ths come later.</p>
+<p><strong>PRE</strong> next to REC: the count-in before recording. Click: on / off, right-click: 1 beat to 2 bars.</p>
+<p><strong>One main view.</strong> TRACK is always on top; under it the lower zone has tabs (like Cubase's MixConsole / Editor /
+Drum Machine ...): <strong>MIX</strong> (the faders, F3), <strong>EDIT</strong> (the notes of a clip), <strong>DRUMS</strong> (the step sequencer, F2),
+<strong>SAMPLER</strong> (the selected drum lane's sample: start, end, fades, tune, filter, slicing), <strong>CHORDS</strong> (CHORD MODE, F6),
+<strong>REMOTE</strong> (your controller, its 8 knobs, LEARN) and <strong>MODS</strong>. Click a tab: open, click again: closed, double-click:
+big. LIVE stays apart, for the stage.</p>
+<p>Lower zone: <strong>EDITOR</strong> (piano roll: Ctrl+drag selects, Ctrl+A all, arrows transpose / nudge, Q quantizes,
+right-click for the menu), <strong>MIXER</strong>, <strong>MOD</strong>. Right: the plugin shelf - <strong>INSTRUMENTS</strong> and <strong>EFFECTS</strong> as icons. Click: a new track / onto the selected track; drag onto a track. Right-click a plugin: favourite, add to your own folders (BASS, PADS ...), hide it. Every plugin menu shows your folders first.</p>
+<p>Key editor: <strong>F</strong> folds it to the pitches the clip uses, <strong>I</strong> is step input (play notes in one grid step at a time, right arrow = rest). Key editor extras: the scale lights up, ghost notes of the other tracks, move into the scale, humanize. Track right-click: duplicate, bounce to audio.</p>
+<h2>Automation</h2>
+<p><strong>A</strong> on a track header opens its automation lane. Click the name to pick a knob (volume, pan, any plugin knob). Click: a point, drag: move it, right-click: delete it. Shift: without the grid.</p>
+<p>Ruler (like Cubase): click puts the playhead there; drag down to zoom in, up to zoom out, left / right to move the song (the bar you grabbed stays under the mouse); the mouse wheel over the ruler moves left / right; <strong>Ctrl+drag</strong> draws a new loop range; right-click inserts or deletes bars. <strong>Home</strong>: back to bar 1. <strong>G / H / Z</strong>: zoom out, in, fit.</p>
+<h2>MOD</h2>
+<p>Modulators per track, like Bitwig: <strong>LFO</strong>, <strong>STEPS</strong> (draw them), <strong>RANDOM</strong>, <strong>FOLLOW</strong> (the track's loudness),
+<strong>KEYS</strong> (the note played). <strong>+ TARGET</strong> picks any knob on the track - synth, effects, EQ, compressor, volume - each
+with its own amount (left of the middle: the other way). In the song and in the export.</p>
+<h2>CHORD MODE (F6)</h2>
+<p>Eight chords that belong together (a SET: EMOTIONAL, DARK, SYNTHWAVE, HOUSE, TRAP, LO-FI, CINEMATIC, TRANCE, SOUL,
+TECHNO) on the white keys under the split (C3). Above the split the melody always fits: <strong>FOLLOW SCALE</strong> or
+<strong>FOLLOW CHORD</strong> (only chord tones). CLOSE / WIDE voicing, BASS on or off. Pads can be clicked; right-click changes
+a chord. What you record is what you heard, and the chords land in the chord track. <strong>SETS / CODE</strong>: save your set
+as a file, copy it as text for Discord - and somewhere there are codes for hidden sets.</p>
+<h2>LIVE</h2>
+<p>The clip launcher. Right-click a <strong>scene</strong>: store its <strong>mix</strong> (faders, pans, sends), its <strong>chord set</strong>, and its
+<strong>FLOW</strong> (plays for N bars, then the next / a random / any scene / stop - drawn as arrows).
+<strong>SCENE MORPH</strong>: pick A and B, the fader blends their mixes; <strong>GLIDE</strong> lets a scene's mix arrive over bars.
+<strong>PERFORM</strong> pads (hold): FILTER, STUTTER, TAPE STOP, ECHO, WASH, RISER - right-click to learn a pad of your controller.
+<strong>REC SONG</strong> writes what you play into the arrangement, sections included. <strong>CAPTURE</strong> keeps the last minutes you
+played. Right-click a clip: <strong>MUTATE</strong> makes a variation.</p>
+<h2>MIX</h2>
+<p>Strips like Cubase's MixConsole: the EQ is grabbed on its curve, COMP with characters (GLUE, DRUMS, SYNTH, VOX/GTR),
+drag a track's name onto a COMP to duck under it, <strong>PUMP</strong> (the sidechain feel in one click, right-click for rate/shape or all synths at once), REVERB and DELAY sends, <strong>GATE</strong> on voice and guitar tracks.
+Right-click a track name: <strong>VCA</strong> faders. <strong>OPEN MASTERING</strong> on the master.</p>
+<h2>MASTERING</h2>
+<p>EQ, 3-band DYNAMICS, GLUE, EXCITER, WIDTH (bass stays mono), MAXIMIZER. <strong>LISTEN AND MASTER</strong> listens to your mix
+and sets everything; targets -14 / -10 / -8 LUFS. <strong>REFERENCE</strong>: load a song you like and switch A/B at the same
+loudness. <strong>PHONE</strong>: hear the mix on your phone (STR34M1X).</p>
+<h2>Export</h2>
+<p>FILE &gt; Export song: a mastered WAV. Export stems: one WAV per track (32-bit float, nothing clips).</p>
+<h2>Ear protection</h2>
+<p>Whatever happens, D4WN never plays louder than -3 dBFS, and broken numbers become silence. Exports go up to -1 dBFS.</p>
+<h2>Bugs and ideas</h2>
+<p>The bug button on the top right sends a report straight into the Discord forum - no login.</p>
+<p><a href="https://github.com/swtdr34mz-afk/D4WN/releases/latest">Download D4WN</a> &middot; <a href="https://discord.gg/QEp8KqBcdG">Discord</a></p>
+</div>
+</body>
+</html>
