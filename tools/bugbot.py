@@ -163,6 +163,8 @@ def save(st):
 
 # ---------- runs ----------
 def setup():
+    gs = dc("/users/@me/guilds")
+    print("bot is on:", [(g["id"], g["name"]) for g in gs])
     f = forum()
     if f:
         missing = [t for t in TAGS if not tag_id(f, t)]
