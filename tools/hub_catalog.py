@@ -205,6 +205,32 @@ if tools_page and os.path.exists(tools_page):
                           "downloads": 0})
         tools.append(entry)
 
+# the DAW (its own section on the homepage): in P0RT4L with the apps, installed and updated like a tool
+d4 = re.search(r'<section id="d4wn">(.*?)</section>', page, re.S)
+for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', d4.group(1) if d4 else "", re.S):
+    attrs, body = m.group(1), m.group(2)
+    repo = re.search(r'data-repo="([^"]+)"', attrs)
+    if not repo:
+        continue
+    repo = repo.group(1)
+    h3 = re.search(r"<h3>(.*?)</h3>", body, re.S)
+    desc = re.search(r"<p>(.*?)</p>", body, re.S)
+    img = re.search(r'<img src="([^"]+)"', body)
+    rel = by_lower.get(repo.lower())
+    if not rel:
+        try:
+            rel = newest(repo)
+        except Exception as e:
+            print(f"{repo}: no release yet ({e})")
+            rel = {}
+    tools.insert(0, {"id": repo, "name": text(re.sub(r'<span class="vers">.*', "", h3.group(1), flags=re.S)) if h3 else repo,
+                     "subtitle": "The DAW - every SWTD synth built in", "description": text(desc.group(1)) if desc else "",
+                     "image": picture(img.group(1), os.path.dirname(os.path.abspath(page_file))) if img else "",
+                     "tags": [text(t) for t in re.findall(r"<span>(.*?)</span>", (re.search(r'<div class="tags">(.*?)</div>', body, re.S) or [None, ""])[1])],
+                     "kind": "app", "version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": clean(rel.get("notes")),
+                     "releases": releases_of(repo, rel), "page": f"https://github.com/{OWNER}/{repo}",
+                     "files": pick(rel.get("assets", {})), "downloads": 0})
+
 out = {
     "format": 1,
     "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
