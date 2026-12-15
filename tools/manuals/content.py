@@ -1912,6 +1912,32 @@ M['sauna'] = manual('sauna', 'SAUNA',
     sec_text='Envelope and generator on top left, feedback, saturation and patch in the middle, the delay box below, filter, voice and LFO at the bottom, display and REVERBERATOR on the right.',
     disclaimer='SAUNA by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Erica Synths.')
 
+# =============================================================================================== GELENKBUSFAHRER ===
+M['gelenkbusfahrer'] = manual('gelenkbusfahrer', 'GELENKBUSFAHRER',
+    'A fader monosynth in the spirit of the Donner Essential L1 and the classic one-oscillator synth behind it: saw, pulse, triangle, a locked sub and noise into a squelchy 24 dB filter, two envelopes, an arpeggiator, a 64-step sequencer - and a keyboard that folds out.',
+    'Hi. I\'m <b>P0TI</b>. This one is all faders. No knobs to turn, so I just lie here. Next stop: bass. Please don\'t talk to the driver.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GELENKBUSFAHRER on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keyboard? Click <b>KEYS</b> top right: one folds out.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Click the display or turn <b>VALUE</b>. Init and three SIGNATURE sounds to learn from. The rest you make.'},
+     {'no': 'STEP 3', 'title': 'Push FREQ and RES', 'text': 'In the VCF. Then pull ENV 1 up and play short notes. That squelch? That\'s the whole point.'}],
+    [S('STOP', 'The driver\'s button', 'red', 'sec0', 'Top left, beside the sign. Every bus has one.', [['STOP', 'Pressed: every note a fart. Short, long, squeaky, wet, rumbling - never the same twice. Arp and sequence fart along. Press again: music.']]),
+     S('GLIDE', 'Glide', 'blue', 'sec1', 'Slides from note to note. And the voices.', [['MODE', 'OFF, ON (always) or AUTO (only when you play legato).'], ['SPEED', 'From a flick to about five seconds.'], ['TUNNEL', 'A big, slow, shimmering reverb, like a bus in a tunnel. Right-click it: TIME, TONE, SHIMMER.']]),
+     S('MODULATOR', 'Modulator', 'purple', 'sec2', 'One LFO for everything.', [['WAVEFORM', 'Triangle, square, random, noise - plus saw and sine. NOISE is raw noise at audio rate: grit on the pitch and filter.'], ['LFO RATE', '0.1 to 30 Hz.'], ['DELAY', 'The LFO fades in after each new note. Late vibrato, like a singer.'], ['AUDIO RATE', 'The LFO up to 200 Hz: FM-ish growl. SHIFT + AUDIO RATE: synced to the clock.']]),
+     S('VCO', 'VCO', 'blue', 'sec3', 'One oscillator, many shapes.', [['RANGE', '16\' to 2\'.'], ['PITCH MOD LFO', 'Vibrato, or with NOISE a rough buzz.'], ['PITCH MOD ENV 1', 'ENV 1 bends the pitch: drum zaps, falling basses.'], ['PWM MOD', 'The pulse\'s width - by hand, or how far LFO or ENV 1 move it.'], ['PWM SOURCE', 'LFO (its triangle), MAN (the fader), ENV 1.']]),
+     S('SOURCE MIXER', 'Source mixer', 'orange', 'sec4', 'Mix the shapes. All of them at once if you like.', [['SUB RANGE', 'The sub: a square one or two octaves down, or a thin pulse two down. Locked to the oscillator, never drifting.'], ['SUB, PULSE, SAW, TRI, NOISE', 'Their levels.'], ['DRIVE', 'Pushes the mix into the filter: grit and weight.']]),
+     S('VCF', 'VCF', 'orange', 'sec5', 'A 24 dB low pass, four saturating stages.', [['FREQ', 'Bright or dark.'], ['RES', 'Up high it sings by itself, and the bass gets thinner - as on the real thing.'], ['ENV 1', 'How far ENV 1 opens the filter.'], ['LFO', 'How far the LFO moves it.'], ['KYBD', 'Higher keys, brighter filter.']]),
+     S('ENV 1, ENV 2', 'Envelopes', 'green', 'sec6', 'Two ADSRs, fast and snappy. ENV 1: pitch, pulse width, filter. ENV 2: the VCA.', [['ATTACK, DECAY, SUSTAIN, RELEASE', 'Rise; fall; hold; fade. From half a millisecond to several seconds.']]),
+     S('VCA', 'VCA', 'green', 'sec7', 'What opens the amplifier.', [['ENV 2', 'The envelope.'], ['GATE', 'On while a key is held, an organ.'], ['CYCLE', 'The LFO fires ENV 2 again and again. It plays by itself.'], ['DRONE', 'Always open. For drones and ambient.']]),
+     S('ARP, SEQ', 'Arpeggio and sequence', 'yellow', 'sec8', 'Down in the bottom row.', [['SEQ / ARP', 'Switch the clock to the sequence or the arpeggio. Press again: off.'], ['RUN, REC', 'Play the sequence; record it from the keys.'], ['TIE, REST', 'While recording: hold the note before, or nothing.'], ['HOLD', 'The arpeggio keeps going after you let go.'], ['SHIFT', 'With REC: save. With REST twice: clear. With steps 1-4: the page. In ARP: the arp\'s order, octaves and rate.'], ['STEP KEYS', 'SEQ: drag up and down for the note, sideways for the step\'s velocity. ARP: switch each sixteenth on or off (TRIGGER EDIT).'], ['TEMPO, INT', 'The internal clock, used when the host is stopped or INT is on.']]),
+     S('KEYS', 'The keyboard', 'grey', 'sec9', 'KEYS folds out a 32-key keyboard under the synth.', [['KEYS', 'Lower on the key: louder.'], ['BEND', 'Springs back.'], ['MOD', 'Stays where you leave it: vibrato from the LFO.'], ['OCT - / +', 'Two octaves each way.'], ['HOLD', 'Keeps notes ringing.']])],
+    [{'icon': 'list', 'title': 'MENU', 'text': 'The settings not on the panel: clock, bend range, env merge, retrigger, velocity, LFO retrigger, unison detune, master tune.'},
+     {'icon': 'zoom', 'title': 'Section zoom', 'text': 'Switch it on in the <b>?</b>, then click a section\'s name. <kbd>Esc</kbd> goes back.'}, SIZE, PHONE],
+    [{'icon': 'ear', 'warn': True, 'title': 'RES + NOISE + TUNNEL', 'text': 'A singing filter, raw noise and an endless tunnel can get loud and shrill. Turn down first.'}, LOST, SAVEIT],
+    [{'summary': 'The signal, left to right', 'rows': [['VCO', 'Saw, pulse, triangle, a locked sub, noise'], ['VCF', '24 dB, four saturating stages'], ['VCA', 'ENV 2, Gate, Cycle or Drone'], ['TUNNEL', 'The reverb at the end, before the output']]},
+     {'summary': 'On the MENU page', 'rows': [['FINISH', 'A console at the end: warm lows, a quiet exciter (on)'], ['VCM', 'Each voice its own small character (50 %)'], ['ENV MERGE', 'ENV 1 follows ENV 2: one envelope, like the old classic']]}],
+    env='adsr', sec_text='The voice on top, the arpeggio and sequence below, the keyboard under it all.',
+    disclaimer='GELENKBUSFAHRER by swtdr34mz. Unofficial and independent - not affiliated with Donner or Roland; ESSENTIAL L1 and SH-101 are their products.')
+
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
