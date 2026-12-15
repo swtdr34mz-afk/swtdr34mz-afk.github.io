@@ -294,6 +294,35 @@
 
 
 
+
+  /* the menu in the middle: larger; PLUGINS with a cyan strip that keeps glowing, MANUALS with a soft shimmer */
+  nav ul.menu{font-size:14px;gap:clamp(16px,3.4vw,42px)}
+  nav ul.menu .ddb{font-size:14px}
+  nav ul.menu .ddm a{font-size:13px}
+  nav ul.menu .ddm a small{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .ddb.lit{position:relative;color:var(--cyan)}
+  .ddb.lit::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--cyan);border-radius:1px;box-shadow:0 0 8px #00f6ffcc,0 0 18px #00f6ff66;animation:hotglow 2.6s ease-in-out infinite}
+  @keyframes hotglow{0%,100%{opacity:.75;box-shadow:0 0 6px #00f6ff99,0 0 12px #00f6ff44}50%{opacity:1;box-shadow:0 0 10px #00f6ffee,0 0 24px #00f6ff88}}
+  nav .ddm a.mshine{color:#bdf7f9;background:linear-gradient(100deg,transparent 30%,#00f6ff22 50%,transparent 70%) 0 0/250% 100%;animation:mshine 4s linear infinite}
+  @keyframes mshine{from{background-position:120% 0}to{background-position:-120% 0}}
+  @media (prefers-reduced-motion:reduce){.ddb.lit::after,nav .ddm a.mshine{animation:none}}
+  @media (max-width:640px){nav.open .ddb.lit::after{display:none}nav.open .ddm a{text-align:left}}
+  /* D4WN: a slideshow in the middle, three features on each side */
+  .d4grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:22px;align-items:center}
+  .d4side{display:flex;flex-direction:column;gap:16px}
+  .d4f{border:1px solid var(--line);background:var(--panel);padding:14px 16px}
+  .d4f b{display:block;font:700 13px var(--mono);letter-spacing:.14em;color:var(--cyan);margin-bottom:6px}
+  .d4f p{margin:0;font-size:14px;color:#bfdfe0;line-height:1.5}
+  .d4show{position:relative;aspect-ratio:5/3;border:1px solid var(--cyan-dim);background:#000;overflow:hidden;box-shadow:0 0 40px #00f6ff1a}
+  .d4show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity 1.2s ease;animation:d4pan 12s ease-in-out infinite alternate}
+  .d4show img.on{opacity:1}
+  @keyframes d4pan{from{transform:scale(1)}to{transform:scale(1.06) translate(-1.5%,-1%)}}
+  .d4cap{position:absolute;left:12px;bottom:10px;font:700 11px var(--mono);letter-spacing:.16em;color:#000;background:var(--cyan);padding:3px 8px}
+  .d4get{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .d4get .ver{align-self:center}
+  @media (max-width:900px){.d4grid{grid-template-columns:1fr}.d4show{order:-1}}
+  @media (prefers-reduced-motion:reduce){.d4show img{animation:none}}
+  .term[hidden],.cta[hidden]{display:none!important}
   /* ---------- finder: filter + search over all cards ---------- */
   .finder{max-width:1680px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,48px) 0}
   .finder .fin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);background:var(--panel)}
@@ -581,18 +610,22 @@
 <body>
 
 <nav id="nav">
-  <a class="brand" href="#top"><img src="img/logo.jpg" alt=""><img class="tagsm" src="img/tag.png" alt="SWTDR34MZ"></a>
+  <a class="brand" href="#top"><img class="tagsm" src="img/tag.png" alt="SWTDR34MZ"></a>
   <ul class="menu" id="menu">
-    <li><a class="hubglow" href="#p0rt4l">P0RT4L</a></li>
-    <li class="dd" id="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddm">PLUGINS <span aria-hidden="true">&#9662;</span></button>
+    <li class="dd" id="dd"><button class="ddb lit" type="button" aria-expanded="false" aria-controls="ddm">PLUGINS <span aria-hidden="true">&#9662;</span></button>
       <ul class="ddm" id="ddm">
         <li><a href="#vst">VST</a></li>
         <li><a href="#fx">FX</a></li>
         <li><a href="#mpc">MPC</a></li>
         <li><a href="#fm1">FM-1</a></li>
-        <li><a href="manuals/">MANUALS</a></li>
+        <li><a class="mshine" href="manuals/">MANUALS</a></li>
       </ul></li>
-    <li><a href="https://swtdr34mz-afk.github.io/SWTD.audio/" target="_blank" rel="noopener" title="SWTD AUDIO: my own tools, made from scratch">SWTD AUDIO &#8599;<b class="nnew">NEW</b></a></li>
+    <li class="dd" id="dd2"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddm2">SWTD AUDIO <span aria-hidden="true">&#9662;</span></button>
+      <ul class="ddm" id="ddm2">
+        <li><a href="#d4wn">D4WN <small>(DAW)</small></a></li>
+        <li><a href="https://swtdr34mz-afk.github.io/SWTD.audio/" target="_blank" rel="noopener">PLUGINS &#8599;</a></li>
+      </ul></li>
+    <li><a class="hubglow" href="#p0rt4l">P0RT4L</a></li>
   </ul>
   <div class="ext">
   <a class="dc tip" data-l="Discord" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener" title="Join the Discord"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M2.5 1h11A1.5 1.5 0 0 1 15 2.5v6.5a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3v-3h-1A1.5 1.5 0 0 1 1 9V2.5A1.5 1.5 0 0 1 2.5 1z" fill="currentColor"/><circle cx="5.3" cy="5.8" r="1.1" fill="#000"/><circle cx="8" cy="5.8" r="1.1" fill="#000"/><circle cx="10.7" cy="5.8" r="1.1" fill="#000"/></svg>Discord</a>
@@ -606,22 +639,10 @@
 <header class="hero" id="top">
   <div class="scopewrap"><div class="glow"></div><canvas id="scope" aria-hidden="true"></canvas></div>
   <h1 id="logo" aria-label="SWTDR34MZ"><span class="lm"></span></h1>
-  <div class="term" id="term" aria-label="Free synths. Press start.">
-    <noscript>Free synths. Press start.</noscript>
-  </div>
-  <div class="cta" id="cta">
-    <a class="btn solid" href="#vst">VST Plugins</a>
-    <a class="btn ghost" href="#fx">FX</a>
-    <a class="btn ghost" href="#mpc">MPC</a>
-    <a class="btn ghost" href="#fm1">FM-1 Mods</a>
-    <a class="btn ghost" href="#p0rt4l">P0RT4L Hub</a>
-    <a class="btn ghost" href="#d4wn">D4WN DAW</a>
-    <a class="btn ghost" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener">Discord</a>
-    <a class="btn join" href="https://ko-fi.com/swtdr34mz" target="_blank" rel="noopener" title="Everything stays free. A coffee helps keep it going.">Buy me a coffee ☕</a>
-  </div>
+  <div class="term" id="term" hidden></div>
+  <div class="cta" id="cta" hidden></div>
 </header>
 <div id="prog"></div>
-<a class="d4band" href="#d4wn"><b>NEW</b> D4WN - a free DAW with every SWTD synth built in <span>&rarr;</span></a>
 <section id="what" class="stats-only">
   <div class="stats">
     <div><b data-count="0" data-of="vst">0</b><span>VST plugins</span></div>
@@ -1720,21 +1741,35 @@
     <span class="idx">05</span><h2>D4WN - A HOME FOR THE SYNTHS</h2>
     <p>Got the synths? This is where they live: my own free DAW with every SWTD instrument and effect built in. Windows, Mac and Linux.</p>
   </div>
-  <div class="grid plugins">
-    <article class="card" data-repo="D4WN" data-cat="app" style="grid-column:1/-1">
-      <div class="shot"><img src="img/d4wn.jpg?v=v1.0.0" alt="D4WN, the arrangement with the key editor below" loading="lazy"></div>
-      <div class="body">
-        <h3>D4WN<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
-        <p>A free DAW for beats, synths and hardware: arrangement with tools 1-8, step racks, clip launcher, mixer with groups and mastering, takes, modulation on any knob and IDEA - type "synthwave drums" and get a part to start from.</p>
-        <div class="tags"><span>APP</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
-        <div class="actions">
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Linux</a>
-          <a class="btn ghost" href="manuals/d4wn/">Manual</a>
-        </div>
+  <div class="d4grid" data-repo="D4WN"><span class="dls" hidden></span>
+    <div class="d4side">
+      <div class="d4f"><b>BEAT</b><p>A step rack like FL Studio, with chance and length per step. Drop a drum loop on it and the slicer cuts it into hits.</p></div>
+      <div class="d4f"><b>TRACK</b><p>Arrangement and key editor with tools 1-8, takes and automation. Modulation on any knob.</p></div>
+      <div class="d4f"><b>IDEA</b><p>Type "synthwave drums" or "dnb bass" and get a part to start from.</p></div>
+    </div>
+    <div>
+      <div class="d4show" id="d4show">
+        <img class="on" src="img/d4wn/beat.jpg" alt="D4WN: BEAT, the step rack" data-cap="BEAT">
+        <img src="img/d4wn/track.jpg" alt="D4WN: TRACK, arrangement and key editor" data-cap="TRACK" loading="lazy">
+        <img src="img/d4wn/live.jpg" alt="D4WN: LIVE, the clip launcher" data-cap="LIVE" loading="lazy">
+        <img src="img/d4wn/mix.jpg" alt="D4WN: MIX, the mixer" data-cap="MIX" loading="lazy">
+        <img src="img/d4wn/mastering.jpg" alt="D4WN: MASTERING" data-cap="MASTERING" loading="lazy">
+        <img src="img/d4wn/rig.jpg" alt="D4WN: the instruments" data-cap="RIG" loading="lazy">
+        <span class="d4cap" id="d4cap">BEAT</span>
       </div>
-    </article>
+      <div class="d4get">
+        <span class="ver" data-ver>v1.0.0</span>
+        <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+        <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+        <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Linux</a>
+        <a class="btn ghost" href="manuals/d4wn/">Manual</a>
+      </div>
+    </div>
+    <div class="d4side">
+      <div class="d4f"><b>LIVE</b><p>Clip launcher with scenes that morph into each other, and perform pads: filter, stutter, tape stop, riser.</p></div>
+      <div class="d4f"><b>MIX</b><p>Mixer with groups and a mastering section, STR34M1X built in.</p></div>
+      <div class="d4f"><b>EVERY SWTD SYNTH</b><p>All SWTD instruments and effects are already inside. Simple when you start, everything when you want it.</p></div>
+    </div>
   </div>
 </section>
 
@@ -2098,7 +2133,7 @@
       u => [Math.sin(TAU * u + t * .8) * .8, Math.sin(2 * TAU * u) * .9],     // figure eight
     ];
     // the extra figures, spread between the classic ones (the logo's cloud keeps coming back)
-    const extra = [...SH.xmas, ...SH.fun].map(f => u => f(u, t));
+    const extra = [];   // only the scope's own figures (no seasonal or fun figures)
     for (let i = 0; i < extra.length; i++) shapes.splice(Math.min(shapes.length, 2 + i * 2), 0, extra[i]);
     if (FORCE >= 0) { shapes.length = 0; shapes.push(extra[FORCE % extra.length]); }
     const HOLD = 3.4, MORPH = 1.4, CYC = HOLD + MORPH;
@@ -2818,8 +2853,11 @@ document.addEventListener('click', e => {
   const nav = document.getElementById('nav'), dd = document.getElementById('dd'), burger = document.getElementById('burger');
   const ddb = dd.querySelector('.ddb');
   ddb.addEventListener('click', e => { e.stopPropagation(); const o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', String(o)); });
+  const dd2 = document.getElementById('dd2'), ddb2 = dd2.querySelector('.ddb');
+  ddb2.addEventListener('click', e => { e.stopPropagation(); const o = dd2.classList.toggle('open'); ddb2.setAttribute('aria-expanded', String(o)); dd.classList.remove('open'); });
+  ddb.addEventListener('click', () => dd2.classList.remove('open'));
   burger.addEventListener('click', e => { e.stopPropagation(); const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
-  const close = () => { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+  const close = () => { dd.classList.remove('open'); dd2.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
   nav.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', close));
   document.addEventListener('click', e => { if (!nav.contains(e.target)) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -2861,6 +2899,13 @@ document.addEventListener('click', e => {
     apply();
   });
   q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(apply, 120); });
+}
+</script>
+<script>
+{ /* D4WN: the pictures fade into each other */
+  const box = document.getElementById('d4show'), cap = document.getElementById('d4cap');
+  if (box) { const imgs = [...box.querySelectorAll('img')]; let i = 0;
+    setInterval(() => { if (document.hidden) return; imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); cap.textContent = imgs[i].dataset.cap; }, 3800); }
 }
 </script>
 </body>
