@@ -323,6 +323,19 @@
   @media (max-width:900px){.d4grid{grid-template-columns:1fr}.d4show{order:-1}}
   @media (prefers-reduced-motion:reduce){.d4show img{animation:none}}
   .term[hidden],.cta[hidden]{display:none!important}
+
+  .d4band.big{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 20px 24px;border-top:1px solid var(--cyan);border-bottom:1px solid var(--cyan);
+     background:linear-gradient(90deg,#00f6ff05,#00f6ff16 50%,#00f6ff05);box-shadow:0 0 40px #00f6ff1f inset;text-transform:none;letter-spacing:0}
+  .d4band.big::before{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(100deg,transparent,#00f6ff22,transparent);animation:d4sweep 5s ease-in-out infinite}
+  @keyframes d4sweep{to{left:130%}}
+  .d4band.big .d4t{font:800 clamp(17px,2.6vw,28px)/1.2 var(--mono);letter-spacing:.1em;color:var(--text)}
+  .d4band.big .d4t b{display:inline-block;margin-right:12px;padding:3px 8px;font-size:.6em;vertical-align:middle;color:#000;background:#ff2bd6;letter-spacing:.14em}
+  .d4band.big .d4t em{font-style:normal;color:var(--cyan);text-shadow:0 0 16px #00f6ffaa}
+  .d4band.big .d4s{font:500 clamp(12px,1.4vw,15px)/1.5 var(--mono);letter-spacing:.04em;color:#bfdfe0;max-width:980px}
+  .d4band.big .d4c{font:700 clamp(11px,1.2vw,13px) var(--mono);letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
+  .d4band.big:hover{box-shadow:0 0 60px #00f6ff33 inset}
+  .d4band.big:hover .d4c{text-shadow:0 0 12px #00f6ff}
+  @media (prefers-reduced-motion:reduce){.d4band.big::before{animation:none}}
   /* ---------- finder: filter + search over all cards ---------- */
   .finder{max-width:1680px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,48px) 0}
   .finder .fin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);background:var(--panel)}
@@ -643,6 +656,11 @@
   <div class="cta" id="cta" hidden></div>
 </header>
 <div id="prog"></div>
+<a class="d4band big" href="#d4wn">
+  <span class="d4t"><b>NEW</b>SWTDR34MZ PRESENTS: <em>D4WN</em>, HIS OWN DAW</span>
+  <span class="d4s">Every SWTD synth and effect already inside &middot; mastering built in &middot; light on your CPU &middot; type &ldquo;synthwave drums&rdquo; and get a beat</span>
+  <span class="d4c">The DAW you make music in until the sun comes up &rarr;</span>
+</a>
 <section id="what" class="stats-only">
   <div class="stats">
     <div><b data-count="0" data-of="vst">0</b><span>VST plugins</span></div>
