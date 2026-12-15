@@ -39,6 +39,10 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:var(--cyan);text-decoration:none}
+  .d4band{display:block;text-align:center;padding:9px 16px;margin:0 0 48px;border-top:1px solid var(--cyan-dim);border-bottom:1px solid var(--cyan-dim);background:linear-gradient(90deg,transparent,#00f6ff0d,transparent);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cfe;}
+  .d4band b{color:var(--cyan);margin-right:10px}
+  .d4band span{color:var(--cyan);margin-left:8px}
+  .d4band:hover{background:linear-gradient(90deg,transparent,#00f6ff1f,transparent)}
   img{display:block;max-width:100%}
 
   /* ---------- nav ---------- */
@@ -606,40 +610,18 @@
     <noscript>Free synths. Press start.</noscript>
   </div>
   <div class="cta" id="cta">
-    <a class="btn solid" href="#d4wn">D4WN DAW</a>
-    <a class="btn ghost" href="#vst">VST Plugins</a>
+    <a class="btn solid" href="#vst">VST Plugins</a>
     <a class="btn ghost" href="#fx">FX</a>
     <a class="btn ghost" href="#mpc">MPC</a>
     <a class="btn ghost" href="#fm1">FM-1 Mods</a>
     <a class="btn ghost" href="#p0rt4l">P0RT4L Hub</a>
+    <a class="btn ghost" href="#d4wn">D4WN DAW</a>
     <a class="btn ghost" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener">Discord</a>
     <a class="btn join" href="https://ko-fi.com/swtdr34mz" target="_blank" rel="noopener" title="Everything stays free. A coffee helps keep it going.">Buy me a coffee ☕</a>
   </div>
 </header>
 <div id="prog"></div>
-<section id="d4wn">
-  <div class="sec-head">
-    <span class="idx">00</span><h2>D4WN - THE DAW</h2>
-    <p>My own DAW, free: every SWTD instrument and effect built in, for Windows, Mac and Linux.</p>
-  </div>
-  <div class="grid plugins">
-    <article class="card" data-repo="D4WN" data-cat="app" style="grid-column:1/-1">
-      <div class="shot"><img src="img/d4wn.jpg?v=v1.0.0" alt="D4WN, the arrangement with the key editor below" loading="lazy"></div>
-      <div class="body">
-        <h3>D4WN<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
-        <p>A free DAW for beats, synths and hardware: arrangement with tools 1-8, step racks, clip launcher, mixer with groups and mastering, takes, modulation on any knob and IDEA - type "synthwave drums" and get a part to start from.</p>
-        <div class="tags"><span>APP</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
-        <div class="actions">
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
-          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Linux</a>
-          <a class="btn ghost" href="manuals/d4wn/">Manual</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
+<a class="d4band" href="#d4wn"><b>NEW</b> D4WN - a free DAW with every SWTD synth built in <span>&rarr;</span></a>
 <section id="what" class="stats-only">
   <div class="stats">
     <div><b data-count="0" data-of="vst">0</b><span>VST plugins</span></div>
@@ -1718,9 +1700,32 @@
   </div>
 </section>
 
+<section id="d4wn">
+  <div class="sec-head">
+    <span class="idx">05</span><h2>D4WN - A HOME FOR THE SYNTHS</h2>
+    <p>Got the synths? This is where they live: my own free DAW with every SWTD instrument and effect built in. Windows, Mac and Linux.</p>
+  </div>
+  <div class="grid plugins">
+    <article class="card" data-repo="D4WN" data-cat="app" style="grid-column:1/-1">
+      <div class="shot"><img src="img/d4wn.jpg?v=v1.0.0" alt="D4WN, the arrangement with the key editor below" loading="lazy"></div>
+      <div class="body">
+        <h3>D4WN<span class="vers"><span class="ver" data-ver>v1.0.0</span></span></h3>
+        <p>A free DAW for beats, synths and hardware: arrangement with tools 1-8, step racks, clip launcher, mixer with groups and mastering, takes, modulation on any knob and IDEA - type "synthwave drums" and get a part to start from.</p>
+        <div class="tags"><span>APP</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Linux</a>
+          <a class="btn ghost" href="manuals/d4wn/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="install">
   <div class="sec-head">
-    <span class="idx">05</span><h2>INSTALL</h2>
+    <span class="idx">06</span><h2>INSTALL</h2>
     <p>The download buttons always fetch the newest version.</p>
   </div>
   <div class="install">
@@ -1782,7 +1787,7 @@
 
 <section id="community">
   <div class="sec-head">
-    <span class="idx">06</span><h2>COMMUNITY</h2>
+    <span class="idx">07</span><h2>COMMUNITY</h2>
     <p>Found a bug? Made a cool sound? Come say hi.</p>
   </div>
   <div class="discord box">
