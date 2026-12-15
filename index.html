@@ -361,7 +361,7 @@
   @media (max-width:420px){.fresh .tk img{width:48px;height:32px}}
   .tk small i.upd,.ver.upd{color:var(--cyan);background:none;border:1px solid var(--cyan)}
   .ver.upd{margin-left:auto}
-  .tags span.hwm{color:#000;background:var(--cyan);border-color:var(--cyan);font-weight:700;cursor:help}
+  .cfoot .hwm{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#8a9096;border:1px solid #3a3f44;padding:2px 7px;cursor:help;white-space:nowrap}
   /* ---------- milestone ---------- */
   .mile{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--cyan);
         background:linear-gradient(90deg,#00f6ff10,#ff2bd612,#00f6ff10);font:700 clamp(13px,2.2vw,18px) var(--mono);letter-spacing:.16em;color:var(--text);text-align:center;box-shadow:0 0 30px #00f6ff22}
@@ -2641,12 +2641,12 @@
   // MEASURED: tuned against recordings of the real hardware, made with C0PYC4T
   const MEASURED = {'PROBLEM-6-VST': 'Prophet-6', 'REEVES': 'Rev2', 'FAKE5': 'Take 5', 'HYDRATE': 'Hydrasynth', 'Konsequent-37': 'Subsequent 37'};
   for (const card of document.querySelectorAll('[data-repo]')) {
-    const orig = MEASURED[card.dataset.repo], tags = card.querySelector('.tags');
-    if (!orig || !tags) continue;
+    const orig = MEASURED[card.dataset.repo], foot = card.querySelector('.cfoot');
+    if (!orig || !foot) continue;
     const m = document.createElement('span');
     m.className = 'hwm'; m.textContent = 'MEASURED';
     m.title = 'Tuned against recordings of a real ' + orig + ', made with C0PYC4T';
-    tags.prepend(m);
+    foot.prepend(m);
   }
   fetch('releases.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
