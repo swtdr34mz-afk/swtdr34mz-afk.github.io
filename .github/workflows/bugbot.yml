@@ -1,0 +1,44 @@
+# Bug bot: Discord bug forum <-> GitHub issues of this repo (tools/bugbot.py). Runs every 15 minutes, no PC needed.
+# By hand: Actions -> "Bug bot" -> Run workflow -> mode "setup" (once: creates the forum) or "backfill" (once: today's
+# messages in the old *bug* text channels become issues).
+name: Bug bot
+on:
+  schedule:
+    - cron: "3,18,33,48 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run, setup or backfill'
+        default: 'run'
+      since:
+        description: 'backfill only: from when (e.g. 2026-12-15T00:00), empty = today'
+        default: ''
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: bugbot
+  cancel-in-progress: false
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: git identity and the newest state
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git pull -q --rebase origin main
+      - name: sync
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BACKFILL_SINCE: ${{ inputs.since }}
+        run: python3 tools/bugbot.py ${{ inputs.mode || 'run' }}
+      - name: keep which post is which issue
+        if: always()
+        run: |
+          git add bugs/state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Bug bot: state [skip ci]"
+          git pull -q --rebase origin main && git push -q

@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Bug bot: the Discord bug-report forum <-> GitHub issues of this repository, with no PC running.
+
+Every run (GitHub Actions, every 15 minutes):
+  1. each new post in the bug forum becomes an issue here (label "bug" + the plugin's name, found in the title or
+     text), and the bot answers in the post that it is logged;
+  2. new replies in a logged post are added to its issue as comments (extra info, screenshots);
+  3. when an issue is closed as done (e.g. a plugin PR with "Fixes swtdr34mz-afk/swtdr34mz-afk.github.io#12"), the bot
+     answers in the post that it is fixed and tags the post "Fixed".
+
+  python3 tools/bugbot.py              normal run
+  python3 tools/bugbot.py setup        once: create the forum "bug-reports" with its tags (if missing)
+  python3 tools/bugbot.py backfill     once: today's messages in the old text channels named *bug* become issues
+
+Secrets: DISCORD_BOT_TOKEN (the bot), GITHUB_TOKEN (Actions). State: bugs/state.json (which post is which issue).
+"""
+import json, os, re, sys, time, unicodedata, urllib.error, urllib.request
+from datetime import datetime, timezone, timedelta
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+GUILD = "1575084208001523804"
+FORUM_NAME = "bug-reports"
+STATE = "bugs/state.json"
+REPO = os.environ.get("GITHUB_REPOSITORY", "swtdr34mz-afk/swtdr34mz-afk.github.io")
+DTOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
+GTOKEN = os.environ.get("GITHUB_TOKEN", "")
+TAGS = ["Windows", "macOS", "Linux", "MPC", "FM-1", "Logged", "Fixed"]
+GUIDE = ("One bug = one post. Put the plugin's name in the title, e.g. \"OBERBÜRGERMEISTER: no sound after preset "
+         "change\". Say your OS, DAW and the plugin version, and what you did right before it happened. Screenshots "
+         "or a short clip help a lot. The bot logs every post and answers here when it's fixed.")
+MAX_NEW = int(os.environ.get("BUGBOT_MAX", "25"))   # (a lost state file must never flood the issues)
+
+MSG_LOGGED = "Logged ✓ – thanks! I'm tracking this as #{n}. I'll reply here as soon as it's fixed."
+MSG_FIXED = "Fixed ✓ – the fix ships with the next update."
+
+
+# ---------- HTTP ----------
+def call(url, method="GET", body=None, headers=None):
+    data = json.dumps(body).encode() if body is not None else None
+    for attempt in range(5):
+        req = urllib.request.Request(url, data=data, method=method, headers={
+            "Content-Type": "application/json", "User-Agent": "swtdr34mz-bugbot (github actions, 1.0)", **(headers or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read()
+                return json.loads(raw) if raw else None
+        except urllib.error.HTTPError as e:
+            if e.code == 429 or (e.code >= 500 and attempt < 4):
+                wait = 5.0
+                try:
+                    wait = float(json.load(e).get("retry_after", 5))
+                except Exception:
+                    pass
+                time.sleep(min(wait, 60) + 0.5)
+                continue
+            raise RuntimeError(f"{method} {url}: {e.code} {e.read()[:300]!r}")
+    raise RuntimeError(f"{method} {url}: gave up")
+
+
+def dc(path, method="GET", body=None):
+    return call("https://discord.com/api/v10" + path, method, body, {"Authorization": "Bot " + DTOKEN})
+
+
+def gh(path, method="GET", body=None):
+    return call("https://api.github.com/repos/" + REPO + path, method, body,
+                {"Authorization": "Bearer " + GTOKEN, "Accept": "application/vnd.github+json"})
+
+
+# ---------- plugin names -> labels ----------
+def norm(s):
+    s = s.upper().replace("Ä", "AE").replace("Ö", "OE").replace("Ü", "UE").replace("ß", "SS")
+    s = unicodedata.normalize("NFKD", s)
+    return " " + re.sub(r"[^A-Z0-9]+", " ", s).strip() + " "
+
+
+def plugin_names():
+    """{normalized alias: card name} from the cards on the page (name, repo, old name)."""
+    try:
+        from announce import cards
+        out = {}
+        for repo, c in cards().items():
+            for alias in (c["name"], repo, c.get("was") or ""):
+                a = norm(alias).strip()
+                if len(a) >= 3:
+                    out[a] = c["name"]
+        return out
+    except Exception as e:
+        print("card names not readable:", e)
+        return {}
+
+
+def find_plugin(text, names):
+    t = norm(text)
+    hits = [(len(a), n) for a, n in names.items() if f" {a} " in t]
+    return max(hits)[1] if hits else None
+
+
+def ensure_label(name, color, made):
+    if name in made:
+        return
+    try:
+        gh("/labels", "POST", {"name": name[:50], "color": color})
+    except RuntimeError as e:
+        if "already_exists" not in str(e):
+            print("label:", e)
+    made.add(name)
+
+
+# ---------- Discord helpers ----------
+def text_of(m):
+    parts = [m.get("content") or ""]
+    for a in m.get("attachments", []):
+        url = a.get("url", "")
+        parts.append(f"![{a.get('filename', '')}]({url})" if (a.get("content_type") or "").startswith("image")
+                     else f"[{a.get('filename', 'file')}]({url})")
+    return "\n".join(p for p in parts if p).strip()
+
+
+def forum():
+    for ch in dc(f"/guilds/{GUILD}/channels"):
+        if ch["type"] == 15 and FORUM_NAME in ch["name"]:
+            return ch
+    return None
+
+
+def tag_id(f, name):
+    for t in f.get("available_tags", []):
+        if t["name"].lower() == name.lower():
+            return t["id"]
+    return None
+
+
+def set_tag(thread, f, name):
+    tid = tag_id(f, name)
+    if not tid:
+        return
+    tags = [t for t in thread.get("applied_tags", []) if t not in (tag_id(f, "Logged"), tag_id(f, "Fixed"))]
+    try:
+        dc(f"/channels/{thread['id']}", "PATCH", {"applied_tags": (tags + [tid])[:5]})
+    except RuntimeError as e:
+        print("tag:", e)
+
+
+def reply(channel, text, to=None):
+    body = {"content": text, "allowed_mentions": {"parse": []}}
+    if to:
+        body["message_reference"] = {"message_id": to, "fail_if_not_exists": False}
+    return dc(f"/channels/{channel}/messages", "POST", body)
+
+
+# ---------- state ----------
+def load():
+    if os.path.exists(STATE):
+        return json.load(open(STATE))
+    return {"posts": {}}
+
+
+def save(st):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    json.dump(st, open(STATE, "w"), indent=1, sort_keys=True)
+
+
+# ---------- runs ----------
+def setup():
+    f = forum()
+    if f:
+        missing = [t for t in TAGS if not tag_id(f, t)]
+        if missing:
+            tags = [{"id": t["id"], "name": t["name"]} for t in f["available_tags"]] + [{"name": t} for t in missing]
+            dc(f"/channels/{f['id']}", "PATCH", {"available_tags": tags[:20]})
+        print("forum exists:", f["name"], f["id"], "added tags:", missing)
+        return
+    f = dc(f"/guilds/{GUILD}/channels", "POST", {
+        "name": "🐛・" + FORUM_NAME, "type": 15, "topic": GUIDE,
+        "available_tags": [{"name": t} for t in TAGS]})
+    print("forum created:", f["id"])
+
+
+def new_posts(st, f, names, made):
+    active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
+    posts = [t for t in active if t.get("parent_id") == f["id"]]
+    new = [t for t in posts if t["id"] not in st["posts"]]
+    if len(new) > MAX_NEW:
+        print(f"{len(new)} new posts, more than {MAX_NEW}: only the oldest {MAX_NEW} now, the rest next run")
+        new = sorted(new, key=lambda t: int(t["id"]))[:MAX_NEW]
+    for t in sorted(new, key=lambda t: int(t["id"])):
+        try:
+            first = dc(f"/channels/{t['id']}/messages/{t['id']}")
+        except RuntimeError:
+            first = {"content": "", "attachments": []}
+        body_txt = text_of(first)
+        tagnames = [x["name"] for x in f.get("available_tags", []) if x["id"] in t.get("applied_tags", [])]
+        plugin = find_plugin(t["name"] + "\n" + body_txt, names)
+        labels = ["bug", "discord"] + ([plugin] if plugin else []) + [x for x in tagnames if x not in ("Logged", "Fixed")]
+        for l in labels:
+            ensure_label(l, "d73a4a" if l == "bug" else "5865f2" if l == "discord" else "0e8a16" if l == plugin else "c5def5", made)
+        link = f"https://discord.com/channels/{GUILD}/{t['id']}"
+        issue = gh("/issues", "POST", {
+            "title": t["name"][:200],
+            "labels": labels,
+            "body": f"{body_txt or '(no text)'}\n\n---\nReported on Discord: {link}\n<!-- discord-thread:{t['id']} -->"})
+        st["posts"][t["id"]] = {"issue": issue["number"], "channel": t["id"], "last": t["id"], "fixed": False}
+        save(st)
+        reply(t["id"], MSG_LOGGED.format(n=issue["number"]))
+        set_tag(t, f, "Logged")
+        print(f"logged: #{issue['number']} {t['name']!r} ({plugin or 'no plugin found'})")
+        time.sleep(1)
+
+
+def follow_ups(st, me):
+    for key, p in st["posts"].items():
+        if p.get("fixed") or p.get("backfill"):
+            continue
+        try:
+            msgs = dc(f"/channels/{p['channel']}/messages?after={p['last']}&limit=50")
+        except RuntimeError as e:
+            print("read:", e)
+            continue
+        for m in sorted(msgs, key=lambda m: int(m["id"])):
+            p["last"] = m["id"]
+            if m["author"]["id"] == me or not text_of(m):
+                continue
+            gh(f"/issues/{p['issue']}/comments", "POST", {"body": f"From Discord:\n\n{text_of(m)}"})
+        save(st)
+
+
+def fixes(st, f):
+    for key, p in st["posts"].items():
+        if p.get("fixed"):
+            continue
+        issue = gh(f"/issues/{p['issue']}")
+        if issue["state"] != "closed":
+            continue
+        p["fixed"] = True
+        save(st)
+        if issue.get("state_reason") != "completed":
+            continue   # (closed as duplicate / not planned: no "fixed" message)
+        try:
+            reply(p["channel"], MSG_FIXED, p.get("message"))
+            if not p.get("backfill"):
+                set_tag(dc(f"/channels/{p['channel']}"), f, "Fixed")
+            print(f"fixed: #{p['issue']}")
+        except RuntimeError as e:
+            print("fixed message:", e)
+
+
+def backfill(st, names, made):
+    since = datetime.now(timezone(timedelta(hours=1))).replace(hour=0, minute=0, second=0, microsecond=0)
+    if os.environ.get("BACKFILL_SINCE"):
+        since = datetime.fromisoformat(os.environ["BACKFILL_SINCE"]).replace(tzinfo=timezone(timedelta(hours=1)))
+    snow = str(int((since.timestamp() * 1000 - 1420070400000)) << 22)
+    me = dc("/users/@me")["id"]
+    for ch in dc(f"/guilds/{GUILD}/channels"):
+        if ch["type"] != 0 or "bug" not in ch["name"]:
+            continue
+        msgs = dc(f"/channels/{ch['id']}/messages?after={snow}&limit=100")
+        for m in sorted(msgs, key=lambda m: int(m["id"])):
+            if m["author"].get("bot") or m["author"]["id"] == me or m["id"] in st["posts"]:
+                continue
+            txt = text_of(m)
+            if len(m.get("content") or "") < 15 and not m.get("attachments"):
+                continue
+            plugin = find_plugin(txt, names)
+            labels = ["bug", "discord", "backfill"] + ([plugin] if plugin else [])
+            for l in labels:
+                ensure_label(l, "d73a4a" if l == "bug" else "0e8a16" if l == plugin else "5865f2", made)
+            first = (m.get("content") or "bug report").split("\n")[0]
+            title = (f"{plugin}: " if plugin and plugin.upper() not in first.upper() else "") + first
+            link = f"https://discord.com/channels/{GUILD}/{ch['id']}/{m['id']}"
+            issue = gh("/issues", "POST", {"title": title[:120], "labels": labels,
+                                           "body": f"{txt}\n\n---\nReported on Discord (#{ch['name']}): {link}"})
+            st["posts"][m["id"]] = {"issue": issue["number"], "channel": ch["id"], "message": m["id"],
+                                    "last": m["id"], "fixed": False, "backfill": True}
+            save(st)
+            print(f"backfill: #{issue['number']} {title[:60]!r}")
+            time.sleep(1)
+
+
+def main():
+    if not DTOKEN:
+        print("no DISCORD_BOT_TOKEN: nothing to do")
+        return
+    mode = sys.argv[1] if len(sys.argv) > 1 else "run"
+    if mode == "setup":
+        return setup()
+    st, made, names = load(), set(), plugin_names()
+    if mode == "backfill":
+        return backfill(st, names, made)
+    f = forum()
+    if not f:
+        print(f"no forum named *{FORUM_NAME}*: run the workflow once with 'setup'")
+        return
+    me = dc("/users/@me")["id"]
+    new_posts(st, f, names, made)
+    follow_ups(st, me)
+    fixes(st, f)
+
+
+if __name__ == "__main__":
+    main()
