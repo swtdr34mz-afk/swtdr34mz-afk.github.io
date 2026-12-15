@@ -1878,7 +1878,7 @@ M['sauna'] = manual('sauna', 'SAUNA',
         ['POLARITY', 'The return arrives inverted: the pipe sounds an octave lower and hollow, like a clarinet.'],
         ['PLAY', 'Holds a C3 without a keyboard.'], ['AUTO TUNE', 'The TUNE key: the pipe listens to itself and stays in tune when the filters pull it.'],
         ['REVERB ON', 'The REVERB key: lit, the hall is on. Out, the hall is off and costs no CPU at all. MASTER VOLUME still works.'],
-        ['OG MODE', 'The OG key: the knobs and the pipe as a measured hardware unit. The pipe takes its time to speak and rings on after the key, PIPE LPF starts weak and stays dark until the top. Out: SAUNA as you know it.']]),
+        ['OG MODE', 'The OG key: SAUNA\'s first sound, brighter and quicker. Out: the sound measured on the hardware, slower to speak, ringing on after the key, darker until the top of PIPE LPF. Old projects open with OG on.']]),
      S('REVERBERATOR', 'Reverberator', 'purple', 'reverb', 'A big plate hall, from a room to forty-five seconds of sky.', [
         ['MIX', 'Dry to wet. At 0 the hall switches itself off.'], ['SIZE', 'From a room to a cathedral.'], ['BASS, TREBLE', 'The hall\'s lows; its highs.'],
         ['SPIN', 'Slow movement in the tail: lush, never static.'], ['SPREAD', 'How wide the voices sit.'], ['MASTER VOLUME', 'Everything, with the hall on or off.']]),
