@@ -126,7 +126,7 @@ def forum():
 
 def tag_id(f, name):
     for t in f.get("available_tags", []):
-        if t["name"].lower() == name.lower():
+        if name.lower() in t["name"].lower():
             return t["id"]
     return None
 
@@ -135,7 +135,8 @@ def set_tag(thread, f, name):
     tid = tag_id(f, name)
     if not tid:
         return
-    tags = [t for t in thread.get("applied_tags", []) if t not in (tag_id(f, "Logged"), tag_id(f, "Fixed"))]
+    status = {tag_id(f, "open"), tag_id(f, "in progress"), tag_id(f, "fixed")}
+    tags = [t for t in thread.get("applied_tags", []) if t not in status]
     try:
         dc(f"/channels/{thread['id']}", "PATCH", {"applied_tags": (tags + [tid])[:5]})
     except RuntimeError as e:
@@ -222,7 +223,7 @@ def new_posts(st, f, names, made):
         body_txt = text_of(first)
         tagnames = [x["name"] for x in f.get("available_tags", []) if x["id"] in t.get("applied_tags", [])]
         plugin = find_plugin(t["name"] + "\n" + body_txt, names)
-        labels = ["bug", "discord"] + ([plugin] if plugin else []) + [x for x in tagnames if x not in ("Logged", "Fixed")]
+        labels = ["bug", "discord"] + ([plugin] if plugin else [])
         for l in labels:
             ensure_label(l, "d73a4a" if l == "bug" else "5865f2" if l == "discord" else "0e8a16" if l == plugin else "c5def5", made)
         link = f"https://discord.com/channels/{GUILD}/{t['id']}"
@@ -233,7 +234,7 @@ def new_posts(st, f, names, made):
         st["posts"][t["id"]] = {"issue": issue["number"], "channel": t["id"], "last": t["id"], "fixed": False}
         save(st)
         reply(t["id"], MSG_LOGGED.format(n=issue["number"]))
-        set_tag(t, f, "Logged")
+        set_tag(t, f, "open")
         print(f"logged: #{issue['number']} {t['name']!r} ({plugin or 'no plugin found'})")
         time.sleep(1)
 
@@ -269,7 +270,7 @@ def fixes(st, f):
         try:
             reply(p["channel"], MSG_FIXED, p.get("message"))
             if not p.get("backfill"):
-                set_tag(dc(f"/channels/{p['channel']}"), f, "Fixed")
+                set_tag(dc(f"/channels/{p['channel']}"), f, "fixed")
             print(f"fixed: #{p['issue']}")
         except RuntimeError as e:
             print("fixed message:", e)
