@@ -179,10 +179,38 @@ def setup():
     print("forum created:", f["id"])
 
 
+DONE_WORDS = ("fix", "solv", "done", "resolv", "erledigt", "closed")
+
+
+def is_done(t, f):
+    """A post that is already marked fixed/solved (by hand, before the bot) or closed is left alone."""
+    names = [x["name"].lower() for x in f.get("available_tags", []) if x["id"] in t.get("applied_tags", [])]
+    return any(w in n for n in names for w in DONE_WORDS) or t.get("thread_metadata", {}).get("locked")
+
+
+def cleanup(st, f, me, issues):
+    """Undo the bot on these issues: its messages and its Logged tag go, the issue is closed quietly."""
+    for key, p in st["posts"].items():
+        if p["issue"] not in issues:
+            continue
+        for m in dc(f"/channels/{p['channel']}/messages?limit=50"):
+            if m["author"]["id"] == me:
+                dc(f"/channels/{p['channel']}/messages/{m['id']}", "DELETE")
+        t = dc(f"/channels/{p['channel']}")
+        logged = tag_id(f, "Logged")
+        if logged in t.get("applied_tags", []):
+            dc(f"/channels/{t['id']}", "PATCH", {"applied_tags": [x for x in t["applied_tags"] if x != logged]})
+        p["fixed"] = True
+        save(st)
+        gh(f"/issues/{p['issue']}", "PATCH", {"state": "closed", "state_reason": "completed"})
+        print(f"cleaned: #{p['issue']}")
+
+
 def new_posts(st, f, names, made):
     active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
     posts = [t for t in active if t.get("parent_id") == f["id"]]
-    new = [t for t in posts if t["id"] not in st["posts"]]
+    new = [t for t in posts if t["id"] not in st["posts"] and not is_done(t, f)]
+    print("forum tags:", [x["name"] for x in f.get("available_tags", [])])
     if len(new) > MAX_NEW:
         print(f"{len(new)} new posts, more than {MAX_NEW}: only the oldest {MAX_NEW} now, the rest next run")
         new = sorted(new, key=lambda t: int(t["id"]))[:MAX_NEW]
@@ -294,6 +322,8 @@ def main():
         print(f"no forum named *{FORUM_NAME}*: run the workflow once with 'setup'")
         return
     me = dc("/users/@me")["id"]
+    if mode == "cleanup":
+        return cleanup(st, f, me, [int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x])
     new_posts(st, f, names, made)
     follow_ups(st, me)
     fixes(st, f)
