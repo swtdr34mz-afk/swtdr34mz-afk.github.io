@@ -183,8 +183,14 @@ def setup():
 DONE_WORDS = ("fix", "solv", "done", "resolv", "erledigt", "closed")
 
 
+BOT_START = 1582464761856000000   # (15.12.2026 19:30: only posts from before the bot are skipped when marked fixed)
+
+
 def is_done(t, f):
-    """A post that is already marked fixed/solved (by hand, before the bot) or closed is left alone."""
+    """A post from before the bot that was already marked fixed/solved or closed is left alone. Newer posts are
+    always logged, whatever tag the reporter picked."""
+    if int(t["id"]) > BOT_START:
+        return False
     names = [x["name"].lower() for x in f.get("available_tags", []) if x["id"] in t.get("applied_tags", [])]
     return any(w in n for n in names for w in DONE_WORDS) or t.get("thread_metadata", {}).get("locked")
 
