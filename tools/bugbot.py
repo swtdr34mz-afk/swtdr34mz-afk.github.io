@@ -210,6 +210,9 @@ def cleanup(st, f, me, issues):
 def new_posts(st, f, names, made):
     active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
     posts = [t for t in active if t.get("parent_id") == f["id"]]
+    for t in posts:
+        why = "known" if t["id"] in st["posts"] else "done" if is_done(t, f) else "new"
+        print(f"post {t['id']} {why}: {t['name'][:60]!r}")
     new = [t for t in posts if t["id"] not in st["posts"] and not is_done(t, f)]
     print("forum tags:", [x["name"] for x in f.get("available_tags", [])])
     if len(new) > MAX_NEW:
