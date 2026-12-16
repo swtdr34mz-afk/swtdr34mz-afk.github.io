@@ -145,7 +145,7 @@
   /* the card sections are wider: up to four cards side by side on big screens */
   #vst,#mpc,#fm1{max-width:1680px}
   .ver.new{color:#000;background:var(--cyan);border-color:var(--cyan);margin-left:auto}
-  .body h3 .vers{display:flex;gap:6px}
+  .body h3 .vers{display:flex;gap:6px;margin-left:auto;flex:none}
   .note{font-size:13px;color:#9fc9cb}
   .mpc .shot img{object-position:right top}
 
@@ -158,7 +158,7 @@
   .card:hover .shot img{transform:scale(1.03)}
   .fw .shot{aspect-ratio:1}
   .fw .shot img{width:100%;height:100%;image-rendering:pixelated;object-fit:cover}
-  .body h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .body h3{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
   .ver{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.04em;padding:2px 7px;color:var(--cyan);border:1px solid var(--cyan-dim);white-space:nowrap}
   .ver.soon{color:#ffd36b;border-color:#ffd36b55}
   .shot.blank{display:grid;place-items:center;background:
