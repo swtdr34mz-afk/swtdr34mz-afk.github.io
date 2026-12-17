@@ -266,11 +266,30 @@ def follow_ups(st, me):
         save(st)
 
 
+def merged_fix(n):
+    """A merged plugin PR whose text says "Fixes ...github.io#n" (GitHub itself doesn't close issues across repos
+    when the bot merges): True."""
+    try:
+        events = gh(f"/issues/{n}/timeline?per_page=100")
+    except RuntimeError:
+        return False
+    pat = re.compile(r"(fix(es|ed)?|close[sd]?|resolve[sd]?)\s+" + re.escape(REPO) + r"#" + str(n) + r"\b", re.I)
+    for e in events or []:
+        src = (e.get("source") or {}).get("issue") or {}
+        pr = src.get("pull_request") or {}
+        if e.get("event") == "cross-referenced" and pr.get("merged_at") and pat.search(src.get("body") or ""):
+            return True
+    return False
+
+
 def fixes(st, f):
     for key, p in st["posts"].items():
         if p.get("fixed"):
             continue
         issue = gh(f"/issues/{p['issue']}")
+        if issue["state"] != "closed" and merged_fix(p["issue"]):
+            gh(f"/issues/{p['issue']}", "PATCH", {"state": "closed", "state_reason": "completed"})
+            issue = gh(f"/issues/{p['issue']}")
         if issue["state"] != "closed":
             continue
         p["fixed"] = True
