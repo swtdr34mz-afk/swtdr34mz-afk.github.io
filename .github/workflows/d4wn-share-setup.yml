@@ -1,0 +1,35 @@
+# D4WN SHARE (4AM and K1T presets -> Discord): sets everything up in one run. Needs one secret here:
+# CLOUDFLARE_API_TOKEN (Cloudflare -> My Profile -> API Tokens -> template "Edit Cloudflare Workers").
+# Finds the presets forum, makes the posts "4AM" and "K1T", a webhook, and deploys the relay worker (d4wn-bugs)
+# from the D4WN repo with it. Run again any time the worker changes.
+name: D4WN share setup
+on:
+  workflow_dispatch:
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: swtdr34mz-afk/D4WN
+          path: d4wn
+          sparse-checkout: tools/bug-relay
+      - name: Discord - presets forum, posts, webhook
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python3 tools/share_setup.py
+      - name: Cloudflare - deploy the relay worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Add the secret CLOUDFLARE_API_TOKEN first"; exit 1; fi
+          export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          cd d4wn/tools/bug-relay
+          npx -y wrangler@3 deploy worker.js --name d4wn-bugs --compatibility-date 2026-12-01 \
+            --var PRESETS_THREAD_4AM:$T4AM --var PRESETS_THREAD_K1T:$TK1T
+          if [ "$MODE" = "hook" ]; then printf '%s' "$HOOK" | npx -y wrangler@3 secret put DISCORD_PRESETS_WEBHOOK --name d4wn-bugs
+          else printf '%s' "$DISCORD_BOT_TOKEN" | npx -y wrangler@3 secret put DISCORD_BOT_TOKEN --name d4wn-bugs; fi
+      - name: check
+        run: curl -s https://d4wn-bugs.swtdr34mz.workers.dev
