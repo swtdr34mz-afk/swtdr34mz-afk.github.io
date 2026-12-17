@@ -279,6 +279,13 @@ def merged_fix(n):
         pr = src.get("pull_request") or {}
         if e.get("event") == "cross-referenced" and pr.get("merged_at") and pat.search(src.get("body") or ""):
             return True
+        if e.get("event") == "referenced" and e.get("commit_url"):   # (a commit pushed straight to a main branch)
+            try:
+                c = call(e["commit_url"], headers={"Authorization": "Bearer " + GTOKEN})
+                if pat.search(c.get("message") or (c.get("commit") or {}).get("message") or ""):
+                    return True
+            except RuntimeError:
+                pass
     return False
 
 
