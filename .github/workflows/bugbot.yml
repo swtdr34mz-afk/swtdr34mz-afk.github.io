@@ -8,10 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run, setup, backfill or cleanup'
+        description: 'run, setup, backfill, cleanup or say'
         default: 'run'
       issues:
         description: 'cleanup only: issue numbers, e.g. 154,155'
+        default: ''
+      text:
+        description: 'say only: the message for the Discord post'
         default: ''
       since:
         description: 'backfill only: from when (e.g. 2026-12-15T00:00), empty = today'
@@ -37,6 +40,7 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BUGBOT_ISSUES: ${{ inputs.issues }}
+          BUGBOT_TEXT: ${{ inputs.text }}
           BACKFILL_SINCE: ${{ inputs.since }}
         run: python3 tools/bugbot.py ${{ inputs.mode || 'run' }}
       - name: keep which post is which issue

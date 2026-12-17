@@ -352,6 +352,14 @@ def main():
         print(f"no forum named *{FORUM_NAME}*: run the workflow once with 'setup'")
         return
     me = dc("/users/@me")["id"]
+    if mode == "say":   # (a message in the Discord post of an issue: BUGBOT_ISSUES=n, BUGBOT_TEXT=...)
+        n = int(os.environ["BUGBOT_ISSUES"])
+        for p in st["posts"].values():
+            if p["issue"] == n:
+                reply(p["channel"], os.environ["BUGBOT_TEXT"], p.get("message"))
+                gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
+                print(f"said in #{n}")
+        return
     if mode == "cleanup":
         return cleanup(st, f, me, [int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x])
     new_posts(st, f, names, made)
