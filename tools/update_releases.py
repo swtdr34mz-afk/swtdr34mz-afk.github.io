@@ -70,6 +70,18 @@ for repo in repos:
             if done is not None:
                 print(f"{repo}: {rel['tag_name']} still being built (has {sorted(kinds(full[0]))}, needs {sorted(need)}): showing {done['tag_name']}")
                 rel = done
+    # a FIRST release has nothing older to fall back on: while it has some platform files but not all three, and is
+    # less than 2 hours old, it is still being built - leave it out (no card update, no P0RT4L entry, no Discord post)
+    if len(full) == 1 and full[0].get("tag_name") == rel.get("tag_name"):
+        have = kinds(full[0]) & {"windows", "macos", "linux"}
+        try:
+            age = (datetime.now(timezone.utc)
+                   - datetime.fromisoformat(rel.get("published_at", "").replace("Z", "+00:00"))).total_seconds()
+        except Exception:
+            age = 1e9
+        if have and have != {"windows", "macos", "linux"} and age < 7200:
+            print(f"{repo}: {rel['tag_name']} (first release) still being built (has {sorted(have)}): not shown yet")
+            continue
     data["repos"][repo] = {
         "downloads": dl,
         "tag": rel["tag_name"],
