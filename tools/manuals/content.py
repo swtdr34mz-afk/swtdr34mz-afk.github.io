@@ -1986,6 +1986,22 @@ M['gelenkbusfahrer'] = manual('gelenkbusfahrer', 'GELENKBUSFAHRER',
     env='adsr', sec_text='The voice on top, the arpeggio and sequence below, the keyboard under it all.',
     disclaimer='GELENKBUSFAHRER by swtdr34mz. Unofficial and independent - not affiliated with Donner or Roland; ESSENTIAL L1 and SH-101 are their products.')
 
+M['szpieg'] = manual('szpieg', 'SZPIEG',
+    'A toy keyboard in the spirit of the Casio CT-S300, built as badly as possible: one terrible piano, a noise floor, a display nobody can read, dead keys, sticky keys, a loose cable and six AA cells you have to put in first. Skin from 1997.',
+    'Hi. I\'m <b>P0TI</b>. Somebody bought this for twelve euros in 1987. It has been in a cellar since. I\'m not a knob on it. I just came to watch.',
+    [{'no': 'STEP 1', 'title': 'Flip it over', 'text': 'Click <b>FLIP OVER</b>. Click the cover off. Click the red pack until all six cells are in. Five is not six.'},
+     {'no': 'STEP 2', 'title': 'Push the cable in', 'text': 'Back to the front. On the left, the cable is half out. Drag the plug to the right until it clicks. It won\'t stay there.'},
+     {'no': 'STEP 3', 'title': 'Play', 'text': 'Play. Some keys do nothing. Some don\'t let go. When it goes off: <b>POWER</b>. Again. You\'ll get used to it.'}],
+    [S('PANEL', 'The controls', 'grey', 'sec0', 'In the middle, above the keys.', [['POWER', 'The one button that works. Most of the time.'], ['VOL + / -', 'Do nothing. Right-click: MIDI learn for VOLUME, which your DAW can still move.'], ['DISPLAY', 'Shows very important information. Nobody has ever read it.'], ['DIAL, BUTTONS', 'Decoration. They were broken when it was bought.']]),
+     S('CABLE', 'The cable', 'orange', 'sec1', 'Left side. The reason it crackles.', [['THE PLUG', 'Drag it right to push it in. Half in: hum, crackle and drop-outs. All the way: quiet-ish. It works itself loose again.']]),
+     S('KEYS', 'The keys', 'yellow', 'sec2', '49 keys, C2 to C6. Every SZPIEG breaks its own.', [['DEAD KEYS', 'Five keys do nothing. Different ones in every instance. Kept with the project.'], ['STICKY KEYS', 'Three keys stay down. Press them again, or stop the DAW, and they let go.'], ['THE SOUND', 'One. A piano, probably. Out of tune key by key, buzzing in its loop, through a speaker the size of a coin.']]),
+     S('BACK', 'The batteries', 'red', 'sec3', 'FLIP OVER shows the bottom.', [['COVER', 'Click it off, click it back on.'], ['SLOTS', 'Click one: a cell in, or out. All six or nothing. A cell out while it plays: off.'], ['SUPER-MAX', 'The pack of new cells. Click it to fill the next empty slot. Cells run flat after a while: the pitch sags, it dies more often, then not at all. Take them all out, put new ones in.']])],
+    [{'icon': 'list', 'title': 'The marquee', 'text': 'The scrolling text at the top is the only thing here that tells you anything.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'It hums', 'text': 'There is always a bit of hiss and hum, louder with a loose cable. On purpose. It never gets louder than -3 dBFS.'}],
+    [{'summary': 'What happens inside', 'rows': [['TONE', 'A few partials, 6 bits at 11 kHz, with all its aliasing'], ['VOICES', 'Four. The fifth note steals one, with a click'], ['SPEAKER', 'No bass, a honk around 1.3 kHz, nothing up high, and it rattles'], ['CELLS', 'About 25 minutes of playing on a set']]}],
+    env=None, sec_text='The controls, the cable, the keys - and the batteries on the back.', cc74=False,
+    disclaimer='SZPIEG by swtdr34mz. Unofficial and independent - not affiliated with Casio; CT-S300 and Casiotone are their products.')
+
 
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
