@@ -39,6 +39,27 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:var(--cyan);text-decoration:none}
+  .d4hero{position:relative;max-width:1400px;margin:0 auto 56px;padding:clamp(36px,6vw,72px) clamp(16px,4vw,48px) 0;text-align:center}
+  .d4hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#00f6ff14,transparent 65%);pointer-events:none}
+  .d4h-kicker{display:inline-flex;align-items:center;gap:12px;font:700 clamp(11px,1.2vw,14px) var(--mono);letter-spacing:.24em;color:#bfdfe0}
+  .d4h-kicker b{padding:3px 8px;color:#000;background:#ff2bd6;letter-spacing:.14em}
+  .d4h-title{margin:12px 0 6px;font:800 clamp(44px,8vw,104px)/1 var(--mono);letter-spacing:.06em;color:var(--text)}
+  .d4h-title em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px #00f6ffaa,0 0 4px #00f6ff}
+  .d4h-title span{display:block;margin-top:10px;font-size:.3em;letter-spacing:.3em;color:#cfe}
+  .d4h-sub{margin:10px 0 28px;font:500 clamp(13px,1.5vw,17px) var(--mono);color:var(--muted)}
+  .d4h-win{position:relative;display:block;border:1px solid var(--cyan-dim);background:#05090a;box-shadow:0 0 0 1px #00f6ff22,0 30px 80px #000c,0 0 80px #00f6ff1f;text-decoration:none;transition:box-shadow .3s}
+  .d4h-win:hover{box-shadow:0 0 0 1px var(--cyan),0 30px 80px #000c,0 0 110px #00f6ff33}
+  .d4h-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid #00f6ff33;background:#0b1214;font:600 11px var(--mono);letter-spacing:.16em;color:#9fc}
+  .d4h-bar i{width:10px;height:10px;border-radius:50%;background:#1d3133}
+  .d4h-bar i:first-child{background:#ff2bd6aa}
+  .d4h-bar span{margin-left:8px;color:var(--cyan)}
+  .d4h-bar .d4h-cap{margin-left:auto;color:var(--muted);letter-spacing:.1em}
+  .d4h-stage{position:relative;aspect-ratio:1600/960}
+  .d4h-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.1s ease,transform 4.2s ease}
+  .d4h-stage img.on{opacity:1;transform:scale(1)}
+  .d4h-feat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:22px 0 0;padding:0;list-style:none}
+  .d4h-feat li{padding:7px 12px;border:1px solid #1d3133;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#cfe}
+  .d4h-cta{margin-top:22px}
   .d4band{display:block;text-align:center;padding:9px 16px;margin:0 0 48px;border-top:1px solid var(--cyan-dim);border-bottom:1px solid var(--cyan-dim);background:linear-gradient(90deg,transparent,#00f6ff0d,transparent);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cfe;}
   .d4band b{color:var(--cyan);margin-right:10px}
   .d4band span{color:var(--cyan);margin-left:8px}
@@ -666,11 +687,21 @@
   <div class="cta" id="cta" hidden></div>
 </header>
 <div id="prog"></div>
-<a class="d4band big" href="#d4wn">
-  <span class="d4t"><b>NEW</b>SWTDR34MZ PRESENTS: <em>D4WN</em>, HIS OWN DAW</span>
-  <span class="d4s">Every SWTD synth and effect already inside &middot; mastering built in &middot; light on your CPU &middot; type &ldquo;synthwave drums&rdquo; and get a beat</span>
-  <span class="d4c">The DAW you make music in until the sun comes up &rarr;</span>
-</a>
+<section class="d4hero" aria-label="D4WN, the free DAW">
+  <div class="d4h-head">
+    <span class="d4h-kicker"><b>NEW</b>SWTDR34MZ PRESENTS</span>
+    <h2 class="d4h-title"><em>D4WN</em> <span>HIS OWN DAW</span></h2>
+    <p class="d4h-sub">The DAW you make music in until the sun comes up. Free.</p>
+  </div>
+  <a class="d4h-win" href="#d4wn" aria-label="More about D4WN">
+    <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">REEVES inside D4WN</span></div>
+    <div class="d4h-stage" id="d4hstage"><img src="img/d4wn/show/s0.jpg" alt="REEVES open inside D4WN" data-cap="REEVES" class="on" loading="lazy"><img src="img/d4wn/show/s1.jpg" alt="TREEGONE open inside D4WN" data-cap="TREEGONE" loading="lazy"><img src="img/d4wn/show/s2.jpg" alt="DURST open inside D4WN" data-cap="DURST" loading="lazy"><img src="img/d4wn/show/s3.jpg" alt="KONSEQUENT 73 open inside D4WN" data-cap="KONSEQUENT 73" loading="lazy"><img src="img/d4wn/show/s4.jpg" alt="SOLARIUM-23A open inside D4WN" data-cap="SOLARIUM-23A" loading="lazy"><img src="img/d4wn/show/s5.jpg" alt="OASE open inside D4WN" data-cap="OASE" loading="lazy"><img src="img/d4wn/show/s6.jpg" alt="OBERBÜRGERMEISTER open inside D4WN" data-cap="OBERBÜRGERMEISTER" loading="lazy"><img src="img/d4wn/show/s7.jpg" alt="HARTERMIST open inside D4WN" data-cap="HARTERMIST" loading="lazy"></div>
+  </a>
+  <ul class="d4h-feat">
+    <li>Every SWTD synth and effect already inside</li><li>Mastering built in</li><li>Light on your CPU</li><li>Type &ldquo;synthwave drums&rdquo;, get a beat</li>
+  </ul>
+  <div class="d4h-cta"><a class="btn primary" href="#d4wn">Get D4WN <span class="arr">&darr;</span></a></div>
+</section>
 <section id="what" class="stats-only">
   <div class="stats">
     <div><b data-count="0" data-of="vst">0</b><span>VST plugins</span></div>
@@ -2748,6 +2779,10 @@
   // MEASURED legend: click shows only the measured plugins
   { const lb = document.getElementById('lbtn');
     if (lb) lb.addEventListener('click', () => { const on = document.body.classList.toggle('monly'); lb.setAttribute('aria-pressed', on); if (on) document.getElementById('vst').scrollIntoView({behavior: 'smooth'}); }); }
+  // D4WN hero window: synths inside D4WN, one after the other
+  { const st = document.getElementById('d4hstage'), cap = document.getElementById('d4hcap');
+    if (st) { const im = [...st.querySelectorAll('img')]; let k = 0; im.slice(1).forEach(i => i.loading = 'eager');
+      setInterval(() => { if (document.hidden) return; im[k].classList.remove('on'); k = (k + 1) % im.length; im[k].classList.add('on'); cap.textContent = im[k].dataset.cap + ' inside D4WN'; }, 3600); } }
   fetch('releases.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
     .then(data => {
