@@ -359,6 +359,16 @@ def main():
         print(f"no forum named *{FORUM_NAME}*: run the workflow once with 'setup'")
         return
     me = dc("/users/@me")["id"]
+    if mode == "fixed":   # (a post the bot never logged: BUGBOT_ISSUES=thread id, BUGBOT_TEXT=answer; tags it fixed, closes it)
+        tid = os.environ["BUGBOT_ISSUES"].strip()
+        reply(tid, os.environ["BUGBOT_TEXT"])
+        t = dc(f"/channels/{tid}")
+        set_tag(t, f, "fixed")
+        dc(f"/channels/{tid}", "PATCH", {"archived": True})
+        st["posts"][tid] = {"issue": 0, "channel": tid, "last": tid, "fixed": True}
+        save(st)
+        print(f"fixed and closed: {tid}")
+        return
     if mode == "say":   # (a message in the Discord post of an issue: BUGBOT_ISSUES=n, BUGBOT_TEXT=...)
         n = int(os.environ["BUGBOT_ISSUES"])
         for p in st["posts"].values():
