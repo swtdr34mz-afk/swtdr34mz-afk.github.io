@@ -694,8 +694,8 @@
     <p class="d4h-sub">The DAW you make music in until the sun comes up. Free.</p>
   </div>
   <a class="d4h-win" href="#d4wn" aria-label="More about D4WN">
-    <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">REEVES inside D4WN</span></div>
-    <div class="d4h-stage" id="d4hstage"><img src="img/d4wn/show/s0.jpg" alt="REEVES open inside D4WN" data-cap="REEVES" class="on" loading="lazy"><img src="img/d4wn/show/s1.jpg" alt="TREEGONE open inside D4WN" data-cap="TREEGONE" loading="lazy"><img src="img/d4wn/show/s2.jpg" alt="DURST open inside D4WN" data-cap="DURST" loading="lazy"><img src="img/d4wn/show/s3.jpg" alt="KONSEQUENT 73 open inside D4WN" data-cap="KONSEQUENT 73" loading="lazy"><img src="img/d4wn/show/s4.jpg" alt="SOLARIUM-23A open inside D4WN" data-cap="SOLARIUM-23A" loading="lazy"><img src="img/d4wn/show/s5.jpg" alt="OASE open inside D4WN" data-cap="OASE" loading="lazy"><img src="img/d4wn/show/s6.jpg" alt="OBERBÜRGERMEISTER open inside D4WN" data-cap="OBERBÜRGERMEISTER" loading="lazy"><img src="img/d4wn/show/s7.jpg" alt="HARTERMIST open inside D4WN" data-cap="HARTERMIST" loading="lazy"></div>
+    <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">4AM, the built-in synth</span></div>
+    <div class="d4h-stage" id="d4hstage"><img src="img/d4wn/show/s0.jpg" alt="D4WN: 4AM, the built-in synth" data-cap="4AM, the built-in synth" class="on" loading="lazy"><img src="img/d4wn/show/s1.jpg" alt="D4WN: K1T, the built-in drum machine" data-cap="K1T, the built-in drum machine" loading="lazy"><img src="img/d4wn/show/s2.jpg" alt="D4WN: 4AM in its purple skin" data-cap="4AM in its purple skin" loading="lazy"><img src="img/d4wn/show/s3.jpg" alt="D4WN: IDEA: type &quot;synthwave&quot;, get drums, bass, chords" data-cap="IDEA: type &quot;synthwave&quot;, get drums, bass, chords" loading="lazy"><img src="img/d4wn/show/s4.jpg" alt="D4WN: K1T with the ERROR KIT drums" data-cap="K1T with the ERROR KIT drums" loading="lazy"><img src="img/d4wn/show/s5.jpg" alt="D4WN: 4AM: the CONCRETE preset" data-cap="4AM: the CONCRETE preset" loading="lazy"><img src="img/d4wn/show/s6.jpg" alt="D4WN: Mastering built in" data-cap="Mastering built in" loading="lazy"></div>
   </a>
   <ul class="d4h-feat">
     <li>Every SWTD synth and effect already inside</li><li>Mastering built in</li><li>Light on your CPU</li><li>Type &ldquo;synthwave drums&rdquo;, get a beat</li>
@@ -2782,7 +2782,7 @@
   // D4WN hero window: synths inside D4WN, one after the other
   { const st = document.getElementById('d4hstage'), cap = document.getElementById('d4hcap');
     if (st) { const im = [...st.querySelectorAll('img')]; let k = 0; im.slice(1).forEach(i => i.loading = 'eager');
-      setInterval(() => { if (document.hidden) return; im[k].classList.remove('on'); k = (k + 1) % im.length; im[k].classList.add('on'); cap.textContent = im[k].dataset.cap + ' inside D4WN'; }, 3600); } }
+      setInterval(() => { if (document.hidden) return; im[k].classList.remove('on'); k = (k + 1) % im.length; im[k].classList.add('on'); cap.textContent = im[k].dataset.cap; }, 3600); } }
   fetch('releases.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
     .then(data => {
