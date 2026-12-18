@@ -367,6 +367,22 @@ def main():
                 gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
                 print(f"said in #{n}")
         return
+    if mode == "list":   # (read only: every open forum post with its messages, for the bug chat; posts nothing)
+        active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
+        for t in sorted([t for t in active if t.get("parent_id") == f["id"]], key=lambda t: int(t["id"])):
+            tn = [x["name"] for x in f.get("available_tags", []) if x["id"] in t.get("applied_tags", [])]
+            known = st["posts"].get(t["id"], {})
+            print(f"=== {t['id']} #{known.get('issue', '-')} fixed={known.get('fixed', False)} tags={tn} :: {t['name']}")
+            try:
+                msgs = dc(f"/channels/{t['id']}/messages?limit=30")
+            except RuntimeError as e:
+                print("  read:", e)
+                continue
+            for m in sorted(msgs, key=lambda m: int(m["id"])):
+                if m["author"]["id"] == me or not text_of(m):
+                    continue
+                print(f"  [{m['timestamp'][:16]}] {m['author']['username']}: " + text_of(m).replace("\n", " | ")[:600])
+        return
     if mode == "close":   # (once: every fixed post gets its tag and is closed in the forum; no new issues)
         fixes(st, f)
         for p in st["posts"].values():
