@@ -702,7 +702,7 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
         ['FUNC + E-H on a held step', 'Trig mute, accent, swing trig, parameter slide (the values glide to the next trig\'s).']]),
      S('TRANSPORT', 'Rec, play, stop', 'green', 'transport', 'And the chain.', [
         ['REC', 'While it plays: pads you hit are recorded. Stopped: grid recording. REC, then STOP: step recording.'],
-        ['STOP twice', 'Every sound and every effect tail off at once.'], ['FUNC + REC / PLAY / STOP', 'COPY / CLEAR / PASTE: the held step, the track, or the pattern (after A-H).'],
+        ['STOP twice', 'Every sound and every effect tail off at once.'], ['FUNC + REC / PLAY / STOP', 'COPY / CLEAR / PASTE: the held step, the track, or the pattern (after A-H).'], ['CTRL+C, CTRL+V', 'The whole pattern, on every page: copy, pick another pattern, paste. CTRL+Z takes it back. In SEQ: drag a pattern tile onto another, or right-click a tile.'],
         ['Chain key', 'Then patterns in turn, then the key again.'], ['Broom key', 'Clears the chain.'], ['FILL', 'Held: fills. FUNC + FILL keeps it on.']]),
      S('STEPS', 'The step keys', 'purple', 'steps', 'Sixteen at a time; PAGE for the next sixteen.', [
         ['Click', 'A trig on or off.'], ['Right click, long press', 'The step is held: every encoder now writes a lock for it. A dot: the step has locks.'],
