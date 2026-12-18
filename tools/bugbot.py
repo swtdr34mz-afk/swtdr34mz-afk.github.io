@@ -367,6 +367,20 @@ def main():
                 gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
                 print(f"said in #{n}")
         return
+    if mode == "close":   # (once: every fixed post gets its tag and is closed in the forum; no new issues)
+        fixes(st, f)
+        for p in st["posts"].values():
+            if not p.get("fixed"):
+                continue
+            try:
+                t = dc(f"/channels/{p['channel']}")
+                if not t.get("thread_metadata", {}).get("archived"):
+                    set_tag(t, f, "fixed")
+                    dc(f"/channels/{p['channel']}", "PATCH", {"archived": True})
+                    print(f"closed: #{p['issue']}")
+            except RuntimeError as e:
+                print(f"close #{p['issue']}:", e)
+        return
     if mode == "cleanup":
         return cleanup(st, f, me, [int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x])
     new_posts(st, f, names, made)
