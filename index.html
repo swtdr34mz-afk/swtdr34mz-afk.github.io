@@ -346,6 +346,14 @@
   .finder input{flex:1 1 260px;min-width:0;font:13px var(--mono);letter-spacing:.04em;padding:9px 12px;background:#000;color:var(--text);border:1px solid #1d3133;outline:none}
   .finder input:focus{border-color:var(--cyan);box-shadow:0 0 12px #00f6ff33}
   .finder .hits{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);min-width:9ch}
+  .finder .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 2px 0;font:12px var(--mono);letter-spacing:.04em;color:var(--muted)}
+  .finder .lbtn{display:inline-flex;align-items:center;gap:8px;padding:3px 8px 3px 4px;background:none;border:1px solid transparent;color:var(--text);font:600 12px var(--mono);letter-spacing:.12em;cursor:pointer}
+  .finder .lbtn:hover{border-color:#5a1a14}
+  .finder .lbtn[aria-pressed="true"]{border-color:#e0281c;box-shadow:0 0 10px #ff2a1444}
+  .finder .legend a{color:var(--cyan)}
+  .finder .ldot{width:10px;height:10px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 35%,#ff7a6e,#e0281c 55%,#8e120b);box-shadow:0 0 6px #ff2a1466}
+  body.monly article.card:not(:has(.hwm)){display:none!important}
+  body.monly #fm1, body.monly #fx:not(:has(.hwm)){display:none!important}
   .finder .none{display:none;margin-top:14px;font:13px var(--mono);color:var(--muted)}
   .finder.empty .none{display:block}
   section.f-hide,article.card.f-hide,.grid.f-hide,.sub.f-hide{display:none!important}
@@ -712,6 +720,7 @@
     <input type="search" id="q" placeholder="Search a name or an original: Prophet, Juno, 303 ..." autocomplete="off" aria-label="Search">
     <span class="hits" id="hits"></span>
   </div>
+  <p class="legend"><button type="button" class="lbtn" id="lbtn" aria-pressed="false" title="Show only the measured plugins"><span class="ldot"></span><b>MEASURED</b></button> Tuned against recordings of the real hardware, made with my own tool <a href="https://swtdr34mz-afk.github.io/SWTD.audio/">C0PYC4T</a>.</p>
   <p class="none">Nothing found. Try the name of the original synth, or ask on Discord.</p>
 </div>
 
@@ -2736,6 +2745,9 @@
     m.title = 'MEASURED: tuned against recordings of a real ' + orig + ', made with C0PYC4T';
     foot.prepend(m);
   }
+  // MEASURED legend: click shows only the measured plugins
+  { const lb = document.getElementById('lbtn');
+    if (lb) lb.addEventListener('click', () => { const on = document.body.classList.toggle('monly'); lb.setAttribute('aria-pressed', on); if (on) document.getElementById('vst').scrollIntoView({behavior: 'smooth'}); }); }
   fetch('releases.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
     .then(data => {
