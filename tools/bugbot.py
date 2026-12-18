@@ -14,7 +14,7 @@ Every run (GitHub Actions, every 15 minutes):
 
 Secrets: DISCORD_BOT_TOKEN (the bot), GITHUB_TOKEN (Actions). State: bugs/state.json (which post is which issue).
 """
-import json, os, re, sys, time, unicodedata, urllib.error, urllib.request
+import json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -143,11 +143,44 @@ def set_tag(thread, f, name):
         print("tag:", e)
 
 
-def reply(channel, text, to=None):
-    body = {"content": text, "allowed_mentions": {"parse": []}}
+def reply(channel, text, to=None, user=None):
+    # user: the reporter's Discord id - mentioned, so Discord pings them (reports from the D4WN bug button too)
+    body = {"content": (f"<@{user}> " if user else "") + text, "allowed_mentions": {"parse": [], "users": [user] if user else []}}
     if to:
         body["message_reference"] = {"message_id": to, "fail_if_not_exists": False}
     return dc(f"/channels/{channel}/messages", "POST", body)
+
+
+def user(p):
+    if "user" not in p:
+        try:
+            p["user"] = reporter(dc(f"/channels/{p['channel']}/messages/{p['channel']}"))
+        except RuntimeError:
+            p["user"] = None
+    return p["user"]
+
+
+def reporter(first):
+    """The Discord id of who reported it: the author of a normal post, or - for a report sent from the D4WN bug button
+    (posted by the relay's webhook) - the member whose name they typed into the "Discord name" field."""
+    if not first.get("webhook_id"):
+        return first.get("author", {}).get("id")
+    m = re.search(r"\*\*From:\*\*\s*(.+)", first.get("content", ""))
+    name = (m.group(1).strip() if m else "").lstrip("@")
+    if not name or name.lower() == "anonymous":
+        return None
+    try:
+        found = dc(f"/guilds/{GUILD}/members/search?query={urllib.parse.quote(name)}&limit=10")
+    except RuntimeError as e:
+        print("member search:", e)
+        return None
+    low = name.lower()
+    for x in found:
+        u = x.get("user", {})
+        if low in {str(v).lower() for v in (u.get("username"), u.get("global_name"), x.get("nick")) if v}:
+            return u.get("id")
+    print(f"no member called {name!r}")
+    return None
 
 
 # ---------- state ----------
@@ -241,9 +274,10 @@ def new_posts(st, f, names, made):
             "title": t["name"][:200],
             "labels": labels,
             "body": f"{body_txt or '(no text)'}\n\n---\nReported on Discord: {link}\n<!-- discord-thread:{t['id']} -->"})
-        st["posts"][t["id"]] = {"issue": issue["number"], "channel": t["id"], "last": t["id"], "fixed": False}
+        user = reporter(first)
+        st["posts"][t["id"]] = {"issue": issue["number"], "channel": t["id"], "last": t["id"], "fixed": False, "user": user}
         save(st)
-        reply(t["id"], MSG_LOGGED.format(n=issue["number"]))
+        reply(t["id"], MSG_LOGGED.format(n=issue["number"]), user=user)
         set_tag(t, f, "open")
         print(f"logged: #{issue['number']} {t['name']!r} ({plugin or 'no plugin found'})")
         time.sleep(1)
@@ -304,7 +338,7 @@ def fixes(st, f):
         if issue.get("state_reason") != "completed":
             continue   # (closed as duplicate / not planned: no "fixed" message)
         try:
-            reply(p["channel"], MSG_FIXED, p.get("message"))
+            reply(p["channel"], MSG_FIXED, p.get("message"), user(p))
             if not p.get("backfill"):
                 set_tag(dc(f"/channels/{p['channel']}"), f, "fixed")
             print(f"fixed: #{p['issue']}")
@@ -361,7 +395,7 @@ def main():
     me = dc("/users/@me")["id"]
     if mode == "fixed":   # (a post the bot never logged: BUGBOT_ISSUES=thread id, BUGBOT_TEXT=answer; tags it fixed, closes it)
         tid = os.environ["BUGBOT_ISSUES"].strip()
-        reply(tid, os.environ["BUGBOT_TEXT"])
+        reply(tid, os.environ["BUGBOT_TEXT"], user=user({"channel": tid}))
         t = dc(f"/channels/{tid}")
         set_tag(t, f, "fixed")
         dc(f"/channels/{tid}", "PATCH", {"archived": True})
@@ -373,7 +407,7 @@ def main():
         n = int(os.environ["BUGBOT_ISSUES"])
         for p in st["posts"].values():
             if p["issue"] == n:
-                reply(p["channel"], os.environ["BUGBOT_TEXT"], p.get("message"))
+                reply(p["channel"], os.environ["BUGBOT_TEXT"], p.get("message"), user(p))
                 gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
                 print(f"said in #{n}")
         return
