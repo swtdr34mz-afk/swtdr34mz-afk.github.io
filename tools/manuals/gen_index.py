@@ -46,6 +46,10 @@ extra = '''<style>
 .mcard img{aspect-ratio:16/9;object-fit:cover;width:100%}
 .mname{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.01em}
 .mlead{font-size:14px;color:var(--muted);line-height:1.45}
+.msearch{display:block;width:100%;max-width:520px;margin:22px 0 0;padding:12px 16px;font:inherit;font-size:16px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;outline:none}
+.msearch:focus{border-color:var(--cyan)}
+.mnone{margin:24px auto;opacity:.75}
+.mcard[hidden],main section[hidden],.mnone[hidden]{display:none!important}
 </style>'''
 page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -65,10 +69,26 @@ page = f'''<!DOCTYPE html>
     <div class="kicker">One manual per plugin. Short ones. With pictures.</div>
     <h1>The <span>manuals</span></h1>
     {say("Hi. I'm <b>P0TI</b>. I explain all of these. Every single one. I can't play any of them. Pick one, I'll be waiting inside.")}
+    <input class="msearch" id="msearch" type="search" placeholder="Find a manual: name or original synth…" aria-label="Search manuals" autocomplete="off">
   </div>
 </header>
 <main>
 {body}
+<p class="wrap mnone" id="mnone" hidden>Nothing found. Try the original's name, like "Prophet" or "Moog".</p>
+<script>
+(() => {{
+  const q = document.getElementById('msearch'), none = document.getElementById('mnone');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ');
+  const cards = [...document.querySelectorAll('.mcard')].map(c => [c, norm(c.textContent + ' ' + c.getAttribute('href'))]);
+  q.addEventListener('input', () => {{
+    const words = norm(q.value).split(' ').filter(Boolean);
+    let hits = 0;
+    for (const [c, t] of cards) {{ const on = words.every(w => t.includes(w)); c.hidden = !on; hits += on; }}
+    document.querySelectorAll('main section').forEach(s => s.hidden = !s.querySelector('.mcard:not([hidden])'));
+    none.hidden = hits > 0;
+  }});
+}})();
+</script>
 </main>
 <footer class="band end">
   <div class="wrap">
