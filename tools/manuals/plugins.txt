@@ -27,3 +27,4 @@ unfassbar-m UnfassbarM UM_JUCE_DIR
 t000r Toor TOOR_JUCE_DIR
 holzweg Holzweg HOLZWEG_JUCE_DIR
 uboot Uboot UBOOT_JUCE_DIR
+problem-10 Problem10 PROBLEM10_JUCE_DIR
