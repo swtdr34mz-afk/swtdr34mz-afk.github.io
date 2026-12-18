@@ -2026,6 +2026,29 @@ M['szpieg'] = manual('szpieg', 'SZPIEG',
     env=None, sec_text='The controls, the cable, the keys - and the batteries on the back.', cc74=False,
     disclaimer='SZPIEG by swtdr34mz. Unofficial and independent - not affiliated with Casio; CT-S300 and Casiotone are their products.')
 
+
+M['stablo9000'] = manual('stablo9000', 'STABLO9000',
+    'An additive synth in the spirit of the Destiny+ Programma 900 2.0: six harmonic voices - odd, even, up to 580 partials, tilt - four-quadrant multiplication, a spectral morph, harmonic lock, nine DSP algorithms and five balls that move your sound.',
+    'Hi. I\'m <b>P0TI</b>. This one builds its sound from sine waves. Hundreds of them. I\'m one knob. Do the maths.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put STABLO9000 on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'Click the program display or turn <b>DATA</b>: Init and three SIGNATURE sounds to learn from.', 'img': 'prog'},
+     {'no': 'STEP 3', 'title': 'Play six notes', 'text': 'Each note takes the next voice - and every voice can sound different. Pick a voice, push <b>ODD</b> and <b>PARTIALS</b> up.'}],
+    [S('EXECUTE', 'execute.', 'teal', 'exec', 'The brain: programs, values, morph, dice and the loop.', [['PROGRAM, VALUE', 'The sound\'s number; the value of what you touched last. Click the program for the list and Save.'], ['DATA, PREV, NEXT', 'The next or previous sound.'], ['MORPH α, MORPH β', 'Each captures all six voices as they are now. With both: MORPH slides between them. Right click: morph off.'], ['LOCK', 'Harmonic lock: every voice\'s tilt follows voice 1. One move, the whole colour.'], ['DICE', 'Throws the voices, envelopes and DSP anew. Right click: KEEP PITCH.'], ['LOOP', 'The MIDI loop. Press: armed, it starts with your first note. Again: it loops. Again: gone. 3000 notes.']]),
+     S('VOICES', 'Voices', 'blue', 'voices', 'Six harmonic voices.', [['1-6', 'Which voice the HARMONICS faders show. The light above: it plays. Right click: LINK, the voices that follow it.'], ['MULTIPLY', 'Four-quadrant: the voice\'s odd wave times its even wave. Metallic, bell-like.'], ['WAVE PREVIEW', 'The chosen voice\'s wave, its odd and even parts, and the first 48 partials.']]),
+     S('PHYSICS', 'Physics', 'purple', 'physics', 'Five balls in a square. Each moves one parameter by where it is.', [['THE SCREEN', 'Click a ball to pick it. Right click: target, depth, waves, magnet.'], ['1-5', 'Each ball runs or stops.'], ['ON', 'All of them on or off.'], ['SPEED', 'How fast they fly. Left: slow drift. Right: chaos.']]),
+     S('DSP', 'Locations and DSP', 'orange', 'dsp', 'Where the voices sit, and the DSP core.', [['LOCATION A, B, C', 'A: voices 2 and 5, B: 1 and 3, C: 4 and 6.'], ['ALGORITHM', 'Click the number: the next. The name: the list of nine.'], ['1, 2, 3', 'The algorithm\'s three modes.'], ['ON', 'The DSP on or off.']]),
+     S('ENVELOPE', 'Envelope', 'red', 'env', 'Two of them: voices 1-3 and 4-6.', [['1-3, 4-6', 'Which one the faders show.'], ['CYCLE', 'Off: attack, decay, sustain, release. On: a cycle while the key is down - rate, spread across the voices, fade-in, depth.']]),
+     S('HARMONICS', 'Harmonics', 'green', 'harm', 'The chosen voice\'s spectrum.', [['ODD', 'The odd partials: hollow, square-like.'], ['EVEN', 'The even ones: fuller, octave-like.'], ['PARTIALS', 'How many sinusoids: 1 to 580.'], ['TILT', 'The slope: down soft and dark, up flat and bright.'], ['TUNING, OCTAVE', 'The voice\'s pitch against the key.']]),
+     S('DSP CORE', 'DSP core', 'yellow', 'dspcore', 'The algorithm\'s four, named for what they do, then FILTER and MIX.', [['DSP 1-4', 'Their names change with the algorithm: time, feedback, rate, grain size ...'], ['FILTER', 'On the DSP\'s output: left lowpass, right highpass.'], ['MIX', 'How much of it you hear.']]),
+     S('OUTPUT', 'Output', 'grey', 'out', 'The last knobs, and the views.', [['MORPH', 'Between state α and β. The mod wheel slides too.'], ['VOLUME', 'The level out.'], ['FINISH', 'The panel in graphite or bone.'], ['STUDIO, PHONE', 'Every parameter on one page; the main controls on your phone.']])],
+    [{'icon': 'eye', 'title': 'STUDIO', 'text': 'Every parameter on one page, in the colours of the six voices: their waves, the envelope curves, the DSP by name, one ball at a time.'},
+     {'icon': 'list', 'title': 'The nine algorithms', 'text': 'dorcrinx time (delay), silver tulips (phaser), loraxagon space (reverb), perelman pearls (shifting reverb), gorbachev gas, vector 06-c (flanger), pentagon2100 (grains), ut-88 fortran (scanner), twin q conjecture.'},
+     {'icon': 'clock', 'title': 'Assign', 'text': 'Bottom row: P polyphonic, R round robin, C channels 1-6 - each voice its own MIDI channel.'}, SIZE, PHONE],
+    [LOUD, LOST, SAVEIT],
+    [{'summary': 'How a voice is made', 'rows': [['SPECTRUM', 'The fundamental, the odd and even partials under the tilt, up to 580'], ['WAVE', 'Built by an inverse FFT whenever it changes, crossfaded in, band-limited for every note'], ['MULTIPLY', 'The odd wave times the even wave'], ['OUTPUT', 'The locations, the DSP core, a limiter at -3 dBFS']]}],
+    env='adsr', sec_text='The panel top left to bottom right.',
+    disclaimer='STABLO9000 by swtdr34mz. Unofficial and independent - not affiliated with Destiny+; Programma 900 is their product.')
+
 # ============================================================================================ SWTD AUDIO TOOLS ===
 TOOLDIS = lambda n: f'{n} by swtdr34mz, a SWTD AUDIO tool. Free.'
 
