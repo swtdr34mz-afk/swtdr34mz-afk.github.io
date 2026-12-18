@@ -1,0 +1,23 @@
+# Deploys only the D4WN relay worker (d4wn-bugs) from the D4WN repo, keeping its variables and secrets as they are.
+# For a worker code change; the full setup (presets forum, posts, webhook) is "D4WN share setup".
+name: D4WN relay deploy
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: swtdr34mz-afk/D4WN
+          path: d4wn
+          sparse-checkout: tools/bug-relay
+      - name: Cloudflare - deploy the relay worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          cd d4wn/tools/bug-relay
+          npx -y wrangler@3 deploy worker.js --name d4wn-bugs --compatibility-date 2026-12-01 --keep-vars
+      - name: check
+        run: curl -s https://d4wn-bugs.swtdr34mz.workers.dev
