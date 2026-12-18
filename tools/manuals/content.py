@@ -2221,6 +2221,30 @@ M['m1cr0'] = manual('m1cr0', 'M1CR0',
     disclaimer=TOOLDIS('M1CR0'))
 
 
+# ================================================================================================ PROBLEM 10 ===
+M['problem-10'] = manual('problem-10', 'PROBLEM 10',
+    'A ten-voice analog-style polysynth in the spirit of the Sequential Prophet-5 and Prophet-10: two oscillators per voice, Poly-Mod, Wheel-Mod, one filter in two characters. 5 or 10 voices; with 10, two programs layered or split.',
+    'Hi. I\'m <b>P0TI</b>. PROBLEM 10. Ten problems at once. Or two times five. Depends how you split them.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PROBLEM 10 on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<b>PREV</b> / <b>NEXT</b> in PROGRAMMER, or click the name for the list. Start with the three SIGNATURE sounds.', 'img': 'sec10'},
+     {'no': 'STEP 3', 'title': 'Turn CUTOFF', 'text': 'In FILTER. Then press <b>REV</b>: the same filter, another decade. Then VINTAGE down to 1. Old and wobbly. Like me.'}],
+    [S('POLY-MOD', 'Poly-Mod', 'purple', 'sec0', 'The filter envelope and oscillator B move other things. Per voice. Bells, metal, sweeps.', [['FILT ENV, OSC B', 'How much from each.'], ['FREQ A, PW A, FILTER', 'What they move. OSC B into FREQ A is FM.']]),
+     S('OSCILLATOR A', 'Oscillator A', 'blue', 'sec1', 'The first oscillator.', [['FREQUENCY', 'In semitones, four octaves.'], ['SAW, PULSE', 'Both at once if you like.'], ['PULSE WIDTH', 'Square to thin.'], ['SYNC', 'Locks to oscillator B. Sweep A for the scream.']]),
+     S('MIXER', 'Mixer', 'grey', 'sec2', 'How loud each goes into the filter. Turned up, it gets dirty. Good dirty.', [['OSC A, OSC B, NOISE', 'Loudness of each.']]),
+     S('FILTER', 'Filter', 'orange', 'sec3', 'One 4-pole low-pass, two characters.', [['REV', '1/2: round, juicy, keeps the bass. 3: tight, bright.'], ['CUTOFF, RESONANCE', 'Bright or dark; the whistle. At the top it sings on its own.'], ['ENV AMOUNT', 'How far its envelope opens it.'], ['KEYBOARD', 'Off, half, full: higher notes brighter.'], ['ATTACK ... RELEASE', 'Its envelope.']]),
+     S('VOICES', 'Voices', 'teal', 'sec4', 'Five or ten. Ten means two programs.', [['VOICES', '5 or 10.'], ['SINGLE, LAYER, SPLIT', 'One program; A and B on every key; B below the split point, A above.'], ['EDIT', 'Which program the panel shows: A or B.'], ['SPLIT AT', 'Where the keys split. C3 to start.']]),
+     S('LFO', 'LFO', 'purple', 'sec5', 'One wobble for all voices.', [['INITIAL AMOUNT', 'Always on, this much. The wheel adds more.'], ['FREQUENCY', 'Slow to buzzing.'], ['SAW, TRIANGLE, SQUARE', 'Mix them.']]),
+     S('OSCILLATOR B', 'Oscillator B', 'blue', 'sec6', 'The second one. Also a modulator.', [['FREQUENCY, FINE', 'Semitones; a little up for width.'], ['SAW, TRIANGLE, PULSE', 'Any together.'], ['PULSE WIDTH', 'Square to thin.'], ['LO FREQ', 'Turns it into a slow LFO for Poly-Mod.'], ['KEYBOARD', 'Off: one pitch for every key. Drones and sync sweeps.']]),
+     S('AMPLIFIER', 'Amplifier', 'green', 'sec7', 'Volume over time.', [['ATTACK ... RELEASE', 'The shape.']]),
+     S('WHEEL-MOD', 'Wheel-Mod', 'purple', 'sec8', 'What the mod wheel does.', [['SOURCE MIX', 'LFO on the left, noise on the right.'], ['FREQ A, FREQ B, PW A, PW B, FILTER', 'Where it goes.']]),
+     S('GLIDE / UNISON', 'Glide and unison', 'yellow', 'sec9', 'Slides and stacks.', [['GLIDE', 'Notes slide into each other.'], ['UNISON', 'All voices on one note. Hold a chord and press it: chord memory.'], ['VOICES, DETUNE, KEY', 'How many stack; how far apart; which key plays.'], ['SPREAD', 'Voices across stereo.']]),
+     S('PROGRAMMER', 'Programmer', 'cyan', 'sec10', 'Programs and how you play.', [['PREV, NEXT, name', 'Step through; click the name for the list.'], ['WRITE', 'Save your own.'], ['BEND', 'Pitch bend range.'], ['VELOCITY, AFTERTOUCH', 'Press to cycle: filter, amp/LFO, both, off.']])],
+    [{'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the cutoff around the knob, not away from it.'}, ZOOM, SIZE],
+    [LOUD, {'icon': 'voices', 'warn': True, 'title': '10 voices, LAYER', 'text': 'Two programs at once: twice the CPU. 5 voices is lighter.'}, LOST, SAVEIT],
+    [{'summary': 'MIDI', 'rows': [['CC 1', 'Mod wheel (Wheel-Mod)'], ['CC 64', 'Sustain'], ['CC 74', 'Cutoff around the knob'], ['Aftertouch', 'Filter and/or LFO']]}],
+    env='adsr', sec_text='One panel as on the original: modulation left, the sound left to right, programs below.',
+    disclaimer='PROBLEM 10 by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Sequential. Prophet is a trademark of Sequential.')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
