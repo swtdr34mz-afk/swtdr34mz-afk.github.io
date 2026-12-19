@@ -79,7 +79,10 @@ def save(path, obj):
 
 
 def sign(data):
-    n, d = (int(x, 16) for x in os.environ["COMMUNITY_SIGN_KEY"].split(":"))
+    key = os.environ.get("COMMUNITY_SIGN_KEY", "")
+    if ":" not in key:
+        sys.exit("no COMMUNITY_SIGN_KEY (repository secret): the banks can't be signed, nothing published")
+    n, d = (int(x, 16) for x in key.split(":"))
     k = (n.bit_length() + 7) // 8
     info = bytes.fromhex("3031300d060960864801650304020105000420") + hashlib.sha256(data).digest()
     em = b"\x00\x01" + b"\xff" * (k - len(info) - 3) + b"\x00" + info
@@ -286,11 +289,26 @@ def main():
         return
     chans = api(f"/guilds/{GUILD}/channels")
     rep = next((c for c in chans if c["name"].endswith("preset-reports")), None)
-    if rep and report:
+    me = api("/users/@me")["id"]
+    if rep is None:   # (made private on the first run: the owner and this bot only; without the right: DMs)
+        try:
+            rep = api(f"/guilds/{GUILD}/channels", "POST", {"name": "preset-reports", "type": 0, "permission_overwrites": [
+                {"id": GUILD, "type": 0, "deny": "1024"}, {"id": me, "type": 1, "allow": "3072"},
+                {"id": owner, "type": 1, "allow": "1024"}]})
+        except urllib.error.HTTPError as e:
+            print("no #preset-reports and can't make it:", e.code)
+    if report:
+        to = rep["id"] if rep else api("/users/@me/channels", "POST", {"recipient_id": owner})["id"]
         for i in range(0, len(report), 15):
-            api(f"/channels/{rep['id']}/messages", "POST", {"content": "\n".join(report[i:i + 15])[:1990],
-                                                            "allowed_mentions": {"parse": []}})
-    role = next((r for r in api(f"/guilds/{GUILD}/roles") if r["name"] == ROLE), None)
+            api(f"/channels/{to}/messages", "POST", {"content": "\n".join(report[i:i + 15])[:1990],
+                                                     "allowed_mentions": {"parse": []}})
+    roles = api(f"/guilds/{GUILD}/roles")
+    role = next((r for r in roles if r["name"] == ROLE), None)
+    if role is None and any(n >= MIN_GOOD for n in good.values()):   # (made below the bot's own role)
+        try:
+            role = api(f"/guilds/{GUILD}/roles", "POST", {"name": ROLE, "hoist": False, "mentionable": False})
+        except urllib.error.HTTPError as e:
+            print("can't make the role:", e.code)
     if role:
         for uid, n in good.items():
             if n >= MIN_GOOD:
