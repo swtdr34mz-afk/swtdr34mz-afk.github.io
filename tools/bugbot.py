@@ -435,9 +435,16 @@ def main():
     if mode == "progress":   # (the given issues' posts get the tag "in progress": BUGBOT_ISSUES=173,187,...)
         want = {int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x.strip()}
         for p in st["posts"].values():
-            if p["issue"] in want and not p.get("fixed"):
+            if p["issue"] in want:
+                if p.get("fixed"):   # (reported again after the fix: open again, the fix wasn't the whole story)
+                    p["fixed"] = False
+                    save(st)
+                    gh(f"/issues/{p['issue']}", "PATCH", {"state": "open"})
                 try:
-                    set_tag(dc(f"/channels/{p['channel']}"), f, "in progress")
+                    t = dc(f"/channels/{p['channel']}")
+                    if t.get("thread_metadata", {}).get("archived"):
+                        dc(f"/channels/{p['channel']}", "PATCH", {"archived": False})
+                    set_tag(t, f, "in progress")
                     print(f"in progress: #{p['issue']}")
                 except RuntimeError as e:
                     print(f"progress #{p['issue']}:", e)
