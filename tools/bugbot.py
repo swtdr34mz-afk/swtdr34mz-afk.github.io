@@ -427,6 +427,16 @@ def main():
                     continue
                 print(f"  [{m['timestamp'][:16]}] {m['author']['username']}: " + text_of(m).replace("\n", " | ")[:600])
         return
+    if mode == "progress":   # (the given issues' posts get the tag "in progress": BUGBOT_ISSUES=173,187,...)
+        want = {int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x.strip()}
+        for p in st["posts"].values():
+            if p["issue"] in want and not p.get("fixed"):
+                try:
+                    set_tag(dc(f"/channels/{p['channel']}"), f, "in progress")
+                    print(f"in progress: #{p['issue']}")
+                except RuntimeError as e:
+                    print(f"progress #{p['issue']}:", e)
+        return
     if mode == "close":   # (once: every fixed post gets its tag and is closed in the forum; no new issues)
         fixes(st, f)
         for p in st["posts"].values():
