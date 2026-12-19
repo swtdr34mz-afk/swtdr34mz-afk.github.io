@@ -416,6 +416,15 @@ def main():
                 gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
                 print(f"said in #{n}")
         return
+    if mode == "show":   # (read only: the messages of the given issues' posts, archived or not)
+        want = {int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x.strip()}
+        for p in st["posts"].values():
+            if p["issue"] in want:
+                print(f"=== #{p['issue']}")
+                for m in sorted(dc(f"/channels/{p['channel']}/messages?limit=8"), key=lambda m: int(m["id"])):
+                    if m["author"]["id"] != me and text_of(m):
+                        print(f"  [{m['timestamp'][:16]}] {m['author']['username']}: " + text_of(m).replace("\n", " | ")[:500])
+        return
     if mode == "list":   # (read only: every open forum post with its messages, for the bug chat; posts nothing)
         active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
         for t in sorted([t for t in active if t.get("parent_id") == f["id"]], key=lambda t: int(t["id"])):
