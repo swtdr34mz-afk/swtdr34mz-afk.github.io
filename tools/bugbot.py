@@ -423,7 +423,7 @@ def main():
                 print(f"=== #{p['issue']}")
                 for m in sorted(dc(f"/channels/{p['channel']}/messages?limit=8"), key=lambda m: int(m["id"])):
                     if m["author"]["id"] != me and text_of(m):
-                        print(f"  [{m['timestamp'][:16]}] {m['author']['username']}: " + text_of(m).replace("\n", " | ")[:500])
+                        print(f"  [{m['timestamp'][:16]}] {m['author']['username']}: " + text_of(m).replace("\n", " | ")[:2500])
         return
     if mode == "list":   # (read only: every open forum post with its messages, for the bug chat; posts nothing)
         active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
