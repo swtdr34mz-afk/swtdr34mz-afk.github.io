@@ -105,9 +105,12 @@ def clean(raw, syn):
         pid = el.get("id")
         if pid not in syn["params"] or pid in vals:   # (unknown ids dropped; the first of a doubled id counts)
             continue
-        v = float(el.get("value", "nan"))
-        if not math.isfinite(v):
-            return None, f"bad value for {pid}"
+        try:
+            v = float(el.get("value", "nan"))
+        except ValueError:
+            v = float("nan")
+        if not math.isfinite(v):   # (a knob an older version didn't save properly: its default, the preset stays)
+            continue
         lo, hi, _ = syn["params"][pid]
         vals[pid] = min(hi, max(lo, v))
     c = root.get("swtdCategory", "")
