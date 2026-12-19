@@ -734,6 +734,53 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
     sec_say='No section zoom here: the panel is one big instrument. Drag the window bigger. I would, if I had hands.',
     env=None, cc74=True, disclaimer='HERZRASEN by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Elektron. Analog Rytm is a trademark of Elektron.')
 
+# ============================================================================================ ENDEGELAENDE ===
+M['endegelaende'] = manual('endegelaende', 'ENDEGELÄNDE',
+    'An eight-track hybrid drum machine in the spirit of the Polyend Drums: four analog-style voices (kick, snare, tom, perc), four digital ones (two hats, a cymbal, a sample track for your own WAVs), ten knobs per track, a 64-step sequencer with locks, chance and repeats, and the X0Y fader.',
+    'Hi. I\'m <b>P0TI</b>. ENDEGELÄNDE. German for the end of the line. I\'ve been there for years. It\'s quiet. Then someone presses PLAY.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put ENDEGELÄNDE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a kit', 'text': 'The bar at the top: <kbd>◀</kbd> <kbd>▶</kbd> or click the name. Start with SIG ENDSTATION.', 'img': 'topbar'},
+     {'no': 'STEP 3', 'title': 'Press play', 'text': 'PLAY bottom right, or play in your DAW. Click the grid: each row a track, each key a step. White light: a trig. I don\'t light up. Ever.'}],
+    [S('TRACKS', 'The track columns', 'cyan', 'tracks', 'Eight columns, one per track: KICK SNARE TOM PERC, CLOSED HAT OPEN HAT CYMBAL SAMPLE.', [
+        ['MODEL', 'Turn it: the track\'s next machine. Its picture and name show on the OLED; "A" in a box: an analog voice.'],
+        ['OLED', 'Click: the track plays. Double click: load a sample. Right click: the track\'s menu - machines, samples, copy and paste, clear. While a knob turns it shows that knob\'s value.'],
+        ['A, B, C', 'The machine\'s own three knobs. What they do depends on the machine - the OLED says.'],
+        ['PITCH, DECAY', 'The tuning and how long it rings.'], ['LFO, FX1, FX2', 'The LFO\'s depth, the send to the delay, the send to the reverb.'],
+        ['PAN, VOLUME', 'Where it sits and how loud.'],
+        ['Knobs', 'Drag up and down, Shift: fine. Double click: default. Right click: your DAW\'s menu (MIDI learn, automation).']]),
+     S('MASTER', 'The master row and X0Y', 'orange', 'master', 'Under the columns.', [
+        ['X, Y', 'Click X (it lights): every knob you turn now goes into state X, the kit stays as it is. Click again: done. The same with Y.'],
+        ['X0Y fader', 'The middle: the kit as it is. Left: state X, right: state Y, and everything in between. It\'s a real parameter - automate it, MIDI learn it.'],
+        ['FILL', 'Hold it: the FILL conditions play.'], ['FX1, FX2', 'The delay\'s and the reverb\'s return.'],
+        ['EQUALIZER', 'A tilt on the whole mix: left darker, right brighter.'], ['COMPRESSOR', 'How much of the squeezed mix you hear.'],
+        ['SETTINGS', 'Split voices, quantised live recording, metronome, separate outputs, a MIDI channel per track.'],
+        ['CHANCE, REPEAT, MICROMOVE', 'With a step held: how likely it plays, a roll of repeats, early or late.'],
+        ['SWING, TEMPO', 'The groove and the tempo. While the DAW plays, its tempo leads.'],
+        ['PAGE', 'Turn: which 16 of the 64 steps. Push: one track\'s 64 steps on the grid, push again: four tracks.']]),
+     S('GRID', 'The grid', 'purple', 'grid', '4 x 16 keys: four tracks, sixteen steps.', [
+        ['Click', 'A trig on or off. Gold: where the sequence is.'], ['Alt + click', 'A trigless lock: it changes the sound, starts nothing.'],
+        ['Right click, long press', 'The step is held and lights red: every knob you turn now writes a lock for it. Double click a knob: that lock goes. Shift + right click: hold more steps.'],
+        ['A small second dash', 'The step has a lock, a chance or a repeat.']]),
+     S('KEYS', 'Track keys, meters, functions', 'green', 'keys', 'Right of the grid.', [
+        ['Track keys', 'Click: select, play, show its four rows. White: on the grid, red: muted. MUTE lit: the keys mute.'],
+        ['Meters', 'Every track\'s level. The yellow bar: the page.'],
+        ['ALT', 'Second functions: Alt + Clear clears the pattern, Alt + Pattern shows 65-128.'],
+        ['CLEAR', 'The held steps, or the track. ALT + double click a knob: only that knob\'s locks, on the whole track.'],
+        ['SONG, PATTERN, KIT', 'Song mode and chains; the patterns on the grid; the kits.'],
+        ['REC, PLAY', 'REC: what you play is recorded. PLAY twice quickly: every tail off at once.']])],
+    [{'icon': 'knob', 'title': 'SOUND', 'text': 'SOUND in the top bar: one track\'s whole sound on one screen - machine, sample layer, filter and its envelope, amp, two LFOs, effects. The hardware hides the deep stuff. I hide nothing. There\'s nothing in me.'},
+     {'icon': 'seq', 'title': 'SEQ', 'text': 'SEQ in the top bar: all eight tracks at once with velocities, conditions, micro timing, pattern banks, groove, kit morph and mutate.'},
+     {'icon': 'voices', 'title': 'Your own samples', 'text': 'Drop a WAV on a track\'s column: on the SAMPLE track it plays alone, on the others it lies under the machine. No factory library. Your sounds, your problem.'},
+     {'icon': 'seq', 'title': 'Copy tracks', 'text': 'Right click an OLED or MODEL: copy the track - steps and sound - and paste it onto another, or only the sound.'},
+     {'icon': 'cc', 'title': 'Eight outputs', 'text': 'Main plus seven stereo outs, the hats share one. SETTINGS: separate outputs.'},
+     {'icon': 'cc', 'title': 'Controller', 'text': 'CC 16-23 turn the selected track\'s A, Pitch, B, Decay, C, LFO, FX1, FX2.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Delay feedback up, drive up', 'text': 'It gets loud before it gets ugly. A limiter is in there. Your ears aren\'t replaceable.'}, LOST, SAVEIT],
+    [{'summary': 'Signature kits', 'rows': [['INIT', 'Empty. Start here.'], ['SIG ENDSTATION', 'Warehouse techno, 132 BPM'], ['SIG FUNKLOCH', 'Broken electro, 128 BPM'], ['SIG ABSTELLGLEIS', 'Half-time, 88 BPM']]},
+     {'summary': 'MIDI', 'rows': [['36 KD, 38 SD, 45 TM, 39 PC', 'General MIDI drum notes'], ['42 / 46 hats, 49 CY, 54 SP', '...and the rest'], ['60 and up', 'The selected track, chromatic'], ['Right-click a knob', 'MIDI learn, automation']]}],
+    sec_text='The eight track columns on top, the master row under them, the grid bottom left, the track keys and functions bottom right.',
+    sec_say='No section zoom here: one panel, one instrument. Drag the window bigger.',
+    env=None, cc74=False, disclaimer='ENDEGELÄNDE by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Polyend. Polyend Drums is a trademark of Polyend.')
+
 # ============================================================================================== DAUERWELLE ===
 M['dauerwelle'] = manual('dauerwelle', 'DAUERWELLE',
     'A synthwave drum machine in the spirit of the Alesis SR-16: twelve pads, 100 patterns with A, B and fills, dry and mix-ready 80s drums with big toms, an ANALOG engine, GATE \'81, TAPE, your own samples on every pad and a stereo out per pad.',
