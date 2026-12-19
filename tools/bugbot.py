@@ -416,6 +416,15 @@ def main():
                 gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
                 print(f"said in #{n}")
         return
+    if mode == "prunetags":   # (only status, system and "other": a forum has room for 20 tags, there are more plugins)
+        keepw = ("open", "progress", "fixed", "windows", "mac", "linux", "mpc", "other")
+        tags = f.get("available_tags", [])
+        keep = [{k: t[k] for k in ("id", "name", "moderated", "emoji_id", "emoji_name") if k in t}
+                for t in tags if any(w in t["name"].lower() for w in keepw)]
+        print("removing:", [t["name"] for t in tags if t["id"] not in {k["id"] for k in keep}])
+        dc(f"/channels/{f['id']}", "PATCH", {"available_tags": keep})
+        print("kept:", [k["name"] for k in keep])
+        return
     if mode == "tag":   # (a plugin's tag in the forum: BUGBOT_TEXT=name; Discord allows 20 tags in a forum)
         name = os.environ.get("BUGBOT_TEXT", "").strip()
         tags = f.get("available_tags", [])
