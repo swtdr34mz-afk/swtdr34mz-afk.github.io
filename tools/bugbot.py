@@ -466,6 +466,10 @@ def main():
             try:
                 t = dc(f"/channels/{p['channel']}")
                 if not t.get("thread_metadata", {}).get("archived"):
+                    last = dc(f"/channels/{p['channel']}/messages?limit=1")
+                    if last and last[0]["author"]["id"] != me:   # (the reporter wrote again after the fix: leave it open)
+                        print(f"NEW REPLY after fix, left open: #{p['issue']}")
+                        continue
                     set_tag(t, f, "fixed")
                     dc(f"/channels/{p['channel']}", "PATCH", {"archived": True})
                     print(f"closed: #{p['issue']}")
