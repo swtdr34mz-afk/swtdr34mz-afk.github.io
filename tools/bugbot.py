@@ -416,6 +416,18 @@ def main():
                 gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
                 print(f"said in #{n}")
         return
+    if mode == "tag":   # (a plugin's tag in the forum: BUGBOT_TEXT=name; Discord allows 20 tags in a forum)
+        name = os.environ.get("BUGBOT_TEXT", "").strip()
+        tags = f.get("available_tags", [])
+        print("forum tags:", len(tags), [t["name"] for t in tags])
+        if name and not any(t["name"].lower() == name.lower() for t in tags):
+            if len(tags) >= 20:
+                print("no room: 20 tags already")
+            else:
+                keep = [{k: t[k] for k in ("id", "name", "moderated", "emoji_id", "emoji_name") if k in t} for t in tags]
+                dc(f"/channels/{f['id']}", "PATCH", {"available_tags": keep + [{"name": name[:20]}]})
+                print("added tag:", name)
+        return
     if mode == "show":   # (read only: the messages of the given issues' posts, archived or not)
         want = {int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x.strip()}
         for p in st["posts"].values():
