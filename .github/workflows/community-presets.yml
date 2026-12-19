@@ -1,0 +1,35 @@
+# The community preset banks (tools/community_presets.py): every night from the Discord forum #presets, signed,
+# for the plugins' COMMUNITY browser. By hand: Actions -> "Community presets" -> Run workflow.
+name: Community presets
+on:
+  schedule:
+    - cron: "7 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: community-presets
+  cancel-in-progress: false
+jobs:
+  banks:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - name: ffmpeg (the demo clips)
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - name: banks
+        env:
+          DISCORD_BOT_PRESETS: ${{ secrets.DISCORD_BOT_PRESETS }}
+          COMMUNITY_SIGN_KEY: ${{ secrets.COMMUNITY_SIGN_KEY }}
+        run: python3 tools/community_presets.py
+      - name: keep them
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add presets/community
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Community presets [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
