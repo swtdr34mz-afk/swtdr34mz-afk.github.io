@@ -206,8 +206,9 @@ if tools_page and os.path.exists(tools_page):
         tools.append(entry)
 
 # the DAW (its own section on the homepage): in P0RT4L with the apps, installed and updated like a tool
-d4 = re.search(r'<section id="d4wn">(.*?)</section>', page, re.S)
-sec = d4.group(1) if d4 else ""
+# the section may carry more attributes (class, data-repo ...) - the tag itself counts as part of it
+d4 = re.search(r'<section\b([^>]*\bid="d4wn"[^>]*)>(.*?)</section>', page, re.S)
+sec = (d4.group(1) + d4.group(2)) if d4 else ""
 # the repo comes from whatever in the section carries data-repo (a card, or the big D4WN grid)
 for m in re.finditer(r'data-repo="([^"]+)"', sec):
     body = sec
