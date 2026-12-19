@@ -408,6 +408,11 @@ def main():
         for p in st["posts"].values():
             if p["issue"] == n:
                 reply(p["channel"], os.environ["BUGBOT_TEXT"], p.get("message"), user(p))
+                if not p.get("fixed"):   # (answered and being worked on: "in progress"; close sets "fixed" later)
+                    try:
+                        set_tag(dc(f"/channels/{p['channel']}"), f, "in progress")
+                    except RuntimeError as e:
+                        print("tag:", e)
                 gh(f"/issues/{n}/comments", "POST", {"body": "Asked on Discord:\n\n" + os.environ["BUGBOT_TEXT"]})
                 print(f"said in #{n}")
         return
