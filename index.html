@@ -53,8 +53,11 @@
   .d4h-bar i{width:10px;height:10px;border-radius:50%;background:#1d3133}
   .d4h-bar i:first-child{background:#ff2bd6aa}
   .d4h-bar span{margin-left:8px;color:var(--cyan)}
-  .d4h-bar .d4h-cap{margin-left:auto;color:var(--muted);letter-spacing:.1em}
+  .d4h-bar .d4h-cap{margin-left:auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);letter-spacing:.1em}
+  @media (max-width:600px){.d4h-bar .d4h-cap{font-size:9px;letter-spacing:.04em}}
   .d4h-stage{position:relative;aspect-ratio:1600/960}
+  .d4h-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+  .d4h-stage video.on{opacity:1}
   .d4h-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.1s ease,transform 4.2s ease}
   .d4h-stage img.on{opacity:1;transform:scale(1)}
   .d4h-feat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:22px 0 0;padding:0;list-style:none}
@@ -703,8 +706,8 @@
     <p class="d4h-sub">A free DAW, built for the night.</p>
   </div>
   <a class="d4h-win" href="manuals/d4wn/" aria-label="The D4WN manual">
-    <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">4AM, the built-in synth</span></div>
-    <div class="d4h-stage" id="d4hstage"><img src="img/d4wn/show/s0.jpg" alt="D4WN: 4AM, the built-in synth" data-cap="4AM, the built-in synth" class="on" loading="lazy"><img src="img/d4wn/show/s1.jpg" alt="D4WN: K1T, the built-in drum machine" data-cap="K1T, the built-in drum machine" loading="lazy"><img src="img/d4wn/show/s2.jpg" alt="D4WN: 4AM in its purple skin" data-cap="4AM in its purple skin" loading="lazy"><img src="img/d4wn/show/s3.jpg" alt="D4WN: IDEA: type &quot;synthwave&quot;, get drums, bass, chords" data-cap="IDEA: type &quot;synthwave&quot;, get drums, bass, chords" loading="lazy"><img src="img/d4wn/show/s4.jpg" alt="D4WN: K1T with the ERROR KIT drums" data-cap="K1T with the ERROR KIT drums" loading="lazy"><img src="img/d4wn/show/s5.jpg" alt="D4WN: 4AM: the CONCRETE preset" data-cap="4AM: the CONCRETE preset" loading="lazy"><img src="img/d4wn/show/s6.jpg" alt="D4WN: Mastering built in" data-cap="Mastering built in" loading="lazy"></div>
+    <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">Play: she dances to your beat</span></div>
+    <div class="d4h-stage" id="d4hstage"><video class="on" src="img/d4wn/film/dance.mp4" poster="img/d4wn/film/dance.jpg" muted playsinline autoplay preload="metadata" data-cap="Play: she dances to your beat" aria-label="D4WN playing a song, the hologram dances"></video><img src="img/d4wn/show/s0.jpg" alt="D4WN: 4AM, the built-in synth" data-cap="4AM, the built-in synth" loading="lazy"><img src="img/d4wn/show/s1.jpg" alt="D4WN: K1T, the built-in drum machine" data-cap="K1T, the built-in drum machine" loading="lazy"><img src="img/d4wn/show/s2.jpg" alt="D4WN: 4AM in its purple skin" data-cap="4AM in its purple skin" loading="lazy"><img src="img/d4wn/show/s3.jpg" alt="D4WN: IDEA: type &quot;synthwave&quot;, get drums, bass, chords" data-cap="IDEA: type &quot;synthwave&quot;, get drums, bass, chords" loading="lazy"><img src="img/d4wn/show/s4.jpg" alt="D4WN: K1T with the ERROR KIT drums" data-cap="K1T with the ERROR KIT drums" loading="lazy"><img src="img/d4wn/show/s5.jpg" alt="D4WN: 4AM: the CONCRETE preset" data-cap="4AM: the CONCRETE preset" loading="lazy"><img src="img/d4wn/show/s6.jpg" alt="D4WN: Mastering built in" data-cap="Mastering built in" loading="lazy"></div>
   </a>
   <ul class="d4h-feat">
     <li>Every SWTD synth and effect already inside</li><li>Mastering built in</li><li>Light on your CPU</li><li>Type &ldquo;synthwave drums&rdquo;, get a beat</li>
@@ -2789,10 +2792,16 @@
   // MEASURED legend: click shows only the measured plugins
   { const lb = document.getElementById('lbtn');
     if (lb) lb.addEventListener('click', () => { const on = document.body.classList.toggle('monly'); lb.setAttribute('aria-pressed', on); if (on) document.getElementById('vst').scrollIntoView({behavior: 'smooth'}); }); }
-  // D4WN hero window: synths inside D4WN, one after the other
+  // D4WN hero window: the film (she dances), then the pictures, then the film again
   { const st = document.getElementById('d4hstage'), cap = document.getElementById('d4hcap');
-    if (st) { const im = [...st.querySelectorAll('img')]; let k = 0; im.slice(1).forEach(i => i.loading = 'eager');
-      setInterval(() => { if (document.hidden) return; im[k].classList.remove('on'); k = (k + 1) % im.length; im[k].classList.add('on'); cap.textContent = im[k].dataset.cap; }, 3600); } }
+    if (st) { const it = [...st.querySelectorAll('img,video')]; let k = 0, tm = 0;
+      it.forEach(i => { if (i.tagName === 'IMG') i.loading = 'eager'; });
+      const go = n => { it[k].classList.remove('on'); k = n % it.length; const e = it[k]; e.classList.add('on'); cap.textContent = e.dataset.cap;
+        clearTimeout(tm);
+        if (e.tagName === 'VIDEO') { e.currentTime = 0; const p = e.play(); if (p) p.catch(() => { tm = setTimeout(() => go(k + 1), 8000); }); }
+        else tm = setTimeout(() => go(k + 1), 3600); };
+      const v = st.querySelector('video'); if (v) v.addEventListener('ended', () => go(k + 1));
+      go(0); } }
   fetch('releases.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
     .then(data => {
