@@ -200,6 +200,15 @@
   .actions .btn{padding:9px 13px;font-size:11px}
 
   /* ---------- install ---------- */
+  .install.tabbed{display:block;max-width:980px;margin:0 auto}
+  .itabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}
+  .itabs button{padding:10px 16px;background:transparent;border:1px solid #1d3133;color:#9fbfc0;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s,box-shadow .2s}
+  .itabs button:hover{border-color:var(--cyan-dim);color:var(--text)}
+  .itabs button[aria-selected="true"]{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px #00f6ff33}
+  .install.tabbed .box{display:none;padding:28px 34px}
+  .install.tabbed .box.on{display:block;animation:ifade .25s ease}
+  .install.tabbed .box h3{display:none}
+  @keyframes ifade{from{opacity:0;transform:translateY(4px)}}
   .install{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
   .box{border:1px solid var(--line);background:var(--panel);padding:24px}
   .box h3{margin:0 0 14px;font-family:var(--mono);font-size:15px;letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
@@ -1963,6 +1972,24 @@
       </ol>
     </div>
   </div>
+<script>
+{ /* INSTALL: one tab at a time instead of six boxes of different height */
+  const wrap = document.querySelector('#install .install');
+  if (wrap) {
+    const boxes = [...wrap.querySelectorAll(':scope > .box')], bar = document.createElement('div');
+    bar.className = 'itabs'; bar.setAttribute('role', 'tablist');
+    const mac = /Mac/.test(navigator.platform || navigator.userAgent);
+    let start = 0;
+    const btns = boxes.map((b, i) => {
+      const t = b.querySelector('h3').textContent.replace(/^VST\s*·\s*/i, '');
+      if (mac && /^mac$/i.test(t.trim())) start = i;
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.setAttribute('role', 'tab');
+      x.onclick = () => show(i); bar.append(x); b.setAttribute('role', 'tabpanel'); return x; });
+    function show(i) { boxes.forEach((b, k) => b.classList.toggle('on', k === i)); btns.forEach((x, k) => x.setAttribute('aria-selected', k === i)); }
+    wrap.classList.add('tabbed'); wrap.prepend(bar); show(start);
+  }
+}
+</script>
 </section>
 
 <section id="community">
