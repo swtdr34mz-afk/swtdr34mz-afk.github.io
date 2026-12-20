@@ -2886,7 +2886,7 @@
   /* ---------- count the numbers up ---------- */
   // the numbers count the cards on the page, so they are always right
   document.querySelectorAll('[data-of]').forEach(b => {
-    const n = document.querySelectorAll('#' + b.dataset.of + ' article.card').length;
+    const n = b.dataset.n ? +b.dataset.n : document.querySelectorAll('#' + b.dataset.of + ' article.card').length;
     if (n) { b.dataset.count = n; b.textContent = n; }
   });
   function countTo(b, end, from = 0) {

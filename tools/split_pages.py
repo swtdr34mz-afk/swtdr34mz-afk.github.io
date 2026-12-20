@@ -70,6 +70,14 @@ def hide_cards(html):
 
 
 src = hide_cards(src)
+# the counters on the main page: the sections that moved to their own pages are counted here
+def count(html, sid):
+    a, b = section(html, sid)
+    return html[a:b].count('<article class="card"')
+
+
+for sid in ("vst", "fx", "mpc", "fm1"):
+    src = src.replace(f'data-of="{sid}"', f'data-of="{sid}" data-n="{count(src, sid)}"', 1)
 boxes = {sid: src[slice(*install_box(src, SUBS[sid][1]))] for sid in SUBS}
 
 # the main page
