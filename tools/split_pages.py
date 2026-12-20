@@ -56,6 +56,20 @@ def renumber(html):
     return re.sub(r'<span class="idx">\d\d</span>', f, html)
 
 
+# cards that stay in P0RT4L (hub.json is built from the source index.html) but not on the page
+HIDE = ["SCHALL-RAUM"]
+
+
+def hide_cards(html):
+    for repo in HIDE:
+        m = re.search(r'\n\s*<article class="card" data-repo="%s"' % re.escape(repo), html)
+        if m:
+            end = html.index("</article>", m.end()) + len("</article>")
+            html = html[:m.start()] + html[end:]
+    return html
+
+
+src = hide_cards(src)
 boxes = {sid: src[slice(*install_box(src, SUBS[sid][1]))] for sid in SUBS}
 
 # the main page
