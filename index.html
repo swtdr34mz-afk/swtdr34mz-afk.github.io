@@ -63,6 +63,7 @@
   .d4h-feat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:22px 0 0;padding:0;list-style:none}
   .d4h-feat li{padding:7px 12px;border:1px solid #1d3133;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#cfe}
   .d4h-cta{margin-top:22px}
+  .d4dlbox{max-width:420px;margin:26px auto 0!important}
   .d4band{display:block;text-align:center;padding:9px 16px;margin:0 0 48px;border-top:1px solid var(--cyan-dim);border-bottom:1px solid var(--cyan-dim);background:linear-gradient(90deg,transparent,#00f6ff0d,transparent);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cfe;}
   .d4band b{color:var(--cyan);margin-right:10px}
   .d4band span{color:var(--cyan);margin-left:8px}
@@ -712,12 +713,9 @@
   <ul class="d4h-feat">
     <li>Every SWTD synth and effect already inside</li><li>Mastering built in</li><li>Light on your CPU</li><li>Type &ldquo;synthwave drums&rdquo;, get a beat</li>
   </ul>
-  <div class="d4h-cta d4get">
-    <span class="ver" data-ver>v1.0.0</span>
-    <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
-    <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
-    <a class="btn solid" href="https://github.com/swtdr34mz-afk/D4WN/releases/latest" target="_blank" rel="noopener">&darr; Linux</a>
-    <a class="btn ghost" href="manuals/d4wn/">Manual</a>
+  <div class="d4h-cta getit d4dlbox">
+    <a class="btn solid big d4dl" href="#p0rt4l" title="Installs and updates D4WN with P0RT4L">&darr; Download</a>
+    <span class="via">with P0RT4L &middot; installs &amp; updates</span>
   </div>
 </section>
 <section id="what" class="stats-only">
@@ -2751,6 +2749,7 @@
     box.append(a, via); acts.before(box); acts.classList.add('direct');
     hubBtns.push(a);
   });
+  document.querySelectorAll('.d4dl').forEach(a => hubBtns.push(a));   /* D4WN: the same big DOWNLOAD (P0RT4L) */
   // the P0RT4L file for this computer, from its newest complete release (releases.json); unknown system: the P0RT4L section
   function hubLinks(rel) {
     if (!OS || !rel || !rel.assets) return;
