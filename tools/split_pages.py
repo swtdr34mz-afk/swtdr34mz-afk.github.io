@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Splits the source index.html into the published pages.
+
+index.html in the repo keeps every section (the other tools - releases, previews, hub list - read it as before).
+For the site it becomes three pages:
+  <out>/index.html      everything but the MPC plugins and the FM-1 mods
+  <out>/mpc/index.html  the MPC plugins and how to install them
+  <out>/fm1/index.html  the FM-1 mods and how to install them
+
+usage: split_pages.py index.html <outdir>
+"""
+import re
+import sys
+from pathlib import Path
+
+src = Path(sys.argv[1]).read_text(encoding="utf-8")
+out = Path(sys.argv[2])
+
+SUBS = {
+    "mpc": ("MPC PLUGINS", "MPC", "SWTDR34MZ — free MPC plugins", "Free plugins for Akai MPC standalone."),
+    "fm1": ("FM-1 MODS", "FM-1 Mods", "SWTDR34MZ — FM-1 mods", "Free alternative firmwares for the M-VAVE FM-1."),
+}
+
+
+def section(html, sid):
+    m = re.search(r'<section[^>]*\bid="%s"' % sid, html)
+    if not m:
+        raise SystemExit(f"no section {sid}")
+    end = html.index("</section>", m.start()) + len("</section>")
+    while end < len(html) and html[end] == "\n":
+        end += 1
+    return m.start(), end
+
+
+def drop(html, sid):
+    a, b = section(html, sid)
+    return html[:a] + html[b:]
+
+
+def install_box(html, title):
+    """start/end of the install box with this <h3>"""
+    i = html.index(f"<h3>{title}</h3>")
+    a = html.rindex('<div class="box"', 0, i)
+    a = html.rindex("\n", 0, a) + 1
+    b = html.index("\n    </div>\n", i) + len("\n    </div>\n")
+    return a, b
+
+
+def renumber(html):
+    n = 0
+
+    def f(m):
+        nonlocal n
+        n += 1
+        return f'<span class="idx">{n:02d}</span>'
+    return re.sub(r'<span class="idx">\d\d</span>', f, html)
+
+
+boxes = {sid: src[slice(*install_box(src, SUBS[sid][1]))] for sid in SUBS}
+
+# the main page
+main = src
+for sid in SUBS:
+    main = drop(main, sid)
+    a, b = install_box(main, SUBS[sid][1])
+    main = main[:a] + main[b:]
+    main = main.replace(f'href="#{sid}"', f'href="{sid}/"')
+    main = re.sub(r'<button type="button" data-f="%s">[^<]*</button>' % sid, '', main)
+a, b = section(main, "tools")
+main = main[:b] + ('<p class="morepg">Also here: <a href="mpc/">MPC plugins &rarr;</a>'
+                   ' <a href="fm1/">FM-1 mods &rarr;</a></p>\n\n') + main[b:]
+main = renumber(main)
+(out / "index.html").write_text(main, encoding="utf-8")
+
+# the two pages of their own
+KEEP = {"install"}
+for sid, (head, box, title, desc) in SUBS.items():
+    p = src
+    for other in re.findall(r'<section[^>]*\bid="([\w-]+)"', src):
+        if other != sid and other not in KEEP:
+            p = drop(p, other)
+    # the install section: only this page's box
+    for t in re.findall(r'<div class="box"[^>]*>\s*<h3>([^<]+)</h3>', p):
+        if t != box:
+            a, b = install_box(p, t)
+            p = p[:a] + p[b:]
+    # links: this page's own sections stay here, everything else goes to the main page
+    here = {sid, "install"}
+    p = re.sub(r'href="#([\w-]*)"', lambda m: f'href="{sid}/#{m.group(1)}"' if m.group(1) in here
+               else f'href="{m.group(1)}/"' if m.group(1) in SUBS else ('href="./"' if not m.group(1) else f'href="./#{m.group(1)}"'), p)
+    p = p.replace("<head>", '<head>\n<base href="../">', 1)
+    p = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", p, count=1)
+    p = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + desc, p, count=1)
+    p = p.replace('content="https://swtdr34mz-afk.github.io/"', f'content="https://swtdr34mz-afk.github.io/{sid}/"')
+    p = p.replace('<body', f'<body data-page="{sid}"', 1)
+    p = renumber(p)
+    (out / sid).mkdir(parents=True, exist_ok=True)
+    (out / sid / "index.html").write_text(p, encoding="utf-8")
+print("pages: index, " + ", ".join(SUBS))

@@ -148,6 +148,13 @@
   .btn.off{border-color:#2a3a3b;color:var(--muted);pointer-events:none}
   /* plugin cards: one big DOWNLOAD (via P0RT4L), the direct files small underneath */
   .getit{margin-top:auto;padding-top:6px}
+  .morepg{text-align:center;margin:-30px auto 60px;font-family:var(--mono,monospace);letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+  .morepg a{display:inline-block;margin:6px 10px;padding:10px 18px;border:1px solid var(--line,#1f3a40);color:var(--cyan,#00e5ff)}
+  .morepg a:hover{border-color:var(--cyan,#00e5ff)}
+  body[data-page] header.hero{display:none}
+  body[data-page] .itabs, body[data-page] .finder .chips{display:none}
+  body[data-page] #install .box{display:block}
+  body[data-page] main > section:first-of-type, body[data-page] section#mpc, body[data-page] section#fm1{padding-top:110px}
   .tsub{color:var(--text);font-weight:600}
   #tools .actions .btn.webopen{flex:1;justify-content:center}
   .tags ~ .getit{margin-top:0;padding-top:0}
@@ -765,7 +772,7 @@
 <div class="finder" id="finder">
   <div class="fin">
     <div class="chips" role="group" aria-label="Show">
-      <button type="button" data-f="all" class="on">ALL</button><button type="button" data-f="vst">SYNTHS &amp; DRUMS</button><button type="button" data-f="fx">FX</button><button type="button" data-f="mpc">MPC</button><button type="button" data-f="fm1">FM-1</button>
+      <button type="button" data-f="all" class="on">ALL</button><button type="button" data-f="vst">SYNTHS &amp; DRUMS</button><button type="button" data-f="fx">FX</button><button type="button" data-f="tools">TOOLS</button><button type="button" data-f="mpc">MPC</button><button type="button" data-f="fm1">FM-1</button>
     </div>
     <input type="search" id="q" placeholder="Search a name or an original: Prophet, Juno, 303 ..." autocomplete="off" aria-label="Search">
     <span class="hits" id="hits"></span>
@@ -3220,7 +3227,7 @@ document.addEventListener('click', e => {
 {
   /* finder: the chips show one kind, the search matches names, descriptions and the original synth */
   const fin = document.getElementById('finder'), q = document.getElementById('q'), hits = document.getElementById('hits');
-  const SECS = ['vst', 'fx', 'mpc', 'fm1'];
+  const SECS = ['vst', 'fx', 'tools', 'mpc', 'fm1'];
   const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ');
   let kind = 'all', timer;
   function apply() {
