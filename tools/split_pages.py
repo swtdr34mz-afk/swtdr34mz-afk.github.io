@@ -70,6 +70,8 @@ def hide_cards(html):
 
 
 src = hide_cards(src)
+# no MANUAL link on the cards: the manuals have their own page (menu: MANUALS)
+src = re.sub(r'\n\s*<a class="btn ghost" href="manuals/[^"]*">Manual</a>', '', src)
 # the counters on the main page: the sections that moved to their own pages are counted here
 def count(html, sid):
     a, b = section(html, sid)
