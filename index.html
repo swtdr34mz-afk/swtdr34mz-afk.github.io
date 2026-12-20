@@ -155,6 +155,10 @@
   body[data-page] .itabs, body[data-page] .finder .chips{display:none}
   body[data-page] #install .box{display:block}
   body[data-page] main > section:first-of-type, body[data-page] section#mpc, body[data-page] section#fm1{padding-top:110px}
+  /* tool cards: one shape for all - same text height, no file row */
+  #tools .body > p:first-of-type{min-height:calc(6 * 1.7em);line-height:1.7em}
+  #tools .actions.direct, #tools .cfoot{display:none}
+  #tools .getit .via{min-height:1.3em}
   .tsub{color:var(--text);font-weight:600}
   .tags ~ .getit{margin-top:0;padding-top:0}
   .tags ~ .getit + .actions{margin-top:0}
@@ -1657,7 +1661,7 @@
       <div class="body">
         <h3>V0LN4<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p><b class="tsub">Live Visual Plugin.</b> Your music as a live visual. One, two or four living constructions in space, drawn sharp like a 1980s vector animation on an old blueprint — and moved by your sound.</p>
-        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>APP</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/V0LN4/releases/latest" target="_blank" rel="noopener">&darr; All files</a>
           <a class="btn ghost" href="manuals/v0ln4/">Manual</a>
