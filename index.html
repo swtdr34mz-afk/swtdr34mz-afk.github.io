@@ -2865,7 +2865,7 @@
       if (tb && total > 0) {
         tb.dataset.count = total;
         const box = tb.closest('.stats');
-        if (box && box.classList.contains('in')) countTo(tb, total); else tb.textContent = '0';
+        if (box && box.classList.contains('in')) countTo(tb, total); else tb.textContent = total.toLocaleString('en-US');
       }
       liveDownloads();
     })
@@ -2936,7 +2936,8 @@
           if (!tb || total <= old) return;          // never counts backwards
           tb.dataset.count = total;
           const box = tb.closest('.stats');
-          if (box && box.classList.contains('in')) {
+          if (!box || !box.classList.contains('in')) tb.textContent = total.toLocaleString('en-US');   // never stays at "–"
+          else {
             countTo(tb, total, old);
             tb.classList.remove('bump'); void tb.offsetWidth; tb.classList.add('bump');
           }
@@ -2947,6 +2948,7 @@
     setInterval(poll, 120000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   }
+  liveDownloads();   // the live counter does not wait for releases.json (if that fails, it still counts)
 }
 </script>
 <script>
