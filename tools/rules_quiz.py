@@ -219,4 +219,8 @@ def unlock():
 
 
 if __name__ == "__main__":
-    {"dump": dump, "setup": setup, "lock": lock, "unlock": unlock}[sys.argv[1] if len(sys.argv) > 1 else "dump"]()
+    try:
+        {"dump": dump, "setup": setup, "lock": lock, "unlock": unlock}[sys.argv[1] if len(sys.argv) > 1 else "dump"]()
+    except Exception as e:
+        print("::error::" + str(e).replace("\n", " ")[:900])
+        raise
