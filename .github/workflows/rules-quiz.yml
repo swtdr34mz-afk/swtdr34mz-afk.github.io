@@ -1,0 +1,71 @@
+# Rules quiz (tools/rules_quiz.py + quiz/worker.js on Cloudflare): new members only see #rules until they pass it.
+# Start: Actions -> "Rules quiz" -> Run workflow, or change the word in quiz/command.txt and push.
+# Modes: dump, setup (deploys the worker too), deploy (worker only, after a question change), lock, unlock.
+name: Rules quiz
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dump, setup, deploy, lock or unlock'
+        default: 'deploy'
+  push:
+    branches: [main]
+    paths: ['quiz/command.txt', 'quiz/questions.json', 'quiz/worker.js']
+permissions:
+  contents: write
+concurrency:
+  group: rules-quiz
+  cancel-in-progress: false
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: mode
+        run: |
+          M="${{ inputs.mode }}"
+          if [ -z "$M" ]; then
+            if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^quiz/command.txt$'; then M=$(tr -d ' \n\r' < quiz/command.txt); else M=deploy; fi
+          fi
+          echo "MODE=$M" >> $GITHUB_ENV; echo "mode: $M"
+        shell: bash
+      - name: dump
+        if: env.MODE == 'dump'
+        run: python3 tools/rules_quiz.py dump
+      - name: setup (role, post, public key)
+        if: env.MODE == 'setup'
+        run: python3 tools/rules_quiz.py setup
+      - name: deploy the worker
+        if: env.MODE == 'setup' || env.MODE == 'deploy'
+        run: |
+          [ -f quiz/state.json ] || { echo "no setup yet"; exit 0; }
+          export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          PK=$(jq -r .public_key quiz/state.json); ROLE=$(jq -r .role_id quiz/state.json)
+          cd quiz
+          npx -y wrangler@3 deploy worker.js --name rules-quiz --compatibility-date 2026-12-01 \
+            --var PUBLIC_KEY:$PK --var ROLE_ID:$ROLE --var GUILD_ID:1575084208001523804
+          printf '%s' "$DISCORD_BOT_TOKEN" | npx -y wrangler@3 secret put DISCORD_BOT_TOKEN --name rules-quiz
+      - name: point the bot's interactions to the worker
+        if: env.MODE == 'setup'
+        env:
+          QUIZ_URL: https://rules-quiz.swtdr34mz.workers.dev
+        run: python3 tools/rules_quiz.py setup
+      - name: lock
+        if: env.MODE == 'lock'
+        run: python3 tools/rules_quiz.py lock
+      - name: unlock
+        if: env.MODE == 'unlock'
+        run: python3 tools/rules_quiz.py unlock
+      - name: keep the state
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add quiz/state.json quiz/dump.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Rules quiz: state [skip ci]"
+          git pull -q --rebase origin main && git push -q
