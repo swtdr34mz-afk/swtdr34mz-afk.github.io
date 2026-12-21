@@ -116,7 +116,7 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', (vst.group
         "description": text(desc.group(1)) if desc else "",
         "image": picture(img.group(1), os.path.dirname(os.path.abspath(page_file))) if img else "",
         "tags": tags,
-        "category": (re.search(r'data-cat="([^"]+)"', attrs) or [None, "synth"])[1],   # synth, drum or fx
+        "category": (re.search(r'data-cat="([^"]+)"', attrs) or [None, "synth"])[1],   # synth, drum, instrument or fx
         "version": version(rel.get("tag")),
         "date": rel.get("date") or "",
         "notes": clean(rel.get("notes")),
