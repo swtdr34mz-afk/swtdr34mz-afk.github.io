@@ -1920,7 +1920,7 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
         ['MACRO 1, 2', 'Their names change with the preset: BLOOM, SHIMMER, STORM, HEAVEN, MELT, GLITCH ...']]),
      S('PERFORM', 'Page PERFORM', 'cyan', 'p0', 'The first page: four macros that are the same on every preset. Each moves many lights at once and far. At 0 the preset as it is. Made for MIDI Learn.', [
         ['MELT', 'The piano melts into a slow cloud of grains.'], ['FLOW', 'Long grains drift slowly through the note, wide and soft.'],
-        ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['GLOW', 'Warm and golden: felt, a maj9 halo, the pedal down.']]),
+        ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['GLOW', 'Warm and golden: felt, an octave halo, the pedal down.']]),
      S('PIANO', 'Page PIANO', 'teal', 'p1', 'The piano itself.', [
         ['TONE', 'Bright or dark.'], ['DYNAMICS', 'How much your touch matters.'], ['MIX', 'Dry piano (down) .. only grains (up).'],
         ['PEDAL', 'The damper: up, the piano rings on.'], ['FELT', 'Felt between hammer and string: softer, warmer.'], ['VOLUME', 'Everything.']]),
