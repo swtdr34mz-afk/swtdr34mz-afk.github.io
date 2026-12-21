@@ -215,7 +215,8 @@ for m in re.finditer(r'data-repo="([^"]+)"', sec):
     repo = m.group(1)
     h3 = re.search(r"<h3>(.*?)</h3>", body, re.S) or re.search(r"<h2>(.*?)</h2>", body, re.S)
     desc = re.search(r'<div class="sec-head">.*?<p>(.*?)</p>', body, re.S) or re.search(r"<p>(.*?)</p>", body, re.S)
-    img = re.search(r'<img src="([^"]+)"', body)
+    # the section shows a film, so its picture for P0RT4L is named by data-thumb (the cyberpunk title)
+    img = re.search(r'data-thumb="([^"]+)"', body) or re.search(r'<img src="([^"]+)"', body)
     rel = by_lower.get(repo.lower())
     if not rel:
         try:
