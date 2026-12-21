@@ -52,7 +52,7 @@
   .d4x .gl{opacity:0}.d4x .g1{animation:d4xg1 4.7s steps(1) infinite}.d4x .g2{animation:d4xg2 4.7s steps(1) infinite}
   @keyframes d4xg1{0%,21%,26%,60%,63%,85%,90%,100%{opacity:0;transform:none}22%{opacity:1;transform:translate(-9px,0);clip-path:inset(8% 0 60% 0)}24%{opacity:1;transform:translate(11px,0);clip-path:inset(55% 0 18% 0)}61%{opacity:1;transform:translate(-6px,0);clip-path:inset(30% 0 45% 0)}86%{opacity:1;transform:translate(10px,0);clip-path:inset(0 0 72% 0)}88%{opacity:1;transform:translate(-10px,0);clip-path:inset(46% 0 28% 0)}}
   @keyframes d4xg2{0%,21%,26%,60%,63%,85%,90%,100%{opacity:0;transform:none}23%{opacity:1;transform:translate(8px,0);clip-path:inset(20% 0 52% 0)}62%{opacity:1;transform:translate(7px,-1px);clip-path:inset(58% 0 12% 0)}87%{opacity:1;transform:translate(-7px,0);clip-path:inset(14% 0 62% 0)}}
-  .d4x .scan{animation:d4xsc 3.2s linear infinite}@keyframes d4xsc{from{transform:translateY(-40px)}to{transform:translateY(190px)}}
+  .d4x .scan{opacity:0}@keyframes d4xsc{from{transform:translateY(-40px)}to{transform:translateY(190px)}}
   .d4x .spin{transform-origin:290px 50px;animation:d4xsp 40s linear infinite}@keyframes d4xsp{to{transform:rotate(360deg)}}
   .d4x .d4x-svg{display:block;width:min(900px,100%);height:auto;margin:0 auto;overflow:visible}
   @media (prefers-reduced-motion:reduce){.d4x *{animation:none!important}}
@@ -3082,6 +3082,13 @@
   // MEASURED legend: click shows only the measured plugins
   { const lb = document.getElementById('lbtn');
     if (lb) lb.addEventListener('click', () => { const on = document.body.classList.toggle('monly'); lb.setAttribute('aria-pressed', on); if (on) document.getElementById('vst').scrollIntoView({behavior: 'smooth'}); }); }
+  // D4WN wordmark: the scan beam comes now and then, never on a beat: random pause, speed, direction, strength, sometimes a second one right behind
+  (()=>{const r=document.querySelector('.d4x .scan');if(!r||!r.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const pass=(delay)=>setTimeout(()=>{const up=Math.random()<.25,d=500+Math.random()*1900,h=1+Math.random()*(Math.random()<.2?10:2.5),o=.12+Math.random()*.33,
+     y0=-40+Math.random()*(Math.random()<.3?90:0),y1=up?-40:190;r.setAttribute('height',h);
+     r.animate([{transform:`translateY(${up?190:y0}px)`,opacity:0},{opacity:o,offset:.08},{opacity:o*(.5+Math.random()*.5),offset:.6},{transform:`translateY(${y1}px)`,opacity:0}],{duration:d,easing:Math.random()<.5?'linear':'cubic-bezier(.3,0,.7,1)'});
+     if(Math.random()<.18)pass(120+Math.random()*260);else pass(d+2500+Math.random()*9000)},delay);
+   pass(1500+Math.random()*3000)})();
   // D4WN wordmark: one neon line at a time glitches
   (()=>{const L=[...document.querySelectorAll('.d4x .nl')];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0),h=4*(1+(Math.random()<.25)),dx=(Math.random()<.5?-1:1)*(2+Math.random()*9);
