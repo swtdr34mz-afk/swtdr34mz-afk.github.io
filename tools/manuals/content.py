@@ -1924,24 +1924,28 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
      S('PIANO', 'Page PIANO', 'teal', 'p1', 'The piano itself.', [
         ['TONE', 'Bright or dark.'], ['DYNAMICS', 'How much your touch matters.'], ['MIX', 'Dry piano (down) .. only grains (up).'],
         ['PEDAL', 'The damper: up, the piano rings on.'], ['FELT', 'Felt between hammer and string: softer, warmer.'], ['VOLUME', 'Everything.']]),
-     S('GRAINS', 'Page GRAINS', 'green', 'p2', 'The grains.', [
+     S('INSTRUMENT', 'Page INSTRUMENT', 'orange', 'p2', 'The piano itself, rebuilt: how old, how big, what it is made of. Every knob stays in tune.', [
+        ['TUNING', 'Fresh (0) .. aged: each key a little off, the strings beating .. honky-tonk.'], ['BODY', 'Upright, boxy and close .. 50 as recorded .. concert grand, a deep wide bass.'],
+        ['STRINGS', 'Steel (as recorded) .. bronze, warm and golden .. glass, ringing in octaves above.'], ['HAMMER', 'Felt (as recorded) .. wood with a knock .. metal with a ping two octaves up.'],
+        ['RESONANCE', 'The other strings ring along (pedal down: all of them, in the SCALE), plus the dampers\' and the pedal\'s sounds.'], ['CHARACTER', 'Every key a little different: tuning, brightness, level. 0: perfectly even.']]),
+     S('GRAINS', 'Page GRAINS', 'green', 'p3', 'The grains.', [
         ['SIZE', 'Short: glitter. Long: smooth.'], ['DENSITY', 'Grains a second.'], ['POSITION', 'Hammer (down) .. long ring (up).'],
         ['SPRAY', 'Scatter; high up some jump octaves.'], ['FREEZE', 'Scan through the note .. stand still.'], ['WIDTH', 'Stereo spread.']]),
-     S('MOTION', 'Page MOTION', 'purple', 'p3', 'Envelope and movement.', [
+     S('MOTION', 'Page MOTION', 'purple', 'p4', 'Envelope and movement.', [
         ['ATTACK, RELEASE', 'Grains fade in; how long they ring after the key.'], ['RATE, DEPTH', 'The LFO: speed and amount.'],
         ['TARGET', 'Position, pitch, filter or pan (a list: click a cell).'], ['WOBBLE', 'An old tape\'s wobble.']]),
-     S('SPACE', 'Page SPACE', 'blue', 'p4', 'Room and magic.', [
+     S('SPACE', 'Page SPACE', 'blue', 'p5', 'Room and magic.', [
         ['ROOM, REVERB', 'Size and amount.'], ['DELAY', 'Ping-pong echo.'], ['REVERSE', 'Grains backwards.'],
         ['HALO, HALO MIX', 'Grains in a chord\'s intervals above the note: octave, fifth, major, minor, sus, maj9.']]),
-     S('TEXTURE', 'Page TEXTURE', 'grey', 'p5', 'A world under the piano, and your touch.', [
+     S('TEXTURE', 'Page TEXTURE', 'grey', 'p6', 'A world under the piano, and your touch.', [
         ['TEXTURE, LEVEL, CHAR, REACT', 'Rain, vinyl, tape, wind, sea, room; how loud, light .. heavy, how much it follows your playing.'],
         ['PRESSURE, AMOUNT', 'Aftertouch: density, position, vibrato or swell.']]),
-     S('PULSE', 'Page PULSE', 'red', 'p6', 'The beat, and MEMORY.', [
+     S('PULSE', 'Page PULSE', 'red', 'p7', 'The beat, and MEMORY.', [
         ['PULSE, SWING, PUMP', 'The grains pump to the DAW\'s tempo: the division, swing, how hard.'],
         ['MEMORY, WANDER', 'MEMORY\'s cloud: how loud, how fast it wanders. The MEMORY button up top freezes the last seconds you played.']]),
-     S('LOOP', 'Page LOOP', 'yellow', 'p7', 'A loop of your playing. PLAY / REC / CLEAR up top.', [
+     S('LOOP', 'Page LOOP', 'yellow', 'p8', 'A loop of your playing. PLAY / REC / CLEAR up top.', [
         ['LENGTH', '1 to 16 bars.'], ['QUANTIZE', 'As played, 1/16, 1/8, 1/8T.'], ['CLICK', 'Off, while recording, always.'], ['TEMPO', 'Without a DAW tempo (standalone).']]),
-     S('KEYS', 'Page KEYS', 'pink', 'p8', 'Scales and the split.', [
+     S('KEYS', 'Page KEYS', 'pink', 'p9', 'Scales and the split.', [
         ['SCALE, ROOT', '15 scales, microtonal ones too (MAQAM RAST, PELOG, OVERTONE, ALIEN).'],
         ['KEYS', 'SNAP: each key to the nearest step. WHITE: the white keys are the scale. ALL: every key a step.'],
         ['SPLIT, POINT, LEFT SCALE', 'Below the point the keys play 1-3 octaves lower, in their own scale if you like.']])],
