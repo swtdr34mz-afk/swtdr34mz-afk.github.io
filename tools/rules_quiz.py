@@ -123,11 +123,14 @@ def setup():
         dc("/applications/@me", "PATCH", patch)
         print("app updated:", list(patch))
 
-    post = {"content": "", "embeds": [{
-        "title": "Quick rules check",
-        "description": ("Read the rules above, then press **Start quiz**. Five short questions – get them all right "
-                        "and the whole server opens up for you."),
-        "color": 0x00E5FF}],
+    save(STATE, st)
+    # the bot may write in #rules (plain text: it has no "Embed links")
+    own = next((r for r in roles if (r.get("tags") or {}).get("bot_id") == me["id"]), None)
+    if own:
+        dc(f"/channels/{rc['id']}/permissions/{own['id']}", "PUT",
+           {"type": 0, "allow": str(VIEW | SEND | HISTORY), "deny": "0"}, "rules quiz")
+    post = {"content": ("**Quick rules check**\nRead the rules above, then press **Start quiz**. Five short "
+                        "questions – get them all right and the whole server opens up for you."),
         "components": [{"type": 1, "components": [
             {"type": 2, "style": 1, "label": "Start quiz", "custom_id": "quiz:start"}]}]}
     if st.get("post_id"):

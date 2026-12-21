@@ -27,7 +27,7 @@ const json = (o) => new Response(JSON.stringify(o), { headers: { "Content-Type":
 function question(i, given) {
   const q = QUESTIONS[i];
   return {
-    embeds: [{ title: `Question ${i + 1} of ${QUESTIONS.length}`, description: q.q, color: 0x00e5ff }],
+    content: `**Question ${i + 1} of ${QUESTIONS.length}**\n${q.q}`, embeds: [],
     components: [{
       type: 1,
       components: q.a.map((text, k) => ({
@@ -40,7 +40,7 @@ function question(i, given) {
 
 function done(text, buttons = []) {
   return {
-    embeds: [{ description: text, color: 0x00e5ff }],
+    content: text, embeds: [],
     components: buttons.length ? [{ type: 1, components: buttons }] : [],
     flags: EPHEMERAL,
   };
