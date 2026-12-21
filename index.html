@@ -720,8 +720,8 @@
     <p class="d4h-sub">A free DAW, built for the night.</p>
   </div>
   <a class="d4h-win" href="manuals/d4wn/" aria-label="The D4WN manual">
-    <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">Play: she dances to your beat</span></div>
-    <div class="d4h-stage" id="d4hstage"><video class="on" src="img/d4wn/film/dance.mp4" poster="img/d4wn/film/dance.jpg" muted playsinline autoplay preload="metadata" data-cap="Play: she dances to your beat" aria-label="D4WN playing a song, the hologram dances"></video><img src="img/d4wn/show/s0.jpg" alt="D4WN: 4AM, the built-in synth" data-cap="4AM, the built-in synth" loading="lazy"><img src="img/d4wn/show/s1.jpg" alt="D4WN: K1T, the built-in drum machine" data-cap="K1T, the built-in drum machine" loading="lazy"><img src="img/d4wn/show/s2.jpg" alt="D4WN: 4AM in its purple skin" data-cap="4AM in its purple skin" loading="lazy"><img src="img/d4wn/show/s3.jpg" alt="D4WN: IDEA: type &quot;synthwave&quot;, get drums, bass, chords" data-cap="IDEA: type &quot;synthwave&quot;, get drums, bass, chords" loading="lazy"><img src="img/d4wn/show/s4.jpg" alt="D4WN: K1T with the ERROR KIT drums" data-cap="K1T with the ERROR KIT drums" loading="lazy"><img src="img/d4wn/show/s5.jpg" alt="D4WN: 4AM: the CONCRETE preset" data-cap="4AM: the CONCRETE preset" loading="lazy"><img src="img/d4wn/show/s6.jpg" alt="D4WN: Mastering built in" data-cap="Mastering built in" loading="lazy"></div>
+    <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">Arrange: the song plays, she dances</span></div>
+    <div class="d4h-stage" id="d4hstage"><video class="on" src="img/d4wn/film/tour.mp4" poster="img/d4wn/film/tour.jpg" muted playsinline autoplay loop preload="metadata" aria-label="D4WN playing a song: arrangement, 4AM, K1T, the beat editor, chords, the mixer, mastering and live scenes"></video></div>
   </a>
   <ul class="d4h-feat">
     <li>Every SWTD synth and effect already inside</li><li>Mastering built in</li><li>Light on your CPU</li><li>Type &ldquo;synthwave drums&rdquo;, get a beat</li>
@@ -3017,16 +3017,13 @@
   // MEASURED legend: click shows only the measured plugins
   { const lb = document.getElementById('lbtn');
     if (lb) lb.addEventListener('click', () => { const on = document.body.classList.toggle('monly'); lb.setAttribute('aria-pressed', on); if (on) document.getElementById('vst').scrollIntoView({behavior: 'smooth'}); }); }
-  // D4WN hero window: the film (she dances), then the pictures, then the film again
+  // D4WN hero window: one film, every part of D4WN in motion; the caption follows the scene
   { const st = document.getElementById('d4hstage'), cap = document.getElementById('d4hcap');
-    if (st) { const it = [...st.querySelectorAll('img,video')]; let k = 0, tm = 0;
-      it.forEach(i => { if (i.tagName === 'IMG') i.loading = 'eager'; });
-      const go = n => { it[k].classList.remove('on'); k = n % it.length; const e = it[k]; e.classList.add('on'); cap.textContent = e.dataset.cap;
-        clearTimeout(tm);
-        if (e.tagName === 'VIDEO') { e.currentTime = 0; const p = e.play(); if (p) p.catch(() => { tm = setTimeout(() => go(k + 1), 8000); }); }
-        else tm = setTimeout(() => go(k + 1), 3600); };
-      const v = st.querySelector('video'); if (v) v.addEventListener('ended', () => go(k + 1));
-      go(0); } }
+    const v = st && st.querySelector('video');
+    const CAPS = ['Arrange: the song plays, she dances', '4AM, the built-in synth', 'K1T, the built-in drum machine', 'BEAT: steps and ERROR KIT lanes',
+                  'CHORDS: whole chords from one finger', 'MIX: the mixer room', 'Mastering built in', 'LIVE: scenes and clips'];
+    const upd = () => { const t = CAPS[Math.min(CAPS.length - 1, Math.floor(v.currentTime / 3))]; if (cap.textContent !== t) cap.textContent = t; };
+    if (v && cap) { v.addEventListener('timeupdate', upd); v.addEventListener('seeked', upd); } }
   fetch('releases.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
     .then(data => {
