@@ -46,7 +46,16 @@
   .d4h-title{margin:12px 0 6px;font:800 clamp(44px,8vw,104px)/1 var(--mono);letter-spacing:.06em;color:var(--text)}
   .d4h-title em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px #00f6ffaa,0 0 4px #00f6ff}
   .d4h-title span{display:block;margin-top:10px;font-size:.3em;letter-spacing:.3em;color:#cfe}
-  .d4h-logo{display:block;width:min(720px,92vw);height:auto;margin:6px auto 0;overflow:visible}
+  .d4x .mono{font-family:var(--mono)}
+  .d4x .four{animation:d4xfl 4.7s steps(1) infinite}
+  @keyframes d4xfl{0%,100%{opacity:1}22%{opacity:.15}23%{opacity:1}24%{opacity:.05}25.5%{opacity:1}61%{opacity:.35}62%{opacity:1}86%{opacity:.1}87%{opacity:.9}88%{opacity:.15}89%{opacity:1}}
+  .d4x .gl{opacity:0}.d4x .g1{animation:d4xg1 4.7s steps(1) infinite}.d4x .g2{animation:d4xg2 4.7s steps(1) infinite}
+  @keyframes d4xg1{0%,21%,26%,60%,63%,85%,90%,100%{opacity:0;transform:none}22%{opacity:1;transform:translate(-9px,0);clip-path:inset(8% 0 60% 0)}24%{opacity:1;transform:translate(11px,0);clip-path:inset(55% 0 18% 0)}61%{opacity:1;transform:translate(-6px,0);clip-path:inset(30% 0 45% 0)}86%{opacity:1;transform:translate(10px,0);clip-path:inset(0 0 72% 0)}88%{opacity:1;transform:translate(-10px,0);clip-path:inset(46% 0 28% 0)}}
+  @keyframes d4xg2{0%,21%,26%,60%,63%,85%,90%,100%{opacity:0;transform:none}23%{opacity:1;transform:translate(8px,0);clip-path:inset(20% 0 52% 0)}62%{opacity:1;transform:translate(7px,-1px);clip-path:inset(58% 0 12% 0)}87%{opacity:1;transform:translate(-7px,0);clip-path:inset(14% 0 62% 0)}}
+  .d4x .scan{animation:d4xsc 3.2s linear infinite}@keyframes d4xsc{from{transform:translateY(-40px)}to{transform:translateY(190px)}}
+  .d4x .spin{transform-origin:290px 50px;animation:d4xsp 40s linear infinite}@keyframes d4xsp{to{transform:rotate(360deg)}}
+  .d4x .d4x-svg{display:block;width:min(900px,100%);height:auto;margin:0 auto;overflow:visible}
+  @media (prefers-reduced-motion:reduce){.d4x *{animation:none!important}}
   .d4h-title span{font:600 clamp(12px,1.6vw,17px) var(--mono);letter-spacing:.5em;padding-left:.5em;margin-top:22px;color:#bff7ff}
   .d4h-sub{letter-spacing:.08em}
   .d4h-sub{margin:10px 0 28px;font:500 clamp(13px,1.5vw,17px) var(--mono);color:var(--muted)}
@@ -719,7 +728,36 @@
 <section class="d4hero" id="d4wn" data-repo="D4WN" aria-label="D4WN, the free DAW"><span class="dls" hidden></span>
   <div class="d4h-head">
     <span class="d4h-kicker"><b>NEW</b>SWTDR34MZ PRESENTS</span>
-    <h2 class="d4h-title"><svg class="d4h-logo" viewBox="-20 -20 612 150" role="img" aria-label="D4WN"><defs><linearGradient id="d4co" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a3a44"/><stop offset=".5" stop-color="#0c1418"/><stop offset="1" stop-color="#1b2a30"/></linearGradient><filter id="d4gl" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><g fill="none" stroke="#00e5ff" stroke-width="5" filter="url(#d4gl)" opacity=".9"><path d="M0 0H52Q104 0 104 50Q104 100 52 100H0ZM28 24V76H50Q76 76 76 50Q76 24 50 24Z" fill-rule="evenodd"/><path transform="translate(142 0)" fill-rule="evenodd" d="M66 0H96V60H112V82H96V100H68V82H0V60ZM68 28V60H34Z"/><path transform="translate(292 0)" d="M0 0H30L46 64L60 8H80L94 64L110 0H140L108 100H82L70 46L58 100H32Z"/><path transform="translate(468 0)" d="M0 0H28L76 60V0H104V100H76L28 40V100H0Z"/></g><g fill="url(#d4co)" stroke="#9ff6ff" stroke-width="2"><path d="M0 0H52Q104 0 104 50Q104 100 52 100H0ZM28 24V76H50Q76 76 76 50Q76 24 50 24Z" fill-rule="evenodd"/><path transform="translate(142 0)" fill-rule="evenodd" d="M66 0H96V60H112V82H96V100H68V82H0V60ZM68 28V60H34Z"/><path transform="translate(292 0)" d="M0 0H30L46 64L60 8H80L94 64L110 0H140L108 100H82L70 46L58 100H32Z"/><path transform="translate(468 0)" d="M0 0H28L76 60V0H104V100H76L28 40V100H0Z"/></g></svg><span>THE NEXT EXPERIENCE</span></h2>
+    <h2 class="d4h-title d4x"><svg class="d4x-svg" viewBox="-60 -70 700 240" role="img" aria-label="D4WN">
+<defs>
+ <symbol id="d4xLD" overflow="visible"><g fill="none" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt" stroke-width="24"><path d="M-14 12H86L112 38V66L86 92H12V30"/></g></symbol><symbol id="d4xLW" overflow="visible"><g fill="none" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt" stroke-width="24"><path transform="translate(290 0)" d="M-14 12H16M4 12L22 92L54 40L86 92L104 12M92 12H118"/></g></symbol><symbol id="d4xLN" overflow="visible"><g fill="none" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt" stroke-width="24"><path transform="translate(448 0)" d="M12 92V12L92 90V12M80 12H112M-2 92H26"/></g></symbol><symbol id="d4xL" overflow="visible"><use href="#d4xLD"/><use href="#d4xLW"/><use href="#d4xLN"/></symbol><linearGradient id="d4xPg" x1="0" y1="-10" x2="0" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9fffb"/><stop offset=".5" stop-color="#36e0ff"/><stop offset="1" stop-color="#1a6cff"/></linearGradient><pattern id="d4xP" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="url(#d4xPg)"/><rect width="4" height="1.4" fill="#000" opacity=".55"/></pattern><mask id="d4xmD" maskUnits="userSpaceOnUse" x="-100" y="-100" width="900" height="400"><use href="#d4xLD" stroke="#fff"/></mask><clipPath id="d4xcD"><rect class="cb" x="-100" y="0" width="900" height="4"/></clipPath><mask id="d4xmW" maskUnits="userSpaceOnUse" x="-100" y="-100" width="900" height="400"><use href="#d4xLW" stroke="#fff"/></mask><clipPath id="d4xcW"><rect class="cb" x="-100" y="0" width="900" height="4"/></clipPath><mask id="d4xmN" maskUnits="userSpaceOnUse" x="-100" y="-100" width="900" height="400"><use href="#d4xLN" stroke="#fff"/></mask><clipPath id="d4xcN"><rect class="cb" x="-100" y="0" width="900" height="4"/></clipPath>
+ <symbol id="d4xF" overflow="visible"><g fill="none" stroke-linejoin="miter" stroke-miterlimit="10" stroke-width="24"><path transform="translate(146 0)" d="M72 12V92M72 16L16 66H112M58 92H86"/></g></symbol>
+ <mask id="d4xcut"><rect x="-100" y="-100" width="900" height="400" fill="#fff"/><g stroke="#000" stroke-width="3.5">
+  <path d="M-20 50H130M300 30H420M460 66H580"/><path d="M40 -10L20 120M330 -10L320 120M500 -10L488 120"/></g></mask>
+ <filter id="d4xgw" filterUnits="userSpaceOnUse" x="-120" y="-120" width="900" height="400"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<!-- HUD behind -->
+<g stroke="#ffffff22" fill="none"><circle cx="290" cy="50" r="118"/><g class="spin"><circle cx="290" cy="50" r="132" stroke-dasharray="2 10" stroke="#ffffff33"/></g>
+ <path d="M-50 50H-10M590 50H630" stroke="#ffffff44"/></g>
+<g stroke="#ffffffaa" stroke-width="2" fill="none"><path d="M-50 -50h16M-50 -50v16M630 -50h-16M630 -50v16M-50 150h16M-50 150v-16M630 150h-16M630 150v-16"/></g>
+<rect x="-50" y="-62" width="120" height="7" fill="#00e5ff"/><rect x="76" y="-62" width="60" height="7" fill="#ff2bd6"/>
+<text class="mono" x="630" y="-55" fill="#ffffff88" font-size="9" text-anchor="end" letter-spacing="2">SWTDR34MZ // DIGITAL AUDIO WORKSTATION // 04:00</text>
+<text class="mono" x="-50" y="166" fill="#ffffff66" font-size="8" letter-spacing="2">FREE · OFFLINE · NO ACCOUNT</text>
+<text x="640" y="-30" fill="#ff2bd6" font-size="17" font-weight="700" writing-mode="tb" letter-spacing="4">ドーン</text>
+<g fill="#ffffff88"><rect x="560" y="156" width="2" height="10"/><rect x="564" y="156" width="1" height="10"/><rect x="567" y="156" width="3" height="10"/><rect x="572" y="156" width="1" height="10"/><rect x="575" y="156" width="2" height="10"/><rect x="580" y="156" width="1" height="10"/><rect x="583" y="156" width="3" height="10"/><rect x="588" y="156" width="1" height="10"/><rect x="591" y="156" width="2" height="10"/><rect x="595" y="156" width="1" height="10"/><rect x="598" y="156" width="3" height="10"/><rect x="603" y="156" width="2" height="10"/><rect x="607" y="156" width="1" height="10"/><rect x="610" y="156" width="3" height="10"/><rect x="615" y="156" width="1" height="10"/><rect x="618" y="156" width="2" height="10"/><rect x="622" y="156" width="1" height="10"/><rect x="625" y="156" width="3" height="10"/></g>
+<!-- the word -->
+<g transform="skewX(-10)">
+ <g stroke="#00e5ff" opacity=".35" transform="translate(-4 0)"><use href="#d4xL"/></g>
+ <g stroke="#ff2bd6" opacity=".3" transform="translate(4 0)"><use href="#d4xL"/></g>
+ <g stroke="#36e0ff" stroke-width="30" filter="url(#d4xgw)" opacity=".55"><use href="#d4xL"/></g><g stroke="url(#d4xP)" mask="url(#d4xcut)"><use href="#d4xL"/></g><g class="nl" data-k="D" visibility="hidden"><g mask="url(#d4xmD)"><rect class="bl" x="-100" y="0" width="900" height="4" fill="#050607"/></g><g clip-path="url(#d4xcD)"><g class="sh"><use href="#d4xLD" stroke="#e8fffd"/></g></g></g><g class="nl" data-k="W" visibility="hidden"><g mask="url(#d4xmW)"><rect class="bl" x="-100" y="0" width="900" height="4" fill="#050607"/></g><g clip-path="url(#d4xcW)"><g class="sh"><use href="#d4xLW" stroke="#e8fffd"/></g></g></g><g class="nl" data-k="N" visibility="hidden"><g mask="url(#d4xmN)"><rect class="bl" x="-100" y="0" width="900" height="4" fill="#050607"/></g><g clip-path="url(#d4xcN)"><g class="sh"><use href="#d4xLN" stroke="#e8fffd"/></g></g></g>
+ <g class="four">
+  <g stroke="#ff2bd6" filter="url(#d4xgw)" opacity=".8"><use href="#d4xF"/></g>
+  <g stroke="#ff2bd6" mask="url(#d4xcut)"><use href="#d4xF"/></g>
+ </g>
+ <g class="gl g1" stroke="#3ff0ff"><use href="#d4xF"/></g><g class="gl g2" stroke="#ffffff"><use href="#d4xF"/></g>
+</g>
+<rect class="scan" x="-50" y="-40" width="680" height="2" fill="#00e5ff" opacity=".25"/>
+</svg><span>THE NEXT EXPERIENCE</span></h2>
     <p class="d4h-sub">a new era of music production</p>
   </div>
   <a class="d4h-win" href="manuals/d4wn/" aria-label="The D4WN manual">
@@ -3035,6 +3073,14 @@
   // MEASURED legend: click shows only the measured plugins
   { const lb = document.getElementById('lbtn');
     if (lb) lb.addEventListener('click', () => { const on = document.body.classList.toggle('monly'); lb.setAttribute('aria-pressed', on); if (on) document.getElementById('vst').scrollIntoView({behavior: 'smooth'}); }); }
+  // D4WN wordmark: one neon line at a time glitches
+  (()=>{const L=[...document.querySelectorAll('.d4x .nl')];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0),h=4*(1+(Math.random()<.25)),dx=(Math.random()<.5?-1:1)*(2+Math.random()*9);
+ g.querySelector('.bl').setAttribute('y',row);g.querySelector('.bl').setAttribute('height',h);
+ const cb=g.parentNode.ownerSVGElement.querySelector('#d4xc'+g.dataset.k+' .cb');cb.setAttribute('y',row);cb.setAttribute('height',h);
+ g.querySelector('.sh').setAttribute('transform',`translate(${dx} 0)`);g.setAttribute('visibility','visible');
+ const t=50+Math.random()*120;setTimeout(()=>{g.setAttribute('visibility','hidden');if(Math.random()<.3)setTimeout(()=>{g.setAttribute('visibility','visible');setTimeout(()=>g.setAttribute('visibility','hidden'),40)},50)},t);
+ setTimeout(hit,90+Math.random()*420)};hit()})();
   // D4WN hero window: one film, every part of D4WN in motion; the caption follows the scene
   { const st = document.getElementById('d4hstage'), cap = document.getElementById('d4hcap');
     const v = st && st.querySelector('video');
