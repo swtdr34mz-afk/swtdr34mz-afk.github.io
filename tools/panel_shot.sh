@@ -25,5 +25,7 @@ SHOT_HOME=$(mktemp -d)
 grep -rhoE 'welcome::(pending|firstRun)\("[^"]+"' src 2>/dev/null | sed -E 's/.*\("//; s/"$//' | sort -u | while IFS= read -r KEY; do
   mkdir -p "$SHOT_HOME/.config/$KEY" && printf seen > "$SHOT_HOME/.config/$KEY/welcome.txt"
 done
-HOME="$SHOT_HOME" XDG_CONFIG_HOME="$SHOT_HOME/.config" xvfb-run -a "$BIN" "$OUT" "$SCALE"
+HOME="$SHOT_HOME" XDG_CONFIG_HOME="$SHOT_HOME/.config" xvfb-run -a \
+  bash -c 'if command -v openbox >/dev/null; then openbox >/dev/null 2>&1 & sleep 1; fi; "$@"; r=$?; pkill -P $$ openbox || true; exit $r' _ "$BIN" "$OUT" "$SCALE"
+# (openbox: some picture tools open a popup menu, which JUCE cannot do on a screen without a window manager)
 ls -la "$OUT"

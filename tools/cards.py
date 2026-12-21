@@ -33,6 +33,7 @@ RENDER = {
     "GALA_SH-1T": "gala-sh-1t.jpg", "TREEGONE": "treegone.jpg", "HYDRATE": "durst.jpg",
     "HARTERMIST": "hartermist.jpg", "PROBLEM-12": "problem-12.jpg", "DRUMFRUIT": "drumfruit.jpg",
     "HEXENKESSEL": "hexenkessel.jpg", "HD-0815": "hd-0815.jpg", "PILSNER-23": "pilsner-23.jpg", "T000R": "t000r.jpg",
+    "BRUTKASTEN": "brutkasten.jpg",
 }
 SHOTS = "shots"   # shot-<repo>.png from the "shot" job
 W, H = 1200, 600
