@@ -1,1 +1,17 @@
-[]
+[
+  {"q": "You have an idea for a new synth or feature. Where does it go?",
+   "a": ["In the bug-reports forum", "As a comment under the latest YouTube video", "As a DM to the dev", "In general chat"],
+   "right": 1},
+  {"q": "You found a bug. What's the right way to report it?",
+   "a": ["Several bugs in one post, in general chat", "A DM to the dev", "One bug per post in bug-reports, with plugin, version, OS and DAW"],
+   "right": 2},
+  {"q": "Can you DM the dev to ask for a plugin, a request or support?",
+   "a": ["Yes, DMs are the fastest way", "Only on weekends", "No – use the channels so everyone benefits"],
+   "right": 2},
+  {"q": "Where can you post your own music or projects?",
+   "a": ["In your-projects", "Anywhere", "In bug-reports"],
+   "right": 0},
+  {"q": "Can you share a beta build from beta-builds somewhere else?",
+   "a": ["Yes, it's free anyway", "No – no leaked builds, no cracks, no piracy", "Only with friends"],
+   "right": 1}
+]

@@ -6,10 +6,10 @@ This script does the one-off Discord side, run by .github/workflows/rules-quiz.y
 
   dump    write the rules channel, channels, roles and onboarding state to quiz/dump.json (to write the questions)
   setup   role "Member", the quiz post with its "Start quiz" button in #rules, the worker as the bot's interactions URL
-  lock    every current member gets "Member"; @everyone then only sees #rules, "Member" sees what @everyone saw
+  lock    every current member gets "Member"; @everyone then only sees #rules, "Member" adds "View channels" back
   unlock  undo lock (permissions back as they were, from quiz/state.json)
 
-Secrets: DISCORD_BOT_TOKEN. Env: QUIZ_URL (the worker's URL, for setup).
+Secret: DISCORD_BOT_TOKEN = the "swtd presets" bot (it has Manage Roles). Env: QUIZ_URL (the worker's URL, for setup).
 """
 import json, os, sys, time, urllib.error, urllib.request
 
@@ -171,7 +171,9 @@ def lock():
         st["overwrites"] = {}
         save(STATE, st)
     orig = int(st["everyone_perms"])
-    dc(f"/guilds/{GUILD}/roles/{rid}", "PATCH", {"permissions": str(orig)}, "rules quiz")
+    # Member only adds "View channels"; everything else still comes from @everyone (a bot cannot hand out
+    # permissions it does not have itself)
+    dc(f"/guilds/{GUILD}/roles/{rid}", "PATCH", {"permissions": str(VIEW)}, "rules quiz")
     dc(f"/guilds/{GUILD}/roles/{GUILD}", "PATCH", {"permissions": str(orig & ~VIEW)}, "rules quiz")
 
     for c in dc(f"/guilds/{GUILD}/channels"):
