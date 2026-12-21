@@ -1908,37 +1908,40 @@ M['uboot'] = manual('uboot', 'U-BOOT',
 # ==================================================================================================== BA-55 ===
 # ============================================================================================= GRAIN PIANO ===
 M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
-    'A grand piano read in grains: the FM-1 mod as a plugin, with the very same engine. Eight voices, up to 24 grains, a cloud of light you play, eight presets with two macros each, textures, a pulse, MEMORY, a loop and fifteen scales.',
+    'A grand piano read in grains: the FM-1 mod as a plugin, with the full Salamander grand (30 notes, four velocity layers, stereo). Eight voices, up to 24 grains, a cloud of light you play, eight presets with two macros each, four PERFORM macros for big moves, textures, a pulse, MEMORY, a loop and fifteen scales.',
     'Hi. I\'m <b>P0TI</b>. A knob. This one has no knobs. Light columns. I\'ve been replaced by light. It\'s fine. I\'m fine.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GRAIN PIANO on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'Top: <kbd>&#9664;</kbd> <kbd>&#9654;</kbd> or PRESETS. Eight of them, from a plain grand to a cloud.', 'img': 'head'},
-     {'no': 'STEP 3', 'title': 'Play, then turn a macro', 'text': 'Hold a chord. Watch the cloud. Push MACRO 1 or 2 up: the preset comes to life. I\'ll watch. From the manual.'}],
+     {'no': 'STEP 3', 'title': 'Play, then turn PERFORM', 'text': 'Hold a chord. Watch the cloud. Push MELT, SCATTER, INFINITE or RUST up: a different world. Right-click one, MIDI Learn, put it on your keyboard. I\'ll watch. From the manual.'}],
     [S('CLOUD', 'The cloud', 'cyan', 'cloud', 'What you hear, as light: every grain a mote, the sample\'s outline, the voices scanning through it, the LOOP at the bottom.', [
         ['Preset, tempo', 'Top left the preset, top right the tempo (DAW: the DAW\'s).'], ['Outline', 'The note\'s sample: its loudness along it. POSITION picks a place in it.'],
         ['Lines', 'Where each voice reads right now.'], ['LOOP strip', 'Its bars and the notes in it; the line is where it plays.']]),
      S('MACROS', 'The macros', 'orange', 'macros', 'Two per preset, each moving several lights at once. At 0 the preset as it is.', [
         ['MACRO 1, 2', 'Their names change with the preset: BLOOM, SHIMMER, STORM, HEAVEN, MELT, GLITCH ...']]),
-     S('PIANO', 'Page PIANO', 'teal', 'p0', 'The piano itself.', [
+     S('PERFORM', 'Page PERFORM', 'cyan', 'p0', 'The first page: four macros that are the same on every preset. Each moves many lights at once and far. At 0 the preset as it is. Made for MIDI Learn.', [
+        ['MELT', 'The piano melts into a slow cloud of grains.'], ['SCATTER', 'The grains break loose: short, sprayed, backwards, wobbling.'],
+        ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['RUST', 'An old tape: dark, felted, wavering, dusty.']]),
+     S('PIANO', 'Page PIANO', 'teal', 'p1', 'The piano itself.', [
         ['TONE', 'Bright or dark.'], ['DYNAMICS', 'How much your touch matters.'], ['MIX', 'Dry piano (down) .. only grains (up).'],
         ['PEDAL', 'The damper: up, the piano rings on.'], ['FELT', 'Felt between hammer and string: softer, warmer.'], ['VOLUME', 'Everything.']]),
-     S('GRAINS', 'Page GRAINS', 'green', 'p1', 'The grains.', [
+     S('GRAINS', 'Page GRAINS', 'green', 'p2', 'The grains.', [
         ['SIZE', 'Short: glitter. Long: smooth.'], ['DENSITY', 'Grains a second.'], ['POSITION', 'Hammer (down) .. long ring (up).'],
         ['SPRAY', 'Scatter; high up some jump octaves.'], ['FREEZE', 'Scan through the note .. stand still.'], ['WIDTH', 'Stereo spread.']]),
-     S('MOTION', 'Page MOTION', 'purple', 'p2', 'Envelope and movement.', [
+     S('MOTION', 'Page MOTION', 'purple', 'p3', 'Envelope and movement.', [
         ['ATTACK, RELEASE', 'Grains fade in; how long they ring after the key.'], ['RATE, DEPTH', 'The LFO: speed and amount.'],
         ['TARGET', 'Position, pitch, filter or pan (a list: click a cell).'], ['WOBBLE', 'An old tape\'s wobble.']]),
-     S('SPACE', 'Page SPACE', 'blue', 'p3', 'Room and magic.', [
+     S('SPACE', 'Page SPACE', 'blue', 'p4', 'Room and magic.', [
         ['ROOM, REVERB', 'Size and amount.'], ['DELAY', 'Ping-pong echo.'], ['REVERSE', 'Grains backwards.'],
         ['HALO, HALO MIX', 'Grains in a chord\'s intervals above the note: octave, fifth, major, minor, sus, maj9.']]),
-     S('TEXTURE', 'Page TEXTURE', 'grey', 'p4', 'A world under the piano, and your touch.', [
+     S('TEXTURE', 'Page TEXTURE', 'grey', 'p5', 'A world under the piano, and your touch.', [
         ['TEXTURE, LEVEL, CHAR, REACT', 'Rain, vinyl, tape, wind, sea, room; how loud, light .. heavy, how much it follows your playing.'],
         ['PRESSURE, AMOUNT', 'Aftertouch: density, position, vibrato or swell.']]),
-     S('PULSE', 'Page PULSE', 'red', 'p5', 'The beat, and MEMORY.', [
+     S('PULSE', 'Page PULSE', 'red', 'p6', 'The beat, and MEMORY.', [
         ['PULSE, SWING, PUMP', 'The grains pump to the DAW\'s tempo: the division, swing, how hard.'],
         ['MEMORY, WANDER', 'MEMORY\'s cloud: how loud, how fast it wanders. The MEMORY button up top freezes the last seconds you played.']]),
-     S('LOOP', 'Page LOOP', 'yellow', 'p6', 'A loop of your playing. PLAY / REC / CLEAR up top.', [
+     S('LOOP', 'Page LOOP', 'yellow', 'p7', 'A loop of your playing. PLAY / REC / CLEAR up top.', [
         ['LENGTH', '1 to 16 bars.'], ['QUANTIZE', 'As played, 1/16, 1/8, 1/8T.'], ['CLICK', 'Off, while recording, always.'], ['TEMPO', 'Without a DAW tempo (standalone).']]),
-     S('KEYS', 'Page KEYS', 'pink', 'p7', 'Scales and the split.', [
+     S('KEYS', 'Page KEYS', 'pink', 'p8', 'Scales and the split.', [
         ['SCALE, ROOT', '15 scales, microtonal ones too (MAQAM RAST, PELOG, OVERTONE, ALIEN).'],
         ['KEYS', 'SNAP: each key to the nearest step. WHITE: the white keys are the scale. ALL: every key a step.'],
         ['SPLIT, POINT, LEFT SCALE', 'Below the point the keys play 1-3 octaves lower, in their own scale if you like.']])],
