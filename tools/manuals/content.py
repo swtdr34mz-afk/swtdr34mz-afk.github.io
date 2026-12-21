@@ -734,6 +734,60 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
     sec_say='No section zoom here: the panel is one big instrument. Drag the window bigger. I would, if I had hands.',
     env=None, cc74=True, disclaimer='HERZRASEN by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Elektron. Analog Rytm is a trademark of Elektron.')
 
+# =============================================================================================== DIGGATONI ===
+M['diggatoni'] = manual('diggatoni', 'DIGGATONI',
+    'An FM groovebox in the spirit of the Elektron Digitone II: sixteen tracks, four machines measured against the real one, six filters, three LFOs a track, an arpeggiator, chains and songs. Switch the OS to RIFT for eight more machines by de_patterning.',
+    'Hi. I\'m <b>P0TI</b>. DIGGATONI. Sounds like pasta. Isn\'t. Well. A bit. The logo has a rigatoni in it. Don\'t ask me, I\'m a knob.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DIGGATONI on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The bar at the top: <kbd>&lt;</kbd> <kbd>&gt;</kbd> or click the name. Start with a SIGNATURE sound. It loads on the selected track.', 'img': 'topbar'},
+     {'no': 'STEP 3', 'title': 'Press play', 'text': 'Start your DAW (or <b>PLAY</b>). Click the trig keys: they become steps. MIDI channel n plays track n. That\'s it. Me, I keep turning. Nobody hears it.'}],
+    [S('DISPLAY', 'The display', 'cyan', 'display', 'Pattern and tempo on top, the page\'s eight values, the track and its machine at the bottom.', [
+        ['Inverted value', 'A parameter lock on the held step.'], ['RIFT BY DE_PATTERNING', 'Shown in turn with the machine\'s name when the track plays a RIFT machine.']]),
+     S('ENCODERS', 'Encoders and pages', 'orange', 'encoders', 'Eight encoders A-H. The page keys under them decide what they do.', [
+        ['TRIG', 'The track\'s note, velocity, length, portamento, machine, filter machine, voice mode.'],
+        ['SYN', 'The machine\'s own knobs, four pages (press again).'], ['FLTR', 'The filter machine and its envelope; again: delay, key track, base and width.'],
+        ['AMP', 'Envelope, mode, pan, volume.'], ['FX', 'Bit reduction, overdrive, sample-rate reduction, the sends. FUNC + FX: DELAY, REVERB, CHORUS.'],
+        ['MOD', 'LFO 1, 2, 3 (press again). FUNC + MOD: the compressor.'],
+        ['MAIN VOLUME, LEVEL / DATA', 'Everything; the selected track.'],
+        ['Drag', 'Alt: fine. Double click: default. Right click: your DAW\'s menu (MIDI learn).']]),
+     S('LEFT', 'FUNC, KEYBOARD, TRK, PTN, SONG', 'grey', 'left', 'The left column.', [
+        ['FUNC', 'Second functions: click to latch, or hold Shift.'], ['KEYBOARD', 'The trig keys play the track chromatically.'],
+        ['TRK', 'A trig key picks the track. FUNC + TRK: the trig keys mute tracks.'],
+        ['PTN', 'A trig key: the next pattern, at the end of the one playing. More than one: a chain, in the order pressed.'],
+        ['SONG', 'Song edit: trig keys add rows (the same pattern again: one more repeat), NO takes the last away, YES plays the song. FUNC + SONG: song mode on or off.']]),
+     S('PAGES', 'Menus and transport', 'green', 'pages', 'Under the display.', [
+        ['REC', 'Live recording on or off: while it plays, the notes you play and the knobs you turn go into the pattern.'], ['PLAY, STOP', 'Its own transport (your DAW\'s leads when it plays).'],
+        ['FUNC + REC / PLAY / STOP', 'COPY / CLEAR / PASTE the track.'], ['TAP TEMPO', 'Tap it.']]),
+     S('NAV', 'YES, NO, the arrows, PAGE', 'grey', 'nav', 'Small keys, big jobs.', [
+        ['YES', 'Plays the track\'s note. In song edit: song on or off.'], ['NO', 'Lets go of the held step. In song edit: takes the last row away.'],
+        ['Arrows', 'On a held step: its note and micro timing.'], ['PAGE', 'The next sixteen steps. FUNC + PAGE: the track\'s length.']]),
+     S('STEPS', 'The trig keys', 'purple', 'steps', 'Sixteen at a time.', [
+        ['Click', 'A trig on or off.'], ['Right click, long press', 'The step is held: every encoder writes a lock for it.'],
+        ['FUNC + click', 'An accent.']]),
+     S('ARP', 'Arpeggiator and note', 'red', 'arpkeys', 'On the right.', [
+        ['ARP', 'Its page: MODE (TRUE, UP, DOWN, CYCLE, SHUF, RND), SPEED, RANGE, N.LEN, LEN. Again: the 16 note offsets.'],
+        ['NOTE, +, -', 'The note of a held step; transpose.']])],
+    [{'icon': 'knob', 'title': 'SOUND', 'text': 'SOUND in the top bar: one track\'s whole sound on one screen. Right click a step on top and the knobs write its locks. Click a title: another machine or filter.'},
+     {'icon': 'seq', 'title': 'SEQ', 'text': 'SEQ in the top bar: all sixteen tracks at once. Drag for velocity, right click for more.'},
+     {'icon': 'voices', 'title': 'Measured', 'text': 'FM TONE, FM DRUM, WAVETONE and SWARMER were played next to a real Digitone II and matched to it: FM depth, the PRIM waves, tune ranges, ring mod, sync, levels. By ear and by numbers.'},
+     {'icon': 'cc', 'title': 'OS: RIFT', 'text': 'SOUND, MASTER, OS: RIFT. Eight more machines from de_patterning\'s RIFT firmware: FASCIA, SILT, LIGATURE, ORGAN, CONTOUR, SPALL, STRATA, JUNCTION - his code, bit for bit. 32 voices a track, 256 in all. Your computer can take it. I can\'t take anything. No hands.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'SAVE on the top bar keeps the track\'s sound. Bass/Deep Sub makes a folder BASS. They live in Documents/swtdr34mz/DIGGATONI/Presets.'},
+     {'icon': 'seq', 'title': 'Trig conditions', 'text': 'Held step, TRIG page: probability, FILL, PRE, NEI, 1ST, A:B and their opposites. Plus FIL%, &gt;=N and &lt;N.'},
+     SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'B LEV up, feedback up', 'text': 'FM gets loud and bright fast. There is a limiter in there. Your ears have none.'}, LOST, SAVEIT],
+    [{'summary': 'Built-in sounds', 'rows': [['INIT PATCH', 'FM TONE, plain: start here'], ['SIGNATURE POLY', 'FM electric piano with a glassy tine'], ['SIGNATURE PAD', 'Two drifting PRIM waves, slow and wide'], ['SIGNATURE BASS', 'Saw and square an octave down, four-pole filter, drive, mono with glide']]},
+     {'summary': 'MIDI', 'rows': [['Channel n', 'Plays track n'], ['CC 74', 'The filter, around its knob'], ['Right-click an encoder', 'MIDI learn, automation']]},
+     {'summary': 'RIFT and its licence', 'rows': [['RIFT', 'by de_patterning - github.com/De-Pattern/DN2-Rift'], ['Licence', 'AGPL-3.0: DIGGATONI\'s source is open, on GitHub'], ['Permission', 'Ported with the author\'s OK']]}],
+    sec_text='The left column, the display, the encoders, the trig keys. Like the hardware, minus the weight, plus a rigatoni.',
+    sec_say='No section zoom yet: drag the window bigger. I would, if I had hands.',
+    env='adsr', cc74=True,
+    more=[{'type': 'imgtext', 'id': 'sound', 'nav': 'SOUND', 'title': 'SOUND: a track on one screen', 'img': 'sound',
+           'text': 'Every knob of the selected track at once. Right click a step on top: the knobs write its locks. Click a title: another machine.',
+           'say': 'All knobs. One screen. Like a family photo, except we all look the same.'},
+          {'type': 'imgtext', 'id': 'seq', 'nav': 'SEQ', 'title': 'SEQ: all sixteen tracks', 'img': 'seq',
+           'text': 'Click: a trig. Drag: velocity. Right click: conditions, locks, more.', 'say': 'Sixteen tracks. I count them. It passes the time.'}],
+    disclaimer='DIGGATONI by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Elektron. Digitone is a trademark of Elektron. RIFT machines by de_patterning (AGPL-3.0), used with permission.')
+
 # ============================================================================================ ENDEGELAENDE ===
 M['endegelaende'] = manual('endegelaende', 'ENDEGELÄNDE',
     'An eight-track hybrid drum machine in the spirit of the Polyend Drums: four analog-style voices (kick, snare, tom, perc), four digital ones (two hats, a cymbal, a sample track for your own WAVs), ten knobs per track, a 64-step sequencer with locks, chance and repeats, and the X0Y fader.',
