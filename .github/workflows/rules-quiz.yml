@@ -47,9 +47,10 @@ jobs:
           export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
           PK=$(jq -r .public_key quiz/state.json); ROLE=$(jq -r .role_id quiz/state.json)
           cd quiz
+          fail() { echo "::error::$(tail -c 900 /tmp/w.log | tr '\n\r' '  ')"; exit 1; }
           npx -y wrangler@3 deploy worker.js --name rules-quiz --compatibility-date 2026-12-01 \
-            --var PUBLIC_KEY:$PK --var ROLE_ID:$ROLE --var GUILD_ID:1575084208001523804
-          printf '%s' "$DISCORD_BOT_TOKEN" | npx -y wrangler@3 secret put DISCORD_BOT_TOKEN --name rules-quiz
+            --var PUBLIC_KEY:$PK --var ROLE_ID:$ROLE --var GUILD_ID:1575084208001523804 > /tmp/w.log 2>&1 || fail
+          printf '%s' "$DISCORD_BOT_TOKEN" | npx -y wrangler@3 secret put DISCORD_BOT_TOKEN --name rules-quiz > /tmp/w.log 2>&1 || fail
       - name: point the bot's interactions to the worker
         if: env.MODE == 'setup'
         env:
