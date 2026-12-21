@@ -1,0 +1,403 @@
+{
+  "rules_channel": {
+    "id": "1575084453817221151",
+    "name": "📜・rules"
+  },
+  "rules_messages": [
+    {
+      "content": "Welcome to the 🐇 🕳️",
+      "embeds": []
+    },
+    {
+      "content": "📜 **Server rules**\n\n1. Be respectful. No hate, no spam, no drama.\n2. Synth and feature ideas: drop them as a comment under the latest YouTube video: https://www.youtube.com/channel/UCvzvEEuIgHR-UFKhFqP-S0g\n3. Bugs go in bug-reports, one bug per post, with plugin, version, OS and DAW.\n4. No DMs to ask for plugins, requests or support. Use the channels so everyone benefits.\n5. Self-promo only in your-projects.\n6. No piracy, cracks or leaked builds, including beta builds from beta-builds.\n7. All plugins are free and unofficial. They are not affiliated with any hardware manufacturer.\n\n☕ Everything here is free. If you want to support the project, see project-support.\n\nBreaking the rules = warning, then timeout, then ban.",
+      "embeds": [
+        {
+          "title": "ERROR KIT",
+          "description": null,
+          "fields": null
+        }
+      ]
+    },
+    {
+      "content": "",
+      "embeds": []
+    }
+  ],
+  "channels": [
+    {
+      "id": "1575084208823738449",
+      "name": "🧪 BETA",
+      "type": 4,
+      "parent": null,
+      "overwrites": []
+    },
+    {
+      "id": "1575084208823738451",
+      "name": "👋・welcome",
+      "type": 0,
+      "parent": "1575776278538096730",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575084453817221151",
+      "name": "📜・rules",
+      "type": 0,
+      "parent": "1575776278538096730",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575085576493998152",
+      "name": "📢・vst-plugin-news",
+      "type": 5,
+      "parent": "1575776278538096730",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575085648078180462",
+      "name": "👾・bug-reports",
+      "type": 15,
+      "parent": "1575776298393927711",
+      "overwrites": []
+    },
+    {
+      "id": "1575085897756573838",
+      "name": "🎵・showcase",
+      "type": 0,
+      "parent": "1575776298393927711",
+      "overwrites": []
+    },
+    {
+      "id": "1575090075547467846",
+      "name": "💾 MPC",
+      "type": 4,
+      "parent": null,
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "1024"
+        }
+      ]
+    },
+    {
+      "id": "1575090109580316753",
+      "name": "⌨️ FM-1 MODS",
+      "type": 4,
+      "parent": null,
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "1024"
+        }
+      ]
+    },
+    {
+      "id": "1575090187548233839",
+      "name": "📢・news",
+      "type": 0,
+      "parent": "1575090075547467846",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575090319836577875",
+      "name": "📢・news",
+      "type": 5,
+      "parent": "1575090109580316753",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575100435272831016",
+      "name": "☕・project-support",
+      "type": 0,
+      "parent": "1575776298393927711",
+      "overwrites": []
+    },
+    {
+      "id": "1575771641042964574",
+      "name": "📦・how-to-install",
+      "type": 0,
+      "parent": "1575090109580316753",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575771655500861441",
+      "name": "📦・how-to-install",
+      "type": 0,
+      "parent": "1575776278538096730",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575771669673283654",
+      "name": "📦・how-to-install",
+      "type": 0,
+      "parent": "1575090075547467846",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1575773978209951795",
+      "name": "💬・general-chat",
+      "type": 0,
+      "parent": "1575776298393927711",
+      "overwrites": []
+    },
+    {
+      "id": "1575776278538096730",
+      "name": "📌 START",
+      "type": 4,
+      "parent": null,
+      "overwrites": []
+    },
+    {
+      "id": "1575776298393927711",
+      "name": "🌐 COMMUNITY",
+      "type": 4,
+      "parent": null,
+      "overwrites": []
+    },
+    {
+      "id": "1575776397409124442",
+      "name": "🛠 TEAM",
+      "type": 4,
+      "parent": null,
+      "overwrites": []
+    },
+    {
+      "id": "1576321607616430111",
+      "name": "💧 DIGITONE 2 FW Mods [by De-Pattern]",
+      "type": 4,
+      "parent": null,
+      "overwrites": []
+    },
+    {
+      "id": "1576322049427644456",
+      "name": "⚙️・dn2mk2",
+      "type": 0,
+      "parent": "1576321607616430111",
+      "overwrites": []
+    },
+    {
+      "id": "1576322098929078293",
+      "name": "🌀・rift",
+      "type": 0,
+      "parent": "1576321607616430111",
+      "overwrites": []
+    },
+    {
+      "id": "1576333174798291065",
+      "name": "🌊 SWTD.audio",
+      "type": 4,
+      "parent": null,
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "1024"
+        }
+      ]
+    },
+    {
+      "id": "1576497222571266148",
+      "name": "🧩・your-projects",
+      "type": 0,
+      "parent": "1575776298393927711",
+      "overwrites": []
+    },
+    {
+      "id": "1576506695855644854",
+      "name": "👾・bug-reports",
+      "type": 0,
+      "parent": "1576333174798291065",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "0"
+        }
+      ]
+    },
+    {
+      "id": "1576506871840379021",
+      "name": "📢・swtd-tools-news",
+      "type": 5,
+      "parent": "1575776278538096730",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1577090546684534803",
+      "name": "server-hub",
+      "type": 20,
+      "parent": null,
+      "overwrites": []
+    },
+    {
+      "id": "1577923243879432233",
+      "name": "🎙️・synth-recordings",
+      "type": 15,
+      "parent": "1575776298393927711",
+      "overwrites": []
+    },
+    {
+      "id": "1578674211671769220",
+      "name": "🗞️・daily",
+      "type": 5,
+      "parent": "1575776298393927711",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "0",
+          "deny": "2048"
+        }
+      ]
+    },
+    {
+      "id": "1581083936598138941",
+      "name": "💾・presets",
+      "type": 15,
+      "parent": "1575776298393927711",
+      "overwrites": [
+        {
+          "id": "1575084208001523804",
+          "type": 0,
+          "allow": "274877906944",
+          "deny": "2048"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "1575084208001523804",
+      "name": "@everyone",
+      "permissions": "2222085186637377",
+      "position": 0
+    },
+    {
+      "id": "1577777696224714942",
+      "name": "Ko-fi Bot",
+      "permissions": "268435457",
+      "position": 9
+    },
+    {
+      "id": "1577922926379008000",
+      "name": "C0NTR1BUT0R",
+      "permissions": "0",
+      "position": 5
+    },
+    {
+      "id": "1577950968375410789",
+      "name": "BUGHUNT3R",
+      "permissions": "0",
+      "position": 4
+    },
+    {
+      "id": "1577953125090730046",
+      "name": "☕ SUPP0RT3R",
+      "permissions": "0",
+      "position": 3
+    },
+    {
+      "id": "1582463983091453965",
+      "name": "swtd bugbot",
+      "permissions": "292057844752",
+      "position": 1
+    },
+    {
+      "id": "1582843447537180815",
+      "name": "BabelBot",
+      "permissions": "309237730368",
+      "position": 1
+    },
+    {
+      "id": "1583128970201669632",
+      "name": "Szpieg",
+      "permissions": "0",
+      "position": 1
+    },
+    {
+      "id": "1583825361425408033",
+      "name": "swtd presets",
+      "permissions": "268504080",
+      "position": 1
+    }
+  ],
+  "onboarding": {
+    "enabled": false,
+    "mode": 0,
+    "default_channel_ids": []
+  },
+  "app": {
+    "id": "1582462445933568102",
+    "name": "swtd bugbot",
+    "flags": 524288,
+    "interactions_endpoint_url": null
+  }
+}
