@@ -1912,15 +1912,15 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
     'Hi. I\'m <b>P0TI</b>. A knob. This one has no knobs. Light columns. I\'ve been replaced by light. It\'s fine. I\'m fine.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GRAIN PIANO on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'Top: <kbd>&#9664;</kbd> <kbd>&#9654;</kbd> or PRESETS. Eight of them, from a plain grand to a cloud.', 'img': 'head'},
-     {'no': 'STEP 3', 'title': 'Play, then turn PERFORM', 'text': 'Hold a chord. Watch the cloud. Push MELT, SCATTER, INFINITE or RUST up: a different world. Right-click one, MIDI Learn, put it on your keyboard. I\'ll watch. From the manual.'}],
+     {'no': 'STEP 3', 'title': 'Play, then turn PERFORM', 'text': 'Hold a chord. Watch the cloud. Push MELT, FLOW, INFINITE or GLOW up: a different world. Right-click one, MIDI Learn, put it on your keyboard. I\'ll watch. From the manual.'}],
     [S('CLOUD', 'The cloud', 'cyan', 'cloud', 'What you hear, as light: every grain a mote, the sample\'s outline, the voices scanning through it, the LOOP at the bottom.', [
         ['Preset, tempo', 'Top left the preset, top right the tempo (DAW: the DAW\'s).'], ['Outline', 'The note\'s sample: its loudness along it. POSITION picks a place in it.'],
         ['Lines', 'Where each voice reads right now.'], ['LOOP strip', 'Its bars and the notes in it; the line is where it plays.']]),
      S('MACROS', 'The macros', 'orange', 'macros', 'Two per preset, each moving several lights at once. At 0 the preset as it is.', [
         ['MACRO 1, 2', 'Their names change with the preset: BLOOM, SHIMMER, STORM, HEAVEN, MELT, GLITCH ...']]),
      S('PERFORM', 'Page PERFORM', 'cyan', 'p0', 'The first page: four macros that are the same on every preset. Each moves many lights at once and far. At 0 the preset as it is. Made for MIDI Learn.', [
-        ['MELT', 'The piano melts into a slow cloud of grains.'], ['SCATTER', 'The grains break loose: short, sprayed, backwards, wobbling.'],
-        ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['RUST', 'An old tape: dark, felted, wavering, dusty.']]),
+        ['MELT', 'The piano melts into a slow cloud of grains.'], ['FLOW', 'Long grains drift slowly through the note, wide and soft.'],
+        ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['GLOW', 'Warm and golden: felt, a maj9 halo, the pedal down.']]),
      S('PIANO', 'Page PIANO', 'teal', 'p1', 'The piano itself.', [
         ['TONE', 'Bright or dark.'], ['DYNAMICS', 'How much your touch matters.'], ['MIX', 'Dry piano (down) .. only grains (up).'],
         ['PEDAL', 'The damper: up, the piano rings on.'], ['FELT', 'Felt between hammer and string: softer, warmer.'], ['VOLUME', 'Everything.']]),
