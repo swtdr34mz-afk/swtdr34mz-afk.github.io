@@ -736,12 +736,12 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
 
 # =============================================================================================== DIGGATONI ===
 M['diggatoni'] = manual('diggatoni', 'DIGGATONI',
-    'An FM groovebox in the spirit of the Elektron Digitone II: sixteen tracks, four machines measured against the real one, six filters, three LFOs a track, an arpeggiator, chains and songs. Switch the OS to RIFT for eight more machines by de_patterning.',
+    'An FM groovebox in the spirit of the Elektron Digitone II: sixteen tracks, four machines, FM TONE matched knob by knob to the hardware, six filters, three LFOs a track, an arpeggiator, chains and songs. Switch the OS to RIFT for eight more machines by de_patterning.',
     'Hi. I\'m <b>P0TI</b>. DIGGATONI. Sounds like pasta. Isn\'t. Well. A bit. The logo has a rigatoni in it. Don\'t ask me, I\'m a knob.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DIGGATONI on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'The bar at the top: <kbd>&lt;</kbd> <kbd>&gt;</kbd> or click the name. Start with a SIGNATURE sound. It loads on the selected track.', 'img': 'topbar'},
      {'no': 'STEP 3', 'title': 'Press play', 'text': 'Start your DAW (or <b>PLAY</b>). Click the trig keys: they become steps. MIDI channel n plays track n. That\'s it. Me, I keep turning. Nobody hears it.'}],
-    [S('DISPLAY', 'The display', 'cyan', 'display', 'Pattern and tempo on top, the page\'s eight values, the track and its machine at the bottom.', [
+    [S('DISPLAY', 'The display', 'cyan', 'display', 'Pattern and page on top, the track and its level on the left, the page\'s eight knobs as pictures.', [
         ['Inverted value', 'A parameter lock on the held step.'], ['RIFT BY DE_PATTERNING', 'Shown in turn with the machine\'s name when the track plays a RIFT machine.']]),
      S('ENCODERS', 'Encoders and pages', 'orange', 'encoders', 'Eight encoders A-H. The page keys under them decide what they do.', [
         ['TRIG', 'The track\'s note, velocity, length, portamento, machine, filter machine, voice mode.'],
@@ -768,8 +768,8 @@ M['diggatoni'] = manual('diggatoni', 'DIGGATONI',
         ['ARP', 'Its page: MODE (TRUE, UP, DOWN, CYCLE, SHUF, RND), SPEED, RANGE, N.LEN, LEN. Again: the 16 note offsets.'],
         ['NOTE, +, -', 'The note of a held step; transpose.']])],
     [{'icon': 'knob', 'title': 'SOUND', 'text': 'SOUND in the top bar: one track\'s whole sound on one screen. Right click a step on top and the knobs write its locks. Click a title: another machine or filter.'},
-     {'icon': 'seq', 'title': 'SEQ', 'text': 'SEQ in the top bar: all sixteen tracks at once. Drag for velocity, right click for more.'},
-     {'icon': 'voices', 'title': 'Measured', 'text': 'FM TONE, FM DRUM, WAVETONE and SWARMER were played next to a real Digitone II and matched to it: FM depth, the PRIM waves, tune ranges, ring mod, sync, levels. By ear and by numbers.'},
+     {'icon': 'seq', 'title': 'SEQ', 'text': 'SEQ in the top bar: all sixteen tracks at once. Every second beat is grey. Drag for velocity, right click for more.'},
+     {'icon': 'voices', 'title': 'Measured', 'text': 'FM TONE was matched to a real Digitone II knob by knob: ratios, FM depth, HARM, envelopes, feedback. All four machines share its velocity range and its levels. By numbers, mostly.'},
      {'icon': 'cc', 'title': 'OS: RIFT', 'text': 'SOUND, MASTER, OS: RIFT. Eight more machines from de_patterning\'s RIFT firmware: FASCIA, SILT, LIGATURE, ORGAN, CONTOUR, SPALL, STRATA, JUNCTION - his code, bit for bit. 32 voices a track, 256 in all. Your computer can take it. I can\'t take anything. No hands.'},
      {'icon': 'save', 'title': 'Your sounds', 'text': 'SAVE on the top bar keeps the track\'s sound. Bass/Deep Sub makes a folder BASS. They live in Documents/swtdr34mz/DIGGATONI/Presets.'},
      {'icon': 'save', 'title': 'Kits', 'text': 'Every pattern keeps its own kit: all sixteen sounds and the effects. Switch pattern, the sounds switch too. KIT on the top bar saves and loads kits. FUNC + PRESET/KIT: PERFORM KIT, the sounds stay put and the OLED flashes a P. Like a drummer who refuses to change his snare.'},
