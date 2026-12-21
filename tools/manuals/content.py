@@ -1964,7 +1964,7 @@ M['uboot'] = manual('uboot', 'U-BOOT',
 # ==================================================================================================== BA-55 ===
 # ============================================================================================= GRAIN PIANO ===
 M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
-    'A grand piano read in grains: the FM-1 mod as a plugin, with the full Salamander grand (30 notes, four velocity layers, stereo). Eight voices, up to 24 grains, a cloud of light you play, eight presets with two macros each, four PERFORM macros for big moves, textures, a pulse, MEMORY, a loop and fifteen scales.',
+    'A grand piano read in grains: the FM-1 mod as a plugin, with the full Salamander grand (30 notes, four velocity layers, stereo). 32 voices, up to 64 grains, a cloud of light you play, eight presets with two macros each: grains that listen to what you play, four PERFORM macros for big moves, textures, a pulse, MEMORY, a loop and fifteen scales.',
     'Hi. I\'m <b>P0TI</b>. A knob. This one has no knobs. Light columns. I\'ve been replaced by light. It\'s fine. I\'m fine.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GRAIN PIANO on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'Top: <kbd>&#9664;</kbd> <kbd>&#9654;</kbd> or PRESETS. Eight of them, from a plain grand to a cloud.', 'img': 'head'},
@@ -1972,8 +1972,12 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
     [S('CLOUD', 'The cloud', 'cyan', 'cloud', 'What you hear, as light: every grain a mote, the sample\'s outline, the voices scanning through it, the LOOP at the bottom.', [
         ['Preset, tempo', 'Top left the preset, top right the tempo (DAW: the DAW\'s).'], ['Outline', 'The note\'s sample: its loudness along it. POSITION picks a place in it.'],
         ['Lines', 'Where each voice reads right now.'], ['LOOP strip', 'Its bars and the notes in it; the line is where it plays.']]),
-     S('MACROS', 'The macros', 'orange', 'macros', 'Two per preset, each moving several lights at once. At 0 the preset as it is.', [
-        ['MACRO 1, 2', 'Their names change with the preset: BLOOM, SHIMMER, STORM, HEAVEN, MELT, GLITCH ...']]),
+     S('MACROS', 'The macros', 'orange', 'macros', 'Two per preset: grains that listen to what you play. They sound beside the piano, always on the chord you hold. At 0 the preset as it is.', [
+        ['PRISM', 'A note opens into its overtones, one after the other, each at its own place in the stereo.'],
+        ['LIQUID', 'The last chord slides into the new one, softly, under the piano.'],
+        ['GHOSTS', 'Your tune comes back at half speed, as from the next room, retuned to the chord you hold now.'],
+        ['MIRROR', 'Every note is answered by its reflection: you go up, it goes down.'],
+        ['AFTERGLOW', 'Stop playing and the chord rises out of the silence.']]),
      S('PERFORM', 'Page PERFORM', 'cyan', 'p0', 'The first page: four macros that are the same on every preset. Each moves many lights at once and far. At 0 the preset as it is. Made for MIDI Learn.', [
         ['MELT', 'The piano melts into a slow cloud of grains.'], ['SCATTER', 'The grains break loose: short, sprayed, backwards, wobbling.'],
         ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['RUST', 'An old tape: dark, felted, wavering, dusty.']]),
@@ -2005,7 +2009,7 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
      {'icon': 'seq', 'title': 'DAW tempo', 'text': 'PULSE and the LOOP follow your DAW\'s tempo.'},
      {'icon': 'cc', 'title': 'Pressure and pedal', 'text': 'Aftertouch (channel or poly) and the sustain pedal work.'}, ZOOM, SIZE],
     [{'icon': 'ear', 'warn': True, 'title': 'Big clouds', 'text': 'DENSITY, REVERB and HALO all up get big. A limiter sits at the end. Your ears have one pair.'}, LOST, SAVEIT],
-    [{'summary': 'The presets and their macros', 'rows': [['CONCERT GRAND', 'BLOOM, SHIMMER'], ['FELT PIANO', 'DREAM, DUSTY'], ['CLOUD', 'STORM, HEAVEN'], ['AURORA', 'N. LIGHTS, SUPERNOVA'], ['MIDNIGHT RAIN', 'DOWNPOUR, NEON'], ['DREAMCORE', 'MELT, GLITCH'], ['UNDERWATER', 'DEEPER, SURFACE'], ['STARDUST', 'COSMOS, BEAT']]},
+    [{'summary': 'The presets and their macros', 'rows': [['CONCERT GRAND', 'PRISM, LIQUID'], ['FELT PIANO', 'AFTERGLOW, LIQUID'], ['CLOUD', 'LIQUID, GHOSTS'], ['AURORA', 'PRISM, AFTERGLOW'], ['MIDNIGHT RAIN', 'GHOSTS, MIRROR'], ['DREAMCORE', 'LIQUID, MIRROR'], ['UNDERWATER', 'MIRROR, AFTERGLOW'], ['STARDUST', 'PRISM, GHOSTS']]},
      {'summary': 'Under the hood', 'rows': [['Engine', 'The FM-1 mod\'s, unchanged: 44.1 kHz, resampled to your DAW\'s rate'], ['Samples', 'Salamander Grand Piano (CC-BY 3.0, Alexander Holm), nine notes'], ['Your presets', 'Documents / swtdr34mz / GRAIN PIANO / Presets']]}],
     env=None, hero='full')
 
