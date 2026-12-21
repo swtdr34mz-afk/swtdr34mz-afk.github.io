@@ -120,7 +120,14 @@ def setup():
     if url and me.get("interactions_endpoint_url") != url:
         patch["interactions_endpoint_url"] = url
     if patch:
-        dc("/applications/@me", "PATCH", patch)
+        for attempt in range(6):          # a freshly deployed worker can take a moment to answer
+            try:
+                dc("/applications/@me", "PATCH", patch)
+                break
+            except RuntimeError as e:
+                if "INTERACTIONS_ENDPOINT" not in str(e) or attempt == 5:
+                    raise
+                time.sleep(20)
         print("app updated:", list(patch))
 
     save(STATE, st)

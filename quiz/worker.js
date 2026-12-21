@@ -15,8 +15,15 @@ async function verified(req, body, key) {
   const ts = req.headers.get("X-Signature-Timestamp");
   if (!sig || !ts) return false;
   try {
-    const k = await crypto.subtle.importKey("raw", hex(key), { name: "Ed25519" }, false, ["verify"]);
-    return await crypto.subtle.verify("Ed25519", k, hex(sig), new TextEncoder().encode(ts + body));
+    let alg = { name: "Ed25519" };
+    let k;
+    try {
+      k = await crypto.subtle.importKey("raw", hex(key), alg, false, ["verify"]);
+    } catch {
+      alg = { name: "NODE-ED25519", namedCurve: "NODE-ED25519" };
+      k = await crypto.subtle.importKey("raw", hex(key), alg, false, ["verify"]);
+    }
+    return await crypto.subtle.verify(alg, k, hex(sig), new TextEncoder().encode(ts + body));
   } catch {
     return false;
   }

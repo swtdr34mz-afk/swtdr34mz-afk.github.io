@@ -51,6 +51,12 @@ jobs:
           npx -y wrangler@3 deploy worker.js --name rules-quiz --compatibility-date 2026-12-01 \
             --var PUBLIC_KEY:$PK --var ROLE_ID:$ROLE --var GUILD_ID:1575084208001523804 > /tmp/w.log 2>&1 || fail
           printf '%s' "$DISCORD_BOT_TOKEN" | npx -y wrangler@3 secret put DISCORD_BOT_TOKEN --name rules-quiz > /tmp/w.log 2>&1 || fail
+      - name: worker answers?
+        if: env.MODE == 'setup'
+        run: |
+          sleep 15
+          echo "::notice::GET $(curl -s -m 20 https://rules-quiz.swtdr34mz.workers.dev | head -c 200)"
+          echo "::notice::bad POST $(curl -s -m 20 -o /dev/null -w '%{http_code}' -X POST https://rules-quiz.swtdr34mz.workers.dev -d '{}')"
       - name: point the bot's interactions to the worker
         if: env.MODE == 'setup'
         env:
