@@ -2451,6 +2451,27 @@ M['problem-10'] = manual('problem-10', 'PROBLEM 10',
     env='adsr', sec_text='One panel as on the original: modulation left, the sound left to right, programs below.',
     disclaimer='PROBLEM 10 by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Sequential. Prophet is a trademark of Sequential.')
 
+# =============================================================================================== HEULSUSE ===
+M['heulsuse'] = manual('heulsuse', 'HEULSUSE',
+    'A melancholic tape keyboard in the spirit of the FRAKnoise Melancholytron: 19 sad little worlds on tape, a rain-wet window that shows the preset, and eight knobs - from a slow sink in pitch to DROWN, which plays you back from below.',
+    'Hi. I\'m <b>P0TI</b>. Finally a synth that feels the way I look. It rains. All the time. Behind the glass. I live here now.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEULSUSE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a mood', 'text': 'Click the right half of the window: next preset. Left half: the one before. Right-click: the whole list.'},
+     {'no': 'STEP 3', 'title': 'Hold a chord', 'text': 'Big, slow, minor. Then turn <b>REVERB</b> up. Then <b>DROWN</b>. Now look out of the window.'}],
+    [S('THE WINDOW', 'The window', 'blue', 'window', 'The preset\'s name, written on the fogged glass with a finger. Every note sends a drop down the pane.', [['LEFT / RIGHT HALF', 'The preset before; the next one.'], ['RIGHT-CLICK', 'All 19 presets in their six kinds.']]),
+     S('SINK ... STAY', 'The tape', 'cyan', 'tape', 'How the tape runs, how a note comes and goes.', [['SINK', 'Pulls everything down in pitch, up to three octaves. No markings. You\'ll know.'], ['WOBBLE', 'How unsteady the tape runs, and how each note comes up to speed. At zero it runs true.'], ['ARRIVE', 'The swell: how slowly a note arrives.'], ['STAY', 'How long it fades after the key. All the way up: it stays.']]),
+     S('REVERB ... DROWN', 'The four big ones', 'purple', 'effects', 'Each of them changes everything at once. Made to be put on a controller.', [['REVERB', 'From a small room to a cathedral at night. Far up, an octave shimmers above it.'], ['CHORUS', 'Six slow voices around the note. Wide. The bass stays where it is.'], ['DST', 'Distortion with an octave below. Every key has its own, so chords grow thick instead of muddy.'], ['DROWN', 'What you just played comes back backwards and an octave down, until it swallows the note.']]),
+     S('CLOSER', 'The fader', 'orange', 'closer', 'The level. Pull it towards you and it gets louder.', [['CLOSER', 'For swells by hand, or on your mod wheel with MIDI Learn.']]),
+     S('OCTAVE, MOOD, PULSE', 'On the right', 'yellow', 'right', 'The small things.', [['OCTAVE', 'Down and up. Both at once: back to the middle.'], ['MOOD', 'Press it, then a key: from C3 upwards, every key is a preset.'], ['PULSE', 'Lights with what is sounding. Flickers when a thirteenth note pushes the oldest out.']])],
+    [{'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller. An amber line shows that it\'s waiting. Saved with your project.'},
+     {'icon': 'hand', 'title': 'Stop the tape', 'text': 'Pitch bend all the way down: the tape stops. Let go: it comes back up to speed. The preset THE TAPE RUNS OUT does it by itself.'}, SIZE],
+    [{'icon': 'ear', 'title': 'STAY at full', 'text': 'Notes stay until you turn it down. That\'s not a bug. That\'s grief.'},
+     {'icon': 'save', 'title': 'Saved with the project', 'text': 'Every knob and every MIDI Learn comes back with your song.'}],
+    [{'summary': 'The signal', 'rows': [['TAPE', 'A strip for every fourth key, computed when you pick a preset. No samples, no hiss'], ['DST', 'Per note, before anything is mixed'], ['CHORUS, DROWN, REVERB', 'In this order'], ['CLOSER', 'The level, then a soft guard at -3 dB']]},
+     {'summary': 'Numbers', 'rows': [['Voices', '12. The thirteenth pushes the oldest out'], ['Presets', '19 in six kinds'], ['CPU', 'About two percent of a core. Nothing at all when nothing sounds']]}],
+    env=None, cc74=False, sec_text='A window, a fader, eight knobs. That\'s all it needs.', sec_say='No menus. No pages. Eight brothers of mine in turned aluminium. They got the good looks.',
+    disclaimer='HEULSUSE by swtdr34mz. Unofficial and independent - not affiliated with FRAKnoise; Melancholytron is their product.')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
