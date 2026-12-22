@@ -54,7 +54,11 @@ jobs:
           while read -r art run; do
             got=$(gh api "repos/${{ github.repository }}/actions/runs/$run/jobs" \
                     --jq '[.jobs[] | select(.name == "announce" and (.conclusion == "success" or .conclusion == "failure"))] | length')
-            if [ "${got:-0}" -gt 0 ]; then id=$art; break; fi
+            [ "${got:-0}" -gt 0 ] || continue
+            # (and only a list with the projects in it: one made while GitHub refused to answer is empty)
+            gh api "repos/${{ github.repository }}/actions/artifacts/$art/zip" > try.zip 2>/dev/null || continue
+            n=$(unzip -p try.zip releases.json 2>/dev/null | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["repos"]))' 2>/dev/null || echo 0)
+            if [ "$n" -ge 50 ]; then id=$art; break; fi
           done < <(gh api "repos/${{ github.repository }}/actions/artifacts?name=releases-diff&per_page=60" \
                      --jq "[.artifacts[] | select(.expired | not) | select(.workflow_run.id != ${{ github.run_id }})] | sort_by(.created_at) | reverse | .[] | \"\(.id) \(.workflow_run.id)\"")
           if [ -n "$id" ] && gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > prev.zip 2>/dev/null; then

@@ -200,6 +200,10 @@ def main():
         print("no old releases.json: nothing announced (so nothing twice)")
         return
     old = old or {}
+    fresh = [r for r in new if r not in old]
+    if len(fresh) > 10 and not force:   # (never that many new ones at once: the old list was broken)
+        print(f"{len(fresh)} projects would be new: the old list cannot be right, nothing announced")
+        return
     info = cards()
     posts = joint_posts()
     for repo, c0 in info.items():           # a renamed repo: what the page showed under its old name
