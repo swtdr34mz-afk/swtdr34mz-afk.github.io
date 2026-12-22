@@ -1,0 +1,22 @@
+# Counts the owner's old messages in #general-chat (tools/discord_cleanup.py). Read only.
+name: Discord cleanup
+on:
+  push:
+    branches: [claude/discord-cleanup]
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: count with the bug bot
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python3 tools/discord_cleanup.py 2026-12-20T06:22:00+01:00
+        continue-on-error: true
+      - name: count with the presets bot
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_PRESETS }}
+        run: python3 tools/discord_cleanup.py 2026-12-20T06:22:00+01:00
+        continue-on-error: true
