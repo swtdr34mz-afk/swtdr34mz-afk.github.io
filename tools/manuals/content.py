@@ -943,13 +943,13 @@ M['problem-12'] = manual('problem-12', 'PROBLEM 12',
      S('LFO', 'LFO 1-4', 'purple', 'lfo', 'Buttons 1-4 pick which LFO the knobs show. The LEDs move with them.', [['Frequency, Amount', 'Speed; how much.'], ['Shape, Destination', 'Eight shapes; where to.'], ['Phase, Slew', 'Where it starts; rounded corners.'], ['Sync, Key Sync', 'In time; restart with each note.']]),
      S('MODULATION', 'Mod slots', 'purple', 'mod', 'Sixteen slots. The LEDs: the one shown, and the ones in use.', [['Slot', 'Turn to pick slot 1-16.'], ['Source, Destination', '27 sources, 98 destinations. Click the knob for the list.'], ['Amount', 'How much, plus or minus.']]),
      S('ENVELOPES 3 + 4', 'Envelopes 3 and 4', 'green', 'env34', 'Two more envelopes for anything.', [['Envelope 3, Envelope 4', 'Pick which one.'], ['Destination, Amount, Velocity', 'Where; how much; harder = more.'], ['Delay ... Release', 'The shape, on faders.'], ['Repeat', 'Loops it: a slow LFO with a shape.']]),
-     S('OSCILLATORS', 'Oscillators 1-4', 'blue', 'osc', 'All four at once, one row each.', [['Shape', 'Saw, pulse, triangle, sine, 12 wavetables, noise.'], ['Wave L, Wave R', 'With a wavetable: what Shape Mod morphs to, left and right.'], ['Pitch, Fine, Shape Mod, Level', 'Tuning; the wave\'s shape; loudness.'], ['FM, AM', 'The next oscillator bends this one: bells, metal.'], ['Glide, Sync, Key', 'Slide; hard sync; follow the keys.'], ['Sub Octave, Slop, FM Mode', 'A sine below osc 1; analog drift; exponential or linear FM.'], ['Glide Mode, Key Assign, Unison Mode', 'How glide and unison behave.']]),
+     S('OSCILLATORS', 'Oscillators 1-4', 'blue', 'osc', 'Buttons 1-4 pick one; the small display shows all four.', [['Shape', 'Saw, pulse, triangle, sine, 12 wavetables, noise.'], ['Wave L, Wave R', 'With a wavetable: what Shape Mod morphs to, left and right.'], ['Pitch, Fine, Shape Mod, Level', 'Tuning; the wave\'s shape; loudness.'], ['FM, AM', 'The next oscillator bends this one: bells, metal.'], ['Glide, Sync, Key', 'Slide; hard sync; follow the keys.'], ['Sub Octave, Slop, FM Mode', 'A sine below osc 1; analog drift; exponential or linear FM.'], ['Glide Mode, Key Assign, Unison Mode', 'How glide and unison behave.']]),
      S('CHARACTER', 'Character', 'orange', 'char', 'Colour before the filter.', [['Girth, Air', 'Low thickness; high sheen.'], ['Hack, Decimation', 'Fewer bits; lower sample rate. Crunch.'], ['Drive', 'Tape-style saturation.']]),
      S('LOW-PASS FILTER', 'Low-pass filter', 'orange', 'lpf', 'Bright or dark.', [['Frequency, Resonance, Key Amount', 'Brightness; whistle; higher notes brighter.'], ['4 Pole', 'Steep (on) or soft.'], ['Env Amount, Velocity', 'How much the envelope opens it; harder = more.'], ['Delay ... Release, Repeat', 'Its envelope, on faders; loop it.']]),
      S('HIGH-PASS', 'High-pass filter', 'orange', 'hpf', 'Takes away the bass.', [['Frequency, Resonance, Key Amount', 'Same idea, from below.']]),
      S('AMPLIFIER', 'Amplifier', 'green', 'amp', 'Volume over time.', [['Env Amount, Velocity', 'How much the envelope opens it; harder = louder.'], ['Pan Spread, Volume', 'Voices across stereo; the program\'s level.'], ['Delay ... Release, Repeat', 'Its envelope, on faders; loop it.']]),
      S('FEEDBACK', 'Feedback', 'red', 'fb', 'The voice back into itself, tuned to the key.', [['Amount', 'Minus or plus. At the ends it howls.'], ['Tuning', 'The loop\'s pitch: strings, combs.']]),
-     S('DELAY', 'Delays 1-4', 'teal', 'delay', 'Four delays in every voice, one row each.', [['Time, Amount, Feedback', 'How long; how loud; how many echoes.'], ['Filter, HP', 'Darker echoes (or thinner with HP on).'], ['Pan, Sync', 'Where in stereo; in time with the DAW.']])],
+     S('DELAY', 'Delays 1-4', 'teal', 'delay', 'Four delays in every voice. Buttons 1-4 pick one; the small display shows all four.', [['Time, Amount, Feedback', 'How long; how loud; how many echoes.'], ['Filter, HP', 'Darker echoes (or thinner with HP on).'], ['Pan, Sync', 'Where in stereo; in time with the DAW.']])],
     [
      {'icon': 'cc', 'title': 'CC 74', 'text': 'Moves the cutoff around the knob, not away from it.'}, ZOOM, SIZE, PHONE],
     [{'icon': 'ear', 'warn': True, 'title': 'FEEDBACK at \u00b1127', 'text': 'It howls. On purpose. Turn down first.'},
@@ -2493,6 +2493,33 @@ M['m1cr0'] = manual('m1cr0', 'M1CR0',
     disclaimer=TOOLDIS('M1CR0'))
 
 
+# ========================================================================================================= VORSPIEL ===
+M['vorspiel'] = manual('vorspiel', 'VORSPIEL',
+    'A 16-voice polysynth in the spirit of the Korg prologue: two analog-style oscillators with SHAPE, a digital MULTI ENGINE beside them, a two-pole filter with DRIVE, two timbres at once, effects, a LOW SPLIT for the left hand and a compressor for the lows.',
+    'Hi. I\'m <b>P0TI</b>. VORSPIEL means prelude. It means other things too. I only do the prelude.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put VORSPIEL on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<b>PREV</b> / <b>NEXT</b>, or click the display for the list. Start with the three SIGNATURE sounds.', 'img': 'display'},
+     {'no': 'STEP 3', 'title': 'Turn SHAPE', 'text': 'On VCO 1. Then CUTOFF. Then switch <b>L.F. COMP</b> on and play low. Your neighbours will tell you the rest.'}],
+    [S('VCO 1, VCO 2, MODULATION', 'Two oscillators', 'blue', 'osc', 'The analog-style pair, and what they do to each other.', [['WAVE', 'Square, triangle or saw.'], ['OCTAVE', '16\' is the lowest, 2\' the highest.'], ['PITCH', 'An octave down or up; very fine round the middle.'], ['SHAPE', 'Square: narrower. Triangle: folded. Saw: a second one creeps in, up to the octave.'], ['PITCH EG, INT', 'The EG bends VCO 2, both, or all; how far, and which way.'], ['SYNC / RING', 'Ring: VCO 2 times VCO 1. Sync: VCO 2 starts over with VCO 1.'], ['CROSS MOD', 'VCO 1 shakes VCO 2\'s pitch. Bells, then noise.']]),
+     S('MULTI ENGINE', 'The third one, digital', 'purple', 'multi', 'Click its display for the list.', [['NOISE', 'High, Low, Peak, Decim. SHAPE is the colour.'], ['VPM', 'Two-operator FM, 16 starting points. SHAPE is the amount, the rest is on the MULTI page.'], ['USR', 'Swarm, Organ, Choir, Bell, Pluck, Phase, Fifths, Crush.'], ['SELECT', 'Which one of its kind.']]),
+     S('MIXER', 'Mixer', 'grey', 'mixer', 'How loud each goes into the filter. Loud is dirtier.', [['VCO 1, VCO 2, MULTI', 'Their levels.']]),
+     S('FILTER', 'Filter', 'orange', 'filter', 'Two poles. Open and silky, until you stop being nice.', [['CUTOFF', 'Bright or dark.'], ['RESONANCE', 'The whistle. At the top it sings on its own.'], ['EG INT', 'How far the EG opens it; left of the middle it shuts it.'], ['DRIVE', 'Warm, then rude.'], ['LOW CUT', 'Takes the weight out below. For pads in a full mix.'], ['KEYTRACK', 'Higher notes brighter.']]),
+     S('AMP EG, EG', 'Two envelopes', 'green', 'env', 'One for the volume, one for cutoff and pitch.', [['ATTACK, DECAY', 'How fast it comes in, how fast it falls.'], ['SUSTAIN', 'The level while the key is held.'], ['RELEASE', 'How long it goes on after the key.']]),
+     S('LFO', 'LFO', 'yellow', 'lfo', 'One wobble. A very fast one, if you insist.', [['MODE', 'BPM: in time with the song. Slow: to 28 Hz. Fast: to 2.8 kHz, that is FM.'], ['RATE, INT', 'How fast, how much; left of the middle upside down.'], ['TARGET', 'Cutoff, shape or pitch.']]),
+     S('TIMBRE, BALANCE', 'Two sounds at once', 'teal', 'left', 'A second program on top, beside or below. <b>SUB ON</b> starts it.', [['MASTER, PORTAMENTO', 'The output\'s level; how long the pitch glides.'], ['MAIN / SUB, SPREAD', 'The balance between the two; the voices left and right.'], ['TYPE', 'Split: SUB below the split point. Xfade: they blend over the keys. Layer: both on every key.'], ['PANEL', 'Which of the two you edit.']]),
+     S('VOICE MODE', 'Voice mode', 'red', 'voicemode', 'Four ways to use the voices. <b>DEPTH</b> in TIMBRE decides how much.', [['POLY', 'Many notes. DEPTH: two voices a key, detuned.'], ['MONO', 'One note. DEPTH: one, then two octaves below.'], ['UNISON', 'All voices on one note. DEPTH: how far apart.'], ['CHORD', 'A chord on every key. DEPTH: which.']]),
+     S('LOW SPLIT', 'Low split', 'cyan', 'lowsplit', 'The left hand becomes the bass player.', [['OCTAVE', 'The keys below the split point play 0, 1 or 2 octaves lower.'], ['SPLIT', 'The first key that plays as it is. C2 to start.'], ['LEVEL', 'How loud the low keys are.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'arp', 'Hold a chord, let it work.', [['ON, LATCH', 'LATCH goes on when you let go.'], ['TYPE, RANGE, RATE', 'The order, how many octaves, the length of a step.'], ['TEMPO', 'Without a host. In a DAW the song\'s tempo counts.']]),
+     S('MOD EFFECT, DELAY / REVERB', 'Effects', 'purple', 'fx', 'Their kinds are on the MOD FX and DLY / REV pages.', [['MOD EFFECT', 'Chorus, ensemble, phaser or flanger. SPEED and DEPTH.'], ['DELAY / REVERB', 'One of the two. TIME and DEPTH.']]),
+     S('L.F. COMP', 'L.F. Comp', 'red', 'comp', 'Lifts the lows and holds them together. The last thing in line.', [['ON', 'You will feel it before you hear it.'], ['GAIN', 'How far the lows are lifted. The needle shows what it holds back.']]),
+     S('PROGRAM EDIT', 'Program edit', 'grey', 'pages', 'Eight buttons, eight pages on the display. Drag a value, use the wheel, or click a word for its list. The lit button again: back to the program.', [['VOICE, WHEEL', 'Level, drift, legato, split point; what the mod wheel does.'], ['LFO, MULTI', 'Its oscillators and sync; the six FM settings.'], ['MOD FX, DLY/REV', 'Which effect, which kind.'], ['GLOBAL', 'Tuning, quality, tempo.']]),
+     S('PROGRAM', 'Program', 'blue', 'program', 'Yours, kept.', [['PREV, NEXT', 'Step through.'], ['WRITE', 'Saves your sound in your Documents, under swtdr34mz. A SUB timbre is saved with it.'], ['PANIC', 'Everything quiet, now.']])],
+    [ZOOM, SIZE],
+    [LOUD, {'icon': 'ear', 'warn': True, 'title': 'L.F. COMP on small speakers', 'text': 'The lows you can\'t hear are still there. Check on headphones.'}, LOST, SAVEIT],
+    [{'summary': 'Numbers', 'rows': [['Voices', '8 or 16. With SUB on, half of them each.'], ['QUALITY', 'High: four times oversampled. Eco: twice, for a slow computer.'], ['LOW SPLIT', 'Saved with your project, not with a program.']]}],
+    env='adsr', sec_text='The sound runs left to right, the programs live below.',
+    disclaimer='VORSPIEL by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Korg. prologue is a trademark of Korg.')
+
 # ================================================================================================ PROBLEM 10 ===
 M['problem-10'] = manual('problem-10', 'PROBLEM 10',
     'A ten-voice analog-style polysynth in the spirit of the Sequential Prophet-5 and Prophet-10: two oscillators per voice, Poly-Mod, Wheel-Mod, one filter in two characters. 5 or 10 voices; with 10, two programs layered or split.',
@@ -2519,7 +2546,7 @@ M['problem-10'] = manual('problem-10', 'PROBLEM 10',
 
 # =============================================================================================== HEULSUSE ===
 M['heulsuse'] = manual('heulsuse', 'HEULSUSE',
-    'A melancholic tape keyboard in the spirit of the FRAKnoise Melancholytron: 12 instruments played by people who don\'t exist, a rain-wet window that shows the preset, a switch for low chords, and eight knobs - from a slow sink in pitch to DROWN, which plays you back from below.',
+    'A melancholic tape keyboard in the spirit of the FRAKnoise Melancholytron: 12 instruments played by people who don\'t exist, a rain-wet window that shows the preset, a switch for low chords, and ten knobs - from a slow sink in pitch to DROWN, which plays you back from below.',
     'Hi. I\'m <b>P0TI</b>. Finally a synth that feels the way I look. It rains. All the time. Behind the glass. I live here now.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEULSUSE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a mood', 'text': 'Click the right half of the window: next preset. Left half: the one before. Right-click: the whole list.'},
@@ -2527,8 +2554,9 @@ M['heulsuse'] = manual('heulsuse', 'HEULSUSE',
     [S('THE WINDOW', 'The window', 'blue', 'window', 'The preset\'s name, written on the fogged glass with a finger. Every note sends a drop down the pane.', [['LEFT / RIGHT HALF', 'The preset before; the next one.'], ['RIGHT-CLICK', 'All 12 instruments by kind: reeds, organs, strings, voices, pianos, bells and more.']]),
      S('SINK ... STAY', 'The tape', 'cyan', 'tape', 'How the tape runs, how a note comes and goes.', [['SINK', 'Pulls everything down in pitch, up to three octaves. No markings. You\'ll know.'], ['WOBBLE', 'How unsteady the tape runs, and how each note comes up to speed. At zero it runs true.'], ['ARRIVE', 'The swell: how slowly a note arrives.'], ['STAY', 'How long it fades after the key. All the way up: it stays.']]),
      S('REVERB ... DROWN', 'The four big ones', 'purple', 'effects', 'Each of them changes everything at once. Made to be put on a controller.', [['REVERB', 'From a small room to a cathedral at night. Far up, an octave shimmers above it.'], ['CHORUS', 'Six slow voices around the note. Wide. The bass stays where it is.'], ['DST', 'Distortion with an octave below. Every key has its own, so chords grow thick instead of muddy.'], ['DROWN', 'What you just played comes back backwards and an octave down, until it swallows the note.']]),
-     S('CLOSER', 'The fader', 'orange', 'closer', 'The level. Pull it towards you and it gets louder.', [['CLOSER', 'For swells by hand, or on your mod wheel with MIDI Learn.']]),
-     S('OCTAVE, MOOD, DEEP', 'On the right', 'yellow', 'right', 'The small things.', [['OCTAVE', 'Down and up. Both at once: back to the middle.'], ['MOOD', 'Press it, then a key: from C3 upwards, every key is a preset.'], ['DEEP', 'For chords down low, around C2. The lowest note keeps the bass, crowded low notes open up an octave higher, the chord is tuned pure. High chords are left alone. On when you load it.'], ['THE LAMP', 'Between the arrows. Lights with what is sounding. Flickers when a thirteenth note pushes the oldest out.']])],
+     S('GAIN, VOL', 'Beside the window', 'red', 'gain', 'How hot, how loud.', [['GAIN', 'Tape saturation. Warmer and fuller down low the further you turn it, a light drive at the very end. For real dirt there is DST.'], ['VOL', 'What goes out. In the middle: as it is. All the way up: as loud as it gets without breaking.']]),
+     S('CLOSER', 'The fader', 'orange', 'closer', 'The swell, under your hand. Pull it towards you and it gets louder.', [['CLOSER', 'For swells by hand, or on your mod wheel with MIDI Learn.']]),
+     S('OCTAVE, MOOD, DEEP', 'On the right', 'yellow', 'right', 'The small things.', [['OCTAVE', 'Down and up. Both at once: back to the middle.'], ['MOOD', 'A click: the next instrument. Or hold it and play a key: C to B are the 12 instruments, in any octave.'], ['DEEP', 'For chords down low, around C2. The lowest note keeps the bass, crowded low notes open up an octave higher, the chord is tuned pure. High chords are left alone. On when you load it.'], ['THE LAMP', 'Between the arrows. Lights with what is sounding. Flickers when a thirteenth note pushes the oldest out.']])],
     [{'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller. An amber line shows that it\'s waiting. Saved with your project.'},
      {'icon': 'ear', 'title': 'Play it low', 'text': 'Go down to C2 and hold a full chord with DEEP on. That\'s where it hurts the nicest.'},
      {'icon': 'hand', 'title': 'Stop the tape', 'text': 'Pitch bend all the way down: the tape stops. Let go: it comes back up to speed. The preset THE TAPE RUNS OUT does it by itself.'}, SIZE],
@@ -2536,10 +2564,59 @@ M['heulsuse'] = manual('heulsuse', 'HEULSUSE',
      {'icon': 'hand', 'title': 'Touch', 'text': 'Soft keys are quiet and dark, hard keys loud and open. It notices.'},
      {'icon': 'save', 'title': 'Songs from version 1.0', 'text': 'They open with the nearest of the new instruments, so they sound different. Bounce a track first if you love the old one.'},
      {'icon': 'save', 'title': 'Saved with the project', 'text': 'Every knob and every MIDI Learn comes back with your song.'}],
-    [{'summary': 'The signal', 'rows': [['TAPE', 'A small stereo recording for every fourth key, computed when you pick a preset: players, hammers, strings, a body around them. No samples, no hiss'], ['DST', 'Per note, before anything is mixed'], ['CHORUS, DROWN, REVERB', 'In this order'], ['CLOSER', 'The level, then a soft guard at -3 dB']]},
+    [{'summary': 'The signal', 'rows': [['TAPE', 'A small stereo recording for every fourth key, computed when you pick a preset: players, hammers, strings, a body around them. No samples, no hiss'], ['DST', 'Per note, before anything is mixed'], ['CHORUS, DROWN, REVERB', 'In this order'], ['CLOSER, GAIN, VOL', 'The level, the tape, the level that goes out, then a soft guard at -3 dB']]},
      {'summary': 'Numbers', 'rows': [['Voices', '12. The thirteenth pushes the oldest out'], ['Presets', '12, each with a mechanism of its own'], ['CPU', 'About two percent of a core. Nothing at all when nothing sounds']]}],
-    env=None, cc74=False, sec_text='A window, a fader, eight knobs. That\'s all it needs.', sec_say='No menus. No pages. Eight brothers of mine in turned aluminium. They got the good looks.',
+    env=None, cc74=False, sec_text='A window, a fader, ten knobs. That\'s all it needs.', sec_say='No menus. No pages. Ten brothers of mine in turned aluminium. They got the good looks.',
     disclaimer='HEULSUSE by swtdr34mz. Unofficial and independent - not affiliated with FRAKnoise; Melancholytron is their product.')
+
+# ========================================================================================================== PAPAGEI ===
+M['papagei'] = manual('papagei', 'PAPAGEI',
+    'A monophonic synth in the spirit of the PPG 1002 Mk2: two oscillators, a square sub, noise or ring modulation, a 24 dB low-pass, two very simple envelopes and a source switch on every module, so that nearly everything can move everything.',
+    'Hi. I\'m <b>P0TI</b>. This one is mono and it comes with a parrot. The parrot repeats everything. So do I, by now.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PAPAGEI on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Play a key', 'text': 'Pick <b>SIG Papageno</b> at the top and play one note at a time. More fingers won\'t help. It has one voice.'},
+     {'no': 'STEP 3', 'title': 'Turn an ATTENUATOR', 'text': 'Every ATTENUATOR has a dark switch under it. The switch says <b>what</b> moves the module, the knob says <b>how much</b>. That\'s the whole trick.'}],
+    [S('PANEL', 'The top edge', 'blue', 'top', 'Programs on the left, emergencies on the right.', [
+        ['PROGRAM', 'The programs. Also shows what you just turned.'], ['PROGRAM BACK, PROGRAM NEXT', 'The program before; the next one.'], ['SAVE', 'Keeps the sound as a program of your own.'],
+        ['PANIC', 'Everything off, at once.'], ['PHONE', 'Your phone as a remote: scan the code.']]),
+     S('MODULATION OSCILLATOR', 'Modulation oscillator', 'cyan', 'mod', 'The slow one. It makes a triangle and a pulse at the same time, and both go everywhere.', [
+        ['MOD OSC FREQUENCY', 'From one swing in twenty seconds to a growl. With SYNC in notes.'], ['MOD OSC PULSEWIDTH', 'How long the pulse stays up.'],
+        ['MOD OSC ON', 'Off: it stands still and moves nothing.'], ['MOD OSC SYNC', 'In time with the song. Every new note starts it over, a bound one with LEGATO doesn\'t.']]),
+     S('OSCILLATOR CONTROLLER', 'Oscillator controller', 'orange', 'ctrl', 'What it does, it does to both oscillators.', [
+        ['TUNE', 'Up to two semitones either way.'], ['GLIDE', 'Slides from note to note, fast at first, then slower, like a capacitor does.'], ['OSC MODULATION', 'Vibrato from the triangle.'],
+        ['OSC ATTENUATOR', 'How far the source under it bends both oscillators.'], ['OSC SOURCE', 'What bends them: the pulse, noise, the envelope or the audio/sub oscillator.']]),
+     S('AUDIO OSCILLATOR', 'Audio oscillator', 'red', 'audio', 'The first oscillator. It always follows the keys.', [
+        ['AUDIO OSC OCTAVE', 'Five octaves. +2 is where you play.'], ['AUDIO OSC WAVEFORM', 'Triangle on the left, saw on the right, everything between.'],
+        ['AUDIO OSC ATTENUATOR', 'How far its own source bends it.'], ['AUDIO OSC SOURCE', 'The triangle, the audio/sub oscillator (FM), the envelope or noise.']]),
+     S('AUDIO/SUBAUDIO OSCILLATOR', 'Audio/subaudio oscillator', 'red', 'sub', 'The second oscillator, or a second modulator, depending on the first switch.', [
+        ['SUB OSC OCTAVE', 'On SUB it swings slowly: use it as a source, not as a tone.'], ['SUB OSC PITCH', 'Fine in the middle, ten semitones at the ends. On SUB: its speed.'],
+        ['SUB OSC WAVEFORM MIX', 'Left: a square an octave below. Right: the wave itself. Middle: both.'], ['OSC SYNC', 'It starts over whenever the audio oscillator does. Then turn PITCH.'],
+        ['SUB OSC WAVE', 'Up: square. Down: saw.'], ['SUB OSC ENVELOPE', 'The envelope pushes its pitch up two octaves. With SYNC: that sound.'], ['SUB OSC KEY CV', 'Off: it stays on one pitch, whatever you play.']]),
+     S('AUDIO MIXER', 'Audio mixer', 'yellow', 'mixer', 'What goes into the filter. Turned up, it leans on it.', [
+        ['AUDIO OSC LEVEL, SUB OSC LEVEL', 'The first oscillator; the second.'], ['NOISE LEVEL', 'Noise, or the ring modulation: the switch below decides.'], ['RING MOD', 'Up: both oscillators multiplied. Bells and scrap metal.']]),
+     S('VOLTAGE CONTR. FILTER', 'Filter', 'green', 'filter', '24 dB low-pass.', [
+        ['CUTOFF FREQUENCY', 'Dark on the left, bright on the right.'], ['RESONANCE', 'On the right it sings by itself.']]),
+     S('FILTER CONTROLLER', 'Filter controller', 'green', 'fctrl', 'Everything that opens the filter for you.', [
+        ['FILTER ENVELOPE AMOUNT', 'How far the envelope opens it.'], ['FILTER MODULATION', 'The mod oscillator\'s triangle on the cutoff.'], ['FILTER KEY CV', 'Higher keys open it: one octave for an octave.'],
+        ['FILTER VELOCITY CV', 'Hit harder, it opens further.'], ['FILTER ATTENUATOR', 'How far the source under it moves the cutoff.'], ['FILTER SOURCE', 'The pulse, either oscillator at full speed, or noise.']]),
+     S('ENVELOPE GENERATOR', 'Envelope', 'yellow', 'env', 'Up and down. In 1975 that was enough.', [
+        ['ATTACK TIME', 'How long up.'], ['KIND OF ENVELOPE', 'Left: up and straight down again. Right: it stays up while the key is held.'], ['DECAY TIME', 'How long down.'],
+        ['TRIGGER INPUT', 'What starts it: the key, the mod oscillator, the audio/sub oscillator, or nothing at all.']]),
+     S('VOLTAGE CONTR. AMPLIFIER', 'Amplifier', 'red', 'vca', 'The way out, with a little envelope of its own.', [
+        ['VCA DECAY TIME', 'How long it rings after the key.'], ['VELOCITY AMOUNT', 'Hit harder, louder.'], ['OUTPUT LEVEL', 'The volume.'],
+        ['VCA CONTROL INPUT', 'What opens it: the key, the envelope, the pulse (chopped) or the triangle (tremolo).'], ['VCA SIGNAL INPUT', 'What goes through: the filter, or a source that skips it.']]),
+     S('ECHO AND HALL', 'Echo and hall', 'blue', 'fx', 'Not on the original. You\'re welcome.', [
+        ['ECHO MIX', 'How much echo.'], ['ECHO TIME', 'From a slap to over a second; the right side comes a little earlier.'], ['ECHO REPEATS', 'How often. Each one darker.'], ['HALL MIX', 'How much room.'], ['HALL SIZE', 'From half a second to eight.']]),
+     S('PLAYING AND OUTPUT II', 'Playing and output II', 'purple', 'play', 'How the one voice behaves, and a second way out.', [
+        ['PITCH BEND RANGE', 'The wheel\'s reach in semitones.'], ['HOLD', 'The note stays after you let go, until the next one or until the song stops.'], ['LEGATO', 'Bound notes don\'t fire the envelopes again.'],
+        ['VCM', 'How far this one strays from a perfect one. 0: not at all.'], ['OUTPUT II LEVEL', 'A second path past the filter, driven, mixed in. Weight for a closed bass.'], ['OUTPUT II SOURCE', 'What goes that way. VCA: the finished sound once more, with drive.'],
+        ['FINISH', 'The console at the end: a little weight, a little less edge.']])],
+    [PHONE, SIZE, {'icon': 'hand', 'title': 'MIDI learn', 'text': 'Right-click any control. Mod wheel: vibrato. Aftertouch opens the filter.'}],
+    [LOUD, {'icon': 'hand', 'title': 'No sound?', 'text': 'CONTROL INPUT on ENVEL. and TRIGGER INPUT on OFF: nothing opens the amplifier. That\'s not a bug, that\'s a patch.'}, LOST, SAVEIT],
+    [{'summary': 'What can move what', 'rows': [['Both oscillators', 'Triangle, pulse, noise, envelope, audio/sub oscillator'], ['Audio oscillator', 'Triangle, audio/sub oscillator, envelope, noise'], ['Filter', 'Envelope, triangle, pulse, both oscillators, noise, key, velocity'],
+        ['Envelope\'s start', 'Key, mod oscillator, audio/sub oscillator'], ['Amplifier', 'Key, envelope, pulse, triangle, velocity']]}],
+    env='ad', sec_text='Twelve modules, from the left to the right, the way the signal goes.',
+    disclaimer='PAPAGEI by swtdr34mz. Unofficial and independent - not affiliated with or endorsed by PPG or its owners.')
 
 # ============================================================================================================ AR5CH ===
 M['ar5ch'] = manual('ar5ch', 'AR5CH',
