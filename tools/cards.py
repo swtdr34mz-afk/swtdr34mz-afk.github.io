@@ -53,8 +53,8 @@ def newest_panel(repo):
     return None
 
 
-# long racks whose name stands at the far right: the whole panel, not its top left
-WHOLE = {"superlova.jpg"}
+# the whole panel, not its top left: long racks whose name stands at the far right, and fronts of nearly 16:9
+WHOLE = {"superlova.jpg", "yr-1998.jpg"}
 
 
 def card(png, whole=False):
@@ -62,6 +62,8 @@ def card(png, whole=False):
     im = Image.open(io.BytesIO(png)).convert("RGB")
     if whole:
         im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+        if im.height >= H:   # (nearly 16:9: as it is)
+            return im
         out = Image.new("RGB", (W, H), (10, 10, 11))
         out.paste(im, (0, (H - im.height) // 2))
         return out
