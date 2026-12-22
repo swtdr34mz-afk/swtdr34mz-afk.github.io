@@ -33,7 +33,7 @@ code{background:var(--panel);padding:1px 5px;border-radius:4px}
 <p>D4WN is a DAW for making music until the sun comes up. Every SWTD plugin is in it and found by itself.
 This page explains every part of it. The help line at the bottom of the window always says what is under the mouse,
 and the <strong>tour</strong> (SETUP &gt; Tour) walks you through the basics in two minutes.</p>
-<p>Updated for D4WN 6.0.</p>
+<p>Updated for D4WN 6.1.</p>
 <nav class="toc"><a href="#first-start">First start</a> <a href="#topbar">THE TOP BAR</a> <a href="#the-frame">THE FRAME</a> <a href="#safe-by-itself">SAFE BY ITSELF</a> <a href="#beat">BEAT</a> <a href="#track">TRACK</a> <a href="#keyeditor">KEY EDITOR</a> <a href="#automation">Automation</a> <a href="#mod">MOD</a> <a href="#chord-mode-f6">CHORD MODE (F6)</a> <a href="#live">LIVE</a> <a href="#mix">MIX</a> <a href="#mastering">MASTERING</a> <a href="#export">Export</a> <a href="#ear-protection">Ear protection</a> <a href="#keys">KEYS</a> <a href="#bugs-and-ideas">Bugs and ideas</a></nav>
 <h2 id="first-start">First start</h2>
 <p><strong>WHAT DO YOU WANT TO MAKE?</strong> Pick BEATS, SYNTHS, VOICE and/or GUITAR / BASS and BEGINNER or PRO. D4WN sets up
@@ -92,7 +92,28 @@ them: LEARN is the way. SETUP: "Forget the learned knobs of this track".</p>
 <li>Audio interface gone: the help line says so, D4WN keeps trying to get it back.</li>
 </ul>
 <h2 id="beat">BEAT</h2>
-<p>A step rack like FL Studio: narrow steps, lanes for STEPS, VELOCITY, CHANCE and LENGTH, a step panel on the right
+<p>Your whole song on one timeline: drums as big steps, synths as notes, audio as waves, automation under its track.
+Click BEAT at the top or press F2. Every step is a window at night, and its light tells you what the step does.</p>
+<img src="img/beat.jpg" alt="The BEAT view">
+<table>
+<tr><th>You do</th><th>What happens</th></tr>
+<tr><td>Click a step</td><td>On / off. In the dark past the pattern's end: the pattern plays on to that bar.</td></tr>
+<tr><td>Drag sideways</td><td>Paint steps, or wipe them if the first one was on.</td></tr>
+<tr><td>Drag up / down</td><td>Velocity: the blind goes up or down. Shift: fine.</td></tr>
+<tr><td>Right-click a step</td><td>Velocity, chance (that lamp flickers while the song plays) and length (the light reaches into the next window).</td></tr>
+<tr><td>M</td><td>The lights go out: that drum, or the whole track.</td></tr>
+<tr><td>S</td><td>On a track: everyone else sits in the dark. On a drum: solo in its rack.</td></tr>
+<tr><td>Click a drum's name</td><td>Hear it. Right-click: fill, clear, shift, randomise, pattern length, automation.</td></tr>
+<tr><td>Automation line</td><td>Click: a point, drag: move it, right-click: delete it. A new line: right-click the track's name &gt; Automate.</td></tr>
+<tr><td>Double-click notes</td><td>The KEY EDITOR opens below.</td></tr>
+<tr><td>Ctrl + wheel</td><td>Zoom, from a few steps to the whole song. Shift + wheel: sideways. FULL: everything.</td></tr>
+<tr><td>FOLLOW / FLICKER</td><td>Top left: turn the page with the playhead / the flickering lamps on or off.</td></tr>
+</table>
+<p>A pattern repeats: change a step and it changes in every repeat. Chance works for the drums on a BEAT track, not for
+drums in a MIDI clip.</p>
+<h3 id="drums">DRUMS: the step rack</h3>
+<p>The DRUMS tab at the bottom, under TRACK or BEAT. Big steps, and <strong>SOUND</strong> shows every voice's knobs beside them
+(right-click a step: the knobs of that step). Lanes for STEPS, VELOCITY, CHANCE and LENGTH, a step panel on the right
 (click a step) with its knobs and <strong>sound locks</strong> (the instrument's knobs per step). KIT picks the sound: the
 built-in kit or one of the SWTD drum machines.</p>
 <p><strong>D4WN KIT</strong> (the built-in kit) gives every lane its own sound. Click a lane's name: the INSPECTOR shows its pages:
@@ -112,7 +133,6 @@ DAUERWELLE, DAMPF)
 link up by themselves (SWTD Link): the rack's lanes get their voices' names and notes, the step panel shows each
 voice's own knobs. <strong>PLAYS</strong> on the top right decides who plays the beat: the machine's own sequencer (it opens in
 its SEQ view) or D4WN's rack.</p>
-<img src="img/beat.jpg" alt="The BEAT view">
 <p><strong>Step painting</strong>: click a step and keep the mouse down - every step you sweep over goes on (or off, if the first was on),
 however fast you move.</p>
 <p><strong>The sample browser</strong> (SAMPLES tab): click a sample to hear it. <strong>VOL</strong> sets how loud the preview is,
@@ -224,7 +244,7 @@ goes back to it - save to keep it, the newer one stays in the list.</p>
 <p><strong>Swing:</strong> right-click MIDI clips &gt; Swing: the off-beat 16ths or 8ths come later.</p>
 <p><strong>PRE</strong> next to REC: the count-in before recording. Click: on / off, right-click: 1 beat to 2 bars.</p>
 <p><strong>One main view.</strong> TRACK is always on top; under it the lower zone has tabs (like Cubase's MixConsole / Editor /
-Drum Machine ...): <strong>MIX</strong> (the faders, F3), <strong>EDIT</strong> (the notes of a clip), <strong>DRUMS</strong> (the step sequencer, F2),
+Drum Machine ...): <strong>MIX</strong> (the faders, F3), <strong>EDIT</strong> (the notes of a clip), <strong>DRUMS</strong> (the step rack),
 <strong>SAMPLER</strong> (the selected drum lane's sample: start, end, fades, tune, filter, slicing), <strong>CHORDS</strong> (CHORD MODE, F6),
 <strong>REMOTE</strong> (your controller, its 8 knobs, LEARN) and <strong>MODS</strong>. Click a tab: open, click again: closed, double-click:
 big. LIVE stays apart, for the stage.</p>
