@@ -186,6 +186,8 @@
   .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:14px}
   .sec-head .idx{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.2em}
   .sec-head h2{margin:0;font-family:var(--mono);font-size:clamp(24px,4vw,38px);letter-spacing:.06em;font-weight:800}
+  .pack{margin:44px 0 18px;font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:var(--c);display:flex;align-items:center;gap:12px}
+  .pack::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
   .sec-head p{margin:0 0 0 auto;color:var(--muted);font-size:14px;max-width:380px;text-align:right}
 
   .grid{display:grid;gap:22px}
@@ -847,6 +849,50 @@
     <button type="button" data-cat="fx">FX<i></i></button>
   </div>
   <div class="grid plugins">
+    <article class="card" data-repo="DICHT" data-cat="drum">
+      <div class="shot"><img src="img/dicht.jpg?v=v1.0" alt="DICHT plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>DICHT<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Techno drum machine for a whole track: a giant kick with its own rumble, six more synthesised drums, an FM track with twelve sweet spots, sixteen patterns, a song view, a mixer and WAV, stem and MIDI export. No samples.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DICHT/releases/latest/download/DICHT-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DICHT/releases/latest/download/DICHT-macOS.zip" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DICHT/releases/latest/download/DICHT-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
+          <a class="btn ghost" href="manuals/dicht/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="HEXER" data-cat="drum">
+      <div class="shot"><img src="img/hexer.jpg?v=v1.0" alt="HEXER plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>HEXER<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Drum synth in the spirit of the Erica Synths LXR-02, on its open-source engine: six voices with five engines each, a 64-step sequencer that locks every knob per step, morphing between two kits, a DJ filter and an output per voice.</p>
+        <p class="cred">Based on OpenElixir-02 and the LXR-02 firmware (GPL-3.0). Unofficial &ndash; not affiliated with Erica Synths</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEXER/releases/latest/download/HEXER-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEXER/releases/latest/download/HEXER-macOS.zip" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEXER/releases/latest/download/HEXER-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
+          <a class="btn ghost" href="manuals/hexer/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="VORSPIEL" data-cat="synth">
+      <div class="shot"><img src="img/vorspiel.jpg?v=v1.0" alt="VORSPIEL plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>VORSPIEL<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Polysynth in the spirit of the Korg prologue, 8 or 16 voices: two oscillators with SHAPE, a digital MULTI ENGINE with noise and FM, a two-pole filter with DRIVE, two timbres at once, a low split and a compressor for the lows.</p>
+        <p class="cred">Unofficial &ndash; not affiliated with Korg</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/VORSPIEL/releases/latest/download/VORSPIEL-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/VORSPIEL/releases/latest/download/VORSPIEL-macOS.tar.gz" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/VORSPIEL/releases/latest/download/VORSPIEL-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
+          <a class="btn ghost" href="manuals/vorspiel/">Manual</a>
+        </div>
+      </div>
+    </article>
     <article class="card" data-repo="AR5CH" data-cat="synth">
       <div class="shot"><img src="img/ar5ch.jpg?v=v1.0" alt="AR5CH plugin panel" loading="lazy"></div>
       <div class="body">
@@ -863,7 +909,7 @@
       </div>
     </article>
     <article class="card" data-repo="HEULSUSE" data-cat="synth">
-      <div class="shot"><img src="img/heulsuse.jpg?v=v2.0" alt="HEULSUSE plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/heulsuse.jpg?v=v2.2" alt="HEULSUSE plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>HEULSUSE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Melancholic tape keyboard in the spirit of the FRAKnoise Melancholytron: 12 instruments played by imaginary players, no samples. Velocity, 12 voices, DEEP for clear chords down low, and knobs from reverb to DROWN, which pulls it all under.</p>
@@ -873,6 +919,21 @@
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEULSUSE/releases/latest/download/HEULSUSE-macOS.zip" target="_blank" rel="noopener">&darr; Mac</a>
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEULSUSE/releases/latest/download/HEULSUSE-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
           <a class="btn ghost" href="manuals/heulsuse/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="GARGOYLE-VST" data-cat="synth">
+      <div class="shot"><img src="img/gargoyle-vst.jpg?v=v1.0" alt="GARGOYLE plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>GARGOYLE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>An 8-bit drone synth in a dungeon: 16 sound chips from Game Boy, NES, Mega Drive, Atari and MS-DOS, two a voice. A chip arpeggio that melts into chords, one clean sub, fog echo, a huge hall, GHOSTS, a groove, four LFOs and eight living rooms.</p>
+        <p class="cred">Based on the FM-1 mod GARGOYLE</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GARGOYLE-VST/releases/latest/download/GARGOYLE-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GARGOYLE-VST/releases/latest/download/GARGOYLE-macOS.tar.gz" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GARGOYLE-VST/releases/latest/download/GARGOYLE-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
+          <a class="btn ghost" href="manuals/gargoyle-vst/">Manual</a>
         </div>
       </div>
     </article>
@@ -936,7 +997,7 @@
       </div>
     </article>
     <article class="card" data-repo="BRUTKASTEN" data-cat="synth">
-      <div class="shot"><img src="img/brutkasten.jpg?v=v2.0" alt="BRUTKASTEN plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/brutkasten.jpg?v=v2.2" alt="BRUTKASTEN plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>BRUTKASTEN<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Morphing polysynth in the spirit of the Arturia PolyBrute 12, 12 or 24 voices: Steiner and ladder filters, an A and a B side on every sound, a 12 x 32 pad matrix, MORPHEE, a ribbon, three LFOs and an arpeggiator.</p>
@@ -1054,7 +1115,7 @@
       </div>
     </article>
     <article class="card" data-repo="PROBLEM-6-VST" data-was="PROPHET-67-VST" data-cat="synth">
-      <div class="shot"><img src="img/prophet-67-vst.jpg?v=v2.2" alt="PROBLEM 6 plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/prophet-67-vst.jpg?v=v2.3" alt="PROBLEM 6 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>PROBLEM 6<span class="vers"><span class="ver" data-ver>v1.0.4</span></span></h3>
         <p>Seven-voice analogue-style polysynth in the spirit of the Sequential Prophet-6: Poly Mod, Vintage, Voice Spread and big reverbs with shimmer and swell. The same engine as the FM-1 mod, MPE ready.</p>
@@ -1146,7 +1207,7 @@
       </div>
     </article>
     <article class="card" data-repo="SUEDPOL-1A" data-was="NIQUE-D0,SUDPOL-1A" data-cat="synth">
-      <div class="shot"><img src="img/nique-d0.jpg?v=v2.2" alt="SÜDPOL 1A plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/nique-d0.jpg?v=v2.3" alt="SÜDPOL 1A plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SÜDPOL 1A<span class="vers"><span class="ver" data-ver>v1.0.5</span></span></h3>
         <p>Virtual-analogue lead synth in the spirit of the Nord Lead A1: 24 voices and 47 waveforms on a quick, hands-on panel made for playing live, with a compact 4:3 layout for smaller screens one click away.</p>
@@ -1159,7 +1220,7 @@
       </div>
     </article>
     <article class="card" data-repo="REEVES" data-cat="synth">
-      <div class="shot"><img src="img/reeves.jpg?v=v2.3" alt="REEVES plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/reeves.jpg?v=v2.4" alt="REEVES plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>REEVES<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Bi-timbral polysynth in the spirit of the Sequential Prophet Rev2, 8 or 16 voices: two layers to stack or split, four LFOs, eight mod slots, an effect per layer, arp and a poly and gated sequencer. MPE ready.</p>
@@ -1173,7 +1234,7 @@
       </div>
     </article>
     <article class="card" data-repo="FAKE5" data-cat="synth">
-      <div class="shot"><img src="img/fake5.jpg?v=v2.7" alt="F1VE plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/fake5.jpg?v=v2.8" alt="F1VE plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>F1VE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Polysynth in the spirit of the Sequential Take 5 (until 1.6 FAKE5), 5 or 10 voices: continuous wave shape, FM 2&gt;1, a driven filter, vintage and overdrive, 12 effects and a plate reverb, arp and sequencer. MPE ready.</p>
@@ -1199,7 +1260,7 @@
       </div>
     </article>
     <article class="card" data-repo="GALA_SH-1T" data-cat="synth">
-      <div class="shot"><img src="img/gala-sh-1t.jpg?v=v1.8.0" alt="SCH1T plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/gala-sh-1t.jpg?v=v2.2" alt="SCH1T plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SCH1T<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Virtual analogue synth in the spirit of the Roland GAIA SH-01, rebuilt for trance: three tones, super saws, up to 64 voices, a trance gate with 40 patterns, 64 arpeggios, an air pad and Circuit Mod for an old machine's voices.</p>
@@ -1239,7 +1300,7 @@
       </div>
     </article>
     <article class="card" data-repo="HYDRATE" data-cat="synth">
-      <div class="shot"><img src="img/durst.jpg?v=v3.1" alt="DURST plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/durst.jpg?v=v3.3" alt="DURST plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>DURST<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Wavetable polysynth in the spirit of the ASM Hydrasynth, 8 or 16 voices: three oscillators with 219 waves and WaveScan, four Mutants, two filters, five envelopes, five LFOs, a 32-slot mod matrix, eight macros, arp and effects.</p>
@@ -1253,7 +1314,7 @@
       </div>
     </article>
     <article class="card" data-repo="HARTERMIST" data-cat="synth">
-      <div class="shot"><img src="img/hartermist.jpg?v=v2.3" alt="HARTERMIST plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/hartermist.jpg?v=v2.4" alt="HARTERMIST plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>HARTERMIST<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Analog-style polysynth in the spirit of the Dreadbox Artemis, 6 or 8 voices: two morphing VCOs with sync and through-zero FM, the creamy 24/12 dB low-pass, a mod matrix, all 37 effect algorithms, arp, poly sequencer and MPE.</p>
@@ -1266,7 +1327,7 @@
       </div>
     </article>
     <article class="card" data-repo="Konsequent-37" data-cat="synth">
-      <div class="shot"><img src="img/konsequent37.jpg?v=v1.4" alt="KONSEQUENT 73 plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/konsequent37.jpg?v=v1.5" alt="KONSEQUENT 73 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>KONSEQUENT 73<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
         <p>Mono bass synth in the spirit of the Moog Subsequent 37: two morphing oscillators, sub and noise, a ladder filter with four slopes and MultiDrive, looping envelopes, arp, 64-step sequencer and reverb. Graphite and teak.</p>
@@ -1280,7 +1341,7 @@
       </div>
     </article>
     <article class="card" data-repo="ULIS-DMNA" data-cat="synth">
-      <div class="shot"><img src="img/ulis-dmna.jpg?v=v1.2" alt="HERRIN plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/ulis-dmna.jpg?v=v1.4" alt="HERRIN plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>HERRIN<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
         <p>Binaural hybrid synth in the spirit of the UDO DMNO: two four-voice modules, each oscillator with six sisters spread across the stereo field, a dual-core filter, an arp per module and eight play modes. Black leather. Formerly ULIS-DMNA.</p>
@@ -1294,7 +1355,7 @@
       </div>
     </article>
     <article class="card" data-repo="FIKH-ST" data-cat="synth">
-      <div class="shot"><img src="img/fikh-st.jpg?v=v1.2" alt="FIKH-ST plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/fikh-st.jpg?v=v1.4" alt="FIKH-ST plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>FIKH-ST<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
         <p>Experimental synth in the spirit of the Forge TME VHIKK X, the FM-1 mod FIKH-S as a plugin: 22 algorithms for drones, basses and textures through metallic or diffuse delays into an ambient reverb. SEED, SCAN, FREEZE and eight snapshots.</p>
@@ -1308,7 +1369,7 @@
       </div>
     </article>
     <article class="card" data-repo="JD-NEIN" data-cat="synth">
-      <div class="shot"><img src="img/jd-nein.jpg?v=v1.2" alt="JEIN plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/jd-nein.jpg?v=v1.3" alt="JEIN plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>JEIN<span class="vers"><span class="ver" data-ver>v0.2.0</span></span></h3>
         <p>24-voice synth in the spirit of the Roland JD-990: four tones per patch, 89 waves made from recipes instead of samples, the six structures with ring mod and FXM, a TVF whose resonance bites, a control matrix and two effect groups.</p>
@@ -1322,7 +1383,7 @@
       </div>
     </article>
     <article class="card" data-repo="DR34MLESS" data-cat="synth">
-      <div class="shot"><img src="img/dr34mless.jpg?v=v3.0" alt="DR34MLESS plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/dr34mless.jpg?v=v3.1" alt="DR34MLESS plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>DR34MLESS<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
         <p>Eight-voice dual-layer synth in a night-city chassis of its own: two complete synths per voice, high-pass into low-pass, the IL/AL filter swell, pressure on brilliance and vibrato, ring mod, chorus and a dark hall.</p>
@@ -1336,7 +1397,7 @@
       </div>
     </article>
     <article class="card" data-repo="MF-FRANZB-R" data-cat="drum">
-      <div class="shot"><img src="img/franzbaer.jpg?v=v1.3" alt="MF FRANZBAER plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/franzbaer.jpg?v=v1.4" alt="MF FRANZBAER plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>MF FRANZB&Auml;R<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Analogue-modelled drum computer in the spirit of the MFB Tanzb&auml;r: fourteen instruments, each built like its own circuit, toms that turn into congas, the hidden CV3 sounds, and a 16/32-step sequencer with accents, flams, rolls, fills and 64 patterns.</p>
@@ -1350,7 +1411,7 @@
       </div>
     </article>
     <article class="card" data-repo="SCHULTZ" data-cat="synth">
-      <div class="shot"><img src="img/schultz.jpg?v=v1.3" alt="SCHULTZ plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/schultz.jpg?v=v1.5" alt="SCHULTZ plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SCHULTZ<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Mono synth in the spirit of the Waldorf Pulse, dressed as a late-90s car stereo: gloss, chrome, a multi-colour display, a big DATA knob. Three oscillators with cross mod and sync, an overdriving 24 dB filter, four mod units, an arp and PARA for 8 keys.</p>
@@ -1379,7 +1440,7 @@
       </div>
     </article>
     <article class="card" data-repo="PROBLEM-12" data-cat="synth">
-      <div class="shot"><img src="img/problem-12.jpg?v=v1.10" alt="PROBLEM 12 plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/problem-12.jpg?v=v2.0" alt="PROBLEM 12 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>PROBLEM 12<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Hybrid polysynth in the spirit of the Sequential Prophet 12, 6 or 12 voices: four oscillators with wavetables, FM and AM, the Character section, a tuned feedback loop, two filters, four delays per voice, two layers, unison and arp.</p>
@@ -1393,7 +1454,7 @@
       </div>
     </article>
     <article class="card" data-repo="UNFASSBAR-M" data-cat="synth">
-      <div class="shot"><img src="img/unfassbar-m.jpg?v=v1.3" alt="UNFASSBAR M plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/unfassbar-m.jpg?v=v1.4" alt="UNFASSBAR M plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>UNFASSBAR M<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
         <p>Wavetable synth in the spirit of the Waldorf M, 8 or 16 voices: two wavetable oscillators in CLASSIC (8-bit, stepped, the ASIC bug) or MODERN mode, 96 own wavetables, a ladder low-pass with saturation, the loopable wave envelope, unison and arp.</p>
@@ -1407,7 +1468,7 @@
       </div>
     </article>
     <article class="card" data-repo="SUPER-GEMEIN" data-cat="synth">
-      <div class="shot"><img src="img/super-gemein.jpg?v=v1.2" alt="SUPER GEMEIN plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/super-gemein.jpg?v=v1.3" alt="SUPER GEMEIN plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SUPER GEMEIN<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Binaural polysynth in the spirit of the UDO Super Gemini: two layers with 20 voices, super-wave DDS oscillators, a 4-pole filter, arp and 64-step sequencer, MPE, and CHIMERA, a monster mode with reverb, wavefolder and crusher.</p>
@@ -1421,7 +1482,7 @@
       </div>
     </article>
     <article class="card" data-repo="SUPERLOVA" data-cat="synth">
-      <div class="shot"><img src="img/superlova.jpg?v=v1.3" alt="SUPERLOVA plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/superlova.jpg?v=v1.4" alt="SUPERLOVA plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SUPERLOVA<span class="vers"><span class="ver" data-ver>v0.2.0</span></span></h3>
         <p>Polysynth in the spirit of the Novation Supernova II, in lime: three oscillators with hardness and formant width, ring mod or FM, nine special dual filters, A-D repeat envelopes, unison, up to 32 voices, arp and all seven effects.</p>
@@ -1435,7 +1496,7 @@
       </div>
     </article>
     <article class="card" data-repo="KIRRE" data-cat="synth">
-      <div class="shot"><img src="img/kirre.jpg?v=v1.8" alt="KIRRE plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/kirre.jpg?v=v1.9" alt="KIRRE plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>KIRRE<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Virtual analog synth in the spirit of the Waldorf Kyra: two oscillator groups with 128 waves, hypersaw, dual mode, two ladder filters with four routings, a six-slot mod matrix, arpeggiator and seven effects. 32 voices, MPE.</p>
@@ -1449,7 +1510,7 @@
       </div>
     </article>
     <article class="card" data-repo="YR-1998" data-cat="synth">
-      <div class="shot"><img src="img/yr-1998.jpg?v=v1.3" alt="YR-1998 plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/yr-1998.jpg?v=v1.4" alt="YR-1998 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>YR-1998<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Virtual analog synth in the spirit of the Roland JP-8080: the famous super saw, feedback oscillator and triangle mod, a 12 or 24 dB filter, two LFOs, a 16-pattern beat arpeggiator, multi-FX and delay. Up to 16 voices.</p>
@@ -1463,7 +1524,7 @@
       </div>
     </article>
     <article class="card" data-repo="OASE" data-cat="synth">
-      <div class="shot"><img src="img/oase.jpg?v=v1.2" alt="OASE plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/oase.jpg?v=v1.3" alt="OASE plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>OASE<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Analog-style desktop polysynth in the spirit of the Alesis Andromeda A6: two oscillators with stackable waves, 2-pole multimode and 4-pole filters in series or parallel, three 7-stage looping envelopes, an 8-slot matrix, ribbon. 32 voices, MPE.</p>
@@ -1535,7 +1596,7 @@
       </div>
     </article>
     <article class="card" data-repo="DAMPF" data-cat="drum">
-      <div class="shot"><img src="img/dampf.jpg?v=v1.1" alt="DAMPF plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/dampf.jpg?v=v1.2" alt="DAMPF plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>DAMPF<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Percussion synth in the spirit of the Moog DFAM and Behringer EDGE: two VCOs, ladder filter, 8-step sequencer and a patchbay. The green FRANKENSTEIN button wakes the monster: 4 layers, 32 steps, locks, a body resonator.</p>
@@ -1628,7 +1689,7 @@
   </div>
   <div class="grid plugins">
     <article class="card" data-repo="SCHALL-RAUM" data-cat="fx">
-      <div class="shot"><img src="img/schall-raum.jpg?v=v1.2" alt="SCHALL&amp;RAUM plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/schall-raum.jpg?v=v1.3" alt="SCHALL&amp;RAUM plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SCHALL&amp;RAUM<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Stereo reverb with every part automatable: pre filter, room with shimmer and hold, post filter, a harmonics stage that adds overtones round a focus instead of cutting them, and a compressor with its own gain-reduction meter.</p>
@@ -1670,7 +1731,7 @@
       </div>
     </article>
     <article class="card" data-repo="TIMEZONE" data-cat="fx">
-      <div class="shot"><img src="img/timezone.jpg?v=v1.2" alt="TIMEZONE plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/timezone.jpg?v=v1.3" alt="TIMEZONE plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>TIMEZONE<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Stereo reverb pedal in five eras, each its own sound and look: a plate, a hall and a blooming cosmos at once with MORPH between them, TRAVEL, BREATHE, an X that gates, reverses, glitches or glitters, FREEZE and a tape-stop DIVE.</p>
@@ -1687,9 +1748,10 @@
   </div>
   <div class="sec-head coll" id="collection" style="margin-top:90px;scroll-margin-top:90px">
     <h2>D4WN COLLECTION</h2>
-    <p>Twenty effects made for <a href="#d4wn">D4WN</a>, each one also on its own in any DAW. One look, few knobs, PRO for the rest. They arrive in four packs: dynamics first, then EQ, then dirt and bass, then space and movement.</p>
+    <p>Twenty effects made for <a href="#d4wn">D4WN</a>, each one also on its own in any DAW. One look, few knobs, PRO for the rest.</p>
   </div>
-  <div class="grid plugins" id="collgrid">
+  <h3 class="pack" style="--c:#ffa726">DYNAMICS</h3>
+  <div class="grid plugins">
     <article class="card" data-repo="KLEBSTOFF" data-cat="fx" data-pack="dynamics">
       <div class="shot"><img src="img/klebstoff.jpg?v=v1.0" alt="KLEBSTOFF plugin panel" loading="lazy"></div>
       <div class="body">
@@ -1765,6 +1827,197 @@
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/ENDSTATION/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/ENDSTATION/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
           <a class="btn ghost" href="manuals/endstation/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <h3 class="pack" style="--c:#2fe0ff">EQ + SHINE</h3>
+  <div class="grid plugins">
+    <article class="card" data-repo="HELLSEHER" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/hellseher.jpg?v=v1.0" alt="HELLSEHER plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>HELLSEHER<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Equalizer that listens and moves all the time: RECOVER lifts what is buried under its neighbours, TAME takes back what sticks out, BRIGHTEN tilts the whole target. SPEED fits it to a mix or a voice, a crystal ball shows every move.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/HELLSEHER/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/HELLSEHER/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/hellseher/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="ZAHNARZT" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/zahnarzt.jpg?v=v1.0" alt="ZAHNARZT plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>ZAHNARZT<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Finds the resonances that hurt and takes exactly those down: DEPTH, SHARPNESS, and a focus range so the rest stays untouched, plus a de-esser measured against the voice itself. On the display every drill sits on its tooth.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/ZAHNARZT/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/ZAHNARZT/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/zahnarzt/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="SCHATTENMANN" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/schattenmann.jpg?v=v1.0" alt="SCHATTENMANN plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>SCHATTENMANN<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>EQ band that follows the note you play: a bass gets the same weight on every note, a voice keeps its body. It tracks the fundamental or one of its harmonics from the audio itself or from MIDI, and it never jumps around when unsure.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHATTENMANN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHATTENMANN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/schattenmann/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="GLANZSTUECK" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/glanzstueck.jpg?v=v1.0" alt="GLANZSTÜCK plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>GLANZSTÜCK<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Exciter that stays clean: WARMTH, PRESENCE and AIR lift the detail that is there already, most where it is quiet, never the noise. A few new harmonics are made tone by tone, so a chord stays a chord: no distortion, no hiss.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GLANZSTUECK/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GLANZSTUECK/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/glanzstueck/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <h3 class="pack" style="--c:#ff4128">DIRT + BASS</h3>
+  <div class="grid plugins">
+    <article class="card" data-repo="FETTNAPF" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/fettnapf.jpg?v=v1.0" alt="FETTNAPF plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>FETTNAPF<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Input channel that makes everything bigger: one knob called FAT brings a tube, a transformer, a low bump and air all together, or set each one yourself. The lowest octave never touches the tube, so a sub stays a sub.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/FETTNAPF/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/FETTNAPF/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/fettnapf/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="BANDSALAT" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/bandsalat.jpg?v=v1.0" alt="BANDSALAT plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>BANDSALAT<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Tape machine on its last legs: WOW and FLUTTER bend the pitch, DROPOUTS lose contact now and then, AGE takes the shine and CRUNCH drives the tape. HISS stops when the music stops, and halfway on MIX the wow becomes a chorus.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BANDSALAT/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BANDSALAT/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/bandsalat/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="WACHHUND" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/wachhund.jpg?v=v1.0" alt="WACHHUND plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>WACHHUND<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Three resonant filters side by side that follow what you play: LOW, BAND and HIGH are the teeth, FOLLOW moves them with the level, BITE makes them snap. The howling is kept on a leash, so it screams without ever breaking up.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/WACHHUND/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/WACHHUND/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/wachhund/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="TIEFGARAGE" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/tiefgarage.jpg?v=v1.0" alt="TIEFGARAGE plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>TIEFGARAGE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Adds a clean sine one octave below what is playing and another one below that, tuned to the note and tight. DRIVE makes it audible on small speakers, MONO BELOW keeps the low end in the middle. For kicks, basses and single notes.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TIEFGARAGE/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TIEFGARAGE/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/tiefgarage/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <h3 class="pack" style="--c:#ff3fb4">SPACE + MOVEMENT</h3>
+  <div class="grid plugins">
+    <article class="card" data-repo="TUERSTEHER" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/tuersteher.jpg?v=v1.0" alt="TÜRSTEHER plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>TÜRSTEHER<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Gate with a guest list: sixteen steps in time with the song open and close the door, with ATTACK, HOLD and RELEASE from soft to hard, SWING, and a FLOOR for what is still heard outside. A THRESHOLD keeps the quiet guests out.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TUERSTEHER/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TUERSTEHER/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/tuersteher/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="BREITWAND" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/breitwand.jpg?v=v1.0" alt="BREITWAND plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>BREITWAND<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Stereo width for each of four bands: what is wide already gets wider, and a mono sound gets sides of its own, made from its middle. The new sides cancel exactly in mono, so nothing goes missing on a phone or in a club.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BREITWAND/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BREITWAND/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/breitwand/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="DOPPELGAENGER" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/doppelgaenger.jpg?v=v1.0" alt="DOPPELGÄNGER plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>DOPPELGÄNGER<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Ensemble chorus that turns one voice into a crowd: DOUBLE brings in up to four more players on each side, one after the other, DRIFT lets everybody wander off on their own, SPREAD places them. The bass stays firm below LOW CUT.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DOPPELGAENGER/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DOPPELGAENGER/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/doppelgaenger/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="KARUSSELL" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/karussell.jpg?v=v1.0" alt="KARUSSELL plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>KARUSSELL<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Phaser and flanger on one merry-go-round, each at its own speed: slow swirl, jet, or both at once in a pattern that never quite repeats. FEEDBACK goes from hollow to metallic, and the display shows the notches they cut.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/KARUSSELL/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/KARUSSELL/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/karussell/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="LUFTPUMPE" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/luftpumpe.jpg?v=v1.0" alt="LUFTPUMPE plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>LUFTPUMPE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>The pump of a sidechain without a sidechain: draw the curve with sixteen points on a smooth line, and it moves the volume in time with the song or with every MIDI note. LOW ONLY ducks just the bass. No edges, no clicks.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/LUFTPUMPE/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/LUFTPUMPE/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/luftpumpe/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="SCHLUCKAUF" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/schluckauf.jpg?v=v1.0" alt="SCHLUCKAUF plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>SCHLUCKAUF<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Hiccups in time with the song: slices stutter, climb in pitch, run backwards or stop like a tape, and CHANCE decides when. The same place in the song always hiccups the same way, and every cut is a crossfade: no clicks.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHLUCKAUF/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHLUCKAUF/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/schluckauf/">Manual</a>
         </div>
       </div>
     </article>
@@ -2183,7 +2436,7 @@
       </div>
     </article>
     <article class="card" data-repo="BA-55" data-asset=".fwsc">
-      <div class="shot"><img src="img/anim/BA-55.png?v=e2c52be" alt="BA-55 screen" loading="lazy"></div>
+      <div class="shot"><img src="img/anim/BA-55.png?v=d722f74" alt="BA-55 screen" loading="lazy"></div>
       <div class="body">
         <h3>BA-55<span class="vers"><span class="ver" data-ver>v0.1.1</span></span></h3>
         <p>Bassline in the spirit of the Erica Synths DB-01: one VCO with sub, noise and BBD detune, a raw Polivoks-style filter, overdrive and a 64-step sequencer with accent, slide and probability. Plus GROOVE: kick, drums and a pumping sidechain.</p>

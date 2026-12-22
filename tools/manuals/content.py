@@ -841,6 +841,52 @@ M['endegelaende'] = manual('endegelaende', 'ENDEGELÄNDE',
     sec_say='No section zoom here: one panel, one instrument. Drag the window bigger.',
     env=None, cc74=False, disclaimer='ENDEGELÄNDE by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Polyend. Polyend Drums is a trademark of Polyend.')
 
+# =================================================================================================== DICHT ===
+M['dicht'] = manual('dicht', 'DICHT',
+    'A techno drum machine for a whole track: a giant kick with its own rumble, six more synthesised drums, an FM track with twelve sweet spots, sixteen patterns, a song view and a mixer. No samples. Dark, heavy, minimal.',
+    'Hi. I\'m <b>P0TI</b>. DICHT. German for dense. Or tight. Or drunk. The kick is all three. I\'m just a knob.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DICHT on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Press play', 'text': 'PLAY bottom right, or <kbd>Space</kbd>. A whole track runs: that\'s the kit TECHNO 01.', 'img': 'transport'},
+     {'no': 'STEP 3', 'title': 'Turn GIANT', 'text': 'Click KICK, then <b>SOUND</b> top right. The first knob. Left: a dry kick. Right: an earthquake. Mind the neighbours. I have none.'}],
+    [S('PATTERN', 'The steps', 'grey', 'pattern', 'Eight tracks, sixteen steps on screen, up to 64 per pattern, sixteen patterns.', [
+        ['Click a step', 'On or off. Drag up and down: how hard. Drag sideways: paint.'],
+        ['Right click a step', 'Accent, ghost, chance, ratchet.'],
+        ['The dash before a name', 'Mute. With Shift: solo. The name selects the track, a double click opens its sound.'],
+        ['PATTERN, TEMPO, LENGTH', 'The box top left: arrows, or click the value. While the DAW plays, its tempo leads.'],
+        ['The bars under the grid', 'Automation of the selected track: draw a value for every step. The button on the left picks the knob. Right click: that step is free again.']]),
+     S('TOP', 'The five big knobs', 'cyan', 'top', 'They work in every view.', [
+        ['SWING', 'Pushes every second sixteenth back.'], ['FILL', 'Adds hits in the last half bar of every fourth bar.'],
+        ['PUNCH', 'The first milliseconds of every hit, harder.'], ['PUMP', 'Everything ducks under the kick. How much per track: in MIX.'],
+        ['MASS', 'Pressure and drive on the whole mix.'], ['KIT', 'Click the name for the list and your own kits. SAVE keeps yours.']]),
+     S('KICK', 'SOUND: the kick', 'red', 'kick', 'The curve on top is the real kick, drawn as it sounds.', [
+        ['GIANT', 'Weight, impact and room in one knob.'], ['TUNE', 'The kick\'s note. The FM track follows it.'],
+        ['FALL, SPEED, LENGTH', 'How far it falls, how long that takes, how long it sounds. Slow sounds big.'],
+        ['DRIVE, WARM', 'How hard the body is pressed; even harmonics.'],
+        ['IMPACT, KNOCK, CLICK, EDGE', 'The thud on the ground, the knuckle, the tick at the start, the brightness.'],
+        ['ROOM, SIZE', 'The dark room around it: CLUB, HALL or BUNKER.'],
+        ['SUB, RUMBLE', 'The low push after the hit, and the rolling bass between the kicks. It\'s made from the kick itself.']]),
+     S('FM', 'SOUND: the FM track', 'purple', 'fm', 'Deep tones, wood, pipes, metal. Always in tune with the kick.', [
+        ['SPOT', 'Glides through twelve sweet spots: VOID DEEP WOOD PIPE TANK KNOCK TUNNEL BELL RUST CHAIN GROWL ABYSS. In between works too.'],
+        ['TUNE', 'Only lands on notes that fit the kick.'], ['DEPTH', 'How much FM.'], ['BODY, DIRT', 'The weight; the drive.'],
+        ['DRIFT', 'Every hit a little different.'], ['RANDOM', 'Bottom left: a new sound. The old one is gone, so SAVE the kit first.']]),
+     S('SONG', 'The song', 'orange', 'song', 'Every column is eight bars. A cell: the track plays there, or not.', [
+        ['The parts at the bottom', 'Click: that part plays, without losing the beat. Right click: name, pattern, length, order.'],
+        ['PLAY SONG', 'On: the whole song. Off: the clicked part\'s pattern loops.'],
+        ['+PART, COPY', 'A new part; the selected one again.']]),
+     S('MIX', 'The mixer', 'green', 'mix', 'Level, pan, hall, delay, pump, mute and solo for every track.', [
+        ['SIZE, DECAY, FEED, DARK', 'The hall and the delay all tracks share.'], ['WIDTH, DIRT', 'How wide and how dirty the delay is. 1/8, 3/16 or 1/4.'],
+        ['GLUE, LEVEL', 'Holds the mix together; the master level.'], ['PEAK, LOUD, SAFE', 'What comes out. SAFE holds the peaks at -3 dB.']])],
+    [{'icon': 'save', 'title': 'EXPORT', 'text': 'Bottom left: the whole TRACK as a WAV, the STEMS one file per track, or the MIDI. No DAW needed. No hands either, almost.'},
+     {'icon': 'seq', 'title': 'REC', 'text': 'With PLAY SONG off: what you play on the keys <kbd>1</kbd> to <kbd>8</kbd> or over MIDI lands in the pattern.'},
+     {'icon': 'cc', 'title': 'Separate outputs', 'text': 'One stereo out per track. In SOUND, the box top left: OUTPUT.'},
+     {'icon': 'cc', 'title': 'DAW mode', 'text': 'The ? menu: the sequencer stays quiet and MIDI notes play the drums.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'GIANT on small speakers', 'text': 'The kick lives around 33 Hz. Laptops don\'t play that. Don\'t turn it up until you hear it. Use headphones.'}, LOST, SAVEIT],
+    [{'summary': 'Kits', 'rows': [['TECHNO 01', 'A whole track, 127 BPM'], ['BUNKER', 'Darker, harder'], ['MINIMAL', 'Less of everything'], ['INIT', 'Empty. Start here.']]},
+     {'summary': 'MIDI and keys', 'rows': [['36 kick, 38 snare, 39 clap', 'General MIDI drum notes'], ['42 hats, 46 open, 51 ride, 43 perc', '...and the rest'], ['60 and up', 'FM, in tune'], ['1 to 8', 'Play the tracks'], ['Space', 'Play, stop'], ['Ctrl/Cmd+Z, Ctrl/Cmd+Y', 'Undo, redo: steps, automation and song'], ['Right-click a knob', 'MIDI learn, automation']]}],
+    sec_text='Four views: PATTERN, SOUND, SONG, MIX. The song and the play key stay at the bottom, whatever you look at.',
+    sec_say='No section zoom here. Drag the window bigger. I would, if I had hands.',
+    env=None, cc74=False, disclaimer='DICHT by swtdr34mz.')
+
 # ============================================================================================== DAUERWELLE ===
 M['dauerwelle'] = manual('dauerwelle', 'DAUERWELLE',
     'A synthwave drum machine in the spirit of the Alesis SR-16: twelve pads, 100 patterns with A, B and fills, dry and mix-ready 80s drums with big toms, an ANALOG engine, GATE \'81, TAPE, your own samples on every pad and a stereo out per pad.',
@@ -2447,6 +2493,33 @@ M['m1cr0'] = manual('m1cr0', 'M1CR0',
     disclaimer=TOOLDIS('M1CR0'))
 
 
+# ========================================================================================================= VORSPIEL ===
+M['vorspiel'] = manual('vorspiel', 'VORSPIEL',
+    'A 16-voice polysynth in the spirit of the Korg prologue: two analog-style oscillators with SHAPE, a digital MULTI ENGINE beside them, a two-pole filter with DRIVE, two timbres at once, effects, a LOW SPLIT for the left hand and a compressor for the lows.',
+    'Hi. I\'m <b>P0TI</b>. VORSPIEL means prelude. It means other things too. I only do the prelude.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put VORSPIEL on an instrument track. It\'s under the maker <b>swtdr34mz</b>. No keys: play it from your keyboard or the DAW.'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': '<b>PREV</b> / <b>NEXT</b>, or click the display for the list. Start with the three SIGNATURE sounds.', 'img': 'display'},
+     {'no': 'STEP 3', 'title': 'Turn SHAPE', 'text': 'On VCO 1. Then CUTOFF. Then switch <b>L.F. COMP</b> on and play low. Your neighbours will tell you the rest.'}],
+    [S('VCO 1, VCO 2, MODULATION', 'Two oscillators', 'blue', 'osc', 'The analog-style pair, and what they do to each other.', [['WAVE', 'Square, triangle or saw.'], ['OCTAVE', '16\' is the lowest, 2\' the highest.'], ['PITCH', 'An octave down or up; very fine round the middle.'], ['SHAPE', 'Square: narrower. Triangle: folded. Saw: a second one creeps in, up to the octave.'], ['PITCH EG, INT', 'The EG bends VCO 2, both, or all; how far, and which way.'], ['SYNC / RING', 'Ring: VCO 2 times VCO 1. Sync: VCO 2 starts over with VCO 1.'], ['CROSS MOD', 'VCO 1 shakes VCO 2\'s pitch. Bells, then noise.']]),
+     S('MULTI ENGINE', 'The third one, digital', 'purple', 'multi', 'Click its display for the list.', [['NOISE', 'High, Low, Peak, Decim. SHAPE is the colour.'], ['VPM', 'Two-operator FM, 16 starting points. SHAPE is the amount, the rest is on the MULTI page.'], ['USR', 'Swarm, Organ, Choir, Bell, Pluck, Phase, Fifths, Crush.'], ['SELECT', 'Which one of its kind.']]),
+     S('MIXER', 'Mixer', 'grey', 'mixer', 'How loud each goes into the filter. Loud is dirtier.', [['VCO 1, VCO 2, MULTI', 'Their levels.']]),
+     S('FILTER', 'Filter', 'orange', 'filter', 'Two poles. Open and silky, until you stop being nice.', [['CUTOFF', 'Bright or dark.'], ['RESONANCE', 'The whistle. At the top it sings on its own.'], ['EG INT', 'How far the EG opens it; left of the middle it shuts it.'], ['DRIVE', 'Warm, then rude.'], ['LOW CUT', 'Takes the weight out below. For pads in a full mix.'], ['KEYTRACK', 'Higher notes brighter.']]),
+     S('AMP EG, EG', 'Two envelopes', 'green', 'env', 'One for the volume, one for cutoff and pitch.', [['ATTACK, DECAY', 'How fast it comes in, how fast it falls.'], ['SUSTAIN', 'The level while the key is held.'], ['RELEASE', 'How long it goes on after the key.']]),
+     S('LFO', 'LFO', 'yellow', 'lfo', 'One wobble. A very fast one, if you insist.', [['MODE', 'BPM: in time with the song. Slow: to 28 Hz. Fast: to 2.8 kHz, that is FM.'], ['RATE, INT', 'How fast, how much; left of the middle upside down.'], ['TARGET', 'Cutoff, shape or pitch.']]),
+     S('TIMBRE, BALANCE', 'Two sounds at once', 'teal', 'left', 'A second program on top, beside or below. <b>SUB ON</b> starts it.', [['MASTER, PORTAMENTO', 'The output\'s level; how long the pitch glides.'], ['MAIN / SUB, SPREAD', 'The balance between the two; the voices left and right.'], ['TYPE', 'Split: SUB below the split point. Xfade: they blend over the keys. Layer: both on every key.'], ['PANEL', 'Which of the two you edit.']]),
+     S('VOICE MODE', 'Voice mode', 'red', 'voicemode', 'Four ways to use the voices. <b>DEPTH</b> in TIMBRE decides how much.', [['POLY', 'Many notes. DEPTH: two voices a key, detuned.'], ['MONO', 'One note. DEPTH: one, then two octaves below.'], ['UNISON', 'All voices on one note. DEPTH: how far apart.'], ['CHORD', 'A chord on every key. DEPTH: which.']]),
+     S('LOW SPLIT', 'Low split', 'cyan', 'lowsplit', 'The left hand becomes the bass player.', [['OCTAVE', 'The keys below the split point play 0, 1 or 2 octaves lower.'], ['SPLIT', 'The first key that plays as it is. C2 to start.'], ['LEVEL', 'How loud the low keys are.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'yellow', 'arp', 'Hold a chord, let it work.', [['ON, LATCH', 'LATCH goes on when you let go.'], ['TYPE, RANGE, RATE', 'The order, how many octaves, the length of a step.'], ['TEMPO', 'Without a host. In a DAW the song\'s tempo counts.']]),
+     S('MOD EFFECT, DELAY / REVERB', 'Effects', 'purple', 'fx', 'Their kinds are on the MOD FX and DLY / REV pages.', [['MOD EFFECT', 'Chorus, ensemble, phaser or flanger. SPEED and DEPTH.'], ['DELAY / REVERB', 'One of the two. TIME and DEPTH.']]),
+     S('L.F. COMP', 'L.F. Comp', 'red', 'comp', 'Lifts the lows and holds them together. The last thing in line.', [['ON', 'You will feel it before you hear it.'], ['GAIN', 'How far the lows are lifted. The needle shows what it holds back.']]),
+     S('PROGRAM EDIT', 'Program edit', 'grey', 'pages', 'Eight buttons, eight pages on the display. Drag a value, use the wheel, or click a word for its list. The lit button again: back to the program.', [['VOICE, WHEEL', 'Level, drift, legato, split point; what the mod wheel does.'], ['LFO, MULTI', 'Its oscillators and sync; the six FM settings.'], ['MOD FX, DLY/REV', 'Which effect, which kind.'], ['GLOBAL', 'Tuning, quality, tempo.']]),
+     S('PROGRAM', 'Program', 'blue', 'program', 'Yours, kept.', [['PREV, NEXT', 'Step through.'], ['WRITE', 'Saves your sound in your Documents, under swtdr34mz. A SUB timbre is saved with it.'], ['PANIC', 'Everything quiet, now.']])],
+    [ZOOM, SIZE],
+    [LOUD, {'icon': 'ear', 'warn': True, 'title': 'L.F. COMP on small speakers', 'text': 'The lows you can\'t hear are still there. Check on headphones.'}, LOST, SAVEIT],
+    [{'summary': 'Numbers', 'rows': [['Voices', '8 or 16. With SUB on, half of them each.'], ['QUALITY', 'High: four times oversampled. Eco: twice, for a slow computer.'], ['LOW SPLIT', 'Saved with your project, not with a program.']]}],
+    env='adsr', sec_text='The sound runs left to right, the programs live below.',
+    disclaimer='VORSPIEL by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Korg. prologue is a trademark of Korg.')
+
 # ================================================================================================ PROBLEM 10 ===
 M['problem-10'] = manual('problem-10', 'PROBLEM 10',
     'A ten-voice analog-style polysynth in the spirit of the Sequential Prophet-5 and Prophet-10: two oscillators per voice, Poly-Mod, Wheel-Mod, one filter in two characters. 5 or 10 voices; with 10, two programs layered or split.',
@@ -2473,7 +2546,7 @@ M['problem-10'] = manual('problem-10', 'PROBLEM 10',
 
 # =============================================================================================== HEULSUSE ===
 M['heulsuse'] = manual('heulsuse', 'HEULSUSE',
-    'A melancholic tape keyboard in the spirit of the FRAKnoise Melancholytron: 12 instruments played by people who don\'t exist, a rain-wet window that shows the preset, a switch for low chords, and eight knobs - from a slow sink in pitch to DROWN, which plays you back from below.',
+    'A melancholic tape keyboard in the spirit of the FRAKnoise Melancholytron: 12 instruments played by people who don\'t exist, a rain-wet window that shows the preset, a switch for low chords, and ten knobs - from a slow sink in pitch to DROWN, which plays you back from below.',
     'Hi. I\'m <b>P0TI</b>. Finally a synth that feels the way I look. It rains. All the time. Behind the glass. I live here now.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEULSUSE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a mood', 'text': 'Click the right half of the window: next preset. Left half: the one before. Right-click: the whole list.'},
@@ -2481,8 +2554,9 @@ M['heulsuse'] = manual('heulsuse', 'HEULSUSE',
     [S('THE WINDOW', 'The window', 'blue', 'window', 'The preset\'s name, written on the fogged glass with a finger. Every note sends a drop down the pane.', [['LEFT / RIGHT HALF', 'The preset before; the next one.'], ['RIGHT-CLICK', 'All 12 instruments by kind: reeds, organs, strings, voices, pianos, bells and more.']]),
      S('SINK ... STAY', 'The tape', 'cyan', 'tape', 'How the tape runs, how a note comes and goes.', [['SINK', 'Pulls everything down in pitch, up to three octaves. No markings. You\'ll know.'], ['WOBBLE', 'How unsteady the tape runs, and how each note comes up to speed. At zero it runs true.'], ['ARRIVE', 'The swell: how slowly a note arrives.'], ['STAY', 'How long it fades after the key. All the way up: it stays.']]),
      S('REVERB ... DROWN', 'The four big ones', 'purple', 'effects', 'Each of them changes everything at once. Made to be put on a controller.', [['REVERB', 'From a small room to a cathedral at night. Far up, an octave shimmers above it.'], ['CHORUS', 'Six slow voices around the note. Wide. The bass stays where it is.'], ['DST', 'Distortion with an octave below. Every key has its own, so chords grow thick instead of muddy.'], ['DROWN', 'What you just played comes back backwards and an octave down, until it swallows the note.']]),
-     S('CLOSER', 'The fader', 'orange', 'closer', 'The level. Pull it towards you and it gets louder.', [['CLOSER', 'For swells by hand, or on your mod wheel with MIDI Learn.']]),
-     S('OCTAVE, MOOD, DEEP', 'On the right', 'yellow', 'right', 'The small things.', [['OCTAVE', 'Down and up. Both at once: back to the middle.'], ['MOOD', 'Press it, then a key: from C3 upwards, every key is a preset.'], ['DEEP', 'For chords down low, around C2. The lowest note keeps the bass, crowded low notes open up an octave higher, the chord is tuned pure. High chords are left alone. On when you load it.'], ['THE LAMP', 'Between the arrows. Lights with what is sounding. Flickers when a thirteenth note pushes the oldest out.']])],
+     S('GAIN, VOL', 'Beside the window', 'red', 'gain', 'How hot, how loud.', [['GAIN', 'Drives the sound hotter: warmer, thicker, dirtier, about as loud. Every key on its own, so low chords stay clean.'], ['VOL', 'What goes out. In the middle: as it is. All the way up: as loud as it gets without breaking.']]),
+     S('CLOSER', 'The fader', 'orange', 'closer', 'The swell, under your hand. Pull it towards you and it gets louder.', [['CLOSER', 'For swells by hand, or on your mod wheel with MIDI Learn.']]),
+     S('OCTAVE, MOOD, DEEP', 'On the right', 'yellow', 'right', 'The small things.', [['OCTAVE', 'Down and up. Both at once: back to the middle.'], ['MOOD', 'A click: the next instrument. Or hold it and play a key: C to B are the 12 instruments, in any octave.'], ['DEEP', 'For chords down low, around C2. The lowest note keeps the bass, crowded low notes open up an octave higher, the chord is tuned pure. High chords are left alone. On when you load it.'], ['THE LAMP', 'Between the arrows. Lights with what is sounding. Flickers when a thirteenth note pushes the oldest out.']])],
     [{'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller. An amber line shows that it\'s waiting. Saved with your project.'},
      {'icon': 'ear', 'title': 'Play it low', 'text': 'Go down to C2 and hold a full chord with DEEP on. That\'s where it hurts the nicest.'},
      {'icon': 'hand', 'title': 'Stop the tape', 'text': 'Pitch bend all the way down: the tape stops. Let go: it comes back up to speed. The preset THE TAPE RUNS OUT does it by itself.'}, SIZE],
@@ -2490,9 +2564,9 @@ M['heulsuse'] = manual('heulsuse', 'HEULSUSE',
      {'icon': 'hand', 'title': 'Touch', 'text': 'Soft keys are quiet and dark, hard keys loud and open. It notices.'},
      {'icon': 'save', 'title': 'Songs from version 1.0', 'text': 'They open with the nearest of the new instruments, so they sound different. Bounce a track first if you love the old one.'},
      {'icon': 'save', 'title': 'Saved with the project', 'text': 'Every knob and every MIDI Learn comes back with your song.'}],
-    [{'summary': 'The signal', 'rows': [['TAPE', 'A small stereo recording for every fourth key, computed when you pick a preset: players, hammers, strings, a body around them. No samples, no hiss'], ['DST', 'Per note, before anything is mixed'], ['CHORUS, DROWN, REVERB', 'In this order'], ['CLOSER', 'The level, then a soft guard at -3 dB']]},
+    [{'summary': 'The signal', 'rows': [['TAPE', 'A small stereo recording for every fourth key, computed when you pick a preset: players, hammers, strings, a body around them. No samples, no hiss'], ['GAIN, DST', 'Per note, before anything is mixed'], ['CHORUS, DROWN, REVERB', 'In this order'], ['CLOSER, VOL', 'The level, then a soft guard at -3 dB']]},
      {'summary': 'Numbers', 'rows': [['Voices', '12. The thirteenth pushes the oldest out'], ['Presets', '12, each with a mechanism of its own'], ['CPU', 'About two percent of a core. Nothing at all when nothing sounds']]}],
-    env=None, cc74=False, sec_text='A window, a fader, eight knobs. That\'s all it needs.', sec_say='No menus. No pages. Eight brothers of mine in turned aluminium. They got the good looks.',
+    env=None, cc74=False, sec_text='A window, a fader, ten knobs. That\'s all it needs.', sec_say='No menus. No pages. Ten brothers of mine in turned aluminium. They got the good looks.',
     disclaimer='HEULSUSE by swtdr34mz. Unofficial and independent - not affiliated with FRAKnoise; Melancholytron is their product.')
 
 # ============================================================================================================ AR5CH ===
@@ -2556,6 +2630,99 @@ M['ar5ch'] = manual('ar5ch', 'AR5CH',
      {'summary': 'What a step can lock', 'rows': [['CUTOFF, RES', 'The low-pass'], ['DECAY', 'Both envelopes\' decay'], ['SLIDER', 'As if you had touched it for one step']]}],
     env='adsr', sec_text='The panel first, then the whole voice, then the steps.',
     disclaimer='AR5CH by swtdr34mz. Unofficial and independent - not affiliated with Pioneer DJ, AlphaTheta or Sequential; TORAIZ and AS-1 are their products.')
+
+# ============================================================================================================ GARGOYLE ===
+M['gargoyle-vst'] = manual('gargoyle-vst', 'GARGOYLE',
+    'An 8-bit drone synth in a dungeon: sixteen sound chips of the old machines feed a modern drone engine. Two chips a voice, a chip arpeggio that melts into a chord, one clean sub, an echo that turns to fog, a dragon\'s cave of a hall, a groove of dungeon noises, four LFOs, and eight rooms with monsters that live there.',
+    'Hi. I\'m <b>P0TI</b>. A knob. In here the knobs have faces. An orc\'s. An octopus\'s. Nobody asked for mine.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GARGOYLE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Hold one low key', 'text': 'Or press <b>HOLD</b>: the drone starts by itself. Bottom left <kbd>&lt;</kbd> <kbd>&gt;</kbd>: INIT and three SIGNATURE sounds.', 'img': 'presets'},
+     {'no': 'STEP 3', 'title': 'Roll the dice', 'text': '<b>RANDOMIZE</b>: a new drone every time. Then turn <b>WRATH</b> up, slowly. The dragon comes closer. I stay where I am. Obviously.', 'img': 'side'}],
+    [S('CHIPS', 'Two chips and QUEST', 'yellow', 'presets', 'The strip at the bottom: what you hear, before anything happens to it.', [
+        ['PRESET', 'INIT, three SIGNATURE sounds and your own. Click the name: the menu, SAVE too.'], ['A, B', 'The two sound chips of every voice. Click a name for the list of sixteen.'],
+        ['QUEST', 'The way from chip A to chip B.']]),
+     S('ORC CHAMBER', 'Orc Chamber: the waves', 'green', 'room0', 'The gargoyle\'s knobs. What the chips do.', [
+        ['RUNE', 'Chip A\'s wave. What it changes depends on the chip.'], ['MIRROR', 'Chip B\'s wave.'], ['HORDE', 'Detuned copies, spread left and right. Fewer while the arpeggio plays.'],
+        ['BITS', 'Left smooth, a quarter up as the chip was, then 3, 2 and 1 bit. Always in tune.']]),
+     S('DRAGON\'S LAIR', 'Dragon\'s Lair: the hall', 'red', 'room1', 'A cave. With somebody in it.', [
+        ['HALL', 'How much of the cave you hear.'], ['DECAY', 'How long it rings, up to 40 seconds.'], ['GHOSTS', 'Quiet notes out of your own chord, octaves above. They rise and sink by themselves.'], ['MOON', 'How bright the cave is.']]),
+     S('ANCIENT SHRINE', 'Ancient Shrine: the echo', 'blue', 'room2', 'Say something. It says it again.', [
+        ['ECHO', 'How loud.'], ['TIME', 'In the song\'s tempo.'], ['HAUNT', 'How often it comes back.'], ['FOG', 'Echoes turn into fog, smeared and darker with every repeat.']]),
+     S('SKELETON HALL', 'Skeleton Hall: the groove', 'grey', 'room3', 'Ten kinds of dungeon noises, tuned to your lowest note. He fights in time.', [
+        ['STYLE', 'HEARTBEAT, FOOTSTEPS, DRIPS, CHAINS, WINGS, RITUAL, BELL, BONES, RUMBLE, TORCH. Or OFF.'], ['DENSITY', 'How many of them come.'], ['PUMP', 'How far a heavy hit pushes the drone down.'], ['LEVEL', 'How loud.']]),
+     S('SLIME PIT', 'Slime Pit: filter and envelope', 'green', 'room4', 'It drips. That\'s the filter.', [
+        ['TORCH', 'The filter: how much light gets in. MIDI CC 74 moves it around the knob.'], ['FLAME', 'Its resonance.'], ['AWAKEN', 'How slowly a note rises, up to 20 seconds.'], ['SLUMBER', 'How long it fades after the key, up to 30 seconds.']]),
+     S('BEHOLDER ROOM', 'Beholder Room: motion', 'purple', 'room5', 'It watches your mouse. I know the feeling, the other way round.', [
+        ['CREEP', 'Glide. Snapshots melt into each other with it, too.'], ['WANDER', 'Tuning, filter and place drift slowly.'], ['TOUCH', 'How much velocity and aftertouch matter.'], ['TUNE', 'Fine tuning, 100 cents either way.']]),
+     S('TREASURE VAULT', 'Treasure Vault: the spell', 'yellow', 'room6', 'The old chips had few voices, so they played chords as fast arpeggios. Here they melt.', [
+        ['SIGIL', 'The arpeggio\'s chord, on every key.'], ['SPEED', 'From very slow to the old chip\'s buzz.'], ['MELT', '0: hard steps, like a Game Boy. Up: the steps flow together until they stand as a chord.'], ['OCTAVES', 'One, two or three.']]),
+     S('OCTOPUS POOL', 'Octopus Pool: the bass', 'teal', 'room7', 'Deep down.', [
+        ['DEPTHS', 'One clean sub under the lowest note. Never more than one, so nothing piles up.'], ['PORTAL', 'Chip B\'s distance from chip A, in semitones.'], ['WEIGHT', 'A soft drive inside each voice: warm, then heavy.'], ['WIDTH', 'How wide it stands. The lows stay in the middle.']]),
+     S('SIDE', 'The two sides', 'orange', 'side', 'Left the views, right the big moves.', [
+        ['MAIN, ROOMS', 'All rooms, or one of them large. A click on a room\'s picture walks in. A click on the monster: try it.'], ['HOLD', 'The drone stays after you let go.'],
+        ['FREEZE', 'Echo and hall keep what they have, for ever. Play over it. It survives a change of preset.'], ['MASTER', 'The volume.'],
+        ['WRATH', 'One macro over everything: brighter, wider, dirtier, no louder.'], ['RANDOMIZE', 'A new drone. Volume, tempo, tuning and split stay.'],
+        ['DRONE, POLY, SPLIT', 'One gliding voice; eight voices; or chip B below the split point and chip A above.'], ['TEMPO, SPLIT', 'The tempo without a DAW; the split point (C3 to begin with).']]),
+     S('MODULATION', 'Modulation: OMEN I to IV', 'pink', 'mod', 'Four LFOs, a crystal ball each.', [
+        ['RATE', 'Seconds, or bars and beats in the song\'s tempo.'], ['SHAPE', 'SINE, TRIANGLE, SWELL, SINK, GATE, STAIRS, CHANCE, DRIFT, HEART, CHAOS.'], ['POWER', 'How far. OFF: it sleeps.'], ['PATH', 'What it moves.']]),
+     S('SNAPSHOTS', 'Snapshots', 'cyan', 'snaps', 'Eight chests for sounds, kept with your project.', [
+        ['SAVE', 'The sound as it is now, into the chest.'], ['LOAD', 'Out again. With CREEP up, one sound melts into the next.']])],
+    [{'icon': 'seq', 'title': 'DAW tempo', 'text': 'GROOVE, echo and OMEN follow your DAW. The GROOVE runs with it, or while you play.'},
+     {'icon': 'dice', 'title': 'Presets, clean', 'text': 'Another preset: the old one is gone at once, echo and hall too. A key you hold goes on in the new sound.'},
+     {'icon': 'cc', 'title': 'Pedal and pressure', 'text': 'The sustain pedal and aftertouch work.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Deep and long', 'text': 'A drone never stops. Your ears need to. There is a limiter at -3 dB. Take breaks. I can\'t.'}, LOST, SAVEIT],
+    [{'summary': 'The sixteen chips', 'rows': [['TORCHLIGHT, SKELETON, WIND OF ABYSS', 'NES: pulse, triangle, noise'], ['CRYPT CHOIR', 'Game Boy wave'], ['BONE FLUTE', 'Master System PSG'], ['IRON GOLEM, DRAGON HORN', 'Mega Drive: FM, brass'],
+        ['POKEY CURSE, RUSTED GATE, STONE ORGAN', 'Atari: 800 poly, 2600 TIA, ST buzzer'], ['ADLIB HALL, MAGE TOWER, PC SPEAKER, SPELLBOOK', 'MS-DOS: OPL2, OPL3, 1 bit, Sound Blaster voice'], ['SID RITUAL, HYDRA', 'C64: ring, sync']]},
+     {'summary': 'SIGNATURE sounds', 'rows': [['SIGNATURE POLY, PAD, BASS', 'Three ways to use it. Take them apart.']]},
+     {'summary': 'Under the hood', 'rows': [['Clean highs', 'Every wave is band-limited: no whistling, whatever you play'], ['The fire', 'Every torch is a small simulation, pixel by pixel'], ['Your presets', 'Documents / swtdr34mz / GARGOYLE / Presets']]}],
+    env=None, hero='full',
+    sec_text='Eight rooms, four knobs each, and what is around them.',
+    sec_say='No section zoom. You walk into the rooms instead. With legs. Show-off.',
+    disclaimer='GARGOYLE by swtdr34mz. Based on the FM-1 mod GARGOYLE. The names of the old machines belong to their makers and only say which sound is meant.')
+
+# ============================================================================================================ HEXER ===
+M['hexer'] = manual('hexer', 'HEXER',
+    'A six-voice digital drum synth in the spirit of the Erica Synths LXR-02, on its open-source engine: five engines for every voice, a 64-step sequencer that locks every knob, morphing between two kits, a DJ filter, four effects and a reverb.',
+    'Hi. I\'m <b>P0TI</b>. HEXER. German for a warlock. He turns a kick into a bell with one click. I asked him to turn me into something with hands. He said he does drums.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEXER on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a kit, press PLAY', 'text': 'The arrows beside the kit\'s name: <b>SIG GIFTKUECHE</b>. Then <b>PLAY</b>, or start your DAW.', 'img': 'kit'},
+     {'no': 'STEP 3', 'title': 'Cast something', 'text': 'Click a voice around the hexagon, then one of the five signs. The drum is a bell now. Nobody asked the drum.', 'img': 'signs'}],
+    [S('HEXAGON', 'The hexagon', 'green', 'hexagon', 'The voice you work on, and the other five around it.', [
+        ['The six edges', 'The voices. They light up when they play. Click: select and hear it. With MUTE lit a click mutes.'],
+        ['Edge 6, twice', 'Voice 6 has two tracks, closed and open hat, each with its own decay. Click it again for the second one.'],
+        ['The ring', 'The voice\'s last hit, turned round. And the value of the knob you turn.'], ['The middle', 'Click it: the voice plays.']]),
+     S('VIALS', 'The vials', 'teal', 'vials', 'Poison, filled to taste.', [
+        ['1 to 6', 'Each voice\'s level. They glow when it plays.'], ['MAIN', 'All of it.']]),
+     S('SIGNS', 'The five engines', 'purple', 'signs', 'Every voice runs any of them.', [
+        ['DRUM', 'An oscillator with FM and a pitch envelope. Kicks, toms, zaps.'], ['SNARE', 'An oscillator and filtered noise. CLAP repeats the start, like many hands. Many hands. Must be nice.'],
+        ['CYM, HAT', 'Three oscillators bending each other. Metal.'], ['MODAL', 'A struck string, bar, skin or bell.']]),
+     S('PAGES', 'The four knobs', 'orange', 'knobs', 'They show the page chosen on the right.', [
+        ['OSC, AMP, PITCH, FM', 'The tone, the length, the pitch\'s fall, the second oscillator.'], ['CLICK, FILTER, LFO, MIX', 'The start, seven filters, movement, and where it goes.'],
+        ['A lit page', 'Press it again: its second set of knobs.'], ['Ctrl / Cmd + click a knob', 'Type the value.']]),
+     S('STAGE', 'The big knobs', 'red', 'stage', 'For everything at once.', [
+        ['MORPH', 'Every knob slides toward a second kit. Choose that kit in SOUND, at MORPH TO.'], ['DJ FILTER, RESO', 'Left of the middle a low-pass, right of it a high-pass. And how much it sings.'],
+        ['CRUSH', 'Fewer samples a second.'], ['FX, AMOUNT', 'Distortion, ring modulator, compressor or delay, for the voices with TO FX on.'], ['TEMPO, SWING', 'While your DAW plays, its tempo leads. SWING: every second step late, on purpose.']]),
+     S('STEPS', 'The steps', 'cyan', 'steps', 'Sixteen hexagons, up to 64 steps a track.', [
+        ['Click', 'A step on or off.'], ['Shift + click', 'The step is held and blinks. Every knob you turn now is locked to that step only. Click it again or <kbd>Esc</kbd>: let go.'],
+        ['Double click a knob, step held', 'That lock goes.'], ['Right click', 'Velocity, note, chance, repeats, conditions, early or late, and where the track ends.'],
+        ['1-16 to 49-64', 'Which sixteen you see. Shift + click: the track gets that long.']]),
+     S('KEYS', 'The keys', 'yellow', 'keys', 'Left, under the signs.', [
+        ['PLAY, REC', 'Runs it. REC: what you play goes into the pattern.'], ['MUTE, FILL', 'Clicks on voices mute them. FILL plays the steps that wait for it.'],
+        ['PATTERN, SONG', '32 patterns, and copy and paste. The next one starts when this one ends. A song plays them in turn.'], ['EUCLID', 'Spreads hits evenly over the track.'], ['UNDO', 'For people with regrets.']]),
+     S('SOUND', 'The SOUND view', 'purple', 'sound', 'Everything about one voice on one screen.', [
+        ['Top left, top right', 'The track; its engine.'], ['The rows', 'Every knob with its value. No pages.'], ['EFFECT, REVERB', 'The effect\'s own four knobs, and the hall.'], ['MORPH TO', 'The second kit for MORPH.']]),
+     S('SEQ', 'The SEQ view', 'blue', 'seq', 'All seven tracks at once.', [
+        ['The cells', 'Drag across them to paint. Shift + click holds a step, right click opens it.'], ['The number of steps', 'Drag it up or down. Odd lengths make friends with nobody. Good.'],
+        ['The lane below', 'Velocity, chance, repeats, note, early or late: draw it.'], ['Shift + a track\'s name', 'Mute.']])],
+    [{'icon': 'cc', 'title': 'MIDI', 'text': 'Channel 1, General MIDI: 36, 45, 48 the drums, 38 snare, 49 cymbal, 42 and 46 the hats. Channels 2 to 8 play the tracks over the keyboard; middle C is the voice\'s own pitch.'},
+     {'icon': 'voices', 'title': 'Six more outputs', 'text': 'Main, and a dry stereo output for each voice.'},
+     {'icon': 'seq', 'title': 'DAW MODE', 'text': 'In the LOAD menu: HEXER\'s sequencer rests, your DAW\'s notes play the voices.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'RESO and FEEDBACK up', 'text': 'A singing filter into a delay that feeds itself. There\'s a guard at the end. Turn down first anyway.'}, LOST, SAVEIT],
+    [{'summary': 'Signature kits', 'rows': [['INIT', 'Plain. Start here.'], ['SIG GIFTKUECHE', 'The poison kitchen'], ['SIG ALRAUNE', 'The mandrake'], ['SIG NACHTMAHR', 'The nightmare']]},
+     {'summary': 'The engine', 'rows': [['LXR-02 firmware', 'By Erica Synths and Sonic Potions, GPL-3.0'], ['OpenElixir-02', 'By tunefish777, GPL-3.0'], ['HEXER', 'GPL-3.0 as well: the source is on GitHub']]}],
+    sec_text='The panel first, then the two views behind SOUND and SEQ.', sec_say='Drag the window\'s corner if your eyes are like mine. I have none.',
+    env=None, cc74=False,
+    disclaimer='HEXER by swtdr34mz. Unofficial and independent - not affiliated with or approved by Erica Synths; LXR-02 is their product.')
 
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
