@@ -2,11 +2,14 @@
 # page (a new instrument gets its post) and by hand: Actions -> "Preset posts" -> Run workflow.
 name: Preset posts
 # Guards (12.12.2026, after the forum got every post three times): only main, git identity set before anything is
-# posted, the record pushed right after, and an automatic run posts at most 3 at once (more only by hand with "max").
+# posted, the record pushed right after, and an automatic run posts at most 3 at once (the rest on the next
+# runs; more at once only by hand with "max"), and none at all when the record looks lost.
 on:
   push:
     branches: [main]
     paths: ['index.html', 'tools/preset_threads.py']
+  schedule:
+    - cron: "41 */2 * * *"   # (many new cards on one day: three posts at a time until each has its own)
   workflow_dispatch:
     inputs:
       max:
