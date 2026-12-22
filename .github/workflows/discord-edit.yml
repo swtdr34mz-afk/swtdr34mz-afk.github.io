@@ -12,9 +12,15 @@ on:
         required: true
         default: vst
       text:
-        description: "The new top line"
-        required: true
-        default: "🎉 New instrument out now!"
+        description: "The new top line (empty: stays)"
+        required: false
+        default: ""
+      image:
+        description: "A new picture (its https address; empty: stays)"
+        required: false
+      notes:
+        description: "New notes: a file of this repo, e.g. announcements/release-notes/X-v1.6.md (empty: stay)"
+        required: false
 permissions:
   contents: read
 jobs:
@@ -30,4 +36,6 @@ jobs:
           MESSAGE: ${{ github.event.inputs.message }}
           AREA: ${{ github.event.inputs.area }}
           TEXT: ${{ github.event.inputs.text }}
+          IMAGE: ${{ github.event.inputs.image }}
+          NOTES: ${{ github.event.inputs.notes }}
         run: python3 tools/discord_edit.py "$MESSAGE" "$AREA" "$TEXT"
