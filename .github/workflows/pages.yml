@@ -48,8 +48,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           rm -f old-releases.json
-          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=releases-diff&per_page=20" \
-                 --jq "[.artifacts[] | select(.expired | not) | select(.workflow_run.id != ${{ github.run_id }})] | sort_by(.created_at) | last | .id // empty")
+          # only a run that got as far as posting counts: a run whose deploy failed knew the new release, but never told
+          # anyone, and the next one would have taken it for old (HEULSUSE 2.0, 22 Dec 2026)
+          id=""
+          while read -r art run; do
+            got=$(gh api "repos/${{ github.repository }}/actions/runs/$run/jobs" \
+                    --jq '[.jobs[] | select(.name == "announce" and (.conclusion == "success" or .conclusion == "failure"))] | length')
+            if [ "${got:-0}" -gt 0 ]; then id=$art; break; fi
+          done < <(gh api "repos/${{ github.repository }}/actions/artifacts?name=releases-diff&per_page=60" \
+                     --jq "[.artifacts[] | select(.expired | not) | select(.workflow_run.id != ${{ github.run_id }})] | sort_by(.created_at) | reverse | .[] | \"\(.id) \(.workflow_run.id)\"")
           if [ -n "$id" ] && gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > prev.zip 2>/dev/null; then
             mkdir -p prev && unzip -o -q prev.zip -d prev && cp prev/releases.json old-releases.json && echo "old list: artifact $id"
           fi
