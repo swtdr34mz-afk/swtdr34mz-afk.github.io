@@ -860,15 +860,15 @@ M['dicht'] = manual('dicht', 'DICHT',
         ['PUNCH', 'The first milliseconds of every hit, harder.'], ['PUMP', 'Everything ducks under the kick. How much per track: in MIX.'],
         ['MASS', 'Pressure and drive on the whole mix.'], ['KIT', 'Click the name for the list and your own kits. SAVE keeps yours.']]),
      S('KICK', 'SOUND: the kick', 'red', 'kick', 'The curve on top is the real kick, drawn as it sounds.', [
-        ['GIANT', 'Weight, impact and room in one knob.'], ['TUNE', 'The kick\'s note. The FM track follows it.'],
+        ['GIANT', 'Weight, impact and room in one knob.'], ['TUNE', 'The kick\'s note. Only the kick\'s.'],
         ['FALL, SPEED, LENGTH', 'How far it falls, how long that takes, how long it sounds. Slow sounds big.'],
         ['DRIVE, WARM', 'How hard the body is pressed; even harmonics.'],
         ['IMPACT, KNOCK, CLICK, EDGE', 'The thud on the ground, the knuckle, the tick at the start, the brightness.'],
         ['ROOM, SIZE', 'The dark room around it: CLUB, HALL or BUNKER.'],
         ['SUB, RUMBLE', 'The low push after the hit, and the rolling bass between the kicks. It\'s made from the kick itself.']]),
-     S('FM', 'SOUND: the FM track', 'purple', 'fm', 'Deep tones, wood, pipes, metal. Always in tune with the kick.', [
+     S('FM', 'SOUND: the FM track', 'purple', 'fm', 'Deep tones, wood, pipes, metal.', [
         ['SPOT', 'Glides through twelve sweet spots: VOID DEEP WOOD PIPE TANK KNOCK TUNNEL BELL RUST CHAIN GROWL ABYSS. In between works too.'],
-        ['TUNE', 'Only lands on notes that fit the kick.'], ['DEPTH', 'How much FM.'], ['BODY, DIRT', 'The weight; the drive.'],
+        ['TUNE', 'Only lands on notes of the KEY.'], ['KEY', 'In the box top left: the key of FM and of PERC\'s tones. Set it to the kick\'s note and they agree. Or don\'t.'], ['DEPTH', 'How much FM.'], ['BODY, DIRT', 'The weight; the drive.'],
         ['DRIFT', 'Every hit a little different.'], ['RANDOM', 'Bottom left: a new sound. The old one is gone, so SAVE the kit first.']]),
      S('SONG', 'The song', 'orange', 'song', 'Every column is eight bars. A cell: the track plays there, or not.', [
         ['The parts at the bottom', 'Click: that part plays, without losing the beat. Right click: name, pattern, length, order.'],
