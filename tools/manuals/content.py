@@ -698,7 +698,7 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
         ['NO', 'Lets go of the held step. FUNC + NO: the kit as it was saved. Tweak wildly, then this.'],
         ['Arrows', 'On a held step: micro timing and retrig. Otherwise: track and pattern.']]),
      S('PATTERNS', 'Patterns and chains', 'red', 'patterns', '128 patterns: eight banks of 16.', [
-        ['A-H', 'A bank. Then a step key picks the pattern.'], ['MODE', 'Sequential, direct start, direct jump, temp jump.'],
+        ['A-H', 'A bank. Then a step key picks the pattern.'], ['MODE', 'How a new pattern takes over. SEQUENTIAL: at the end. DIRECT START: now, from step 1. DIRECT JUMP: now, at the same step. TEMP JUMP: the same, but once - then the old one is back.'],
         ['FUNC + E-H on a held step', 'Trig mute, accent, swing trig, parameter slide (the values glide to the next trig\'s).']]),
      S('TRANSPORT', 'Rec, play, stop', 'green', 'transport', 'And the chain.', [
         ['REC', 'While it plays: pads you hit are recorded. Stopped: grid recording. REC, then STOP: step recording.'],
@@ -706,7 +706,7 @@ M['herzrasen'] = manual('herzrasen', 'HERZRASEN',
         ['Chain key', 'Then patterns in turn, then the key again.'], ['Broom key', 'Clears the chain.'], ['FILL', 'Held: fills. FUNC + FILL keeps it on.']]),
      S('STEPS', 'The step keys', 'purple', 'steps', 'Sixteen at a time; PAGE for the next sixteen.', [
         ['Click', 'A trig on or off.'], ['Right click, long press', 'The step is held: every encoder now writes a lock for it. A dot: the step has locks.'],
-        ['FUNC + click', 'A trigless lock: it changes the sound that plays, starts nothing.'], ['FUNC + PAGE', 'The track\'s length: 16, 32, 48, 64.']])],
+        ['FUNC + click', 'A trigless lock: it changes the sound that plays, starts nothing.'], ['FUNC + PAGE', 'The pattern\'s length, all tracks together: 16, 32, 48, 64.']])],
     [{'icon': 'knob', 'title': 'SOUND', 'text': 'SOUND in the top bar: one track\'s whole sound on one screen in an LCD look. SYNTH, SAMPLE, FILTER, AMP, EXTRA, both LFOs and every effect as knobs; right click a step on top and the knobs write its locks.'}, {'icon': 'seq', 'title': 'SEQ', 'text': 'SEQ in the top bar: all twelve tracks at once with velocity, micro timing, conditions, locks drawn as lanes, a step inspector, selections, pattern tiles, variants A-D, grooves (also from a dropped MIDI file), big pads, the history. The hardware hides things. This doesn\'t. Neither do I. Nothing to hide.'},
      {'icon': 'knob', 'title': 'KIT MORPH, MUTATE', 'text': 'In SEQ: STORE B, turn on to another kit, fade between the two. MUTATE varies a track a little. Ctrl/Cmd+Z if a little was too much.'},
      {'icon': 'seq', 'title': 'SONG MODE', 'text': 'The list key records a song: patterns in turn, the same one twice plays it twice. PLAY starts it from the top, FUNC + list key starts a new one. FUNC + MACRO edits it row by row: repeats, move, insert, replace, delete. The display shows the row (S03/07). Arranging. Look at you.'},
@@ -762,7 +762,7 @@ M['diggatoni'] = manual('diggatoni', 'DIGGATONI',
         ['YES', 'Plays the track\'s note. In song edit: song on or off.'], ['NO', 'Lets go of the held step. In song edit: takes the last row away.'],
         ['Arrows', 'On a held step: its note and micro timing.'], ['PAGE', 'The next sixteen steps. Held while it plays: FILL. FUNC + PAGE: the track\'s length.']]),
      S('STEPS', 'The trig keys', 'purple', 'steps', 'Sixteen at a time.', [
-        ['Click', 'A trig on or off.'], ['Right click, long press', 'The step is held: every encoder writes a lock for it. On the TRIG page they set the step's own note, velocity, length, condition and retrig.'],
+        ['Click', 'A trig on or off.'], ['Right click, long press', 'The step is held: every encoder writes a lock for it. On the TRIG page they set the step\'s own note, velocity, length, condition and retrig.'],
         ['FUNC + click', 'An accent.']]),
      S('ARP', 'Arpeggiator and note', 'red', 'arpkeys', 'On the right.', [
         ['ARP', 'Its page: MODE (TRUE, UP, DOWN, CYCLE, SHUF, RND), SPEED, RANGE, N.LEN, LEN. Again: the 16 note offsets.'],
