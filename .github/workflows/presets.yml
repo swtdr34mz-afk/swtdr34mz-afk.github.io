@@ -15,6 +15,10 @@ on:
       max:
         description: 'most posts in this run'
         default: '3'
+      tidy:
+        description: "effects' posts: list, or delete (tools/preset_threads_tidy.py); empty: post the missing ones"
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -31,12 +35,21 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git pull -q --rebase origin main
+      - name: the effects' posts out of the forum
+        if: inputs.tidy == 'list' || inputs.tidy == 'delete'
+        env:
+          DISCORD_BOT_PRESETS: ${{ secrets.DISCORD_BOT_PRESETS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          TIDY: ${{ inputs.tidy }}
+        run: python3 tools/preset_threads_tidy.py "$TIDY"
       - name: post the missing ones
+        if: ${{ !inputs.tidy }}
         env:
           DISCORD_WEBHOOK_PRESETS: ${{ secrets.DISCORD_WEBHOOK_PRESETS }}
           PRESETS_MAX: ${{ inputs.max || '3' }}
         run: python3 tools/preset_threads.py
       - name: keep which ones have their post
+        if: always()
         run: |
           git add presets/threads.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
