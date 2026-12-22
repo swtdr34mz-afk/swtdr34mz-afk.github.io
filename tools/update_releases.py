@@ -14,6 +14,14 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "releases.json"
 html = open("index.html", encoding="utf-8").read()
 repos = sorted(set(re.findall(r'data-repo="([^"]+)"', html)))
 
+import cards as card_pictures
+def card_version(repo):
+    """the release the card's picture shows (its ?v=), or None: a card whose picture is made by hand"""
+    pic = card_pictures.CARDS.get(repo, (card_pictures.RENDER.get(repo),))[0]
+    m = pic and re.search(r'src="img/' + re.escape(pic) + r'\?v=(v[\d.]+)[^"]*"', html)
+    return m.group(1) if m else None
+
+waiting = []  # new releases that wait for their card picture
 lost = []     # projects without an answer now and without an entry before
 failed = []   # questions GitHub did not answer (its hourly limit, a hiccup): not the same as "there is no release"
 def get(url):
@@ -116,19 +124,34 @@ for repo in repos:
         if have and have != {"windows", "macos", "linux"} and age < 7200:
             print(f"{repo}: {rel['tag_name']} (first release) still being built (has {sorted(have)}): not shown yet")
             continue
+    # the card's picture first: a new release waits until its card shows its own panel (?v=<tag>, tools/cards.py), so
+    # the page, P0RT4L and the Discord post never show a new GUI with the old picture (OASE 1.6, 22 Dec 2026). The
+    # workflow has the pictures made at once; after 3 hours it goes out as it is.
+    shown = card_version(repo)
+    if shown and shown != rel["tag_name"] and repo in before and before[repo].get("tag") != rel["tag_name"]:
+        try:
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(rel["published_at"].replace("Z", "+00:00"))).total_seconds()
+        except Exception:
+            age = 1e9
+        if age < 3 * 3600:
+            print(f"{repo}: {rel['tag_name']} waits for its card picture (shows {shown}): {before[repo].get('tag')} kept")
+            data["repos"][repo] = before[repo]
+            waiting.append(repo)
+            continue
+        print(f"::warning::{repo} {rel['tag_name']} goes out with the card picture of {shown}: no new one in 3 hours")
     data["repos"][repo] = {
         "downloads": dl,
         "tag": rel["tag_name"],
         "date": rel.get("published_at"),
         "url": rel.get("html_url"),
         "assets": {a["name"]: a["browser_download_url"] for a in rel.get("assets", [])},
-        "notes": (rel.get("body") or "")[:900],
+        "notes": (rel.get("body") or "")[:2400],
     }
     # notes written for the site instead of the release's own (a first release whose notes are a beta's log):
     # announcements/release-notes/<repo>-<tag>.md
     over = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "announcements", "release-notes", f"{repo}-{rel['tag_name']}.md")
     if os.path.exists(over):
-        data["repos"][repo]["notes"] = open(over, encoding="utf-8").read()[:900]
+        data["repos"][repo]["notes"] = open(over, encoding="utf-8").read()[:2400]
     print(f"{repo}: {rel['tag_name']}")
 
 if len(lost) > 5:   # (22 Dec 2026: over the limit, every project went online without a version and a download)
@@ -136,5 +159,7 @@ if len(lost) > 5:   # (22 Dec 2026: over the limit, every project went online wi
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(data, f, indent=1)
+with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a", encoding="utf-8") as f:
+    f.write(f"waiting={' '.join(waiting)}\n")
 with open(OUT[:-5] + "-history.json" if OUT.endswith(".json") else OUT + "-history", "w", encoding="utf-8") as f:
     json.dump(history, f)
