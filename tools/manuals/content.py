@@ -841,6 +841,52 @@ M['endegelaende'] = manual('endegelaende', 'ENDEGELÄNDE',
     sec_say='No section zoom here: one panel, one instrument. Drag the window bigger.',
     env=None, cc74=False, disclaimer='ENDEGELÄNDE by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Polyend. Polyend Drums is a trademark of Polyend.')
 
+# =================================================================================================== DICHT ===
+M['dicht'] = manual('dicht', 'DICHT',
+    'A techno drum machine for a whole track: a giant kick with its own rumble, six more synthesised drums, an FM track with twelve sweet spots, sixteen patterns, a song view and a mixer. No samples. Dark, heavy, minimal.',
+    'Hi. I\'m <b>P0TI</b>. DICHT. German for dense. Or tight. Or drunk. The kick is all three. I\'m just a knob.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DICHT on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Press play', 'text': 'PLAY bottom right, or <kbd>Space</kbd>. A whole track runs: that\'s the kit TECHNO 01.', 'img': 'transport'},
+     {'no': 'STEP 3', 'title': 'Turn GIANT', 'text': 'Click KICK, then <b>SOUND</b> top right. The first knob. Left: a dry kick. Right: an earthquake. Mind the neighbours. I have none.'}],
+    [S('PATTERN', 'The steps', 'grey', 'pattern', 'Eight tracks, sixteen steps on screen, up to 64 per pattern, sixteen patterns.', [
+        ['Click a step', 'On or off. Drag up and down: how hard. Drag sideways: paint.'],
+        ['Right click a step', 'Accent, ghost, chance, ratchet.'],
+        ['The dash before a name', 'Mute. With Shift: solo. The name selects the track, a double click opens its sound.'],
+        ['PATTERN, TEMPO, LENGTH', 'The box top left: arrows, or click the value. While the DAW plays, its tempo leads.'],
+        ['The bars under the grid', 'Automation of the selected track: draw a value for every step. The button on the left picks the knob. Right click: that step is free again.']]),
+     S('TOP', 'The five big knobs', 'cyan', 'top', 'They work in every view.', [
+        ['SWING', 'Pushes every second sixteenth back.'], ['FILL', 'Adds hits in the last half bar of every fourth bar.'],
+        ['PUNCH', 'The first milliseconds of every hit, harder.'], ['PUMP', 'Everything ducks under the kick. How much per track: in MIX.'],
+        ['MASS', 'Pressure and drive on the whole mix.'], ['KIT', 'Click the name for the list and your own kits. SAVE keeps yours.']]),
+     S('KICK', 'SOUND: the kick', 'red', 'kick', 'The curve on top is the real kick, drawn as it sounds.', [
+        ['GIANT', 'Weight, impact and room in one knob.'], ['TUNE', 'The kick\'s note. The FM track follows it.'],
+        ['FALL, SPEED, LENGTH', 'How far it falls, how long that takes, how long it sounds. Slow sounds big.'],
+        ['DRIVE, WARM', 'How hard the body is pressed; even harmonics.'],
+        ['IMPACT, KNOCK, CLICK, EDGE', 'The thud on the ground, the knuckle, the tick at the start, the brightness.'],
+        ['ROOM, SIZE', 'The dark room around it: CLUB, HALL or BUNKER.'],
+        ['SUB, RUMBLE', 'The low push after the hit, and the rolling bass between the kicks. It\'s made from the kick itself.']]),
+     S('FM', 'SOUND: the FM track', 'purple', 'fm', 'Deep tones, wood, pipes, metal. Always in tune with the kick.', [
+        ['SPOT', 'Glides through twelve sweet spots: VOID DEEP WOOD PIPE TANK KNOCK TUNNEL BELL RUST CHAIN GROWL ABYSS. In between works too.'],
+        ['TUNE', 'Only lands on notes that fit the kick.'], ['DEPTH', 'How much FM.'], ['BODY, DIRT', 'The weight; the drive.'],
+        ['DRIFT', 'Every hit a little different.'], ['RANDOM', 'Bottom left: a new sound. The old one is gone, so SAVE the kit first.']]),
+     S('SONG', 'The song', 'orange', 'song', 'Every column is eight bars. A cell: the track plays there, or not.', [
+        ['The parts at the bottom', 'Click: that part plays, without losing the beat. Right click: name, pattern, length, order.'],
+        ['PLAY SONG', 'On: the whole song. Off: the clicked part\'s pattern loops.'],
+        ['+PART, COPY', 'A new part; the selected one again.']]),
+     S('MIX', 'The mixer', 'green', 'mix', 'Level, pan, hall, delay, pump, mute and solo for every track.', [
+        ['SIZE, DECAY, FEED, DARK', 'The hall and the delay all tracks share.'], ['WIDTH, DIRT', 'How wide and how dirty the delay is. 1/8, 3/16 or 1/4.'],
+        ['GLUE, LEVEL', 'Holds the mix together; the master level.'], ['PEAK, LOUD, SAFE', 'What comes out. SAFE holds the peaks at -3 dB.']])],
+    [{'icon': 'save', 'title': 'EXPORT', 'text': 'Bottom left: the whole TRACK as a WAV, the STEMS one file per track, or the MIDI. No DAW needed. No hands either, almost.'},
+     {'icon': 'seq', 'title': 'REC', 'text': 'With PLAY SONG off: what you play on the keys <kbd>1</kbd> to <kbd>8</kbd> or over MIDI lands in the pattern.'},
+     {'icon': 'cc', 'title': 'Separate outputs', 'text': 'One stereo out per track. In SOUND, the box top left: OUTPUT.'},
+     {'icon': 'cc', 'title': 'DAW mode', 'text': 'The ? menu: the sequencer stays quiet and MIDI notes play the drums.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'GIANT on small speakers', 'text': 'The kick lives around 33 Hz. Laptops don\'t play that. Don\'t turn it up until you hear it. Use headphones.'}, LOST, SAVEIT],
+    [{'summary': 'Kits', 'rows': [['TECHNO 01', 'A whole track, 127 BPM'], ['BUNKER', 'Darker, harder'], ['MINIMAL', 'Less of everything'], ['INIT', 'Empty. Start here.']]},
+     {'summary': 'MIDI and keys', 'rows': [['36 kick, 38 snare, 39 clap', 'General MIDI drum notes'], ['42 hats, 46 open, 51 ride, 43 perc', '...and the rest'], ['60 and up', 'FM, in tune'], ['1 to 8', 'Play the tracks'], ['Space', 'Play, stop'], ['Ctrl/Cmd+Z, Ctrl/Cmd+Y', 'Undo, redo: steps, automation and song'], ['Right-click a knob', 'MIDI learn, automation']]}],
+    sec_text='Four views: PATTERN, SOUND, SONG, MIX. The song and the play key stay at the bottom, whatever you look at.',
+    sec_say='No section zoom here. Drag the window bigger. I would, if I had hands.',
+    env=None, cc74=False, disclaimer='DICHT by swtdr34mz.')
+
 # ============================================================================================== DAUERWELLE ===
 M['dauerwelle'] = manual('dauerwelle', 'DAUERWELLE',
     'A synthwave drum machine in the spirit of the Alesis SR-16: twelve pads, 100 patterns with A, B and fills, dry and mix-ready 80s drums with big toms, an ANALOG engine, GATE \'81, TAPE, your own samples on every pad and a stereo out per pad.',
