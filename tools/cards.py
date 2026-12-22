@@ -53,16 +53,27 @@ def newest_panel(repo):
     return None
 
 
-def card(png):
+# the whole panel, not its top left: long racks whose name stands at the far right, and fronts of nearly 16:9
+WHOLE = {"superlova.jpg", "yr-1998.jpg"}
+
+
+def card(png, whole=False):
     from PIL import Image   # (not needed for --plan)
     im = Image.open(io.BytesIO(png)).convert("RGB")
+    if whole:
+        im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+        if im.height >= H:   # (nearly 16:9: as it is)
+            return im
+        out = Image.new("RGB", (W, H), (10, 10, 11))
+        out.paste(im, (0, (H - im.height) // 2))
+        return out
     s = max(W / im.width, H / im.height)   # fill 1200x600, then the top left
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     return im.crop((0, 0, W, H))
 
 
 def put(html, pic, png, tag):
-    card(png).save(f"img/{pic}", quality=86, optimize=True, progressive=True)
+    card(png, pic in WHOLE).save(f"img/{pic}", quality=86, optimize=True, progressive=True)
     # a new ?v= so browsers fetch the new picture
     return re.sub(r'src="img/' + re.escape(pic) + r'(\?v=[^"]*)?"', f'src="img/{pic}?v={tag}"', html)
 
