@@ -4,7 +4,7 @@
 The projects are the data-repo="..." cards in index.html, so a new card is
 picked up automatically. Runs in the GitHub Action (see .github/workflows).
 """
-import json, os, re, sys, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 from datetime import datetime, timezone
 
 OWNER = os.environ.get("OWNER", "swtdr34mz-afk")
@@ -14,6 +14,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "releases.json"
 html = open("index.html", encoding="utf-8").read()
 repos = sorted(set(re.findall(r'data-repo="([^"]+)"', html)))
 
+lost = []     # projects without an answer now and without an entry before
+failed = []   # questions GitHub did not answer (its hourly limit, a hiccup): not the same as "there is no release"
 def get(url):
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
     if TOKEN:
@@ -23,12 +25,33 @@ def get(url):
             return json.load(r)
     except Exception as e:
         print(f"  {url}: {e}")
+        if not (isinstance(e, urllib.error.HTTPError) and e.code == 404):
+            failed.append(url)
         return None
 
 data = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "repos": {}}
+# what the page showed until now (the workflow puts it here): kept for a project GitHub gives no answer about
+try:
+    before = json.load(open("old-releases.json", encoding="utf-8")).get("repos", {})
+except Exception:
+    before = {}
 history = {}   # (written next to it as <name>-history.json: not part of the page, only for hub.json)
 for repo in repos:
-    rel = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases/latest")
+    # (one question a project, not two: GitHub allows the workflows of this repository 1000 an hour. The newest one of
+    # the list is the "latest" release)
+    asked = len(failed)
+    first_page = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=100&page=1")
+    rel = next((r for r in first_page or [] if not r.get("draft") and not r.get("prerelease")), None)
+    if rel and rel["tag_name"] != before.get(repo, {}).get("tag"):   # (news: asked once more what GitHub calls the latest)
+        rel = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases/latest")
+    if not rel and len(failed) > asked:
+        if repo in before:
+            b = data["repos"][repo] = before[repo]
+            history[repo] = [{"tag": b.get("tag"), "date": b.get("date"), "notes": b.get("notes") or ""}]
+        else:
+            lost.append(repo)
+        print(f"{repo}: no answer, {before.get(repo, {}).get('tag', 'nothing')} kept")
+        continue
     if not rel or "tag_name" not in rel:
         print(f"{repo}: no release")
         continue
@@ -37,7 +60,7 @@ for repo in repos:
     rels_first = []
     page = 1
     while True:
-        rels = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=100&page={page}") or []
+        rels = (first_page if page == 1 else get(f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=100&page={page}")) or []
         if page == 1:
             rels_first = rels
         if page == 1:   # the notes of the last releases (newest first), for P0RT4L's RELEASE NOTES
@@ -107,6 +130,9 @@ for repo in repos:
     if os.path.exists(over):
         data["repos"][repo]["notes"] = open(over, encoding="utf-8").read()[:900]
     print(f"{repo}: {rel['tag_name']}")
+
+if len(lost) > 5:   # (22 Dec 2026: over the limit, every project went online without a version and a download)
+    sys.exit(f"::error::GitHub gave no answer about {len(lost)} projects: the site stays as it is, the next run tries again")
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(data, f, indent=1)
