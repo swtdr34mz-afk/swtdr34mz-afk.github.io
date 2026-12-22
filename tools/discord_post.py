@@ -16,9 +16,13 @@ dry = "--dry" in sys.argv
 lines = open(path, encoding="utf-8").read().strip().split("\n")
 title = lines[0].lstrip("# ").strip() if lines and lines[0].startswith("#") else ""
 text = "\n".join(lines[1:] if title else lines).strip()
+# a picture beside the file (same name, .png): shown large under the text (from main, there as soon as the PR is merged)
+picture = os.path.splitext(path)[0] + ".png"
 payload = {"username": "swtdr34mz releases", "content": "🔧 News for all Mac users!" if "mac" in title.lower() else "📣 News",
            "embeds": [{"title": title[:256], "description": text[:4000], "color": COLOR,
                        "url": "https://swtdr34mz-afk.github.io/"}]}
+if os.path.exists(picture):
+    payload["embeds"][0]["image"] = {"url": "https://raw.githubusercontent.com/swtdr34mz-afk/swtdr34mz-afk.github.io/main/" + picture}
 if dry:
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     sys.exit(0)
