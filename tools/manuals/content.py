@@ -361,7 +361,7 @@ M['gala_sh-1t'] = manual('gala_sh-1t', 'SCH1T',
     'A three-tone virtual analog synth in the spirit of the Roland GAIA SH-01, rebuilt as a trance machine: super saws, a 32-step trance gate, AIR PAD, a phrase recorder. No SHIFT key.',
     'Hi. I\'m <b>P0TI</b>. This one is for trance. Everyone hands up, euphoria, the drop. I\'ll be over here. Not dropping.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SCH1T on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
-     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'BANK A-H and NUMBER 1-8 at the top, or <kbd>&lt;</kbd> <kbd>&gt;</kbd>. 64 sounds: leads, super saws, pads, gates.', 'img': 'top'},
+     {'no': 'STEP 2', 'title': 'Pick a sound', 'text': 'BANK A-H and NUMBER 1-8 at the top, or <kbd>&lt;</kbd> <kbd>&gt;</kbd>. A1 is the INIT PATCH, A2-A4 three SIGNATURE sounds (a poly, a pad, a bass) to learn from; your own patches follow.', 'img': 'top'},
      {'no': 'STEP 3', 'title': 'Hold a chord', 'text': 'Start your DAW and hold a chord. With TRANCE GATE on, it chops in time. Instant 1999.'}],
     [S('TOP', 'Circuit mod and programs', 'orange', 'top', 'The top row.', [
         ['CIRCUIT MOD', 'Makes it an old machine: each voice a bit off, hiss, hum. AGE, DRIFT, NOISE.'], ['BANK, NUMBER', 'Pick a patch.'],
