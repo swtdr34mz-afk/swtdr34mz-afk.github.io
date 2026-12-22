@@ -1964,7 +1964,7 @@ M['uboot'] = manual('uboot', 'U-BOOT',
 # ==================================================================================================== BA-55 ===
 # ============================================================================================= GRAIN PIANO ===
 M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
-    'A grand piano read in grains: the FM-1 mod as a plugin, with the full Salamander grand (30 notes, four velocity layers, stereo). 32 voices, up to 64 grains, a cloud of light you play, eight presets with two macros each: grains that listen to what you play, four PERFORM macros for big moves, textures, a pulse, MEMORY, a loop and fifteen scales.',
+    'A grand piano read in grains: the FM-1 mod as a plugin, with the full Salamander grand (30 notes, four velocity layers, stereo). 64 voices, up to 128 grains, a cloud of light you play, eight presets with two macros each: grains that listen to what you play, four PERFORM macros for big moves, textures, a pulse, MEMORY, a loop and fifteen scales.',
     'Hi. I\'m <b>P0TI</b>. A knob. This one has no knobs. Light columns. I\'ve been replaced by light. It\'s fine. I\'m fine.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GRAIN PIANO on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'Top: <kbd>&#9664;</kbd> <kbd>&#9654;</kbd> or PRESETS. Eight of them, from a plain grand to a cloud.', 'img': 'head'},
