@@ -1,0 +1,6 @@
+- A completely new look, closer to the original: dark metallic blue, lime names, a display with big glowing characters
+- Knobs, buttons and fader caps rendered from their real shape and lit by one lamp
+- The fader page in the same look, with new caps and slots with depth
+- One view: the 4:3 layout, the keypad and the buttons without a function are gone. Programs: click the display, or FIND
+- Menus: press MENU again for the next page
+- One FM switch for the chosen ring modulator or the noise
