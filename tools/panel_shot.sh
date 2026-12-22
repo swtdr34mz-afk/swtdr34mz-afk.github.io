@@ -22,7 +22,8 @@ echo "running $BIN"
 # the card picture shows the synth, not the one-time welcome card (SwtdWelcome.h): a fresh home where it is already "seen"
 SHOT_HOME=$(mktemp -d)
 # (keys can have spaces, e.g. "SUEDPOL 1A": read them line by line)
-grep -rhoE 'welcome::(pending|firstRun)\("[^"]+"' src 2>/dev/null | sed -E 's/.*\("//; s/"$//' | sort -u | while IFS= read -r KEY; do
+# (no such key in a plugin without the welcome card: grep's "nothing found" must not end the script)
+{ grep -rhoE 'welcome::(pending|firstRun)\("[^"]+"' src 2>/dev/null || true; } | sed -E 's/.*\("//; s/"$//' | sort -u | while IFS= read -r KEY; do
   mkdir -p "$SHOT_HOME/.config/$KEY" && printf seen > "$SHOT_HOME/.config/$KEY/welcome.txt"
 done
 HOME="$SHOT_HOME" XDG_CONFIG_HOME="$SHOT_HOME/.config" xvfb-run -a \
