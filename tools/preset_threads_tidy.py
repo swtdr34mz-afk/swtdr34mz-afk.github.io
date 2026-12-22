@@ -12,7 +12,9 @@ from community_presets import api, messages, threads
 
 STATE = "presets/threads.json"
 delete = sys.argv[1:] == ["delete"]
-fx = {f"{c['name']} presets": r for r, c in cards().items() if not {"vst"} & set(c["areas"])}
+info = cards()
+synths = {c["name"] for c in info.values() if "vst" in c["areas"]}   # (a synth can have an FM-1 or MPC card of the same name)
+fx = {f"{c['name']} presets": r for r, c in info.items() if "fx" in c["areas"] and c["name"] not in synths}
 done, gone = json.load(open(STATE)), 0
 for t in sorted(threads(), key=lambda t: t["name"]):
     if t["name"] not in fx:
