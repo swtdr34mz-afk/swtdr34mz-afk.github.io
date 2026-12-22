@@ -2557,6 +2557,55 @@ M['ar5ch'] = manual('ar5ch', 'AR5CH',
     env='adsr', sec_text='The panel first, then the whole voice, then the steps.',
     disclaimer='AR5CH by swtdr34mz. Unofficial and independent - not affiliated with Pioneer DJ, AlphaTheta or Sequential; TORAIZ and AS-1 are their products.')
 
+# ============================================================================================================ GARGOYLE ===
+M['gargoyle-vst'] = manual('gargoyle-vst', 'GARGOYLE',
+    'An 8-bit drone synth in a dungeon: sixteen sound chips of the old machines feed a modern drone engine. Two chips a voice, a chip arpeggio that melts into a chord, one clean sub, an echo that turns to fog, a dragon\'s cave of a hall, a groove of dungeon noises, four LFOs, and eight rooms with monsters that live there.',
+    'Hi. I\'m <b>P0TI</b>. A knob. In here the knobs have faces. An orc\'s. An octopus\'s. Nobody asked for mine.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GARGOYLE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Hold one low key', 'text': 'Or press <b>HOLD</b>: the drone starts by itself. Bottom left <kbd>&lt;</kbd> <kbd>&gt;</kbd>: INIT and three SIGNATURE sounds.', 'img': 'presets'},
+     {'no': 'STEP 3', 'title': 'Roll the dice', 'text': '<b>RANDOMIZE</b>: a new drone every time. Then turn <b>WRATH</b> up, slowly. The dragon comes closer. I stay where I am. Obviously.', 'img': 'side'}],
+    [S('CHIPS', 'Two chips and QUEST', 'yellow', 'presets', 'The strip at the bottom: what you hear, before anything happens to it.', [
+        ['PRESET', 'INIT, three SIGNATURE sounds and your own. Click the name: the menu, SAVE too.'], ['A, B', 'The two sound chips of every voice. Click a name for the list of sixteen.'],
+        ['QUEST', 'The way from chip A to chip B.']]),
+     S('ORC CHAMBER', 'Orc Chamber: the waves', 'green', 'room0', 'The gargoyle\'s knobs. What the chips do.', [
+        ['RUNE', 'Chip A\'s wave. What it changes depends on the chip.'], ['MIRROR', 'Chip B\'s wave.'], ['HORDE', 'Detuned copies, spread left and right. Fewer while the arpeggio plays.'],
+        ['BITS', 'Left smooth, a quarter up as the chip was, then 3, 2 and 1 bit. Always in tune.']]),
+     S('DRAGON\'S LAIR', 'Dragon\'s Lair: the hall', 'red', 'room1', 'A cave. With somebody in it.', [
+        ['HALL', 'How much of the cave you hear.'], ['DECAY', 'How long it rings, up to 40 seconds.'], ['GHOSTS', 'Quiet notes out of your own chord, octaves above. They rise and sink by themselves.'], ['MOON', 'How bright the cave is.']]),
+     S('ANCIENT SHRINE', 'Ancient Shrine: the echo', 'blue', 'room2', 'Say something. It says it again.', [
+        ['ECHO', 'How loud.'], ['TIME', 'In the song\'s tempo.'], ['HAUNT', 'How often it comes back.'], ['FOG', 'Echoes turn into fog, smeared and darker with every repeat.']]),
+     S('SKELETON HALL', 'Skeleton Hall: the groove', 'grey', 'room3', 'Ten kinds of dungeon noises, tuned to your lowest note. He fights in time.', [
+        ['STYLE', 'HEARTBEAT, FOOTSTEPS, DRIPS, CHAINS, WINGS, RITUAL, BELL, BONES, RUMBLE, TORCH. Or OFF.'], ['DENSITY', 'How many of them come.'], ['PUMP', 'How far a heavy hit pushes the drone down.'], ['LEVEL', 'How loud.']]),
+     S('SLIME PIT', 'Slime Pit: filter and envelope', 'green', 'room4', 'It drips. That\'s the filter.', [
+        ['TORCH', 'The filter: how much light gets in. MIDI CC 74 moves it around the knob.'], ['FLAME', 'Its resonance.'], ['AWAKEN', 'How slowly a note rises, up to 20 seconds.'], ['SLUMBER', 'How long it fades after the key, up to 30 seconds.']]),
+     S('BEHOLDER ROOM', 'Beholder Room: motion', 'purple', 'room5', 'It watches your mouse. I know the feeling, the other way round.', [
+        ['CREEP', 'Glide. Snapshots melt into each other with it, too.'], ['WANDER', 'Tuning, filter and place drift slowly.'], ['TOUCH', 'How much velocity and aftertouch matter.'], ['TUNE', 'Fine tuning, 100 cents either way.']]),
+     S('TREASURE VAULT', 'Treasure Vault: the spell', 'yellow', 'room6', 'The old chips had few voices, so they played chords as fast arpeggios. Here they melt.', [
+        ['SIGIL', 'The arpeggio\'s chord, on every key.'], ['SPEED', 'From very slow to the old chip\'s buzz.'], ['MELT', '0: hard steps, like a Game Boy. Up: the steps flow together until they stand as a chord.'], ['OCTAVES', 'One, two or three.']]),
+     S('OCTOPUS POOL', 'Octopus Pool: the bass', 'teal', 'room7', 'Deep down.', [
+        ['DEPTHS', 'One clean sub under the lowest note. Never more than one, so nothing piles up.'], ['PORTAL', 'Chip B\'s distance from chip A, in semitones.'], ['WEIGHT', 'A soft drive inside each voice: warm, then heavy.'], ['WIDTH', 'How wide it stands. The lows stay in the middle.']]),
+     S('SIDE', 'The two sides', 'orange', 'side', 'Left the views, right the big moves.', [
+        ['MAIN, ROOMS', 'All rooms, or one of them large. A click on a room\'s picture walks in. A click on the monster: try it.'], ['HOLD', 'The drone stays after you let go.'],
+        ['FREEZE', 'Echo and hall keep what they have, for ever. Play over it. It survives a change of preset.'], ['MASTER', 'The volume.'],
+        ['WRATH', 'One macro over everything: brighter, wider, dirtier, no louder.'], ['RANDOMIZE', 'A new drone. Volume, tempo, tuning and split stay.'],
+        ['DRONE, POLY, SPLIT', 'One gliding voice; eight voices; or chip B below the split point and chip A above.'], ['TEMPO, SPLIT', 'The tempo without a DAW; the split point (C3 to begin with).']]),
+     S('MODULATION', 'Modulation: OMEN I to IV', 'pink', 'mod', 'Four LFOs, a crystal ball each.', [
+        ['RATE', 'Seconds, or bars and beats in the song\'s tempo.'], ['SHAPE', 'SINE, TRIANGLE, SWELL, SINK, GATE, STAIRS, CHANCE, DRIFT, HEART, CHAOS.'], ['POWER', 'How far. OFF: it sleeps.'], ['PATH', 'What it moves.']]),
+     S('SNAPSHOTS', 'Snapshots', 'cyan', 'snaps', 'Eight chests for sounds, kept with your project.', [
+        ['SAVE', 'The sound as it is now, into the chest.'], ['LOAD', 'Out again. With CREEP up, one sound melts into the next.']])],
+    [{'icon': 'seq', 'title': 'DAW tempo', 'text': 'GROOVE, echo and OMEN follow your DAW. The GROOVE runs with it, or while you play.'},
+     {'icon': 'dice', 'title': 'Presets, clean', 'text': 'Another preset: the old one is gone at once, echo and hall too. A key you hold goes on in the new sound.'},
+     {'icon': 'cc', 'title': 'Pedal and pressure', 'text': 'The sustain pedal and aftertouch work.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'Deep and long', 'text': 'A drone never stops. Your ears need to. There is a limiter at -3 dB. Take breaks. I can\'t.'}, LOST, SAVEIT],
+    [{'summary': 'The sixteen chips', 'rows': [['TORCHLIGHT, SKELETON, WIND OF ABYSS', 'NES: pulse, triangle, noise'], ['CRYPT CHOIR', 'Game Boy wave'], ['BONE FLUTE', 'Master System PSG'], ['IRON GOLEM, DRAGON HORN', 'Mega Drive: FM, brass'],
+        ['POKEY CURSE, RUSTED GATE, STONE ORGAN', 'Atari: 800 poly, 2600 TIA, ST buzzer'], ['ADLIB HALL, MAGE TOWER, PC SPEAKER, SPELLBOOK', 'MS-DOS: OPL2, OPL3, 1 bit, Sound Blaster voice'], ['SID RITUAL, HYDRA', 'C64: ring, sync']]},
+     {'summary': 'SIGNATURE sounds', 'rows': [['SIGNATURE POLY, PAD, BASS', 'Three ways to use it. Take them apart.']]},
+     {'summary': 'Under the hood', 'rows': [['Clean highs', 'Every wave is band-limited: no whistling, whatever you play'], ['The fire', 'Every torch is a small simulation, pixel by pixel'], ['Your presets', 'Documents / swtdr34mz / GARGOYLE / Presets']]}],
+    env=None, hero='full',
+    sec_text='Eight rooms, four knobs each, and what is around them.',
+    sec_say='No section zoom. You walk into the rooms instead. With legs. Show-off.',
+    disclaimer='GARGOYLE by swtdr34mz. Based on the FM-1 mod GARGOYLE. The names of the old machines belong to their makers and only say which sound is meant.')
+
 # ============================================================================================================ HEXER ===
 M['hexer'] = manual('hexer', 'HEXER',
     'A six-voice digital drum synth in the spirit of the Erica Synths LXR-02, on its open-source engine: five engines for every voice, a 64-step sequencer that locks every knob, morphing between two kits, a DJ filter, four effects and a reverb.',
