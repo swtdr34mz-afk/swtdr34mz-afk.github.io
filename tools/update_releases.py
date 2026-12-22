@@ -66,7 +66,9 @@ for repo in repos:
         return k
     full = [r for r in (rels_first or []) if not r.get("draft") and not r.get("prerelease")]
     if len(full) >= 2 and full[0].get("tag_name") == rel.get("tag_name"):
-        need = kinds(full[1])
+        # (what the last few releases had together: right behind a release that is itself still being built, that one
+        # alone would lower the bar - SUPERLOVA 1.6 / 1.7 went out without the Mac files that way)
+        need = set().union(*(kinds(r) for r in full[1:4]))
         if not need <= kinds(full[0]):
             done = next((r for r in full[1:] if need <= kinds(r)), None)
             if done is not None:
