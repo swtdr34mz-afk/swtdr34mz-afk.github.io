@@ -239,7 +239,7 @@ def main():
         if first:
             lines.append(f"**New {', '.join(AREA[a] for a in areas)}!**")
         elif again:
-            lines.append(f"**Out now** ({', '.join(AREA[a] for a in areas)})")
+            lines.append(f"**Update:** {rel['tag']}")
         elif was:
             lines.append(f"**Update:** {was} → {rel['tag']}")
         print(f"{title}: {'new' if first else 'update'} -> {', '.join(c['areas'])}")
@@ -281,7 +281,7 @@ def main():
                 embed["image"] = {"url": c["img"]}
             payload = {"username": "swtdr34mz releases", "embeds": [embed],
                        "content": ("🎉 New: the plugin hub is here!" if area == "p0rt4l" else "🎉 New instrument out now!") if first
-                                  else "🎉 Out now!" if again else "🔧 New update out now!"}
+                                  else "🔧 New update out now!"}
             hook = os.environ.get(f"DISCORD_WEBHOOK_{HOOK.get(area, area).upper()}", "")
             if not hook and area == "fx":          # (no FX channel yet: the VST one)
                 hook = os.environ.get("DISCORD_WEBHOOK_VST", "")

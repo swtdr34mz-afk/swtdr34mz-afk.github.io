@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One post per instrument in the Discord forum #presets, where players reply with their presets.
 
-The instruments are the cards in the VST and FX sections of index.html; presets/threads.json keeps which ones have
+The instruments are the cards in the VST section of index.html (no effects); presets/threads.json keeps which ones have
 their post already, so each instrument gets exactly one (a new card: its post on the next run). The forum's webhook
 is the repository secret DISCORD_WEBHOOK_PRESETS; without it nothing is posted.
 
@@ -16,17 +16,22 @@ dry = "--dry" in sys.argv
 hook = os.environ.get("DISCORD_WEBHOOK_PRESETS", "")
 done = json.load(open(STATE)) if os.path.exists(STATE) else []
 todo = [(r, c) for r, c in sorted(cards().items(), key=lambda x: x[1]["name"].lower())
-        if r not in done and c.get("was") not in done and ({"vst", "fx"} & set(c["areas"]))]
+        if r not in done and c.get("was") not in done and "vst" in c["areas"]]   # (synths and drum machines: effects have no post, 22.12.2026)
 if not hook and not dry:
     print("no DISCORD_WEBHOOK_PRESETS: nothing posted")
     sys.exit(0)
 most = int(os.environ.get("PRESETS_MAX", "3"))
-if len(todo) > most:   # (a lost record must never post the whole forum again)
-    print(f"{len(todo)} missing, more than {most}: nothing posted. By hand: Run workflow with a higher max.")
-    for r, c in todo: print("  missing:", c["name"])
-    sys.exit(0 if dry else 1)
+if len(todo) > most:
+    # a lost record must never post the whole forum again: with most cards missing from it nothing is posted.
+    # A whole record and many new cards (22.12.2026: 26 on one day): a few now, the rest on the next runs (presets.yml's schedule)
+    if len(todo) > len(done):
+        print(f"{len(todo)} missing, only {len(done)} in the record: it looks lost, nothing posted.")
+        for r, c in todo: print("  missing:", c["name"])
+        sys.exit(0 if dry else 1)
+    print(f"{len(todo)} missing: {most} now, the others on the next runs")
+    todo = todo[:most]
 for repo, c in todo:
-    what = c["by"].get("vst", c["by"].get("fx", {}))
+    what = c["by"].get("vst", {})
     payload = {
         "username": "swtdr34mz presets",
         "thread_name": f"{c['name']} presets"[:100],
