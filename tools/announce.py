@@ -133,6 +133,7 @@ def clean(notes):
     notes = re.sub(r"https://claude\.ai/\S+", "", notes)
     notes = re.sub(r"^(Co-Authored-By|Claude-Session):.*$", "", notes, flags=re.M | re.I)
     notes = re.sub(r"^#{1,6}\s*(.+?)\s*$", r"**\1**", notes, flags=re.M)   # Markdown headings: Discord shows them huge
+    notes = re.sub(r"[ \t]*<!--.*?-->", "", notes, flags=re.S)   # (marks for these tools: Discord would show them)
     return re.sub(r"\n{3,}", "\n\n", notes).strip()
 
 def changes(repo, was, tag):
