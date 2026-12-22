@@ -1759,41 +1759,38 @@ M['matratze'] = manual('matratze', 'MATRATZE',
 # ================================================================================================== KIRRE ===
 M['kirre'] = manual('kirre', 'KIRRE',
     'A virtual analog synth in the spirit of the Waldorf Kyra: two oscillator groups with 128 waves, subs, the HYPERSAW, DUAL MODE, two ladder filters, three envelopes with SLOPE, three LFOs, a mod matrix, the arpeggiator and seven effects. Up to 32 voices, MPE.',
-    'Hi. I\'m <b>P0TI</b>. Petrol metallic, copper print, walnut cheeks. This synth dresses better than I do. Low bar. I\'m a knob.',
+    'Hi. I\'m <b>P0TI</b>. Sixty knobs in perfect mirrored rows. Somebody owns a ruler. I\'m a knob.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put KIRRE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
-     {'no': 'STEP 2', 'title': 'Pick a patch', 'text': '<b>dec</b> / <b>inc</b>, or click the display for the list. 38 factory patches.', 'img': 'sec1'},
-     {'no': 'STEP 3', 'title': 'Select, then turn', 'text': 'Like the original: the small keys pick what the knobs next to them set. Press <b>filter 2</b>, then turn <b>cutoff</b>. The bright LED is the one you edit.'}],
-    [S('VOICE', 'Voice', 'grey', 'sec0', 'How many and how they play.', [
-        ['dual, detune, width', 'Two voices per key, detuned, spread in stereo.'], ['mono', 'One voice, legato glide.'],
-        ['mpe', 'Every note its own bend, pressure and slide.'], ['glide, bend', 'Slide; bend range.'], ['voices', '8, 16, 24 or 32.']]),
-     S('PATCH', 'Patch', 'blue', 'sec1', 'The display shows the last thing you moved.', [
-        ['The display', 'Click: the patch list (also Open patch folder, Import patches...). Wheel: next patch.'],
-        ['value', 'Steps the last parameter; otherwise the patch.'], ['dec, inc', 'Patch back / forward.'],
-        ['write, compare', 'Save (Documents / KIRRE / Patches); saved against edited.'], ['faders', 'Every parameter at once, no select keys.']]),
-     S('MASTER', 'Master', 'grey', 'sec2', 'The end of the chain.', [['volume, tune', 'Loudness; tuning.']]),
-     S('OSC 1', 'Oscillator group 1', 'orange', 'sec3', 'Saw, pulse and one wave, all at once.', [
-        ['tune', '±24 semitones.'], ['wavetable', '128 waves in eight families; the small screen shows it.'], ['width', 'Pulse width.'],
-        ['MIX: saw, wave, pulse', 'Each one\'s level.'], ['vibrato, pwm', 'LFO 1 on the pitch; LFO 2 on the pulse width.']]),
-     S('OSC 2', 'Oscillator group 2', 'orange', 'sec4', 'The same, plus detune.', [['detune', '±50 cents.'], ['The rest', 'As OSC 1.']]),
-     S('SUBS', 'Subs', 'yellow', 'sec5', 'One under each group.', [['sub 1, sub 2', 'Which one you set.'], ['saw, square, pulse, triangle', 'Its shape.'], ['level, detune, -1 oct', 'Loudness; pitch; an octave down.']]),
-     S('HYPERSAW', 'Hypersaw', 'red', 'sec6', 'OSC 1\'s saw becomes six.', [['on', 'Switch it in.'], ['intensity, spread', 'How many; how far apart.'], ['sub', 'The outer two an octave down.']]),
-     S('COMMON', 'Common', 'purple', 'sec7', 'Between the oscillators and the filters.', [['sync', 'Hard sync.'], ['fm', 'OSC 2\'s wave on OSC 1.'], ['drive', 'Into the filters.'], ['AUX: noise / ring mod, level, noise hp', 'A third source.']]),
-     S('FILTERS', 'Filters', 'red', 'sec8', 'Two ladders, LP / BP / HP, 12 or 24 dB.', [
-        ['filter 1, filter 2', 'Which one you set.'], ['cutoff, resonance', 'Brightness; whistle.'], ['env, key, velocity', 'Envelope 2; keys; touch.'],
-        ['lfo 2, lfo 3', 'Wobble.'], ['ROUTING', 'single, serial, parallel, dual stereo (1 left, 2 right).'], ['balance', 'Between the two.']]),
-     S('ENVELOPES', 'Envelopes', 'green', 'sec9', 'amp, filter, aux.', [['attack decay sustain release', 'The usual four.'], ['slope', 'The sustain keeps moving while you hold the key.']]),
-     S('LFO', 'LFOs', 'teal', 'sec10', 'Three of them, 16 shapes.', [['lfo 1-3', 'Which one.'], ['shape, rate, clock', '0.1-12.8 Hz or in tempo.'], ['delay', 'Starts late (1, 2).'], ['mono, poly, random', 'One for all, one per voice, random start.']]),
-     S('AMP', 'Amp', 'grey', 'sec11', 'Loudness.', [['level, velocity, pan', 'Loudness; harder = louder; place.'], ['tremolo, auto pan', 'Wobble the volume; the place.']]),
-     S('MOD MATRIX', 'Mod matrix', 'pink', 'sec12', 'Six slots.', [['1-6', 'Which slot.'], ['source, target, amount', 'Wheel, velocity, pressure, slide, LFOs, envelopes, random; 27 targets; how much.']]),
-     S('ARPEGGIATOR', 'Arpeggiator', 'blue', 'sec13', 'Up, down, chord, random.', [['on, hold, sync', 'Start; latch; the DAW\'s tempo.'], ['mode, range, pattern', 'Direction; 1-3 octaves; 16 patterns.'], ['division, gate, tempo', 'Note value; length; its own tempo.']]),
-     S('EFFECTS', 'Effects', 'cyan', 'sec14', 'Seven in a row, a limiter at the end. Above every knob: what it does right now.', [
-        ['eq lo, eq hi', 'Shelves and two mids.'], ['formant, dist', 'Vowels; rectifiers, crushers, gnasher.'], ['phaser, chorus', 'Chorus, flanger, doubler, slapback.'], ['delay, reverb', 'Stereo or ping-pong; space.']])],
-    [{'icon': 'voices', 'title': 'MPE', 'text': 'Press <b>mpe</b>: every note gets its own bend, pressure and slide. Bend range 12/24/48 on the fader page.'},
-     {'icon': 'list', 'title': 'faders', 'text': 'Every parameter at once, same window size. <b>panel</b> goes back.'}, ZOOM, SIZE],
+     {'no': 'STEP 2', 'title': 'Pick a patch', 'text': 'The arrow keys, or <b>Browse</b> for the list.', 'img': 'display'},
+     {'no': 'STEP 3', 'title': 'White name, blue name', 'text': 'Like the original: some knobs have a second name in blue. <b>Click the blue name</b> and the knob sets that. Click the white one to go back.', 'img': 'sec2'}],
+    [S('DISPLAY', 'Display', 'blue', 'display', 'The patch, both waves, the filter\'s curve. Move something and it says what and how much.', [
+        ['The display', 'Click the name: the patch list (also Open patch folder, Import patches...). Click a wave: all 128. Wheel: next patch.'],
+        ['previous patch, next patch', 'The one before; the one after.'], ['Write, Compare', 'Save (Documents / KIRRE / Patches); saved against edited.'],
+        ['value', 'Steps the last parameter; otherwise the patch.'], ['Browse', 'All patches.'], ['Faders', 'Every parameter at once.']]),
+     S('MASTER', 'Left and right', 'grey', 'master', 'The two big black ones.', [['volume, tune', 'Loudness; tuning.'], ['filter drive, fm', 'Into the filters; OSC 2\'s wave on OSC 1.'], ['Dual Mode', 'Two voices per key.'], ['Osc Sync', 'Hard sync.']]),
+     S('VOICE', 'Voice', 'grey', 'sec0', 'How many and how they play.', [
+        ['voice mono', 'One voice, legato glide.'], ['MPE', 'Every note its own bend, pressure and slide.'], ['glide', 'Slide.'],
+        ['detune, width', 'Dual Mode\'s two voices: how far apart, how wide.'], ['voices, bend', '8, 16, 24 or 32; bend range.']]),
+     S('ARPEGGIATOR', 'Arpeggiator', 'blue', 'sec1', 'Up, down, chord, random.', [['On, Hold, arp sync', 'Start; latch; the DAW\'s tempo.'], ['arp mode, range, pattern', 'Direction; 1-3 octaves; 16 patterns.'], ['division, gate, tempo', 'Note value; length; its own tempo.']]),
+     S('OSC 1', 'Oscillator group 1', 'orange', 'sec2', 'Saw, pulse and one wave, all at once.', [
+        ['tune', '±24 semitones.'], ['wavetable', '128 waves in eight families; the display shows it.'], ['width', 'Pulse width.'],
+        ['saw, wave, pulse', 'Each one\'s level.'], ['vibrato, pwm', 'LFO 1 on the pitch; LFO 2 on the pulse width.'], ['Hypersaw', 'The saw becomes six.'], ['intensity, spread', 'How many; how far apart.'], ['HS Sub', 'The hypersaw\'s outer two an octave down.']]),
+     S('OSC 2', 'Oscillator group 2', 'orange', 'sec5', 'The same, plus detune and a third source.', [['tune, width', '±24 semitones; pulse width.'], ['detune', '±50 cents.'], ['Noise, Ring', 'What the third source is.'], ['aux level, noise hp', 'Its level; the noise without its bottom end.']]),
+     S('SUB', 'Sub 1 and sub 2', 'yellow', 'sec3', 'One under each group.', [['wave', 'Saw, square, pulse or triangle.'], ['level, detune, octave', 'Loudness; pitch; an octave down.']]),
+     S('FILTERS', 'Filters', 'red', 'sec4', 'Two ladders, LP / BP / HP, 12 or 24 dB.', [
+        ['filter 1, filter 2', 'Which one you set.'], ['routing', 'Single, serial, parallel, dual stereo (1 left, 2 right).'], ['filter type', 'Low, band or high pass, 12 or 24 dB.'], ['cutoff, resonance', 'Brightness; whistle.'], ['env, key, velocity', 'Envelope 2; keys; touch.'],
+        ['LFO2 > Freq, LFO3 > Freq', 'Wobble.'], ['filter balance', 'Between the two.'], ['attack decay sustain release', 'The usual four.']]),
+     S('ENVELOPES', 'Envelopes', 'green', 'sec7', 'The upper row: amp or aux. The lower row: the amp itself.', [['amp envelope, aux envelope', 'Which envelope you set.'], ['slope', 'The sustain keeps moving while you hold the key.'], ['amp level, amp velocity, pan', 'Loudness; harder = louder; place.'], ['tremolo, auto pan', 'Wobble the volume; the place.']]),
+     S('LFOS', 'LFOs', 'teal', 'sec8', 'Three of them, 16 shapes.', [['LFO 1, LFO 2, LFO 3', 'Sets the first; sets the second; sets the third.'], ['lfo shape, lfo rate, lfo clock', 'Sixteen of them; 0.1-12.8 Hz; or in tempo.'], ['lfo delay', 'Starts late (1, 2).'], ['lfo mode', 'Mono: one for all. Poly: one per voice. Random: random start.']]),
+     S('MOD MATRIX', 'Mod matrix', 'pink', 'sec9', 'Six slots, all on the screen.', [['Select', 'The next slot; or click one on the screen.'], ['source, target, amount', 'Wheel, velocity, pressure, slide, LFOs, envelopes, random; 27 targets; how much.']]),
+     S('EFFECTS', 'Effects', 'cyan', 'sec10', 'Seven in a row, a limiter at the end.', [
+        ['effects', 'Click a row: the five knobs above set what stands in it. The LED: this one is on.'], ['Rows EQ Low and EQ High', 'Two shelves and two mids.'], ['Formant, Distortion', 'Vowels; rectifiers, crushers, gnasher.'], ['Chorus', 'Chorus, flanger, doubler, slapback.']])],
+    [{'icon': 'voices', 'title': 'MPE', 'text': 'Press <b>MPE</b>: every note gets its own bend, pressure and slide. Bend range 12/24/48 on the fader page.'},
+     {'icon': 'list', 'title': 'Faders', 'text': 'Every parameter at once, same window size. <b>panel</b> goes back.'}, ZOOM, SIZE],
     [LOUD, LOST, SAVEIT],
     [{'summary': 'Filter routing', 'rows': [['single', 'Filter 1 only'], ['serial', '1 into 2'], ['parallel', 'Both, mixed with balance'], ['dual stereo', 'Filter 1 left, filter 2 right']]},
      {'summary': 'Wave families', 'rows': [['Basic, Analog, FM, Overtone', '16 waves each'], ['Vocal, Digital, Organ, Metal', '16 waves each']]}],
-    sec_text='Voice and patch on top, oscillators below, then filters and modulation, effects at the bottom.',
+    sec_text='The display in the middle, oscillators left, filters and envelopes right, modulation and effects at the bottom.',
     disclaimer='KIRRE by swtdr34mz. Unofficial and independent; not made, endorsed or supported by Waldorf.')
 
 # =========================================================================================== SUPER GEMEIN ===
