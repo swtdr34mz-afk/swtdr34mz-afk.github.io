@@ -1968,7 +1968,7 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
     'Hi. I\'m <b>P0TI</b>. A knob. This one has no knobs. Light columns. I\'ve been replaced by light. It\'s fine. I\'m fine.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GRAIN PIANO on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Pick a preset', 'text': 'Top: <kbd>&#9664;</kbd> <kbd>&#9654;</kbd> or PRESETS. Eight of them, from a plain grand to a cloud.', 'img': 'head'},
-     {'no': 'STEP 3', 'title': 'Play, then turn PERFORM', 'text': 'Hold a chord. Watch the cloud. Push MELT, SCATTER, INFINITE or RUST up: a different world. Right-click one, MIDI Learn, put it on your keyboard. I\'ll watch. From the manual.'}],
+     {'no': 'STEP 3', 'title': 'Play, then turn PERFORM', 'text': 'Hold a chord. Watch the cloud. Push MELT, FLOW, INFINITE or GLOW up: a different world. Right-click one, MIDI Learn, put it on your keyboard. I\'ll watch. From the manual.'}],
     [S('CLOUD', 'The cloud', 'cyan', 'cloud', 'What you hear, as light: every grain a mote, the sample\'s outline, the voices scanning through it, the LOOP at the bottom.', [
         ['Preset, tempo', 'Top left the preset, top right the tempo (DAW: the DAW\'s).'], ['Outline', 'The note\'s sample: its loudness along it. POSITION picks a place in it.'],
         ['Lines', 'Where each voice reads right now.'], ['LOOP strip', 'Its bars and the notes in it; the line is where it plays.']]),
@@ -1979,11 +1979,14 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
         ['MIRROR', 'Every note is answered by its reflection: you go up, it goes down.'],
         ['AFTERGLOW', 'Stop playing and the chord rises out of the silence.']]),
      S('PERFORM', 'Page PERFORM', 'cyan', 'p0', 'The first page: four macros that are the same on every preset. Each moves many lights at once and far. At 0 the preset as it is. Made for MIDI Learn.', [
-        ['MELT', 'The piano melts into a slow cloud of grains.'], ['SCATTER', 'The grains break loose: short, sprayed, backwards, wobbling.'],
-        ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['RUST', 'An old tape: dark, felted, wavering, dusty.']]),
+        ['MELT', 'The piano melts into a slow cloud of grains.'], ['FLOW', 'Long, soft grains flow into each other, slow and wide.'],
+        ['INFINITE', 'The room grows endless, a halo of octaves and fifths rises.'], ['GLOW', 'Warm and golden: felt, an octave halo, the pedal down.']]),
      S('PIANO', 'Page PIANO', 'teal', 'p1', 'The piano itself.', [
         ['TONE', 'Bright or dark.'], ['DYNAMICS', 'How much your touch matters.'], ['MIX', 'Dry piano (down) .. only grains (up).'],
         ['PEDAL', 'The damper: up, the piano rings on.'], ['FELT', 'Felt between hammer and string: softer, warmer.'], ['VOLUME', 'Everything.']]),
+     S('INSTRUMENT', 'Page INSTRUMENT', 'yellow', 'p10', 'What the piano is made of.', [
+        ['TUNING', 'Fresh from the tuner .. honky-tonk.'], ['BODY', 'An upright .. a concert grand.'], ['STRINGS', 'Steel, bronze, glass.'],
+        ['HAMMER', 'Felt, wood, metal.'], ['RESONANCE', 'The other strings ring along; dampers and pedal make their sounds.'], ['CHARACTER', 'Every key a little its own.']]),
      S('GRAINS', 'Page GRAINS', 'green', 'p2', 'The grains.', [
         ['SIZE', 'Short: glitter. Long: smooth.'], ['DENSITY', 'Grains a second.'], ['POSITION', 'Hammer (down) .. long ring (up).'],
         ['SPRAY', 'Scatter; high up some jump octaves.'], ['FREEZE', 'Scan through the note .. stand still.'], ['WIDTH', 'Stereo spread.']]),
@@ -2001,13 +2004,18 @@ M['grain-piano-vst'] = manual('grain-piano-vst', 'GRAIN PIANO',
         ['MEMORY, WANDER', 'MEMORY\'s cloud: how loud, how fast it wanders. The MEMORY button up top freezes the last seconds you played.']]),
      S('LOOP', 'Page LOOP', 'yellow', 'p7', 'A loop of your playing. PLAY / REC / CLEAR up top.', [
         ['LENGTH', '1 to 16 bars.'], ['QUANTIZE', 'As played, 1/16, 1/8, 1/8T.'], ['CLICK', 'Off, while recording, always.'], ['TEMPO', 'Without a DAW tempo (standalone).']]),
-     S('KEYS', 'Page KEYS', 'pink', 'p8', 'Scales and the split.', [
+     S('KEYS', 'Page KEYS', 'pink', 'p8', 'Scales.', [
         ['SCALE, ROOT', '15 scales, microtonal ones too (MAQAM RAST, PELOG, OVERTONE, ALIEN).'],
         ['KEYS', 'SNAP: each key to the nearest step. WHITE: the white keys are the scale. ALL: every key a step.'],
-        ['SPLIT, POINT, LEFT SCALE', 'Below the point the keys play 1-3 octaves lower, in their own scale if you like.']])],
+        ['Quarter tones', 'Yes, on a piano. Nobody has to know.']]),
+     S('SPLIT', 'Page SPLIT', 'teal', 'p9', 'A bass of its own under your left hand, and the octave split.', [
+        ['LOW SPLIT', 'Below the LOW POINT one bass note at a time. BASS: with all effects. DRY BASS: without grains, delay and room, so it stays clear.'],
+        ['LOW POINT, LOW LEVEL', 'Where the bass ends (C2 to begin with) and how loud it is.'],
+        ['OCTAVE, POINT, LEFT SCALE', 'Below this point the keys play 1-3 octaves lower, in their own scale if you like.']])],
     [{'icon': 'knob', 'title': 'Light columns', 'text': 'Drag up and down (Shift: fine). A list: click a cell. Double-click: back to the preset\'s value.'},
      {'icon': 'seq', 'title': 'DAW tempo', 'text': 'PULSE and the LOOP follow your DAW\'s tempo.'},
-     {'icon': 'cc', 'title': 'Pressure and pedal', 'text': 'Aftertouch (channel or poly) and the sustain pedal work.'}, ZOOM, SIZE],
+     {'icon': 'cc', 'title': 'PANIC', 'text': 'Top right. Every note, grain, the room and the rain: silent, now. Your sound stays. I wish I had one.'},
+     {'icon': 'cc', 'title': 'Pressure and pedal', 'text': 'Aftertouch (channel or poly) and the sustain pedal work. Half pedal too.'}, ZOOM, SIZE],
     [{'icon': 'ear', 'warn': True, 'title': 'Big clouds', 'text': 'DENSITY, REVERB and HALO all up get big. A limiter sits at the end. Your ears have one pair.'}, LOST, SAVEIT],
     [{'summary': 'The presets and their macros', 'rows': [['CONCERT GRAND', 'PRISM, LIQUID'], ['FELT PIANO', 'AFTERGLOW, LIQUID'], ['CLOUD', 'LIQUID, GHOSTS'], ['AURORA', 'PRISM, AFTERGLOW'], ['MIDNIGHT RAIN', 'GHOSTS, MIRROR'], ['DREAMCORE', 'LIQUID, MIRROR'], ['UNDERWATER', 'MIRROR, AFTERGLOW'], ['STARDUST', 'PRISM, GHOSTS']]},
      {'summary': 'Under the hood', 'rows': [['Engine', 'The FM-1 mod\'s, unchanged: 44.1 kHz, resampled to your DAW\'s rate'], ['Samples', 'Salamander Grand Piano (CC-BY 3.0, Alexander Holm), nine notes'], ['Your presets', 'Documents / swtdr34mz / GRAIN PIANO / Presets']]}],
