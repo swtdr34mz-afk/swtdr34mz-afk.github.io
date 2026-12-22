@@ -61,6 +61,8 @@ for repo in repos:
             for w in ("windows", "macos", "linux", "mpc"):
                 if w in n:
                     k.add(w)
+            if re.search(r"-mac[-_.]", n):   # (D4WN's files say "mac")
+                k.add("macos")
         return k
     full = [r for r in (rels_first or []) if not r.get("draft") and not r.get("prerelease")]
     if len(full) >= 2 and full[0].get("tag_name") == rel.get("tag_name"):

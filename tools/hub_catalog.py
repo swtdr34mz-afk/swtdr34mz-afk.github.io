@@ -92,6 +92,18 @@ def pick(assets):
     return out
 
 
+# the small updates of a program with a big data file (D4WN's dance clips): the same download without that file, for a
+# computer that has it already. Called ...-update-W-1a2b3c4d.zip (W Windows, M Mac, L Linux; the start of the data
+# file's SHA-256) - without the system's name, so nothing on the page takes one for the whole download
+def pick_updates(assets):
+    out = {}
+    for n in sorted(assets):
+        m = re.search(r"-update-([WML])-([0-9a-f]{8})\.(?:zip|tar\.gz)$", n)
+        if m:
+            out[{"W": "windows", "M": "mac", "L": "linux"}[m.group(1)]] = {"name": n, "url": assets[n], "needs": m.group(2)}
+    return out
+
+
 vst = re.search(r'<section id="vst">(.*?)</section>', page, re.S)
 fx = re.search(r'<section id="fx">(.*?)</section>', page, re.S)          # (the effects: listed in the hub with the plugins)
 plugins, seen = [], set()
@@ -230,7 +242,7 @@ for m in re.finditer(r'data-repo="([^"]+)"', sec):
                      "tags": [text(t) for t in re.findall(r"<span>(.*?)</span>", (re.search(r'<div class="tags">(.*?)</div>', body, re.S) or [None, ""])[1])],
                      "kind": "app", "version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": clean(rel.get("notes")),
                      "releases": releases_of(repo, rel), "page": f"https://github.com/{OWNER}/{repo}",
-                     "files": pick(rel.get("assets", {})), "downloads": 0})
+                     "files": pick(rel.get("assets", {})), "updates": pick_updates(rel.get("assets", {})), "downloads": 0})
     break   # one entry, even if more than one element names the repo
 
 if d4 and not any(t.get("id") == "D4WN" for t in tools):
