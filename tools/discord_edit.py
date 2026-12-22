@@ -9,6 +9,8 @@ text replaces the part under "What's new in ..." (the heading and the links belo
 """
 import json, os, re, sys, urllib.request
 
+from announce import clean, for_area   # (the channel's own lines, without the marks: as the post itself is made)
+
 link, area, text = sys.argv[1].strip(), sys.argv[2].lower(), sys.argv[3]
 mid = link.rstrip("/").split("/")[-1]
 if not mid.isdigit():
@@ -47,7 +49,7 @@ else:
         if pic:
             e["image"] = {"url": pic}
         if notes:
-            e["description"] = new_notes(e.get("description", ""), open(notes, encoding="utf-8").read())
+            e["description"] = new_notes(e.get("description", ""), clean(for_area(open(notes, encoding="utf-8").read(), area)))
         data["embeds"] = [e] + embeds[1:]
     if not data:
         sys.exit("nothing to change")
