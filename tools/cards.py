@@ -35,6 +35,7 @@ RENDER = {
     "HEXENKESSEL": "hexenkessel.jpg", "HD-0815": "hd-0815.jpg", "PILSNER-23": "pilsner-23.jpg", "T000R": "t000r.jpg",
     "BRUTKASTEN": "brutkasten.jpg",
 }
+WHOLE = {"YR-1998"}   # the front as a whole (nearly 16:9 as it is): nothing cut off at the bottom
 SHOTS = "shots"   # shot-<repo>.png from the "shot" job
 W, H = 1200, 600
 STATE = "img/cards.json"
@@ -53,16 +54,18 @@ def newest_panel(repo):
     return None
 
 
-def card(png):
+def card(png, whole=False):
     from PIL import Image   # (not needed for --plan)
     im = Image.open(io.BytesIO(png)).convert("RGB")
+    if whole:
+        return im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
     s = max(W / im.width, H / im.height)   # fill 1200x600, then the top left
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     return im.crop((0, 0, W, H))
 
 
-def put(html, pic, png, tag):
-    card(png).save(f"img/{pic}", quality=86, optimize=True, progressive=True)
+def put(html, pic, png, tag, whole=False):
+    card(png, whole).save(f"img/{pic}", quality=86, optimize=True, progressive=True)
     # a new ?v= so browsers fetch the new picture
     return re.sub(r'src="img/' + re.escape(pic) + r'(\?v=[^"]*)?"', f'src="img/{pic}?v={tag}"', html)
 
@@ -104,7 +107,7 @@ def main():
                 continue
             png = open(f, "rb").read()
         tag = a["workflow_run"]["head_branch"]
-        html = put(html, pic, png, tag)
+        html = put(html, pic, png, tag, repo in WHOLE)
         state[repo] = a["id"]
         changed.append(f"{repo} {tag}")
         print(f"{repo}: new picture from {tag}")
