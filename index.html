@@ -186,6 +186,8 @@
   .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:14px}
   .sec-head .idx{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.2em}
   .sec-head h2{margin:0;font-family:var(--mono);font-size:clamp(24px,4vw,38px);letter-spacing:.06em;font-weight:800}
+  .pack{margin:44px 0 18px;font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:var(--c);display:flex;align-items:center;gap:12px}
+  .pack::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
   .sec-head p{margin:0 0 0 auto;color:var(--muted);font-size:14px;max-width:380px;text-align:right}
 
   .grid{display:grid;gap:22px}
@@ -1453,7 +1455,7 @@
       </div>
     </article>
     <article class="card" data-repo="PROBLEM-12" data-cat="synth">
-      <div class="shot"><img src="img/problem-12.jpg?v=v2.0" alt="PROBLEM 12 plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/problem-12.jpg?v=v2.2" alt="PROBLEM 12 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>PROBLEM 12<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Hybrid polysynth in the spirit of the Sequential Prophet 12, 6 or 12 voices: four oscillators with wavetables, FM and AM, the Character section, a tuned feedback loop, two filters, four delays per voice, two layers, unison and arp.</p>
@@ -1495,7 +1497,7 @@
       </div>
     </article>
     <article class="card" data-repo="SUPERLOVA" data-cat="synth">
-      <div class="shot"><img src="img/superlova.jpg?v=v1.4" alt="SUPERLOVA plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/superlova.jpg?v=v1.6" alt="SUPERLOVA plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>SUPERLOVA<span class="vers"><span class="ver" data-ver>v0.2.0</span></span></h3>
         <p>Polysynth in the spirit of the Novation Supernova II, in metallic blue and lime: three oscillators with hardness and formant width, ring mod or FM, nine special dual filters, A-D repeat envelopes, unison, up to 32 voices, arp and all seven effects.</p>
@@ -1523,7 +1525,7 @@
       </div>
     </article>
     <article class="card" data-repo="YR-1998" data-cat="synth">
-      <div class="shot"><img src="img/yr-1998.jpg?v=v1.4" alt="YR-1998 plugin panel" loading="lazy"></div>
+      <div class="shot"><img src="img/yr-1998.jpg?v=v2.2" alt="YR-1998 plugin panel" loading="lazy"></div>
       <div class="body">
         <h3>YR-1998<span class="vers"><span class="ver" data-ver>v0.1.0</span></span></h3>
         <p>Virtual analog synth in the spirit of the Roland JP-8080: the famous super saw, feedback oscillator and triangle mod, a 12 or 24 dB filter, two LFOs, a 16-pattern beat arpeggiator, multi-FX and delay. Up to 16 voices.</p>
@@ -1755,6 +1757,282 @@
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/TIMEZONE/releases/latest/download/TIMEZONE-macOS.zip" target="_blank" rel="noopener">&darr; Mac</a>
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/TIMEZONE/releases/latest/download/TIMEZONE-Linux.tar.gz" target="_blank" rel="noopener">&darr; Linux</a>
           <a class="btn ghost" href="manuals/timezone/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="sec-head coll" id="collection" style="margin-top:90px;scroll-margin-top:90px">
+    <h2>D4WN COLLECTION</h2>
+    <p>Twenty effects made for <a href="#d4wn">D4WN</a>, each one also on its own in any DAW. One look, few knobs, PRO for the rest.</p>
+  </div>
+  <h3 class="pack" style="--c:#ffa726">DYNAMICS</h3>
+  <div class="grid plugins">
+    <article class="card" data-repo="KLEBSTOFF" data-cat="fx" data-pack="dynamics">
+      <div class="shot"><img src="img/klebstoff.jpg?v=v1.0" alt="KLEBSTOFF plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>KLEBSTOFF<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Bus compressor that glues a mix or a drum bus together: one knob from HOLD to PUMP, ratios of 2:1, 4:1 and 10:1, AUTO release and a low cut so the kick doesn't duck the rest. Threads of glue on the display show how hard it pulls.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/KLEBSTOFF/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/KLEBSTOFF/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/klebstoff/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="BLUTDRUCK" data-cat="fx" data-pack="dynamics">
+      <div class="shot"><img src="img/blutdruck.jpg?v=v1.0" alt="BLUTDRUCK plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>BLUTDRUCK<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Fast FET compressor for snare, bass and voices: it grabs in 0.02 ms, goes from a firm 4:1 to ALL IN with every button pushed at once, and adds as much transistor GRIT as you like. A doctor's gauge shows the pressure.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BLUTDRUCK/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BLUTDRUCK/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/blutdruck/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="SCHLAFWAGEN" data-cat="fx" data-pack="dynamics">
+      <div class="shot"><img src="img/schlafwagen.jpg?v=v1.0" alt="SCHLAFWAGEN plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>SCHLAFWAGEN<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Slow opto compressor with a tube behind it, for voices, bass and pads: one knob for PEAK REDUCTION, TUBE from warm to dirty, EMPHASIS against sharp voices, and a MEMORY that lets go more slowly the longer it was pressed.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHLAFWAGEN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHLAFWAGEN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/schlafwagen/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="GEWALTENTEILUNG" data-cat="fx" data-pack="dynamics">
+      <div class="shot"><img src="img/gewaltenteilung.jpg?v=v1.0" alt="GEWALTENTEILUNG plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>GEWALTENTEILUNG<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Three-band compressor that works from both sides: DOWN pushes loud parts down, UP lifts quiet parts up, for low, mid and high separately. DEPTH scales it all without phase tricks, and silence stays silence: no noise floor comes up.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GEWALTENTEILUNG/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GEWALTENTEILUNG/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/gewaltenteilung/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="FAUSTSCHLAG" data-cat="fx" data-pack="dynamics">
+      <div class="shot"><img src="img/faustschlag.jpg?v=v1.0" alt="FAUSTSCHLAG plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>FAUSTSCHLAG<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Transient designer for drums and anything that hits: PUNCH makes the hit harder or softer, SUSTAIN stretches or dries the tail, at any level and without a threshold. FOCUS lets it hear only the snare, CLIP catches the new peaks.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/FAUSTSCHLAG/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/FAUSTSCHLAG/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/faustschlag/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="ENDSTATION" data-cat="fx" data-pack="dynamics">
+      <div class="shot"><img src="img/endstation.jpg?v=v1.0" alt="ENDSTATION plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>ENDSTATION<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>The last stop of your mix: a clipper takes the shortest peaks, a true-peak limiter with adjustable look-ahead holds the ceiling even between the samples, and a meter shows the loudness in LUFS. With dither for the final bounce.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/ENDSTATION/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/ENDSTATION/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/endstation/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <h3 class="pack" style="--c:#2fe0ff">EQ + SHINE</h3>
+  <div class="grid plugins">
+    <article class="card" data-repo="HELLSEHER" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/hellseher.jpg?v=v1.0" alt="HELLSEHER plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>HELLSEHER<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Equalizer that listens and moves all the time: RECOVER lifts what is buried under its neighbours, TAME takes back what sticks out, BRIGHTEN tilts the whole target. SPEED fits it to a mix or a voice, a crystal ball shows every move.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/HELLSEHER/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/HELLSEHER/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/hellseher/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="ZAHNARZT" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/zahnarzt.jpg?v=v1.0" alt="ZAHNARZT plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>ZAHNARZT<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Finds the resonances that hurt and takes exactly those down: DEPTH, SHARPNESS, and a focus range so the rest stays untouched, plus a de-esser measured against the voice itself. On the display every drill sits on its tooth.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/ZAHNARZT/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/ZAHNARZT/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/zahnarzt/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="SCHATTENMANN" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/schattenmann.jpg?v=v1.0" alt="SCHATTENMANN plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>SCHATTENMANN<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>EQ band that follows the note you play: a bass gets the same weight on every note, a voice keeps its body. It tracks the fundamental or one of its harmonics from the audio itself or from MIDI, and it never jumps around when unsure.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHATTENMANN/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHATTENMANN/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/schattenmann/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="GLANZSTUECK" data-cat="fx" data-pack="eq">
+      <div class="shot"><img src="img/glanzstueck.jpg?v=v1.0" alt="GLANZSTÜCK plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>GLANZSTÜCK<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Exciter that stays clean: WARMTH, PRESENCE and AIR lift the detail that is there already, most where it is quiet, never the noise. A few new harmonics are made tone by tone, so a chord stays a chord: no distortion, no hiss.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GLANZSTUECK/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/GLANZSTUECK/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/glanzstueck/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <h3 class="pack" style="--c:#ff4128">DIRT + BASS</h3>
+  <div class="grid plugins">
+    <article class="card" data-repo="FETTNAPF" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/fettnapf.jpg?v=v1.0" alt="FETTNAPF plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>FETTNAPF<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Input channel that makes everything bigger: one knob called FAT brings a tube, a transformer, a low bump and air all together, or set each one yourself. The lowest octave never touches the tube, so a sub stays a sub.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/FETTNAPF/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/FETTNAPF/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/fettnapf/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="BANDSALAT" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/bandsalat.jpg?v=v1.0" alt="BANDSALAT plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>BANDSALAT<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Tape machine on its last legs: WOW and FLUTTER bend the pitch, DROPOUTS lose contact now and then, AGE takes the shine and CRUNCH drives the tape. HISS stops when the music stops, and halfway on MIX the wow becomes a chorus.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BANDSALAT/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BANDSALAT/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/bandsalat/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="WACHHUND" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/wachhund.jpg?v=v1.0" alt="WACHHUND plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>WACHHUND<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Three resonant filters side by side that follow what you play: LOW, BAND and HIGH are the teeth, FOLLOW moves them with the level, BITE makes them snap. The howling is kept on a leash, so it screams without ever breaking up.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/WACHHUND/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/WACHHUND/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/wachhund/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="TIEFGARAGE" data-cat="fx" data-pack="dirt">
+      <div class="shot"><img src="img/tiefgarage.jpg?v=v1.0" alt="TIEFGARAGE plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>TIEFGARAGE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Adds a clean sine one octave below what is playing and another one below that, tuned to the note and tight. DRIVE makes it audible on small speakers, MONO BELOW keeps the low end in the middle. For kicks, basses and single notes.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TIEFGARAGE/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TIEFGARAGE/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/tiefgarage/">Manual</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <h3 class="pack" style="--c:#ff3fb4">SPACE + MOVEMENT</h3>
+  <div class="grid plugins">
+    <article class="card" data-repo="TUERSTEHER" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/tuersteher.jpg?v=v1.0" alt="TÜRSTEHER plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>TÜRSTEHER<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Gate with a guest list: sixteen steps in time with the song open and close the door, with ATTACK, HOLD and RELEASE from soft to hard, SWING, and a FLOOR for what is still heard outside. A THRESHOLD keeps the quiet guests out.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TUERSTEHER/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/TUERSTEHER/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/tuersteher/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="BREITWAND" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/breitwand.jpg?v=v1.0" alt="BREITWAND plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>BREITWAND<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Stereo width for each of four bands: what is wide already gets wider, and a mono sound gets sides of its own, made from its middle. The new sides cancel exactly in mono, so nothing goes missing on a phone or in a club.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BREITWAND/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/BREITWAND/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/breitwand/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="DOPPELGAENGER" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/doppelgaenger.jpg?v=v1.0" alt="DOPPELGÄNGER plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>DOPPELGÄNGER<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Ensemble chorus that turns one voice into a crowd: DOUBLE brings in up to four more players on each side, one after the other, DRIFT lets everybody wander off on their own, SPREAD places them. The bass stays firm below LOW CUT.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DOPPELGAENGER/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/DOPPELGAENGER/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/doppelgaenger/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="KARUSSELL" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/karussell.jpg?v=v1.0" alt="KARUSSELL plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>KARUSSELL<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Phaser and flanger on one merry-go-round, each at its own speed: slow swirl, jet, or both at once in a pattern that never quite repeats. FEEDBACK goes from hollow to metallic, and the display shows the notches they cut.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/KARUSSELL/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/KARUSSELL/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/karussell/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="LUFTPUMPE" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/luftpumpe.jpg?v=v1.0" alt="LUFTPUMPE plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>LUFTPUMPE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>The pump of a sidechain without a sidechain: draw the curve with sixteen points on a smooth line, and it moves the volume in time with the song or with every MIDI note. LOW ONLY ducks just the bass. No edges, no clicks.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/LUFTPUMPE/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/LUFTPUMPE/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/luftpumpe/">Manual</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-repo="SCHLUCKAUF" data-cat="fx" data-pack="space">
+      <div class="shot"><img src="img/schluckauf.jpg?v=v1.0" alt="SCHLUCKAUF plugin panel" loading="lazy"></div>
+      <div class="body">
+        <h3>SCHLUCKAUF<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
+        <p>Hiccups in time with the song: slices stutter, climb in pitch, run backwards or stop like a tape, and CHANCE decides when. The same place in the song always hiccups the same way, and every cut is a crossfade: no clicks.</p>
+        <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
+        <div class="actions">
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHLUCKAUF/releases/latest" target="_blank" rel="noopener">&darr; Windows</a>
+          <a class="btn solid" href="https://github.com/swtdr34mz-afk/SCHLUCKAUF/releases/latest" target="_blank" rel="noopener">&darr; Mac</a>
+          <a class="btn ghost" href="manuals/schluckauf/">Manual</a>
         </div>
       </div>
     </article>
@@ -2114,7 +2392,7 @@
       </div>
     </article>
     <article class="card" data-repo="YR-1998">
-      <div class="shot"><img src="img/yr-1998-mpc.jpg" alt="YR-1998 on the MPC" loading="lazy"></div>
+      <div class="shot"><img src="img/yr-1998-mpc.jpg?v=v2.2" alt="YR-1998 on the MPC" loading="lazy"></div>
       <div class="body">
         <h3>YR-1998<span class="vers"><span class="ver" data-ver></span></span></h3>
         <p>Virtual analog synth in the spirit of the Roland JP-8080 on your MPC: the super saw, feedback oscillator, 12/24 dB filter, beat arpeggiator and multi-FX on eight large touch pages, the factory sounds as programs.</p>

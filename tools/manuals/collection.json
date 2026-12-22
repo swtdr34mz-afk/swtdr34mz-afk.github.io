@@ -1,0 +1,1041 @@
+{
+ "klebstoff": {
+  "name": "KLEBSTOFF",
+  "file": "KLEBSTOFF",
+  "slug": "klebstoff",
+  "sub": "BUS COMPRESSOR",
+  "accent": "#ffa726",
+  "lay": 1,
+  "big": "HOLD > PUMP",
+  "easy": [
+   "THRESHOLD",
+   "ATTACK",
+   "RELEASE",
+   "MIX"
+  ],
+  "pro": [
+   "THRESHOLD",
+   "RATIO",
+   "ATTACK",
+   "RELEASE",
+   "LOW CUT",
+   "MAKEUP",
+   "MIX"
+  ],
+  "presets": [
+   "MIX GLUE",
+   "DRUM BUS",
+   "FOUR ON THE FLOOR"
+  ],
+  "tips": {
+   "HOLD > PUMP": "Left: holds the mix together and stays out of the way. Right: grabs hard and breathes with the beat.",
+   "THRESHOLD": "Where it starts to work. Lower: more glue. The level is matched for you.",
+   "RATIO": "2:1 for a mix, 4:1 for a bus, 10:1 to squash.",
+   "ATTACK": "Slow lets the punch through, fast flattens it.",
+   "RELEASE": "How fast it lets go. AUTO: short peaks at once, a dense mix slowly.",
+   "LOW CUT": "The detector hears no bass below this, so the kick does not duck the mix. The sound itself keeps its bass.",
+   "MAKEUP": "Extra level after the automatic match.",
+   "MIX": "Less than 100 %: the untouched signal beside the squashed one.",
+   "DISPLAY": "The gain reduction. The more it pulls, the thinner the glue.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a bus (maker swtdr34mz).",
+   "Turn THRESHOLD down until the display shows 2 to 4 dB.",
+   "Turn HOLD > PUMP to taste. Left holds, right breathes with the beat."
+  ],
+  "text": [
+   "A bus compressor: it makes separate tracks sound like one record. Put it on the mix or the drum bus.",
+   "Both sides always get the same gain, so the stereo picture stays put. The level is matched to the setting, not to the music: what you hear is the sound, not the volume. ATTACK 10 or 30 ms keeps the punch.",
+   "Shows RATIO, LOW CUT and MAKEUP as well. LOW CUT keeps the bass out of the detector."
+  ]
+ },
+ "blutdruck": {
+  "name": "BLUTDRUCK",
+  "file": "BLUTDRUCK",
+  "slug": "blutdruck",
+  "sub": "FET COMPRESSOR",
+  "accent": "#ffa726",
+  "lay": 2,
+  "big": "",
+  "easy": [
+   "INPUT",
+   "ATTACK",
+   "OUTPUT",
+   "RELEASE"
+  ],
+  "pro": [
+   "INPUT",
+   "RATIO",
+   "GRIT",
+   "LOW CUT",
+   "ATTACK",
+   "RELEASE",
+   "OUTPUT",
+   "MIX"
+  ],
+  "presets": [
+   "SNARE THAT TALKS",
+   "STEADY BASS",
+   "ROOM CRUSH"
+  ],
+  "tips": {
+   "INPUT": "Drives the sound into the compressor. More input, more pressure. The level is matched for you.",
+   "RATIO": "4:1 to 20:1. ALL IN: every button at once, dirty and wild.",
+   "ATTACK": "How fast it grabs. 0.02 ms catches everything, 3 ms lets the hit through.",
+   "RELEASE": "How fast it lets go. Short: louder and busier.",
+   "OUTPUT": "Extra level after the automatic match.",
+   "GRIT": "The dirt of the transistors: from clean to rough.",
+   "LOW CUT": "The detector hears no bass below this.",
+   "MIX": "Less than 100 %: the untouched signal beside the squashed one.",
+   "DISPLAY": "The gain reduction. In the bright zone it is working hard.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a snare, a bass or a voice (maker swtdr34mz).",
+   "Turn INPUT up until the needle dances around 7.",
+   "ATTACK slower for more punch, RELEASE faster for more energy."
+  ],
+  "text": [
+   "A fast FET compressor for drums, bass and voices.",
+   "PRO, RATIO all the way up: the famous trick of pushing every ratio button at once. Great on room microphones, with MIX around 40 %."
+  ]
+ },
+ "schlafwagen": {
+  "name": "SCHLAFWAGEN",
+  "file": "SCHLAFWAGEN",
+  "slug": "schlafwagen",
+  "sub": "OPTO COMPRESSOR",
+  "accent": "#ffa726",
+  "lay": 0,
+  "big": "",
+  "easy": [
+   "PEAK REDUCTION",
+   "GAIN",
+   "TUBE",
+   "EMPHASIS",
+   "MIX"
+  ],
+  "pro": [
+   "PEAK REDUCTION",
+   "MODE",
+   "MEMORY",
+   "LOW CUT",
+   "EMPHASIS",
+   "TUBE",
+   "GAIN",
+   "MIX"
+  ],
+  "presets": [
+   "LATE NIGHT VOICE",
+   "BASS ON RAILS",
+   "PAD BLANKET"
+  ],
+  "tips": {
+   "PEAK REDUCTION": "The one knob: more of it, calmer sound.",
+   "GAIN": "Extra level after the automatic match.",
+   "TUBE": "The tube behind the compressor: warmth, then dirt.",
+   "EMPHASIS": "Makes it listen to the highs: tames a sharp voice.",
+   "MIX": "Less than 100 %: the untouched signal beside it.",
+   "MODE": "COMP: gentle. LIMIT: firmer.",
+   "MEMORY": "How long the light cell remembers. More: slower, smoother.",
+   "LOW CUT": "The detector hears no bass below this.",
+   "DISPLAY": "The lamp mirrored in the train window is the gain reduction.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a voice, a bass or a pad (maker swtdr34mz).",
+   "Turn PEAK REDUCTION until the needle rests around 3 to 5.",
+   "A little TUBE for warmth. Done."
+  ],
+  "text": [
+   "A slow opto compressor with a tube behind it. It never hurries, and that is the point.",
+   "A lamp shines on a light cell. The cell reacts in about 10 ms, forgets half of it quickly and the rest slowly - the longer it was bright, the slower."
+  ]
+ },
+ "gewaltenteilung": {
+  "name": "GEWALTENTEILUNG",
+  "file": "GEWALTENTEILUNG",
+  "slug": "gewaltenteilung",
+  "sub": "MULTIBAND COMPRESSOR",
+  "accent": "#ffa726",
+  "lay": 0,
+  "big": "",
+  "easy": [
+   "LOW",
+   "MID",
+   "HIGH",
+   "TIME",
+   "DEPTH"
+  ],
+  "pro": [
+   "LOW",
+   "MID",
+   "HIGH",
+   "DOWN",
+   "UP",
+   "TIME",
+   "DEPTH",
+   "OUTPUT"
+  ],
+  "presets": [
+   "MIX TIDY",
+   "MODERN BASS",
+   "EVERYTHING FORWARD"
+  ],
+  "tips": {
+   "LOW": "How hard the bass (below 160 Hz) is worked on.",
+   "MID": "How hard the middle is worked on.",
+   "HIGH": "How hard the highs (above 2.8 kHz) are worked on.",
+   "DOWN": "Pushes loud parts down, in all three bands.",
+   "UP": "Lifts quiet parts up, in all three bands.",
+   "TIME": "All attack and release times. Low: fast and nervous. High: slow and smooth.",
+   "DEPTH": "How much of it altogether. 0 %: untouched.",
+   "OUTPUT": "The level at the end.",
+   "DISPLAY": "Each pillar is a band: the light is its level, the numbers what is done to it.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a synth, a bass or a bus (maker swtdr34mz).",
+   "Turn DEPTH up until it is too much, then back a little.",
+   "Balance the bands with LOW, MID and HIGH."
+  ],
+  "text": [
+   "A three-band compressor that works from both sides: loud parts down, quiet parts up.",
+   "DEPTH scales the gain instead of mixing in the dry sound, so nothing is ever cancelled between the bands. Silence stays silence: UP never lifts the noise floor."
+  ]
+ },
+ "faustschlag": {
+  "name": "FAUSTSCHLAG",
+  "file": "FAUSTSCHLAG",
+  "slug": "faustschlag",
+  "sub": "TRANSIENT DESIGNER",
+  "accent": "#ffa726",
+  "lay": 3,
+  "big": "PUNCH",
+  "easy": [
+   "SUSTAIN",
+   "SENSE",
+   "CLIP",
+   "MIX"
+  ],
+  "pro": [
+   "SUSTAIN",
+   "LENGTH",
+   "SENSE",
+   "FOCUS",
+   "CLIP",
+   "OUTPUT",
+   "MIX"
+  ],
+  "presets": [
+   "KICK IN THE CHEST",
+   "DRY ROOM",
+   "SOFT HANDS"
+  ],
+  "tips": {
+   "PUNCH": "Right: harder hits. Left: softer ones.",
+   "SUSTAIN": "Right: a longer tail. Left: dry and short.",
+   "LENGTH": "How long the hit lasts that PUNCH works on.",
+   "SENSE": "How easily it recognises a hit.",
+   "FOCUS": "It only listens above this frequency, e.g. to the snare and not to the kick.",
+   "CLIP": "Catches the new peaks: louder without overs.",
+   "OUTPUT": "The level at the end.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "Every hit cracks the glass. The tail to the right is what follows.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a drum (maker swtdr34mz).",
+   "PUNCH to the right for more hit.",
+   "SUSTAIN to the left to dry the room, to the right to let it ring."
+  ],
+  "text": [
+   "A transient designer: it changes the hit and the tail of a sound, at any level, without a threshold.",
+   "CLIP takes the new peaks, so the drum gets louder without going over."
+  ]
+ },
+ "endstation": {
+  "name": "ENDSTATION",
+  "file": "ENDSTATION",
+  "slug": "endstation",
+  "sub": "LIMITER + CLIPPER",
+  "accent": "#ffa726",
+  "lay": 0,
+  "big": "",
+  "easy": [
+   "GAIN",
+   "CLIP",
+   "CEILING",
+   "RELEASE",
+   "LINK"
+  ],
+  "pro": [
+   "GAIN",
+   "CLIP",
+   "CEILING",
+   "RELEASE",
+   "LOOKAHEAD",
+   "LINK",
+   "DITHER"
+  ],
+  "presets": [
+   "STREAMING",
+   "CLUB",
+   "JUST THE SAFETY"
+  ],
+  "tips": {
+   "GAIN": "How hard the mix is pushed against the ceiling.",
+   "CLIP": "A clipper before the limiter: takes the shortest peaks, so the limiter has less to do.",
+   "CEILING": "Nothing goes above this, not even between the samples.",
+   "RELEASE": "How fast the limiter lets go.",
+   "LOOKAHEAD": "How early it sees a peak coming. More: smoother.",
+   "LINK": "100 %: both sides together, the picture stays. Less: each side on its own, louder.",
+   "DITHER": "For the final bounce to 16 or 24 bit. Off while mixing.",
+   "DISPLAY": "Loudness (integrated), true peak, and the train on its way to the last stop.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it last on the master (maker swtdr34mz).",
+   "Turn GAIN up until it is loud enough.",
+   "Watch the gain reduction: 2 to 4 dB is healthy."
+  ],
+  "text": [
+   "The last plugin on the mix: a clipper, a true peak limiter and a loudness meter.",
+   "INTEGRATED is the loudness of everything played so far (EBU R128). It starts again when the plugin is reset, for example when playback restarts in some hosts."
+  ]
+ },
+ "hellseher": {
+  "name": "HELLSEHER",
+  "file": "HELLSEHER",
+  "slug": "hellseher",
+  "sub": "LIVE EQ",
+  "accent": "#2fe0ff",
+  "lay": 2,
+  "big": "",
+  "easy": [
+   "RECOVER",
+   "TAME",
+   "SPEED",
+   "MIX"
+  ],
+  "pro": [
+   "RECOVER",
+   "TAME",
+   "BRIGHTEN",
+   "BIAS",
+   "SPEED",
+   "RANGE",
+   "MIX",
+   "LEVEL"
+  ],
+  "presets": [
+   "CLEAR GLASS",
+   "CALM THE MIX",
+   "SECOND SIGHT"
+  ],
+  "tips": {
+   "RECOVER": "Lifts what is buried under its neighbours.",
+   "TAME": "Takes back what sticks out.",
+   "BRIGHTEN": "Tilts the whole target: darker to the left, brighter to the right.",
+   "BIAS": "Leans the decision: left lifts more, right tames more.",
+   "SPEED": "How fast it reacts. Slow for a mix, fast for a voice.",
+   "RANGE": "The most it may change any band.",
+   "MIX": "Dry to wet.",
+   "LEVEL": "Extra level at the end. The loudness is matched for you.",
+   "DISPLAY": "The ball: the spectrum, and the line of what is being changed right now.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a mix, a bus or a dull track (maker swtdr34mz).",
+   "RECOVER for more detail, TAME for less harshness.",
+   "Compare with MIX. If you hear it working, it is too much."
+  ],
+  "text": [
+   "An equalizer that listens and moves by itself, all the time.",
+   "It needs a short look ahead (about 43 ms). Your DAW lines that up by itself; for playing live, switch it off."
+  ]
+ },
+ "zahnarzt": {
+  "name": "ZAHNARZT",
+  "file": "ZAHNARZT",
+  "slug": "zahnarzt",
+  "sub": "RESONANCE SUPPRESSOR + DE-ESSER",
+  "accent": "#2fe0ff",
+  "lay": 0,
+  "big": "",
+  "easy": [
+   "DEPTH",
+   "SHARPNESS",
+   "DE-ESS",
+   "RELEASE",
+   "MIX"
+  ],
+  "pro": [
+   "DEPTH",
+   "SHARPNESS",
+   "FOCUS LOW",
+   "FOCUS HIGH",
+   "DE-ESS",
+   "ATTACK",
+   "RELEASE",
+   "MIX"
+  ],
+  "presets": [
+   "HARSH GUITARS",
+   "VOICE WITHOUT TEETH",
+   "RINGING DRUMS"
+  ],
+  "tips": {
+   "DEPTH": "How much is taken off the peaks.",
+   "SHARPNESS": "How narrow a peak must be to count as one. Right: only whistles. Left: broader humps too.",
+   "FOCUS LOW": "Nothing is touched below this.",
+   "FOCUS HIGH": "Nothing is touched above this.",
+   "DE-ESS": "Turns down sharp s sounds, measured against the voice below them.",
+   "ATTACK": "How fast the drill comes down.",
+   "RELEASE": "How fast it lets go.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "Every drill sits on a peak that hurts. The number is how much it takes off.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a harsh track (maker swtdr34mz).",
+   "Turn DEPTH up until the sharpness is gone, then back a little.",
+   "On a voice, add DE-ESS."
+  ],
+  "text": [
+   "Finds the resonances that hurt and takes exactly them down.",
+   "It needs a short look ahead (about 43 ms). Your DAW lines that up by itself; for playing live, switch it off."
+  ]
+ },
+ "schattenmann": {
+  "name": "SCHATTENMANN",
+  "file": "SCHATTENMANN",
+  "slug": "schattenmann",
+  "sub": "PITCH FOLLOWING EQ",
+  "accent": "#2fe0ff",
+  "lay": 3,
+  "big": "GAIN",
+  "easy": [
+   "HARMONIC",
+   "WIDTH",
+   "SENSE",
+   "MIX"
+  ],
+  "pro": [
+   "HARMONIC",
+   "WIDTH",
+   "SENSE",
+   "RANGE",
+   "ATTACK",
+   "RELEASE",
+   "SOURCE",
+   "MIX"
+  ],
+  "presets": [
+   "EVEN BASS",
+   "VOICE BODY",
+   "LESS BOOM"
+  ],
+  "tips": {
+   "GAIN": "How much the band lifts or lowers the note.",
+   "HARMONIC": "What it follows: the fundamental, or its 2nd to 6th harmonic.",
+   "WIDTH": "The width of the band in octaves.",
+   "SENSE": "How sure it must be. Left: only clear notes. Right: takes a chance.",
+   "RANGE": "Where it looks for the note: BASS, MID, HIGH or ALL.",
+   "ATTACK": "How fast the band comes in on a new note.",
+   "RELEASE": "How slowly it leaves when the note is gone.",
+   "SOURCE": "AUDIO: it hears the note. MIDI: it takes it from the keys, exact and at once.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "The dotted line is the note, the bright one the band that follows it.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a bass, a lead or a voice: one note at a time (maker swtdr34mz).",
+   "Turn GAIN. Every note gets it, wherever it goes.",
+   "Try HARMONIC 2nd or 3rd to bring a bass out on small speakers."
+  ],
+  "text": [
+   "An EQ band that follows the note being played. A bass gets the same weight on every note, a voice keeps its body.",
+   "AUDIO needs one note at a time. For chords, or for an exact lead, route the MIDI track to it and set SOURCE to MIDI (PRO). When it is not sure, the band stays put and fades out - it never jumps around."
+  ]
+ },
+ "glanzstueck": {
+  "name": "GLANZSTÜCK",
+  "file": "GLANZSTUECK",
+  "slug": "glanzstueck",
+  "sub": "EXCITER",
+  "accent": "#2fe0ff",
+  "lay": 1,
+  "big": "SHINE",
+  "easy": [
+   "WARMTH",
+   "PRESENCE",
+   "AIR",
+   "MIX"
+  ],
+  "pro": [
+   "WARMTH",
+   "PRESENCE",
+   "AIR",
+   "TUNE",
+   "ODD / EVEN",
+   "WIDTH",
+   "MIX"
+  ],
+  "presets": [
+   "MORNING AIR",
+   "SMALL SPEAKER BASS",
+   "VOICE UP FRONT"
+  ],
+  "tips": {
+   "SHINE": "More of everything it adds.",
+   "WARMTH": "The octave and the twelfth of low notes, softly: a bass you can hear on small speakers.",
+   "PRESENCE": "Lifts the detail of the upper middle where it is quiet: closer, clearer.",
+   "AIR": "Lifts the top where it is dull, gently: open and silky. Never the noise.",
+   "TUNE": "Moves all three bands down or up.",
+   "ODD / EVEN": "What the new tones are. Left: odd harmonics, edgier. Right: even ones, sweeter.",
+   "WIDTH": "Spreads what is added, the original stays where it is.",
+   "MIX": "How much of what is added comes in.",
+   "DISPLAY": "The more is added, the more it sparkles.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a voice, a synth or a mix (maker swtdr34mz).",
+   "Turn SHINE until you notice it, then back a little.",
+   "Balance with WARMTH, PRESENCE and AIR."
+  ],
+  "text": [
+   "An exciter that stays clean: more detail and air, without distortion or hiss.",
+   "It lifts the detail that is there already, most where it is quiet, nothing where it is bright enough. A few new harmonics are made tone by tone, so a chord stays a chord."
+  ]
+ },
+ "fettnapf": {
+  "name": "FETTNAPF",
+  "file": "FETTNAPF",
+  "slug": "fettnapf",
+  "sub": "INPUT CHANNEL",
+  "accent": "#ff4128",
+  "lay": 3,
+  "big": "FAT",
+  "easy": [
+   "INPUT",
+   "TUBE",
+   "IRON",
+   "OUTPUT"
+  ],
+  "pro": [
+   "INPUT",
+   "TUBE",
+   "IRON",
+   "LOW BUMP",
+   "AIR",
+   "CUT",
+   "OUTPUT"
+  ],
+  "presets": [
+   "BIG VOICE",
+   "WIDE BASS",
+   "STEPPED RIGHT IN IT"
+  ],
+  "tips": {
+   "FAT": "The big one: tube, iron, low bump and air, all together.",
+   "INPUT": "How hot it goes in. The level is mostly matched, so you hear the sound and not the volume.",
+   "TUBE": "Warm, even harmonics that grow with the level.",
+   "IRON": "The transformer: thicker lows, rounder hits.",
+   "LOW BUMP": "A lift at 75 Hz.",
+   "AIR": "A soft lift at the very top.",
+   "CUT": "A low cut in front of everything.",
+   "OUTPUT": "The level at the end.",
+   "DISPLAY": "The tubes glow with the load. The curve is what LOW BUMP, AIR and CUT do.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it first on a track (maker swtdr34mz).",
+   "Turn FAT.",
+   "Turn INPUT up for more dirt, OUTPUT for the level."
+  ],
+  "text": [
+   "An input channel that makes everything bigger.",
+   "The lowest octave never touches the tube, only the transformer: a sub stays a sub, however fat it gets."
+  ]
+ },
+ "bandsalat": {
+  "name": "BANDSALAT",
+  "file": "BANDSALAT",
+  "slug": "bandsalat",
+  "sub": "BROKEN TAPE",
+  "accent": "#ff4128",
+  "lay": 0,
+  "big": "",
+  "easy": [
+   "WOW",
+   "DROPOUTS",
+   "HISS",
+   "AGE",
+   "MIX"
+  ],
+  "pro": [
+   "WOW",
+   "FLUTTER",
+   "DROPOUTS",
+   "HISS",
+   "AGE",
+   "CRUNCH",
+   "TONE",
+   "MIX"
+  ],
+  "presets": [
+   "GLOVE BOX CASSETTE",
+   "SEASICK PAD",
+   "EATEN BY THE MACHINE"
+  ],
+  "tips": {
+   "WOW": "Slow wandering of the pitch.",
+   "FLUTTER": "Fast trembling of the pitch.",
+   "DROPOUTS": "The tape loses contact now and then: quieter and duller for a moment.",
+   "HISS": "Tape noise. It stops when the music stops.",
+   "AGE": "Older tape: duller, thinner, with a bump in the bass.",
+   "CRUNCH": "How hard the tape is driven.",
+   "TONE": "Darker to the left, brighter to the right.",
+   "MIX": "Dry to wet. Around 50 % the wow turns into a chorus.",
+   "DISPLAY": "The tangle. The reels turn as unevenly as it sounds.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a pad, a piano or a whole beat (maker swtdr34mz).",
+   "WOW for the wobble, AGE for the dust.",
+   "DROPOUTS for the scary moments."
+  ],
+  "text": [
+   "A tape machine on its last legs."
+  ]
+ },
+ "wachhund": {
+  "name": "WACHHUND",
+  "file": "WACHHUND",
+  "slug": "wachhund",
+  "sub": "FILTER BANK",
+  "accent": "#ff4128",
+  "lay": 1,
+  "big": "BITE",
+  "easy": [
+   "LOW",
+   "BAND",
+   "HIGH",
+   "FOLLOW"
+  ],
+  "pro": [
+   "LOW",
+   "BAND",
+   "HIGH",
+   "RESO",
+   "FOLLOW",
+   "ATTACK",
+   "RELEASE",
+   "MIX"
+  ],
+  "presets": [
+   "GROWL",
+   "ON THE LEASH",
+   "BEWARE OF THE DOG"
+  ],
+  "tips": {
+   "BITE": "From sniffing to snapping. It may howl, it never breaks up.",
+   "LOW": "The frequency of the low filter.",
+   "BAND": "The frequency of the middle filter.",
+   "HIGH": "The frequency of the high filter.",
+   "RESO": "How sharp the three peaks are.",
+   "FOLLOW": "The filters move with the level: right up, left down.",
+   "ATTACK": "How fast it pricks up its ears.",
+   "RELEASE": "How slowly it calms down.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "The eyes open with the level. The teeth are longest where the filters are.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a synth, a guitar or drums (maker swtdr34mz).",
+   "Move LOW, BAND and HIGH until it talks.",
+   "FOLLOW makes it react, BITE makes it bite."
+  ],
+  "text": [
+   "Three resonant filters side by side that follow what you play."
+  ]
+ },
+ "tiefgarage": {
+  "name": "TIEFGARAGE",
+  "file": "TIEFGARAGE",
+  "slug": "tiefgarage",
+  "sub": "SUB GENERATOR",
+  "accent": "#ff4128",
+  "lay": 4,
+  "big": "",
+  "easy": [
+   "SUB",
+   "TUNE",
+   "DRIVE",
+   "MIX"
+  ],
+  "pro": [
+   "SUB",
+   "DEEP",
+   "TUNE",
+   "DECAY",
+   "DRIVE",
+   "MONO BELOW",
+   "OUTPUT",
+   "MIX"
+  ],
+  "presets": [
+   "KICK BASEMENT",
+   "BASS ELEVATOR",
+   "LEVEL MINUS THREE"
+  ],
+  "tips": {
+   "SUB": "How much of the octave below.",
+   "DEEP": "How much of two octaves below. Careful with your speakers.",
+   "TUNE": "The highest note it listens to. Lower it if it gets confused.",
+   "DECAY": "How long the sub rings after the note.",
+   "DRIVE": "Harmonics for the sub: you hear it on small speakers too.",
+   "MONO BELOW": "Everything below this is mono.",
+   "OUTPUT": "The level at the end.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "Level -1 is your note, -2 an octave below, -3 two octaves below.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a kick or a bass, one note at a time (maker swtdr34mz).",
+   "Turn SUB up.",
+   "DRIVE until you hear it on small speakers."
+  ],
+  "text": [
+   "It adds a clean sine an octave below what is playing, and one more below that.",
+   "It follows one note at a time. On chords, lower TUNE so it only hears the bass."
+  ]
+ },
+ "tuersteher": {
+  "name": "TÜRSTEHER",
+  "file": "TUERSTEHER",
+  "slug": "tuersteher",
+  "sub": "RHYTHM GATE",
+  "accent": "#ff3fb4",
+  "lay": 4,
+  "big": "",
+  "easy": [
+   "THRESHOLD",
+   "ATTACK",
+   "RELEASE",
+   "SWING"
+  ],
+  "pro": [
+   "THRESHOLD",
+   "ATTACK",
+   "HOLD",
+   "RELEASE",
+   "FLOOR",
+   "SWING",
+   "RATE",
+   "MIX"
+  ],
+  "presets": [
+   "TRANCE LICENCE",
+   "SLOW NIGHT",
+   "NOT TONIGHT"
+  ],
+  "tips": {
+   "THRESHOLD": "Who is not loud enough does not get in, step or no step. OFF: everybody.",
+   "ATTACK": "How fast the door opens.",
+   "HOLD": "How long it stays open within a step.",
+   "RELEASE": "How fast it closes.",
+   "FLOOR": "What is still heard through the closed door.",
+   "SWING": "The first of two steps longer, the second shorter.",
+   "RATE": "How long a step is: 1/16 is one bar for all sixteen.",
+   "MIX": "Dry to wet.",
+   "STEP": "Lit: the door opens. Click to switch, drag to paint.",
+   "DISPLAY": "The door. Below it the steps running by.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a pad or a held chord (maker swtdr34mz).",
+   "Press play and click the steps.",
+   "RELEASE longer for softer, shorter for harder chops."
+  ],
+  "text": [
+   "A gate with a guest list: sixteen steps in time with the song open and close it.",
+   "It follows the song position, so the pattern always starts with the bar. Stopped, it runs on at the song tempo."
+  ]
+ },
+ "breitwand": {
+  "name": "BREITWAND",
+  "file": "BREITWAND",
+  "slug": "breitwand",
+  "sub": "STEREO WIDTH PER BAND",
+  "accent": "#ff3fb4",
+  "lay": 0,
+  "big": "",
+  "easy": [
+   "LOW",
+   "LOW MID",
+   "HIGH MID",
+   "HIGH",
+   "OUTPUT"
+  ],
+  "pro": [
+   "LOW",
+   "LOW MID",
+   "HIGH MID",
+   "HIGH",
+   "SPLIT 1",
+   "SPLIT 2",
+   "SPLIT 3",
+   "OUTPUT"
+  ],
+  "presets": [
+   "PREMIERE",
+   "SYNTH PANORAMA",
+   "BLACK AND WHITE"
+  ],
+  "tips": {
+   "LOW MID": "The width of the lower middle.",
+   "HIGH MID": "The width of the upper middle.",
+   "LOW": "The width of the bass. 100 % leaves it as it is, 0 % makes it mono (for a sub or a kick).",
+   "HIGH": "The width of the top.",
+   "SPLIT 1": "Between LOW and LOW MID.",
+   "SPLIT 2": "Between LOW MID and HIGH MID.",
+   "SPLIT 3": "Between HIGH MID and HIGH.",
+   "OUTPUT": "The level at the end.",
+   "DISPLAY": "The bands on the screen, as wide as they are heard. The dot below: mono to wide.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a synth, a bus or the mix (maker swtdr34mz).",
+   "Turn LOW MID, HIGH MID and HIGH up: above 100 % is wider, below is narrower.",
+   "Check in mono: nothing goes missing."
+  ],
+  "text": [
+   "Stereo width for each of four bands.",
+   "Above 100 % a sound that is wide already gets more of its own sides, and a mono sound gets new ones, made from its own middle. The new ones cancel each other exactly in mono, so on a phone or in a club the sound is simply the original."
+  ]
+ },
+ "doppelgaenger": {
+  "name": "DOPPELGÄNGER",
+  "file": "DOPPELGAENGER",
+  "slug": "doppelgaenger",
+  "sub": "ENSEMBLE CHORUS",
+  "accent": "#ff3fb4",
+  "lay": 1,
+  "big": "DOUBLE",
+  "easy": [
+   "RATE",
+   "DEPTH",
+   "SPREAD",
+   "MIX"
+  ],
+  "pro": [
+   "RATE",
+   "DEPTH",
+   "DRIFT",
+   "SPREAD",
+   "TONE",
+   "LOW CUT",
+   "MIX"
+  ],
+  "presets": [
+   "STRING MACHINE",
+   "SECOND SINGER",
+   "FUNHOUSE MIRROR"
+  ],
+  "tips": {
+   "DOUBLE": "How many more players join in, from one to four on each side.",
+   "RATE": "How fast they waver.",
+   "DEPTH": "How far they waver.",
+   "DRIFT": "How human they are: everybody wanders off a little on his own.",
+   "SPREAD": "How far apart they stand.",
+   "TONE": "The players darker or brighter.",
+   "LOW CUT": "The bass is not doubled below this, it stays firm.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "Every line behind a head is one more player.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a synth, a guitar or a voice (maker swtdr34mz).",
+   "Turn DOUBLE.",
+   "RATE low and DEPTH high for wide, the other way round for vibrato."
+  ],
+  "text": [
+   "An ensemble chorus: one voice becomes a crowd."
+  ]
+ },
+ "karussell": {
+  "name": "KARUSSELL",
+  "file": "KARUSSELL",
+  "slug": "karussell",
+  "sub": "PHASER + FLANGER",
+  "accent": "#ff3fb4",
+  "lay": 2,
+  "big": "",
+  "easy": [
+   "SPEED A",
+   "PHASER",
+   "FLANGER",
+   "MIX"
+  ],
+  "pro": [
+   "SPEED A",
+   "DEPTH A",
+   "PHASER",
+   "FEEDBACK",
+   "SPEED B",
+   "DEPTH B",
+   "FLANGER",
+   "MIX"
+  ],
+  "presets": [
+   "SUNDAY RIDE",
+   "JET OVER THE FAIR",
+   "TOO MUCH CANDY FLOSS"
+  ],
+  "tips": {
+   "SPEED A": "The speed of the phaser.",
+   "DEPTH A": "How far the phaser travels.",
+   "PHASER": "How much phaser.",
+   "FEEDBACK": "Both get sharper: right metallic, left hollow.",
+   "SPEED B": "The speed of the flanger.",
+   "DEPTH B": "How far the flanger travels.",
+   "FLANGER": "How much flanger.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "The outer ring is the phaser, the inner one the flanger. In the middle the notches they cut.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a pad, an electric piano or a guitar (maker swtdr34mz).",
+   "PHASER for the slow swirl, FLANGER for the jet.",
+   "PRO: give them different speeds, then it never repeats."
+  ],
+  "text": [
+   "A phaser and a flanger on one merry-go-round, each at its own speed."
+  ]
+ },
+ "luftpumpe": {
+  "name": "LUFTPUMPE",
+  "file": "LUFTPUMPE",
+  "slug": "luftpumpe",
+  "sub": "VOLUME SHAPER",
+  "accent": "#ff3fb4",
+  "lay": 3,
+  "big": "PUMP",
+  "easy": [
+   "RATE",
+   "SMOOTH",
+   "SWING",
+   "MIX"
+  ],
+  "pro": [
+   "RATE",
+   "SMOOTH",
+   "SWING",
+   "PHASE",
+   "LOW ONLY",
+   "TRIGGER",
+   "MIX"
+  ],
+  "presets": [
+   "BIG ROOM",
+   "ONLY THE BASS DUCKS",
+   "BREATHING IN"
+  ],
+  "tips": {
+   "PUMP": "How deep it ducks.",
+   "RATE": "How often: 1/4 is every beat.",
+   "SMOOTH": "Rounds the curve: softer, no edges.",
+   "SWING": "Every second pump a little later.",
+   "PHASE": "Moves the curve earlier or later.",
+   "LOW ONLY": "Only what is below this pumps, the rest stays. OFF: everything pumps.",
+   "TRIGGER": "SONG: in time with the song. MIDI: every note starts the curve.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "The curve: sixteen points on a smooth line. Drag them up and down.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on a pad or a bass (maker swtdr34mz).",
+   "Press play and turn PUMP.",
+   "Drag the points on the display until it breathes with your kick."
+  ],
+  "text": [
+   "The pump of a sidechain without a sidechain.",
+   "For a kick that is not on every beat: set TRIGGER to MIDI (PRO) and send the notes of the kick to it."
+  ]
+ },
+ "schluckauf": {
+  "name": "SCHLUCKAUF",
+  "file": "SCHLUCKAUF",
+  "slug": "schluckauf",
+  "sub": "STUTTER + REVERSE + TAPE STOP",
+  "accent": "#ff3fb4",
+  "lay": 0,
+  "big": "",
+  "easy": [
+   "SLICE",
+   "REPEATS",
+   "PITCH",
+   "CHANCE",
+   "MIX"
+  ],
+  "pro": [
+   "SLICE",
+   "REPEATS",
+   "PITCH",
+   "GATE",
+   "CHANCE",
+   "FADE",
+   "TRICK",
+   "MIX"
+  ],
+  "presets": [
+   "HOLD YOUR BREATH",
+   "CLIMBING STUTTER",
+   "THE POWER GOES OUT"
+  ],
+  "tips": {
+   "SLICE": "How long one hiccup is.",
+   "REPEATS": "How often a slice comes again, and how long a tape stop takes.",
+   "PITCH": "Every repeat goes up or down by this.",
+   "GATE": "How much of every repeat is heard.",
+   "CHANCE": "How often something happens. 100 %: all the time.",
+   "FADE": "How long the crossfade at every cut is. Longer is softer.",
+   "TRICK": "ALL, or only STUTTER, REVERSE or TAPE STOP.",
+   "MIX": "Dry to wet.",
+   "DISPLAY": "One bar. What jumps stutters, what sinks is the tape stopping.",
+   "PRESET": "Click: the list, save and folder. The arrows: the one before, the next.",
+   "PRO": "Every control. The same sound, only more knobs."
+  },
+  "steps": [
+   "Load it on drums, a vocal or a whole beat (maker swtdr34mz).",
+   "Press play and turn CHANCE up.",
+   "SLICE 1/32 and PITCH up for risers."
+  ],
+  "text": [
+   "Hiccups in time with the song: stutter, reverse and tape stop.",
+   "The dice are tied to the position in the song: the same place always hiccups the same way, so your bounce sounds like your session."
+  ]
+ }
+}

@@ -33,7 +33,7 @@ jobs:
           PREV: /tmp/prev.json
           REPO: ${{ github.repository }}
         run: |
-          end=$(( $(date +%s) + 340*60 ))
+          end=$(( $(date +%s) + 340*60 )); n=0
           while :; do
             git fetch -q --depth=1 origin stats && git show origin/stats:downloads.json > /tmp/prev.json || echo '{}' > /tmp/prev.json
             if python3 tools/downloads.py /tmp/downloads.json; then
@@ -49,6 +49,8 @@ jobs:
             # so new releases never reach the site and Discord; this chain runs reliably, so it
             # starts "Update website" every 10 minutes too (a run without a new release posts nothing)
             GH_TOKEN="$GITHUB_TOKEN" gh api -X POST "repos/${REPO}/actions/workflows/pages.yml/dispatches" -f ref=main || true
+            # every hour: are releases stuck anywhere? (tools/release_watch.py)
+            [ $(( n++ % 6 )) = 0 ] && GH_TOKEN="$GITHUB_TOKEN" gh api -X POST "repos/${REPO}/actions/workflows/release-watch.yml/dispatches" -f ref=main || true
             [ $(( $(date +%s) + 600 )) -lt $end ] || break
             sleep 600
           done

@@ -1,0 +1,27 @@
+# Looks for stuck releases in all repos about once an hour (tools/release_watch.py) and reports them in one issue here.
+# GitHub often skips schedules when it is busy, so the download counter starts it too.
+name: Release watch
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: release-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: python3 tools/release_watch.py
