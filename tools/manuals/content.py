@@ -2606,6 +2606,49 @@ M['gargoyle-vst'] = manual('gargoyle-vst', 'GARGOYLE',
     sec_say='No section zoom. You walk into the rooms instead. With legs. Show-off.',
     disclaimer='GARGOYLE by swtdr34mz. Based on the FM-1 mod GARGOYLE. The names of the old machines belong to their makers and only say which sound is meant.')
 
+# ============================================================================================================ HEXER ===
+M['hexer'] = manual('hexer', 'HEXER',
+    'A six-voice digital drum synth in the spirit of the Erica Synths LXR-02, on its open-source engine: five engines for every voice, a 64-step sequencer that locks every knob, morphing between two kits, a DJ filter, four effects and a reverb.',
+    'Hi. I\'m <b>P0TI</b>. HEXER. German for a warlock. He turns a kick into a bell with one click. I asked him to turn me into something with hands. He said he does drums.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEXER on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Pick a kit, press PLAY', 'text': 'The arrows beside the kit\'s name: <b>SIG GIFTKUECHE</b>. Then <b>PLAY</b>, or start your DAW.', 'img': 'kit'},
+     {'no': 'STEP 3', 'title': 'Cast something', 'text': 'Click a voice around the hexagon, then one of the five signs. The drum is a bell now. Nobody asked the drum.', 'img': 'signs'}],
+    [S('HEXAGON', 'The hexagon', 'green', 'hexagon', 'The voice you work on, and the other five around it.', [
+        ['The six edges', 'The voices. They light up when they play. Click: select and hear it. With MUTE lit a click mutes.'],
+        ['Edge 6, twice', 'Voice 6 has two tracks, closed and open hat, each with its own decay. Click it again for the second one.'],
+        ['The ring', 'The voice\'s last hit, turned round. And the value of the knob you turn.'], ['The middle', 'Click it: the voice plays.']]),
+     S('VIALS', 'The vials', 'teal', 'vials', 'Poison, filled to taste.', [
+        ['1 to 6', 'Each voice\'s level. They glow when it plays.'], ['MAIN', 'All of it.']]),
+     S('SIGNS', 'The five engines', 'purple', 'signs', 'Every voice runs any of them.', [
+        ['DRUM', 'An oscillator with FM and a pitch envelope. Kicks, toms, zaps.'], ['SNARE', 'An oscillator and filtered noise. CLAP repeats the start, like many hands. Many hands. Must be nice.'],
+        ['CYM, HAT', 'Three oscillators bending each other. Metal.'], ['MODAL', 'A struck string, bar, skin or bell.']]),
+     S('PAGES', 'The four knobs', 'orange', 'knobs', 'They show the page chosen on the right.', [
+        ['OSC, AMP, PITCH, FM', 'The tone, the length, the pitch\'s fall, the second oscillator.'], ['CLICK, FILTER, LFO, MIX', 'The start, seven filters, movement, and where it goes.'],
+        ['A lit page', 'Press it again: its second set of knobs.'], ['Ctrl / Cmd + click a knob', 'Type the value.']]),
+     S('STAGE', 'The big knobs', 'red', 'stage', 'For everything at once.', [
+        ['MORPH', 'Every knob slides toward a second kit. Choose that kit in SOUND, at MORPH TO.'], ['DJ FILTER, RESO', 'Left of the middle a low-pass, right of it a high-pass. And how much it sings.'],
+        ['CRUSH', 'Fewer samples a second.'], ['FX, AMOUNT', 'Distortion, ring modulator, compressor or delay, for the voices with TO FX on.'], ['TEMPO, SWING', 'While your DAW plays, its tempo leads. SWING: every second step late, on purpose.']]),
+     S('STEPS', 'The steps', 'cyan', 'steps', 'Sixteen hexagons, up to 64 steps a track.', [
+        ['Click', 'A step on or off.'], ['Shift + click', 'The step is held and blinks. Every knob you turn now is locked to that step only. Click it again or <kbd>Esc</kbd>: let go.'],
+        ['Double click a knob, step held', 'That lock goes.'], ['Right click', 'Velocity, note, chance, repeats, conditions, early or late, and where the track ends.'],
+        ['1-16 to 49-64', 'Which sixteen you see. Shift + click: the track gets that long.']]),
+     S('KEYS', 'The keys', 'yellow', 'keys', 'Left, under the signs.', [
+        ['PLAY, REC', 'Runs it. REC: what you play goes into the pattern.'], ['MUTE, FILL', 'Clicks on voices mute them. FILL plays the steps that wait for it.'],
+        ['PATTERN, SONG', '32 patterns, and copy and paste. The next one starts when this one ends. A song plays them in turn.'], ['EUCLID', 'Spreads hits evenly over the track.'], ['UNDO', 'For people with regrets.']]),
+     S('SOUND', 'The SOUND view', 'purple', 'sound', 'Everything about one voice on one screen.', [
+        ['Top left, top right', 'The track; its engine.'], ['The rows', 'Every knob with its value. No pages.'], ['EFFECT, REVERB', 'The effect\'s own four knobs, and the hall.'], ['MORPH TO', 'The second kit for MORPH.']]),
+     S('SEQ', 'The SEQ view', 'blue', 'seq', 'All seven tracks at once.', [
+        ['The cells', 'Drag across them to paint. Shift + click holds a step, right click opens it.'], ['The number of steps', 'Drag it up or down. Odd lengths make friends with nobody. Good.'],
+        ['The lane below', 'Velocity, chance, repeats, note, early or late: draw it.'], ['Shift + a track\'s name', 'Mute.']])],
+    [{'icon': 'cc', 'title': 'MIDI', 'text': 'Channel 1, General MIDI: 36, 45, 48 the drums, 38 snare, 49 cymbal, 42 and 46 the hats. Channels 2 to 8 play the tracks over the keyboard; middle C is the voice\'s own pitch.'},
+     {'icon': 'voices', 'title': 'Six more outputs', 'text': 'Main, and a dry stereo output for each voice.'},
+     {'icon': 'seq', 'title': 'DAW MODE', 'text': 'In the LOAD menu: HEXER\'s sequencer rests, your DAW\'s notes play the voices.'}, SIZE],
+    [{'icon': 'ear', 'warn': True, 'title': 'RESO and FEEDBACK up', 'text': 'A singing filter into a delay that feeds itself. There\'s a guard at the end. Turn down first anyway.'}, LOST, SAVEIT],
+    [{'summary': 'Signature kits', 'rows': [['INIT', 'Plain. Start here.'], ['SIG GIFTKUECHE', 'The poison kitchen'], ['SIG ALRAUNE', 'The mandrake'], ['SIG NACHTMAHR', 'The nightmare']]},
+     {'summary': 'The engine', 'rows': [['LXR-02 firmware', 'By Erica Synths and Sonic Potions, GPL-3.0'], ['OpenElixir-02', 'By tunefish777, GPL-3.0'], ['HEXER', 'GPL-3.0 as well: the source is on GitHub']]}],
+    sec_text='The panel first, then the two views behind SOUND and SEQ.', sec_say='Drag the window\'s corner if your eyes are like mine. I have none.',
+    env=None, cc74=False,
+    disclaimer='HEXER by swtdr34mz. Unofficial and independent - not affiliated with or approved by Erica Synths; LXR-02 is their product.')
 
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
