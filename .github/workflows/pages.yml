@@ -27,7 +27,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write      # (starts "Card pictures" for a new release)
   pages: write
   id-token: write
 
@@ -66,9 +66,18 @@ jobs:
           fi
           [ -s old-releases.json ] || curl -fsSL "https://swtdr34mz-afk.github.io/releases.json?$(date +%s)" -o old-releases.json || rm -f old-releases.json
       - name: Fetch the newest releases
+        id: rel
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/update_releases.py releases.json
+      - name: New releases wait for their card picture - have it made now
+        # (it commits the pictures and starts this workflow again: then they go out, page, P0RT4L and Discord together)
+        if: steps.rel.outputs.waiting != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "waiting: ${{ steps.rel.outputs.waiting }}"
+          gh workflow run cards.yml -R "$GITHUB_REPOSITORY" --ref main || true
       - name: Collect the site
         run: |
           mkdir _site
