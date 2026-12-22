@@ -68,7 +68,14 @@ for repo in repos:
     if len(full) >= 2 and full[0].get("tag_name") == rel.get("tag_name"):
         # (what the last few releases had together: right behind a release that is itself still being built, that one
         # alone would lower the bar - SUPERLOVA 1.6 / 1.7 went out without the Mac files that way)
-        need = set().union(*(kinds(r) for r in full[1:4]))
+        # Only while the newest is fresh: a platform given up for good must not hold a project back for ever.
+        need = kinds(full[1])
+        try:
+            fresh = (datetime.now(timezone.utc) - datetime.fromisoformat(full[0]["published_at"].replace("Z", "+00:00"))).total_seconds() < 6 * 3600
+        except Exception:
+            fresh = False
+        if fresh:
+            need = need.union(*(kinds(r) for r in full[2:4]))
         if not need <= kinds(full[0]):
             done = next((r for r in full[1:] if need <= kinds(r)), None)
             if done is not None:
