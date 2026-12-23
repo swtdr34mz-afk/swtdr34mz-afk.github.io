@@ -2906,6 +2906,42 @@ _t['THE CASE'] = 'Click an instrument to play it. Its keys follow your notes, th
 _t['INHALE'] = 'The breath the player takes before a phrase. Not in DEEP CHOIR.'
 M['pustekuchen']['tips'] = _t
 
+# ======================================================================================================== FLUEGELSCHLAG ===
+M['fluegelschlag'] = manual('fluegelschlag', 'FLÜGELSCHLAG',
+    'A concert grand in black piano lacquer, calculated while you play: thousands of vibrating partials, set by measurements of a real grand. No samples. The lid is open, so you can watch hammers, dampers and strings.',
+    'Hi. I\'m <b>P0TI</b>. Eighty-eight hammers, and every one of them has a purpose. I looked for mine. It\'s this manual.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put FLUEGELSCHLAG on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Play soft, then hard', 'text': 'A hard key is not only louder, it is brighter. Watch the hammers. Every note you play is one of them flying.'},
+     {'no': 'STEP 3', 'title': 'Step on the pedal', 'text': 'Hold a chord, step on the pedal, let go of the keys. Then click the arrows in the display: <b>INIT</b>, <b>MOONLIGHT</b>, <b>BLACK VELVET</b>, <b>NEON RAIN</b>.'}],
+    [S('OPEN LID', 'Under the lid', 'orange', 'action', 'Not a video. Every key moves its own parts.', [
+        ['THE HAMMER', 'White felt. Flies up when you press a key, falls back at once.'], ['THE STRINGS', 'Copper down low, steel up high. They swing wide after a hard key and slowly come to rest.'],
+        ['THE DAMPER', 'Black lacquer. Lands on the strings when you let go. Your sustain pedal keeps them all in the air. The highest keys have none, as in a real grand.']]),
+     S('SAG, CLEAN UP', 'The name rail', 'yellow', 'rail', 'Two lamps that are switches, and a display that is a menu.', [
+        ['SAG', 'How heavy the keys feel: off, light, medium, heavy. Soft notes arrive a little later, hard chords pull the level down and it blooms again. It belongs to your keyboard, not to the sound.'],
+        ['CLEAN UP', 'Keeps low chords and long pedals clear. The lowest note stays full, the ones above it make room, and an old bass fades when a new one comes.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('OUT', 'Out', 'grey', 'out', 'How loud, how wide.', [['VOLUME', 'What goes out. It is not part of a sound.'], ['WIDTH', 'From mono in the middle to wider than the grand itself.']]),
+     S('GRAND', 'Grand', 'orange', 'grand', 'The instrument itself. No piano tuner needed.', [
+        ['FELT', 'The hammers\' felt. Left is soft and round, right is hard and bright. Counts from the next note.'],
+        ['TOUCH', 'How much your playing counts. Left, soft and hard keys sound alike. Right, soft gets very soft and hard gets loud and bright. Counts from the next note.'],
+        ['SUSTAIN', 'How long a held note rings. Right, it stays full after the attack; left, it is short and dry. Counts from the next note.'],
+        ['STRINGS', 'With the pedal down, the strings you did not play sing along. At zero none, right the whole grand glows behind your chord. Without the pedal there is nothing to hear.']]),
+     S('TONE', 'Tone', 'green', 'tone', 'Two knobs. You\'ll cope.', [['BASS', 'The body, below 170 Hz.'], ['AIR', 'Brilliance, above 2.6 kHz.']]),
+     S('ROOM', 'Room', 'blue', 'room', 'Where the grand stands.', [['STAGE', 'The early echoes of the floor and the walls around the grand.'], ['HALL', 'How much hall is around you.'], ['TIME', 'How long the hall rings.'], ['COLOUR', 'The hall, dark or bright.']])],
+    [{'icon': 'hand', 'title': 'Pedals', 'text': 'Half pedal works if your sustain pedal sends in-between values. The left pedal (CC 67) makes the tone softer.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, SIZE],
+    [{'icon': 'ear', 'title': 'Too heavy?', 'text': 'If your keyboard already has weighted keys, set SAG to light or off. It remembers your choice.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The plain grand on its stage. Start here'], ['MOONLIGHT', 'Soft felt, long strings, a warm hall'], ['BLACK VELVET', 'Close, dark and quiet. For late hours'], ['NEON RAIN', 'Wide, long and wet, with the open strings singing']]},
+     {'summary': 'The engine', 'rows': [['Keys', '88, A0 to C8'], ['Voices', 'As many as there are keys'], ['Method', 'Every string is a bundle of damped resonances, plus the short ones of the stroke. All of it calculated. No samples'], ['Order', 'Strings and hammers, WIDTH, BASS, AIR, SAG, STAGE, HALL, VOLUME, a guard at -3 dB'], ['CPU', 'Next to nothing when nothing sounds']]},
+     {'summary': 'Where the numbers come from', 'rows': [['Measured on', 'Recordings of the Salamander Grand Piano by Alexander Holm (CC BY 3.0). Pitch, loss, level and phase of every partial, as numbers'], ['In the plugin', 'Only the numbers. No recording']]}],
+    env=None, cc74=False, sec_text='The mechanics on top, one rail, one row of knobs.', sec_say='Twelve knobs in brass and lacquer. They were invited to the gala. I was asked to park the cars.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='FLÜGELSCHLAG by swtdr34mz. Resonances measured on the Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0).')
+M['fluegelschlag']['tips'] = {k: v for c in M['fluegelschlag']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
