@@ -65,6 +65,9 @@ for ch in m['chapters']:
                     seen.setdefault(norm(l), set()).add('?' + tag)
 tips = {k: t for k, t in tips.items() if len(seen[k]) == 1}      # (a label that means different things: no line)
 
+if m.get('tips'):                        # (words of their own, by the controls' full names: they replace the rows')
+    tips = {norm(k): clean(t) for k, t in m['tips'].items()}
+
 def c(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
