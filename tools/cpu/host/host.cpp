@@ -93,6 +93,9 @@ int main(int argc, char **argv)
         const int w = ed->getWidth(), h = ed->getHeight(); const int to = w > h ? 1500 : w * 900 / h;
         ed->setSize(to, (int)std::lround((double)to * h / w)); loop(2000);
     }
+    /* some panels render their parts in the background after opening: wait until that is done (at most 45 s) */
+    double busy = now(); for (int calm = 0; calm < 3 && now() - busy < 45;) { double c1 = cpu(), t1 = now(); loop(400); calm = (cpu() - c1) / (now() - t1) < 0.3 ? calm + 1 : 0; }
+    busy = now() - busy - 1.2;
     const int W = ed->getWidth(), H = ed->getHeight();
 
     /* the knobs to move: continuous, automatable, no MIDI controllers, nothing global */
@@ -124,7 +127,7 @@ int main(int argc, char **argv)
         dragWall = now() - t; dragCpu = cpu() - c;
         ed->setSize(W, H); loop(900);   /* (the size is remembered: as it was) */
     }
-    std::printf("{\"label\":\"%s\",\"w\":%d,\"h\":%d,\"silent\":%.1f,\"playing\":%.1f,\"open_s\":%.2f,\"open_cpu\":%.2f,\"base\":%.1f,\"idle\":%.1f,\"notes\":%.1f,\"one\":%.1f,\"ten\":%.1f,\"drag_s\":%.2f,\"drag_cpu\":%.2f,\"knobs\":%d,\"knob\":\"%s\"}\n",
-        argv[2], W, H, silent, playing, openWall, openCpu, base, idle, notes, oneK, tenK, dragWall, dragCpu, knobs.size(), one ? one->getName(40).replace("\"", "").toRawUTF8() : "");
+    std::printf("{\"label\":\"%s\",\"w\":%d,\"h\":%d,\"silent\":%.1f,\"playing\":%.1f,\"open_s\":%.2f,\"open_cpu\":%.2f,\"busy_s\":%.1f,\"base\":%.1f,\"idle\":%.1f,\"notes\":%.1f,\"one\":%.1f,\"ten\":%.1f,\"drag_s\":%.2f,\"drag_cpu\":%.2f,\"knobs\":%d,\"knob\":\"%s\"}\n",
+        argv[2], W, H, silent, playing, openWall, openCpu, busy, base, idle, notes, oneK, tenK, dragWall, dragCpu, knobs.size(), one ? one->getName(40).replace("\"", "").toRawUTF8() : "");
     std::fflush(stdout); std::_Exit(0);
 }
