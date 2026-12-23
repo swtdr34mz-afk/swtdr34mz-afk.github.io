@@ -55,11 +55,14 @@ def run(path, label, mode, extra=()):
         return l[-1] if l else json.dumps({'label': label, 'error': f'exit {r.returncode} {r.stderr[-120:]}'})
     except subprocess.TimeoutExpired: return json.dumps({'label': label, 'error': 'timeout'})
 
+os.makedirs('pics', exist_ok=True)      # (before and after on one line: also a picture of each)
 for i, line in enumerate(l.split() for l in open(LIST) if l.strip()):
     if i % SHARDS != SHARD: continue
     ready = []
     for spec in line:
         try: p = fetch(spec); run(p, spec, 'warm'); ready.append((spec, p))
         except Exception as e: print(json.dumps({'label': spec, 'error': f'{type(e).__name__} {e}'[:160]}), flush=True)
-    for _ in range(ROUNDS):
-        for spec, p in ready: print(run(p, spec, 'full'), flush=True)
+    for n in range(ROUNDS):
+        for spec, p in ready:
+            pic = [os.path.abspath('pics/' + re.sub(r'[^\w.-]', '_', spec) + '.png')] if not n and OS != 'Linux' and len(ready) > 1 else []
+            print(run(p, spec, 'full', pic), flush=True)

@@ -113,7 +113,17 @@ int main(int argc, char **argv)
     juce::Array<float> was; for (auto *q : ten) was.add(q->getValue()); float w1 = one ? one->getValue() : 0;
     auto move = [](juce::AudioProcessorParameter *q, int i) { q->setValue(0.5f + 0.4f * std::sin((float)i * 0.1f)); };
 
-    if (argc > 4) { auto cmd = "import -window root \"" + juce::String(argv[4]) + "\""; if (std::system(cmd.toRawUTF8()) != 0) std::fprintf(stderr, "no picture\n"); }
+    if (argc > 4) {
+        const auto to = juce::String(argv[4]).quoted();
+#if JUCE_WINDOWS
+        auto cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\cpu\\host\\shot.ps1 " + to;
+#elif JUCE_MAC
+        auto cmd = "screencapture -x " + to;
+#else
+        auto cmd = "import -window root " + to;
+#endif
+        if (std::system(cmd.toRawUTF8()) != 0) std::fprintf(stderr, "no picture\n");
+    }
     double idle = b->gui([](int) {});
     b->chord(true); double notes = b->gui([](int) {});
     double oneK = b->gui([&](int i) { if (one) move(one, i); }); if (one) one->setValue(w1);

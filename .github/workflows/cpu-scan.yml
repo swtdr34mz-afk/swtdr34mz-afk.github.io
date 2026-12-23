@@ -49,4 +49,4 @@ jobs:
           eval $X $PY tools/cpu/host/scan.py bin/CpuHost* list ${{ matrix.i }} ${{ matrix.n }} ${{ needs.plan.outputs.rounds }} | tee out-${{ matrix.os }}-${{ matrix.i }}.jsonl
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "out-${{ matrix.os }}-${{ matrix.i }}", path: "out-*.jsonl", if-no-files-found: ignore }
+        with: { name: "out-${{ matrix.os }}-${{ matrix.i }}", path: "out-*.jsonl\npics/*.png", if-no-files-found: ignore }
