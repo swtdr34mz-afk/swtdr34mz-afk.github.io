@@ -2821,6 +2821,46 @@ M['hexer'] = manual('hexer', 'HEXER',
     env=None, cc74=False,
     disclaimer='HEXER by swtdr34mz. Unofficial and independent - not affiliated with or approved by Erica Synths; LXR-02 is their product.')
 
+# ============================================================================================================ NACHTEULE ===
+M['nachteule'] = manual('nachteule', 'NACHTEULE',
+    'An electric piano in the spirit of the Rhodes MK8: 88 hammers, steel tines and magnetic pickups, calculated while you play. No samples. The lid is open, so you can watch them move. With SAG, a stereo vibrato, chorus, delay and reverb.',
+    'Hi. I\'m <b>P0TI</b>. An owl made of steel. It\'s awake all night. So am I, but nobody calls that charming.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put NACHTEULE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Play soft, then hard', 'text': 'Soft keys sing, hard keys bark. Watch the hammers. Every note you play is one of them flying.'},
+     {'no': 'STEP 3', 'title': 'Pick a night', 'text': 'Click the arrows in the amber display: <b>INIT</b>, <b>VELVET</b>, <b>NEON FOG</b>, <b>NIGHT SHIFT</b>. Then turn one knob. Just one.'}],
+    [S('OPEN LID', 'Under the lid', 'orange', 'action', 'Not a video. These are the parts you hear: hammer, steel tine, tone bar, pickup.', [
+        ['THE HAMMER', 'Flies up when you press a key, falls back at once.'], ['THE TINE', 'A thin steel rod. It swings wide after a hard key and slowly comes to rest.'],
+        ['THE DAMPER', 'Lands on the tine when you let go. Your sustain pedal keeps them all in the air.']]),
+     S('SAG, CL', 'The name rail', 'yellow', 'rail', 'Two lamps that are switches, and a display that is a menu.', [
+        ['SAG', 'How heavy the keys feel: off, light, medium, heavy. Soft notes arrive a little later, hard chords pull the level down and it blooms again. It belongs to your keyboard, not to the sound.'],
+        ['CL', 'Clear low. Crowded low notes make room for the lowest one.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('OUT', 'Out', 'grey', 'out', 'How loud, how wide.', [['VOLUME', 'What goes out. It is not part of a sound.'],
+        ['SPREAD', 'Every tine gets a place of its own between left and right. The bass stays in the middle. In mono nothing changes.']]),
+     S('TINES', 'Tines', 'orange', 'tines', 'The instrument itself, screwdriver included.', [
+        ['VOICING', 'Moves the tine across its pickup: from hollow and round to nasal with a growl.'], ['DISTANCE', 'How close the pickup sits. Closer barks, further away is softer and purer.'],
+        ['HAMMER', 'Soft rubber or hard wood. Hard is brighter at the start.'], ['BELL', 'The bell in the attack. At zero there is none.'],
+        ['DECAY', 'How long a held note sings.'], ['NOISE', 'The thud and click of the mechanics.']]),
+     S('PREAMP', 'Preamp', 'red', 'preamp', 'What happens between the pickups and the plug.', [['COMP', 'Evens out soft and hard keys.'], ['DRIVE', 'Warm first, then dirty. At zero it is clean.']]),
+     S('EQUALIZER', 'Equalizer', 'green', 'eq', 'Three bands, 15 dB up or down.', [['LOW', 'The body, around 75 Hz.'], ['MID', 'Up or down around the frequency FREQ sets.'], ['FREQ', 'Where MID works, 100 Hz to 2 kHz.'], ['HIGH', 'Bite and edge, around 3 kHz.']]),
+     S('VIBRATO', 'Vibrato', 'purple', 'vibrato', 'The famous one: the sound wanders from left to right.', [['VIBRATO RATE', 'How fast it wanders.'], ['VIBRATO DEPTH', 'How far.'], ['WAVE', 'How it moves: square, ramp, triangle or sine. A click goes to the next.']]),
+     S('CHORUS', 'Chorus', 'cyan', 'chorus', 'Two old-style lines, wide and slow.', [['CHORUS RATE', 'Its speed.'], ['CHORUS DEPTH', 'How much it bends the pitch.'], ['CHORUS MIX', 'How much of it you hear.']]),
+     S('DELAY', 'Delay', 'blue', 'delay', 'Warm echoes. Each one a little darker.', [['DELAY TIME', 'The time between two echoes.'], ['DELAY FEEDBACK', 'How many there are.'], ['DELAY MIX', 'How loud they are.']]),
+     S('REVERB', 'Reverb', 'pink', 'reverb', 'A warm plate, last in the line.', [['REVERB DECAY', 'From a small room to twelve seconds of night.'], ['REVERB TONE', 'Dark or bright.'], ['REVERB MIX', 'How much room is around you. In INIT there is none.']])],
+    [{'icon': 'hand', 'title': 'Half pedal', 'text': 'With a continuous sustain pedal the dampers only brush the tines when it is half down. An on/off pedal works as always.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, SIZE],
+    [{'icon': 'ear', 'title': 'Too heavy?', 'text': 'If your keyboard already has weighted keys, set SAG to light or off. It remembers your choice.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The plain instrument. Start here'], ['VELVET', 'Soft hammers, a slow vibrato, a little room'], ['NEON FOG', 'Long, wide, wet. Hold a chord and wait'], ['NIGHT SHIFT', 'Growl, chorus and a big dark plate']]},
+     {'summary': 'The engine', 'rows': [['Keys', '88, A0 to C8. The window shows the 73 from E1 to E7'], ['Voices', 'As many as there are keys'], ['Method', 'Hammer, tine and pickup are calculated for every key at four times the sample rate. No samples'], ['Order', 'Pickup, COMP, DRIVE, EQUALIZER, VIBRATO, CHORUS, DELAY, REVERB, a soft guard at -3 dB'], ['CPU', 'Next to nothing when nothing sounds']]}],
+    env=None, cc74=False, sec_text='The mechanics on top, one rail, two rows of knobs.', sec_say='Twenty-six brothers of mine, turned aluminium, soft light. They get invited to things.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='NACHTEULE by swtdr34mz. Unofficial and independent - not affiliated with Rhodes Music Group; Rhodes is their trademark.')
+M['nachteule']['tips'] = {k: v for c in M['nachteule']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
+M['nachteule']['tips']['CLEAR LOW'] = M['nachteule']['tips'].pop('CL')
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
