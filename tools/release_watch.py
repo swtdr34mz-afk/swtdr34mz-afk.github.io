@@ -77,6 +77,8 @@ def check(repo):
     if state == "broken":
         return [f"`{path}` has no line `## Unreleased`: no release can start. Put the heading back."]
     if state == "waiting":
+        if (fetch(raw + "VERSION") or "0.0.0").strip() in ("0.0.0", "0.0", "0", ""):
+            return []   # (no first release yet: still being built, the first one waits for approval)
         c = api(f"repos/{OWNER}/{name}/commits?path={path}&sha={branch}&per_page=1")
         if c and age(c[0]["commit"]["committer"]["date"]) > WAIT:
             return ["notes are merged under `## Unreleased`, but no release came. Start the workflow *auto release* by hand and look at why."]
