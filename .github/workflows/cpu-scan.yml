@@ -18,6 +18,9 @@ jobs:
           m = [{'os': o, 'i': i, 'n': n} for o, n in (('windows-latest', v('win', 2)), ('macos-15', v('mac', 0)), ('ubuntu-latest', v('linux', 0))) for i in range(n)]
           print('m=' + json.dumps(m)); print('rounds=%d' % v('rounds', 1))
           P
+      # (handed over as a file: Windows cannot check this repository out, it holds a file named aux)
+      - uses: actions/upload-artifact@v4
+        with: { name: kit, path: tools/cpu }
   scan:
     needs: plan
     strategy: { fail-fast: false, matrix: { include: "${{ fromJSON(needs.plan.outputs.m) }}" } }
@@ -25,9 +28,9 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: tools/cpu }
-      - uses: actions/checkout@v4
         with: { repository: juce-framework/JUCE, ref: 8.0.15, path: JUCE }
+      - uses: actions/download-artifact@v4
+        with: { name: kit, path: tools/cpu }
       - id: c
         uses: actions/cache@v4
         with: { path: bin, key: "cpuhost-${{ matrix.os }}-${{ hashFiles('tools/cpu/host/host.cpp', 'tools/cpu/host/CMakeLists.txt') }}" }
