@@ -27,6 +27,7 @@ screen on it.
 - `SwtdHelp.h` (into the plugin's `src/`): `swtd::Tips` (the tooltip window: name in bold, the manual's line) and
   `swtd::HelpButton` (the ?: the manual, tooltips on / off for all plugins).
 - `tips.py <slug> <src/TipsText.h>`: the manual's rows become one line per printed label.
+  A manual with its own `M[slug]['tips']` (full control name: line) gives those instead.
 - `addhelp.py <repo> <slug> <cx> <cy> <d> <finder file>`: both into the editor; the finder is the lambda body that finds
   the control under the mouse (its parameter / label), as the plugin's right-click host menu does. `addtip.py` gives
   control classes a public `tip()` for it. `finish.py`: VERSION, CHANGES.md, README line.
