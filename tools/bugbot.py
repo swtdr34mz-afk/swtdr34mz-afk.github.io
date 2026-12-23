@@ -29,6 +29,8 @@ TAGS = ["Windows", "macOS", "Linux", "MPC", "FM-1", "Logged", "Fixed"]
 GUIDE = ("One bug = one post. Put the plugin's name in the title, e.g. \"OBERBÜRGERMEISTER: no sound after preset "
          "change\". Say your OS, DAW and the plugin version, and what you did right before it happened. Screenshots "
          "or a short clip help a lot. The bot logs every post and answers here when it's fixed.")
+# people whose posts are not worked on: their threads are deleted on sight (username or display name, lower case)
+BLOCKED = {x.strip().lower() for x in os.environ.get("BUGBOT_BLOCKED", "xtremesounds,hypr").split(",") if x.strip()}
 MAX_NEW = int(os.environ.get("BUGBOT_MAX", "25"))   # (a lost state file must never flood the issues)
 
 MSG_LOGGED = "Logged ✓ – thanks! I'm tracking this as #{n}. I'll reply here as soon as it's fixed."
@@ -226,6 +228,35 @@ def is_done(t, f):
         return False
     names = [x["name"].lower() for x in f.get("available_tags", []) if x["id"] in t.get("applied_tags", [])]
     return any(w in n for n in names for w in DONE_WORDS) or t.get("thread_metadata", {}).get("locked")
+
+
+def blocked(m):
+    a = m.get("author") or {}
+    return any((n or "").strip().lower() in BLOCKED for n in (a.get("username"), a.get("global_name")))
+
+
+def purge(st, f):
+    """Threads started by a blocked person: deleted in the forum, their issue closed as not planned."""
+    active = [t["id"] for t in dc(f"/guilds/{GUILD}/threads/active").get("threads", []) if t.get("parent_id") == f["id"]]
+    ids = set(active) | {k for k, p in st["posts"].items() if not p.get("fixed") and p.get("channel") == k}
+    for tid in sorted(ids):
+        try:
+            first = dc(f"/channels/{tid}/messages/{tid}")
+        except RuntimeError:
+            continue
+        if not blocked(first):
+            continue
+        try:
+            dc(f"/channels/{tid}", "DELETE")
+        except RuntimeError as e:
+            print(f"purge: could not delete {tid}: {e}")
+            continue
+        p = st["posts"].get(tid)
+        if p and p.get("issue"):
+            gh(f"/issues/{p['issue']}", "PATCH", {"state": "closed", "state_reason": "not_planned"})
+        st["posts"][tid] = {"issue": p.get("issue", 0) if p else 0, "channel": tid, "last": tid, "fixed": True}
+        save(st)
+        print(f"purged: {tid} (#{p.get('issue') if p else '-'}) from {(first.get('author') or {}).get('username')}")
 
 
 def cleanup(st, f, me, issues):
@@ -497,8 +528,11 @@ def main():
             except RuntimeError as e:
                 print(f"close #{p['issue']}:", e)
         return
+    if mode == "purge":   # (only the blocked people's threads: deleted)
+        return purge(st, f)
     if mode == "cleanup":
         return cleanup(st, f, me, [int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x])
+    purge(st, f)
     new_posts(st, f, names, made)
     follow_ups(st, me)
     fixes(st, f)
