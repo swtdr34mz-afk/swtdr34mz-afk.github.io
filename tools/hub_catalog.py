@@ -129,6 +129,7 @@ for m in re.finditer(r'<article class="card"([^>]*)>(.*?)</article>', (vst.group
         "image": picture(img.group(1), os.path.dirname(os.path.abspath(page_file))) if img else "",
         "tags": tags,
         "category": (re.search(r'data-cat="([^"]+)"', attrs) or [None, "synth"])[1],   # synth, drum, instrument or fx
+        "collection": "D4WN COLLECTION" if "data-pack=" in attrs else "",   # (P0RT4L: one button installs them all)
         "version": version(rel.get("tag")),
         "date": rel.get("date") or "",
         "notes": clean(rel.get("notes")),
