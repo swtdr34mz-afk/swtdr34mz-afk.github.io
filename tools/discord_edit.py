@@ -46,6 +46,8 @@ else:
             sys.exit("the post has no embed: nothing changed")
         e = {k: v for k, v in embeds[0].items() if k in ("title", "url", "description", "color", "footer", "fields")}
         pic = image or (embeds[0].get("image") or {}).get("url")
+        if pic and not image and "/attachments/" in pic:    # the post brought its picture along: it stays that one
+            pic = "attachment://" + pic.split("?")[0].split("/")[-1]
         if pic:
             e["image"] = {"url": pic}
         if notes:
