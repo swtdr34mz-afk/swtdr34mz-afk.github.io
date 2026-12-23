@@ -171,15 +171,46 @@ def load(path):
     except Exception:
         return None
 
+def picture_file(url):
+    """the card picture as a file of this repo (None: not one of the site's own pictures)"""
+    if not url.startswith(SITE):
+        return None
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", url[len(SITE):].split("?")[0])
+    return f if os.path.isfile(f) and os.path.getsize(f) < 8_000_000 else None
+
+def with_picture(payload, path):
+    """body and content type of a post that brings its picture along. With only the picture's address Discord fetches it
+    itself, once, seconds after the site went live: a new plugin's picture was not there yet and the post stayed without
+    one (NACHTEULE 1.0, 23 Dec 2026)."""
+    name = os.path.basename(path)
+    payload = json.loads(json.dumps(payload))
+    payload["embeds"][0]["image"] = {"url": "attachment://" + name}
+    payload["attachments"] = [{"id": 0, "filename": name}]
+    mark = "swtd" + os.urandom(12).hex()
+    kind = "image/png" if name.endswith(".png") else "image/jpeg"
+    with open(path, "rb") as f:
+        body = (f'--{mark}\r\nContent-Disposition: form-data; name="payload_json"\r\nContent-Type: application/json\r\n\r\n'.encode()
+                + json.dumps(payload).encode()
+                + f'\r\n--{mark}\r\nContent-Disposition: form-data; name="files[0]"; filename="{name}"\r\nContent-Type: {kind}\r\n\r\n'.encode()
+                + f.read() + f"\r\n--{mark}--\r\n".encode())
+    return body, "multipart/form-data; boundary=" + mark
+
 def post(hook, payload, dry):
+    url = (payload["embeds"][0].get("image") or {}).get("url", "")
+    pic = picture_file(url)
     if dry:
         print(json.dumps(payload, indent=1, ensure_ascii=False))
+        print("picture:", pic or url or "none")
         return
-    req = urllib.request.Request(hook + ("&" if "?" in hook else "?") + "wait=true", data=json.dumps(payload).encode(),
-                                 method="POST", headers={"Content-Type": "application/json", "User-Agent": "swtdr34mz-site"})
+    body, kind = with_picture(payload, pic) if pic else (json.dumps(payload).encode(), "application/json")
+    req = urllib.request.Request(hook + ("&" if "?" in hook else "?") + "wait=true", data=body,
+                                 method="POST", headers={"Content-Type": kind, "User-Agent": "swtdr34mz-site"})
     with urllib.request.urlopen(req, timeout=30) as r:
         try:      # the message's id in the log: "Discord edit" can change the post later
-            print("  posted", r.status, "message", json.loads(r.read() or b"{}").get("id", "?"))
+            m = json.loads(r.read() or b"{}")
+            print("  posted", r.status, "message", m.get("id", "?"))
+            shown = ((m.get("embeds") or [{}])[0].get("image") or {})
+            print("  picture", f"{shown.get('width')}x{shown.get('height')}" if shown else "MISSING")
         except Exception:
             print("  posted", r.status)
 
