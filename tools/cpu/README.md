@@ -1,0 +1,40 @@
+# CPU load of the plugin windows: the roll-out
+
+Model: PROBLEM-12 PR #75 (release 2.4). State per repo: `STATUS.md` here (scan of 23 Dec 2026). `bench.cpp` and `bench.yml` are
+the measuring program and its workflow, written for PROBLEM-12: class and parameter names have to be adapted per plugin.
+
+## What was found in PROBLEM 12
+- The sound was not the problem (12 voices, HIGH: 15-25 % of a core, no more than before).
+- **Windows**: a moving panel is expensive with Direct2D when there is no fast graphics card. Two controls automated: 2.1 about
+  65 % of a core, 2.3 about 35 %, 2.4 about 10 %.
+- **Mac and Linux** never use Direct2D, so the switch does nothing there. What helps them: not drawing the same thing again.
+
+## The changes, in order of effect
+1. Windows: the software renderer (`Problem12Editor::parentHierarchyChanged`), **together with** main-memory pictures
+   (`rvart::picture`: `SoftwareImageType` on Windows only). One without the other is slower.
+2. Resizing: stretch the picture, render it sharp after 180 ms of rest (`Panel::settled`). Needed with 1, or resizing on
+   Windows gets slow. Repos marked "yes" in STATUS.md already have something like it.
+3. All systems: whatever is computed per pixel in `paint` (glass, shadows, glow) is made once per size and kept.
+4. All systems, look for: timers that repaint though nothing changed, one component covering many far-apart LEDs, whole-panel
+   repaints for one knob, 60 Hz timers that could be 30, a voice engine that computes while silent.
+
+D4WN 8.2 fixed something else: on every Mac the graphics card had been left out since 3.5 and the processor drew it all.
+
+## Traps
+- Measure with the editor inside an **opaque** parent (`Host` in bench.cpp). A bare editor counts as transparent, Windows then
+  redraws all of it every time and the numbers are nonsense.
+- No pictures, fonts or threads in statics (crash when the host unloads the plugin): keep them in the shared resources.
+- `## Unreleased` also appears in the intro of CHANGES.md: insert at the line that **starts** with it.
+- The bench writes the light setting of the machine it runs on; delete that file before comparing pictures.
+- CHANGES notes say only what was measured for that plugin.
+
+## Procedure
+1. Attach all repos first (`add_repo`, push), so nothing waits for an answer later. Check open PRs per repo.
+2. Pilot: three synths with different panel code (REEVES, TREEGONE, OASE). Measure before and after on Windows **and** Mac.
+   Same picture as before (pixel comparison on Linux), tests green.
+3. Only then the rest, about ten repos at a time, next batch when the last one is released: synths, then drum machines and
+   instruments, then effects and tools. Shared code goes into swtd-common if the pilot shows that it fits all.
+4. Not better in the measurement, or the picture changes: no release, note it in STATUS.md and go on.
+5. Every note with `<!-- no-announce -->`; one joint post at the end (`announcements/`, workflow "Discord post", channel vst).
+6. After each batch: check that the releases are complete, update STATUS.md. While builds run, set a wake-up (`send_later`)
+   instead of polling.
