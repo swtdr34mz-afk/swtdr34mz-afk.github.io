@@ -89,6 +89,10 @@ int main(int argc, char **argv)
     if (warm) {   /* the first start: the welcome card must not cover the panel in the measurement */
         for (auto &f : juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).findChildFiles(juce::File::findFiles, true, "welcome.txt")) f.replaceWithText("seen");
         std::fflush(stdout); std::_Exit(0); }
+    if (ed->isResizable() && ed->getWidth() < 1500) {   /* a small screen (GitHub's machines) opens it small: a usual size */
+        const int w = ed->getWidth(), h = ed->getHeight(); const int to = w > h ? 1500 : w * 900 / h;
+        ed->setSize(to, (int)std::lround((double)to * h / w)); loop(2000);
+    }
     const int W = ed->getWidth(), H = ed->getHeight();
 
     /* the knobs to move: continuous, automatable, no MIDI controllers, nothing global */
