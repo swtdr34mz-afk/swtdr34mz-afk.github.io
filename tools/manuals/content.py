@@ -2874,6 +2874,8 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
         ['The reeds', 'Oboe, cor anglais and bassoon. With SLIDE up they only pull a note briefly with the lips. No long slides. They have standards.'],
         ['The keys', 'They close and open with your notes, close to a real player\'s fingering.'],
         ['The dandelion', 'It loses seeds when you blow. It always grows back. I\'m told that\'s healthy.']]),
+     S('THE MIXER', 'The mixer', 'orange', 'mixer', 'Three faders for the ENSEMBLE. The MIXER button is in the case while it plays, CASE leads back.', [
+        ['DEEP FLUTES', 'How loud the choir at the bottom is. All the way down: off.'], ['ALTO FLUTES', 'How loud the middle is.'], ['SOLO FLUTE', 'How loud the melody on top is. The mix is saved with the sound.']]),
      S('NAME RAIL', 'The middle', 'yellow', 'rail', 'Two groups, one display.', [
         ['DEEP CHOIR', 'Contrabass, bass and alto flutes together over the whole keyboard. Made for low chords. The same button again: back to your solo instrument.'],
         ['ENSEMBLE', 'Layers over the keyboard: the low flutes of the choir at the bottom, alto flutes in the middle, a solo flute on top for the melody. Chords up there get a flute for every key. The choir alone, everywhere: DEEP CHOIR.'],
@@ -2883,6 +2885,7 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
      S('PLAY', 'Play', 'orange', 'sec0', 'One player, or many.', [
         ['SOLO', 'One player. Held notes are bound in one breath. Let a key go and the line returns to the one you still hold. While a choir plays: back to your solo instrument.'],
         ['POLY', 'Every key gets a player of its own: chords.'],
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.'],
         ['SLIDE', 'How long a bound note glides, blown and not bent. Off in every sound, turn it up when you want it. Fast runs stay clean on their own. Pressure hurries it. DEEP CHOIR does not slide.']]),
      S('BREATH', 'Breath', 'cyan', 'sec1', 'The part that makes it alive.', [
         ['AIR', 'The breath in the tone.'], ['LIFE', 'How human it is: small swells, gusts, lungs that empty.'], ['INHALE', 'The breath the player takes before a phrase. Down for ghosts. DEEP CHOIR never lets you hear it.']]),
@@ -2890,21 +2893,22 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
         ['DEPTH', 'How deep it gets. The mod wheel adds more.'], ['RATE', 'How fast it is, 3 to 7 Hz.']]),
      S('TONE', 'Tone', 'red', 'sec3', 'One knob. Imagine the peace.', [['WARM', 'Dark and round, or open and bright.']]),
      S('ROOM', 'Room', 'blue', 'sec4', 'Where they stand.', [['MIX', 'How much of the room you hear.'], ['SIZE', 'From a small room to a hall.']]),
-     S('OUT', 'Out', 'grey', 'sec5', 'What belongs to your setup, not to a sound.', [
-        ['VOLUME', 'What goes out.'], ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.']])],
+     S('OUT', 'Out', 'grey', 'sec5', 'The last two before the cable.', [
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle. At zero it is off.'], ['VOLUME', 'What goes out.']])],
     [{'icon': 'hand', 'title': 'Blow harder', 'text': 'Key pressure swells the tone. A breath controller (CC 2) or expression (CC 11) works too.'},
      {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
      {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
     [{'icon': 'ear', 'title': 'No chords?', 'text': 'Then you are in SOLO. One player, one note. Press POLY.'}, LOST, SAVEIT],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The bass flute, solo. Start here'], ['DEEP CHOIR', 'Low flutes, a big room. Hold a chord and wait'], ['ENSEMBLE', 'Low flutes below, a melody flute above. Left hand chords, right hand tune'], ['BASSOON', 'The low reed, solo']]},
      {'summary': 'The engine', 'rows': [['Solo and poly', '48 overtones a player, each with a life of its own, plus air, tongue and keys'], ['The choir', 'A jet of air against an edge, and a tube that answers'], ['Where to play', 'Flute from C4, alto from G3, bass from C3, contra-alto from G2, contrabass from C2, oboe from Bb3, cor anglais from E3, bassoon from Bb1. They go further. Nobody stops you'], ['Ensemble', 'Choir below A3, alto flutes from A3, the solo flute from G4 (middle C is C4), more flutes when you hold more keys'], ['Method', 'No samples']]}],
-    env=None, cc74=False, sec_text='The case on top, the choirs in the middle, one row of knobs.', sec_say='Click a section\'s name and it zooms in. Ten knobs in grenadilla. They smell expensive, I assume.',
+    env=None, cc74=False, sec_text='The case on top, the choirs in the middle, one row of knobs.', sec_say='Click a section\'s name and it zooms in. Eleven knobs in grenadilla. They smell expensive, I assume.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='PUSTEKUCHEN by swtdr34mz.')
 _t = {k: v for c in M['pustekuchen']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and k != '? AND THE CUP'}
 _t['VIBRATO'], _t['ROOM'] = _t.pop('DEPTH'), _t.pop('MIX')
 _t['THE CASE'] = 'Click an instrument to play it. Its keys follow your notes, the dandelion follows your breath.'
 _t['INHALE'] = 'The breath the player takes before a phrase. Not in DEEP CHOIR.'
+_t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each group. It is saved with the sound.'
 M['pustekuchen']['tips'] = _t
 
 # ======================================================================================================== FLUEGELSCHLAG ===
