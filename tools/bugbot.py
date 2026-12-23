@@ -30,7 +30,7 @@ GUIDE = ("One bug = one post. Put the plugin's name in the title, e.g. \"OBERBÜ
          "change\". Say your OS, DAW and the plugin version, and what you did right before it happened. Screenshots "
          "or a short clip help a lot. The bot logs every post and answers here when it's fixed.")
 # people whose posts are not worked on: their threads are deleted on sight (username or display name, lower case)
-BLOCKED = {x.strip().lower() for x in os.environ.get("BUGBOT_BLOCKED", "xtremesounds,hypr").split(",") if x.strip()}
+BLOCKED = {x.strip().lower() for x in os.environ.get("BUGBOT_BLOCKED", "xtremesounds,hypr,hypr1888").split(",") if x.strip()}
 MAX_NEW = int(os.environ.get("BUGBOT_MAX", "25"))   # (a lost state file must never flood the issues)
 
 MSG_LOGGED = "Logged ✓ – thanks! I'm tracking this as #{n}. I'll reply here as soon as it's fixed."
