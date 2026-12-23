@@ -2880,11 +2880,11 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
         ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
         ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
      S('PLAY', 'Play', 'orange', 'sec0', 'One player, or many.', [
-        ['SOLO', 'One player. Bound notes slide into each other. Let a key go and the line returns to the one you still hold.'],
+        ['SOLO', 'One player. Bound notes slide into each other. Let a key go and the line returns to the one you still hold. While a choir plays: back to your solo instrument.'],
         ['POLY', 'Every key gets a player of its own: chords.'],
-        ['SLIDE', 'How long a bound note glides. Fast runs stay clean on their own. Pressure hurries it.']]),
+        ['SLIDE', 'How long a bound note glides. Fast runs stay clean on their own. Pressure hurries it. DEEP CHOIR does not slide.']]),
      S('BREATH', 'Breath', 'cyan', 'sec1', 'The part that makes it alive.', [
-        ['AIR', 'The breath in the tone.'], ['LIFE', 'How human it is: small swells, gusts, lungs that empty.'], ['INHALE', 'The breath the player takes before a phrase. Down for ghosts.']]),
+        ['AIR', 'The breath in the tone.'], ['LIFE', 'How human it is: small swells, gusts, lungs that empty.'], ['INHALE', 'The breath the player takes before a phrase. Down for ghosts. DEEP CHOIR never lets you hear it.']]),
      S('VIBRATO', 'Vibrato', 'purple', 'sec2', 'It comes from the breath, not from a wobbling pitch wheel.', [
         ['DEPTH', 'How deep it gets. The mod wheel adds more.'], ['RATE', 'How fast it is, 3 to 7 Hz.']]),
      S('TONE', 'Tone', 'red', 'sec3', 'One knob. Imagine the peace.', [['WARM', 'Dark and round, or open and bright.']]),
@@ -2903,7 +2903,7 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
 _t = {k: v for c in M['pustekuchen']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and k != '? AND THE CUP'}
 _t['VIBRATO'], _t['ROOM'] = _t.pop('DEPTH'), _t.pop('MIX')
 _t['THE CASE'] = 'Click an instrument to play it. Its keys follow your notes, the dandelion follows your breath.'
-_t['INHALE'] = 'The breath the player takes before a phrase.'
+_t['INHALE'] = 'The breath the player takes before a phrase. Not in DEEP CHOIR.'
 M['pustekuchen']['tips'] = _t
 
 if __name__ == '__main__':
