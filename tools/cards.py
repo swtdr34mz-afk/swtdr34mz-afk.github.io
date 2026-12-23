@@ -28,6 +28,7 @@ CARDS = {
     "NACHTEULE": ("nachteule.jpg", "swing.png"),
     "FLUEGELSCHLAG": ("fluegelschlag.jpg", "swing.png"),
     "PUSTEKUCHEN": ("pustekuchen.jpg", "play.png"),
+    "HEILANDZACK": ("heilandzack.jpg", "play.png"),
     "GRAIN-PIANO-VST": ("grain-piano-vst.jpg", "panel-lit.png"),
 }
 # repo -> card picture: no render in their own build, so drawn here (cards.yml, job "shot") at each new release
@@ -58,7 +59,7 @@ def newest_panel(repo):
 
 
 # the whole panel, not its top left: long racks whose name stands at the far right, and fronts of nearly 16:9
-WHOLE = {"durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg", "pustekuchen.jpg", "fluegelschlag.jpg", "grain-piano-vst.jpg"}
+WHOLE = {"durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg", "pustekuchen.jpg", "heilandzack.jpg", "fluegelschlag.jpg", "grain-piano-vst.jpg"}
 
 
 def card(png, whole=False):

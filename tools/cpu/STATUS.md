@@ -40,6 +40,7 @@
 | HARTERMIST | v2.5 | 8.0.15 | no | open |
 | HD-0815 | v1.5 | 8.0.15 | no | open |
 | HEILANDZACK | | (not in its CMakeLists: look at how it builds) | | open |
+| HEILANDZACK | v1.0 | 8.0.15 | no | open |
 | HEILIGS-BLECHLE | | (not in its CMakeLists: look at how it builds) | | open |
 | HEISSE-LUFT | | (not in its CMakeLists: look at how it builds) | | open |
 | HELLSEHER | v1.0 | 8.0.15 | no | open |
