@@ -21,6 +21,11 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          gh pr merge "$PR" --repo "$REPO" --merge
+          # another merge in the same second ("Base branch was modified"): wait a little and try again
+          for i in 1 2 3 4 5; do
+            gh pr merge "$PR" --repo "$REPO" --merge && break
+            [ "$i" = 5 ] && exit 1
+            sleep $((i * 8))
+          done
           echo "merged #$PR"
           gh workflow run pages.yml --repo "$REPO" --ref main
