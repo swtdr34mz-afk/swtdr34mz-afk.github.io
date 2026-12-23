@@ -1,0 +1,49 @@
+# Measures the CPU load of finished plugins (tools/cpu/host): push a branch bench/<anything> whose tools/cpu/list.txt names
+# them (see scan.py). "# win=8 mac=4 linux=0 rounds=1" in its first line sets the number of machines. Results: job logs, artifacts.
+name: cpu scan
+on: { push: { branches: ['bench/**'] } }
+permissions: { contents: read, actions: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}", rounds: "${{ steps.p.outputs.rounds }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/cpu }
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import re, json
+          h = open('tools/cpu/list.txt').readline(); v = lambda k, d: int((re.search(k + r'=(\d+)', h) or [0, d])[1])
+          m = [{'os': o, 'i': i, 'n': n} for o, n in (('windows-latest', v('win', 2)), ('macos-15', v('mac', 0)), ('ubuntu-latest', v('linux', 0))) for i in range(n)]
+          print('m=' + json.dumps(m)); print('rounds=%d' % v('rounds', 1))
+          P
+  scan:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { include: "${{ fromJSON(needs.plan.outputs.m) }}" } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/cpu }
+      - uses: actions/checkout@v4
+        with: { repository: juce-framework/JUCE, ref: 8.0.15, path: JUCE }
+      - id: c
+        uses: actions/cache@v4
+        with: { path: bin, key: "cpuhost-${{ matrix.os }}-${{ hashFiles('tools/cpu/host/host.cpp', 'tools/cpu/host/CMakeLists.txt') }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          [ "$RUNNER_OS" = Linux ] && sudo apt-get update -qq && sudo apt-get install -y -qq libasound2-dev libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libxcomposite-dev libxrender-dev libfreetype-dev libfontconfig1-dev
+          cmake -S tools/cpu/host -B b -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR="$PWD/JUCE" > /dev/null
+          cmake --build b --config Release --target CpuHost --parallel 4 | tail -3
+          mkdir -p bin; cp "$(find b -type f \( -name CpuHost -o -name CpuHost.exe \) | head -1)" bin/
+      - shell: bash
+        env: { GH_TOKEN: "${{ github.token }}", PYTHONUTF8: 1 }
+        run: |
+          grep -v '^#' tools/cpu/list.txt > list; [ "$RUNNER_OS" = Linux ] && X="xvfb-run -a -s '-screen 0 2600x1600x24'" || X=
+          PY=python3; [ "$RUNNER_OS" = Windows ] && PY=python
+          eval $X $PY tools/cpu/host/scan.py bin/CpuHost* list ${{ matrix.i }} ${{ matrix.n }} ${{ needs.plan.outputs.rounds }} | tee out-${{ matrix.os }}-${{ matrix.i }}.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.os }}-${{ matrix.i }}", path: "out-*.jsonl", if-no-files-found: ignore }

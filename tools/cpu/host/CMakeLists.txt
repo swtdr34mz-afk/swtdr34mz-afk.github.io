@@ -1,0 +1,10 @@
+# The measuring host: loads finished VST3 plugins like a DAW and measures the CPU load of their windows. See ../README.md
+cmake_minimum_required(VERSION 3.22)
+project(CpuHost VERSION 1.0)
+set(CMAKE_CXX_STANDARD 17)
+set(JUCE_DIR "" CACHE PATH "a JUCE 8.0.15 checkout")
+add_subdirectory(${JUCE_DIR} juce)
+juce_add_console_app(CpuHost PRODUCT_NAME "CpuHost")
+target_sources(CpuHost PRIVATE host.cpp)
+target_compile_definitions(CpuHost PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1 NOMINMAX=1)
+target_link_libraries(CpuHost PRIVATE juce::juce_audio_processors juce::juce_gui_basics juce::juce_audio_utils juce::juce_recommended_config_flags)
