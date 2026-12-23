@@ -2861,6 +2861,51 @@ M['nachteule'] = manual('nachteule', 'NACHTEULE',
 M['nachteule']['tips'] = {k: v for c in M['nachteule']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
 M['nachteule']['tips']['CLEAR LOW'] = M['nachteule']['tips'].pop('CL')
 
+# ========================================================================================================== PUSTEKUCHEN ===
+M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
+    'Eight woodwinds in an open case: five flutes from concert to contrabass, oboe, cor anglais and bassoon, plus a deep choir and an ensemble. Everything is calculated while you play, breath included. No samples. The keys on the picture follow your fingers.',
+    'Hi. I\'m <b>P0TI</b>. Woodwinds need lungs. This one brought its own. I have a potentiometer and no lungs. Nobody asked.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PUSTEKUCHEN on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Bind two notes', 'text': 'Hold a key, press the next one. The note slides over, blown and not bent. That\'s the bass flute. It opens with that one for a reason.'},
+     {'no': 'STEP 3', 'title': 'Pick another', 'text': 'Click an instrument in the case. Or press <b>DEEP CHOIR</b> and hold a low chord. Sit down first.'}],
+    [S('THE CASE', 'The open case', 'green', 'case', 'Eight instruments on velvet. Click one, that\'s the one you play. The light shows which.', [
+        ['The flutes', 'Concert, alto, bass, contra-alto and contrabass. From the top down they get bigger and lower.'],
+        ['The reeds', 'Oboe, cor anglais and bassoon. They pull a bound note with the lips, briefly. No long slides. They have standards.'],
+        ['The keys', 'They close and open with your notes, close to a real player\'s fingering.'],
+        ['The dandelion', 'It loses seeds when you blow. It always grows back. I\'m told that\'s healthy.']]),
+     S('NAME RAIL', 'The middle', 'yellow', 'rail', 'Two groups, one display.', [
+        ['DEEP CHOIR', 'Contrabass, bass and alto flutes together over the whole keyboard. Made for low chords. The same button again: back to your solo instrument.'],
+        ['ENSEMBLE', 'The choir below, alto flutes in the middle, a solo flute on top.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('PLAY', 'Play', 'orange', 'sec0', 'One player, or many.', [
+        ['SOLO', 'One player. Bound notes slide into each other. Let a key go and the line returns to the one you still hold.'],
+        ['POLY', 'Every key gets a player of its own: chords.'],
+        ['SLIDE', 'How long a bound note glides. Fast runs stay clean on their own. Pressure hurries it.']]),
+     S('BREATH', 'Breath', 'cyan', 'sec1', 'The part that makes it alive.', [
+        ['AIR', 'The breath in the tone.'], ['LIFE', 'How human it is: small swells, gusts, lungs that empty.'], ['INHALE', 'The breath the player takes before a phrase. Down for ghosts.']]),
+     S('VIBRATO', 'Vibrato', 'purple', 'sec2', 'It comes from the breath, not from a wobbling pitch wheel.', [
+        ['DEPTH', 'How deep it gets. The mod wheel adds more.'], ['RATE', 'How fast it is, 3 to 7 Hz.']]),
+     S('TONE', 'Tone', 'red', 'sec3', 'One knob. Imagine the peace.', [['WARM', 'Dark and round, or open and bright.']]),
+     S('ROOM', 'Room', 'blue', 'sec4', 'Where they stand.', [['MIX', 'How much of the room you hear.'], ['SIZE', 'From a small room to a hall.']]),
+     S('OUT', 'Out', 'grey', 'sec5', 'What belongs to your setup, not to a sound.', [
+        ['VOLUME', 'What goes out.'], ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.']])],
+    [{'icon': 'hand', 'title': 'Blow harder', 'text': 'Key pressure swells the tone. A breath controller (CC 2) or expression (CC 11) works too.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'No chords?', 'text': 'Then you are in SOLO. One player, one note. Press POLY.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The bass flute, solo, with the blown slide. Start here'], ['DEEP CHOIR', 'Low flutes, a big room. Hold a chord and wait'], ['ENSEMBLE', 'The choir with a solo flute above it'], ['BASSOON', 'The low reed, solo']]},
+     {'summary': 'The engine', 'rows': [['Solo and poly', '48 overtones a player, each with a life of its own, plus air, tongue and keys'], ['The choir', 'A jet of air against an edge, and a tube that answers'], ['Where to play', 'Flute from C4, alto from G3, bass from C3, contra-alto from G2, contrabass from C2, oboe from Bb3, cor anglais from E3, bassoon from Bb1. They go further. Nobody stops you'], ['Ensemble', 'Choir below A3, alto flutes from A3, the solo flute from G4 (middle C is C4)'], ['Method', 'No samples']]}],
+    env=None, cc74=False, sec_text='The case on top, the choirs in the middle, one row of knobs.', sec_say='Click a section\'s name and it zooms in. Ten knobs in grenadilla. They smell expensive, I assume.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='PUSTEKUCHEN by swtdr34mz.')
+_t = {k: v for c in M['pustekuchen']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and k != '? AND THE CUP'}
+_t['VIBRATO'], _t['ROOM'] = _t.pop('DEPTH'), _t.pop('MIX')
+_t['THE CASE'] = 'Click an instrument to play it. Its keys follow your notes, the dandelion follows your breath.'
+_t['INHALE'] = 'The breath the player takes before a phrase.'
+M['pustekuchen']['tips'] = _t
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):

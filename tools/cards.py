@@ -26,6 +26,7 @@ CARDS = {
     "SCHALL-RAUM": ("schall-raum.jpg", "panel.png"),
     "TIMEZONE": ("timezone.jpg", "panel-0.png"),
     "NACHTEULE": ("nachteule.jpg", "swing.png"),
+    "PUSTEKUCHEN": ("pustekuchen.jpg", "play.png"),
 }
 # repo -> card picture: no render in their own build, so drawn here (cards.yml, job "shot") at each new release
 RENDER = {
@@ -55,7 +56,7 @@ def newest_panel(repo):
 
 
 # the whole panel, not its top left: long racks whose name stands at the far right, and fronts of nearly 16:9
-WHOLE = {"durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg"}
+WHOLE = {"durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg", "pustekuchen.jpg"}
 
 
 def card(png, whole=False):
