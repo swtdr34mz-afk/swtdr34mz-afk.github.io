@@ -54,7 +54,7 @@ def newest_panel(repo):
 
 
 # the whole panel, not its top left: long racks whose name stands at the far right, and fronts of nearly 16:9
-WHOLE = {"superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg"}
+WHOLE = {"superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg"}
 
 
 def card(png, whole=False):
