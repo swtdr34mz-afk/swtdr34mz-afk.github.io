@@ -5,7 +5,8 @@ Link) and the new line. Only posts of the same channel's webhook can be changed.
 
   python3 tools/discord_edit.py <message link or id> <vst|mpc|fm1> "<new top line>" [--delete]
 An empty top line stays as it is. Environment: IMAGE = the new picture's address, NOTES = a file of this repo whose
-text replaces the part under "What's new in ..." (the heading and the links below stay).
+text replaces the part under "What's new in ..." (the heading and the links below stay). A written announcement
+(announcements/X.md, first line "# Title") replaces the whole text, if the post has the same title.
 """
 import json, os, re, sys, urllib.request
 
@@ -51,7 +52,14 @@ else:
         if pic:
             e["image"] = {"url": pic}
         if notes:
-            e["description"] = new_notes(e.get("description", ""), clean(for_area(open(notes, encoding="utf-8").read(), area)))
+            words = open(notes, encoding="utf-8").read().strip()
+            if words.startswith("# "):   # a written announcement (tools/discord_post.py): the whole text, only on the post with the same title
+                title, _, body = words.partition("\n")
+                if e.get("title", "") != title[2:].strip()[:256]:
+                    sys.exit(f"the post is \"{e.get('title', '')}\", the file \"{title[2:].strip()}\": nothing changed")
+                e["description"] = body.strip()[:4000]
+            else:
+                e["description"] = new_notes(e.get("description", ""), clean(for_area(open(notes, encoding="utf-8").read(), area)))
         data["embeds"] = [e] + embeds[1:]
     if not data:
         sys.exit("nothing to change")
