@@ -7,7 +7,7 @@ from gen2 import E, DEFS, say
 from PIL import Image
 
 site = sys.argv[1]
-ORDER = ['heilandzack', 'fluegelschlag', 'pustekuchen', 'nachteule', 'papagei', 'vorspiel', 'ar5ch', 'heulsuse', 'ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg', 'uboot', 'nique-d0', 'reeves', 'fake5', 'pipapo', 'gala_sh-1t', 'treegone',
+ORDER = ['heiligs-blechle', 'heilandzack', 'fluegelschlag', 'pustekuchen', 'nachteule', 'papagei', 'vorspiel', 'ar5ch', 'heulsuse', 'ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg', 'uboot', 'nique-d0', 'reeves', 'fake5', 'pipapo', 'gala_sh-1t', 'treegone',
          'hydrate', 'hartermist', 'konsequent-37', 'ulis-dmna', 'fikh-st', 'jd-nein', 'dr34mless', 'schultz', 'kirre', 'matratze', 'super-gemein', 'yr-1998',
          'problem-12', 'unfassbar-m', 'superlova', 'oase', 'oberbuergermeister', 'fr4nky', 'szpieg', 'ponyhof', 'stablo9000', 'diggatoni',
          'dicht', 'hexer', 'mf-franzb-r', 'drumfruit', 'hexenkessel', 'dampf', 'pilsner-23', 't000r', 'herzrasen', 'dauerwelle', 'hd-0815', 'collapse-vst',
