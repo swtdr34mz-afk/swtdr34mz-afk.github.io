@@ -3032,7 +3032,7 @@ M['pequod'] = manual('pequod', 'PEQUOD',
      {'no': 'STEP 2', 'title': 'Go low and bind', 'text': 'Play around C 1 to C 3. Hold a key, press the next one: one breath, and the whole instrument slides into the new note.'},
      {'no': 'STEP 3', 'title': 'Lean in', 'text': 'Press harder into a held key and it blows harder. Then click the arrows in the display for the other sounds.'}],
     [S('THE FLUTE', 'The instrument', 'orange', 'flute', 'Not a video. It plays along. Better than I would.', [
-        ['THE FLUTE', 'Its keys follow your notes, your breath glows in the open holes, deep notes draw rings in the water.']]),
+        ['THE FLUTE', 'Its keys follow your notes, your breath glows in the open holes and breaks on the waves of a dark sea.']]),
      S('BODY', 'The body', 'yellow', 'body', 'Three things that sound, one breath that moves them.', [
         ['PIPE', 'The blown pipe: the voice you hear. Down for a dark rumble, up for the front row.'], ['SUB', 'An organ pipe an octave below the note. You feel it before you hear it. It fades out below F 1, where the pipe is deep enough by itself, and at the very bottom it holds the note.'], ['AIR', 'The breath that rushes through the tube.']]),
      S('PLAYER', 'The player', 'green', 'player', 'Lips, fingers and a very big pair of lungs.', [
