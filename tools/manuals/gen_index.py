@@ -7,23 +7,24 @@ from gen2 import E, DEFS, say
 from PIL import Image
 
 site = sys.argv[1]
-ORDER = ['heisse-luft', 'heiligs-blechle', 'heilandzack', 'fluegelschlag', 'pustekuchen', 'nachteule', 'papagei', 'vorspiel', 'ar5ch', 'heulsuse', 'ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg', 'uboot', 'nique-d0', 'reeves', 'fake5', 'pipapo', 'gala_sh-1t', 'treegone',
+ORDER = ['kaviar', 'heisse-luft', 'heiligs-blechle', 'heilandzack', 'fluegelschlag', 'pustekuchen', 'nachteule', 'papagei', 'vorspiel', 'ar5ch', 'heulsuse', 'ba-55-vst', 'problem-6-vst', 'aria', 'solaris-23', 'drohne', 'holzweg', 'uboot', 'nique-d0', 'reeves', 'fake5', 'pipapo', 'gala_sh-1t', 'treegone',
          'hydrate', 'hartermist', 'konsequent-37', 'ulis-dmna', 'fikh-st', 'jd-nein', 'dr34mless', 'schultz', 'kirre', 'matratze', 'super-gemein', 'yr-1998',
          'problem-12', 'unfassbar-m', 'superlova', 'oase', 'oberbuergermeister', 'fr4nky', 'szpieg', 'ponyhof', 'stablo9000', 'diggatoni',
          'dicht', 'hexer', 'mf-franzb-r', 'drumfruit', 'hexenkessel', 'dampf', 'pilsner-23', 't000r', 'herzrasen', 'dauerwelle', 'hd-0815', 'collapse-vst',
-         'schall-raum', 'dreckschleuder', 'replikant',
+         'schall-raum', 'dreckschleuder', 'replikant', 'kornkreis',
          'c0pyc4t', 'h4nd', 'str34m1x', 'br41nrod', 'v0ln4', 't0x1c', 'r3w1nd', 'pump3', 'cl0n3', 'r3pl1c4', 'sync0p', 'v0lt', 'sl1d3', 'm1cr0',
          'gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse',
          'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']
 from collection import PACKS
 COLL = [s for q in PACKS for s in q]
-ORDER[ORDER.index('replikant') + 1:ORDER.index('replikant') + 1] = COLL
+ORDER[ORDER.index('kornkreis') + 1:ORDER.index('kornkreis') + 1] = COLL
 CAT = {'dicht': 'drum', 'collapse-vst': 'drum', 'mf-franzb-r': 'drum', 'drumfruit': 'drum', 'hexenkessel': 'drum', 'dampf': 'drum', 'pilsner-23': 'drum', 't000r': 'drum', 'herzrasen': 'drum', 'dauerwelle': 'drum', 'hd-0815': 'drum',
-       'schall-raum': 'fx', 'replikant': 'fx', 'c0pyc4t': 'tool', 'h4nd': 'tool', 'str34m1x': 'tool', 'dreckschleuder': 'fx', 'timezone': 'fx'}
+       'schall-raum': 'fx', 'replikant': 'fx', 'kornkreis': 'fx', 'c0pyc4t': 'tool', 'h4nd': 'tool', 'str34m1x': 'tool', 'dreckschleuder': 'fx', 'timezone': 'fx'}
 CAT.update({k: 'fx' for k in COLL})
 CAT.update({k: 'tool' for k in ['br41nrod', 'v0ln4', 't0x1c', 'r3w1nd', 'pump3', 'cl0n3', 'r3pl1c4', 'sync0p', 'v0lt', 'sl1d3', 'm1cr0']})
 CAT.update({k: 'fm1' for k in ['gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse', 'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']})
-GROUPS = [('synth', 'Synths'), ('drum', 'Drum machines'), ('fx', 'Effects'), ('tool', 'Audio tools'), ('fm1', 'FM-1 mods')]
+CAT.update({k: 'instr' for k in ['kaviar', 'heisse-luft', 'heiligs-blechle', 'heilandzack', 'fluegelschlag', 'pustekuchen', 'nachteule', 'heulsuse', 'grain-piano-vst']})
+GROUPS = [('synth', 'Synths'), ('instr', 'Instruments'), ('drum', 'Drum machines'), ('fx', 'Effects'), ('tool', 'Audio tools'), ('fm1', 'FM-1 mods')]
 
 cards = {g: [] for g, _ in GROUPS}
 for slug in ORDER:
