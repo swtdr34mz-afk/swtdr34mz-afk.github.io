@@ -174,3 +174,9 @@ jobs:
           if [ -n "${{ github.event.inputs.areas }}" ]; then F="$F --only ${{ github.event.inputs.areas }}"; fi
           if [ "${{ github.event.inputs.as_new }}" = "true" ]; then F="$F --as-new"; fi
           python3 tools/announce.py diff/old-releases.json diff/releases.json $F
+      - name: The bug bot looks which fixes are out now
+        if: always()
+        continue-on-error: true      # (GitHub runs the bot's own timetable only every few hours)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run bugbot.yml -R "$GITHUB_REPOSITORY" -f mode=run
