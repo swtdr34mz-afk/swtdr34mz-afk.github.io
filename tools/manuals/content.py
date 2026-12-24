@@ -1522,7 +1522,7 @@ M['oberbuergermeister'] = manual('oberbuergermeister', 'OBERBÜRGERMEISTER',
 
 def _jd_pages():
     pages, cur = {}, None
-    for line in open('/tmp/man/jd/pages.txt'):
+    for line in open(os.path.dirname(os.path.abspath(__file__)) + '/jd/pages.txt'):
         line = line.rstrip('\n')
         if line.startswith('== '):
             cur = line[3:]; pages[cur] = []
@@ -1531,7 +1531,7 @@ def _jd_pages():
             pages[cur].append([t[1:-1], ', '.join(i.title() for i in items)])
     return pages
 _jp = _jd_pages()
-_jw = json.load(open('/tmp/man/waves.json'))
+_jw = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/jd/waves.json'))
 M['jd-nein'] = manual('jd-nein', 'JEIN',
     'A 24-voice synth in the spirit of the Roland JD-990. Four synths in every sound, 89 waves, shiny effects. Free.',
     'Hi. I\'m <b>P0TI</b>. A knob. I\'ve explained 30 synths this week and played none of them. No hands, you see. Anyway. Let\'s get this over with.',
@@ -2948,6 +2948,48 @@ M['fluegelschlag'] = manual('fluegelschlag', 'FLÜGELSCHLAG',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='FLÜGELSCHLAG by swtdr34mz. Resonances measured on the Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0).')
 M['fluegelschlag']['tips'] = {k: v for c in M['fluegelschlag']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
+
+# ========================================================================================================== HEILANDZACK ===
+M['heilandzack'] = manual('heilandzack', 'HEILANDZACK',
+    'A church organ you don\'t need a diploma for: five drawstops, eight knobs, a church at night. Every pipe is calculated while you play, wind included. No samples. The pipes on the picture light up while they speak.',
+    'Hi. I\'m <b>P0TI</b>. Sixty-one pipes, and they all get to shine. I get to explain them. By candlelight. Nobody thought of my eyes.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEILANDZACK on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Hold a low chord', 'text': 'Slowly. Left hand low, right hand calm. That\'s <b>BREATH</b>, it opens with that one for a reason.'},
+     {'no': 'STEP 3', 'title': 'Pull another stop', 'text': 'Click a porcelain knob while you still hold the chord. The old pipes ring out, the new ones take over.'}],
+    [S('THE CHURCH', 'The church', 'blue', 'church', 'An organ, candles, windows, and nobody else there.', [
+        ['The pipes', 'Sixty-one, one for every key from C2 to C7. The lowest stand in the middle and at the sides. They light up at the mouth while they speak.'],
+        ['A click', 'On a pipe plays it. No, you may not lean on it.'],
+        ['The dust', 'It rises when a pipe speaks. Nobody has cleaned up there since the consecration.']]),
+     S('NAME RAIL', 'The middle', 'yellow', 'rail', 'A plate, a name, a display.', [
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('STOPS', 'Stops', 'orange', 'sec0', 'Five registrations. One is always out.', [
+        ['BREATH', 'A carpet of bass and air under calm, dark flutes. Made for slow, deep chords.'],
+        ['WARM', 'Soft flutes and stopped pipes. Round, quiet, close.'],
+        ['CHORALE', 'Principals, the voice an organ is known for. Clear enough to sing to.'],
+        ['DEEP', 'Big, low pipes under soft flutes. For low, long notes.'],
+        ['FULL', 'All of it, trumpets and mixture included. Mind the neighbours.']]),
+     S('PIPES', 'Pipes', 'red', 'sec1', 'In the middle BASS, SHINE and WIND are as the pipes were voiced.', [
+        ['BASS', 'The pedal: the lowest key you hold, up to D4, plays the big pipes by itself. Louder or softer, 9 dB each way.'],
+        ['SHINE', 'Dark to the left, bright to the right.'],
+        ['WIND', 'How much air you hear, most of all in the bass. The mod wheel adds more while you play.'],
+        ['TREMULANT', 'Shakes the wind like a real tremulant. The bass stays calm.']]),
+     S('CHURCH', 'Church', 'purple', 'sec2', 'The building. No heating.', [['MIX', 'How much of the church you hear.'], ['SIZE', 'From a chapel to a cathedral.']]),
+     S('OUT', 'Out', 'grey', 'sec3', 'The way out.', [
+        ['SWELL', 'The box around the pipes: closed is softer and darker. The expression pedal moves it too.'],
+        ['VOLUME', 'What goes out. It is not part of a sound.']])],
+    [{'icon': 'hand', 'title': 'No feet needed', 'text': 'The lowest key plays the pedal pipes. Leave some room between it and the next one, the bass will thank you.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Hit it harder?', 'text': 'Changes nothing. An organ doesn\'t care how hard you play. SWELL and the expression pedal do loud and soft.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'BREATH as it was voiced. Start here'], ['SILENT NIGHT', 'WARM in a slightly larger church'], ['MIDNIGHT MASS', 'DEEP, darker, with more wind'], ['HALLELUJAH', 'FULL. You will know when']]},
+     {'summary': 'The engine', 'rows': [['The pipes', 'Up to 40 overtones each, with the attack, unrest and wind measured on real pipes'], ['The church', 'In BREATH every single pipe is voiced in it, as an organ builder does'], ['Sustain pedal', 'Works. A real organ has none. Don\'t tell anyone'], ['Method', 'No samples'], ['CPU', 'Nothing sounds, nothing is calculated']]},
+     {'summary': 'Where the numbers come from', 'rows': [['Measured on', 'Free recordings of real pipes: the organ of the Pite&aring; School of Music by Lars Palo, Graham Goode and Panos Ghekas (CC BY-SA 2.5), the GrandOrgue demo set by Lars Palo (CC BY-SA 2.5), the Huber organ extension by sclause2412 (CC BY-SA 4.0)'], ['In the plugin', 'Only the numbers. No recording']]}],
+    env=None, cc74=False, sec_text='The organ on top, one rail, stops and knobs below.', sec_say='Five stops, eight knobs. I counted twice. It was quiet in there.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='HEILANDZACK by swtdr34mz. Pipes measured on recordings from the GrandOrgue community, CC BY-SA.')
+M['heilandzack']['tips'] = {k: v for c in M['heilandzack']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and k != '? AND THE CUP'}
 
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)

@@ -62,6 +62,8 @@ def said_before(notes, names, posts):
     """the notes without the lines a recent joint post naming this plugin already covers"""
     if not notes or not posts:
         return notes
+    if "P0RT4L" in names:      # nearly every post says "grab it in P0RT4L": only one with it in a heading is about P0RT4L itself
+        posts = [p for p in posts if any(l.lstrip().startswith("#") and "P0RT4L" in l for l in p.split("\n"))]
     mine = [p for p in posts if any(n and re.search(r"(?<![A-Za-z0-9])" + re.escape(n) + r"(?![A-Za-z0-9])", p, re.I) for n in names)]
     if not mine:
         return notes

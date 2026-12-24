@@ -14,7 +14,7 @@ Chapters (each: type, id, nav, title, and the fields of its type):
   mouse     (the standard mouse tricks; cc74: false leaves that sign out), say?
   nerd      text?, details: [{summary, rows?: [[a, b]], list?: [[group, [[name, remark]]]]}]
 """
-import html, json, re, sys
+import html, json, os, re, sys
 
 E = html.escape
 POTI = '''<svg class="poti" viewBox="0 0 140 150" aria-hidden="true">
@@ -180,9 +180,9 @@ def chapter(c):
     return f'<section class="band{" dots" if c.get("dots") else ""}" id="{c["id"]}"><div class="wrap">{body}</div></section>'
 
 def build(m):
-    css = open('/home/claude/tools/man/style.css.txt').read()
+    css = open(os.path.dirname(os.path.abspath(__file__)) + '/style.css.txt').read()
     css = css.replace('.tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))', '.tones{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))')
-    stack = open('/home/claude/tools/man/stackjs.txt').read()
+    stack = open(os.path.dirname(os.path.abspath(__file__)) + '/stackjs.txt').read()
     chs = m['chapters']
     for i, c in enumerate(chs):
         c['dots'] = i % 2 == 1
