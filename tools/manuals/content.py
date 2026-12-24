@@ -2994,6 +2994,34 @@ M['fluegelschlag'] = manual('fluegelschlag', 'FLÜGELSCHLAG',
     disclaimer='FLÜGELSCHLAG by swtdr34mz. Resonances measured on the Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0).')
 M['fluegelschlag']['tips'] = {k: v for c in M['fluegelschlag']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
 
+# ========================================================================================================== KAVIAR ===
+M['kaviar'] = manual('kaviar', 'KAVIAR',
+    'One huge contrabass flute that does not exist: a blown pipe, an organ pipe an octave below it and the air that runs through both, all on one breath. It goes down to C 1 and below, and it stays clear. Everything is calculated while you play, no samples.',
+    'Hi. I\'m <b>P0TI</b>. It is called KAVIAR and there is no caviar in it. I asked. Twice. There is a flute the size of a drainpipe instead.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put KAVIAR on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Use headphones or a subwoofer: laptop speakers will show you nothing.'},
+     {'no': 'STEP 2', 'title': 'Go low and bind', 'text': 'Play around C 1 to C 3. Hold a key, press the next one: one breath, and the whole instrument slides into the new note.'},
+     {'no': 'STEP 3', 'title': 'Lean in', 'text': 'Press harder into a held key and it blows harder. Then click the arrows in the display for the other sounds.'}],
+    [S('THE FLUTE', 'The instrument', 'orange', 'flute', 'Not a video. It plays along. Better than I would.', [
+        ['THE FLUTE', 'Its keys follow your notes, your breath glows in the open holes, deep notes draw rings in the water.']]),
+     S('BODY', 'The body', 'yellow', 'body', 'Three things that sound, one breath that moves them.', [
+        ['PIPE', 'The blown pipe: the voice you hear. Down for a dark rumble, up for the front row.'], ['SUB', 'An organ pipe an octave below the note. You feel it before you hear it.'], ['AIR', 'The breath that rushes through the tube.']]),
+     S('PLAYER', 'The player', 'green', 'player', 'Lips, fingers and a very big pair of lungs.', [
+        ['BITE', 'How hard the lips press. Left: round and soft. Right: brass, growl, attitude.'], ['GLIDE', 'How long a bound note slides into the next one. Hold a key, press the next: left almost at once, right a long slow slide.'], ['KEYS', 'The big padded keys closing. Up for a player sitting next to you, zero for none.']]),
+     S('SPACE, OUT', 'The room and the end', 'blue', 'out', 'Where it stands, and how much of it you get.', [['ROOM', 'The hall around it. The lows stay dry, so it stays clear.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('SAG, TAPE', 'The rail', 'yellow', 'rail', 'Two switches beside the name, and a display that is a menu.', [
+        ['SAG', 'The breath that has to build up first: off, light, medium, heavy. Every note gets its own: a little late, its own time to stand. It belongs to your playing, not to the sound.'],
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. Off, light, warm, dark. No hiss, no crackle.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list and for MPE. While you turn a knob it shows the value.'], ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'], ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'Blow', 'text': 'Key pressure, a breath controller (CC 2) or expression (CC 11) blow harder and softer. The mod wheel adds vibrato.'},
+     {'icon': 'phone', 'title': 'MPE', 'text': 'On by default, bend 48: pressure and bend belong to the finger. Switch it in the display\'s menu.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any knob, pick MIDI Learn, move a knob on your controller.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Feels late?', 'text': 'That is SAG. Set it to light or off; it remembers your choice.'}, {'icon': 'ear', 'title': 'No slide?', 'text': 'Keep the first key down while you press the next one. And it has one mouth: chords won\'t work.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The plain instrument. Start here'], ['WHALE SONG', 'Soft lips, long slides, a big hall'], ['FOG HORN', 'Hard lips, loud pipe, a harbour at night'], ['ENGINE ROOM', 'Dry and close, with the keys right beside you']]},
+     {'summary': 'The engine', 'rows': [['Voices', 'One. It is one flute, and it is big enough'], ['Range', 'Best from MIDI note 24 to 60 (C 1 to C 4 when C 4 is middle C)'], ['Samples', 'None. Pipe, organ pipe, air, keys and room are calculated'], ['The organ pipe', 'From HEILANDZACK, measured on recordings from the GrandOrgue community, CC BY-SA'], ['CPU', 'Next to nothing when nothing sounds']]}],
+    env=None, cc74=False, sec_text='The instrument on top, one rail, eight knobs below.', sec_say='Eight knobs in mother of pearl. Real sea life after all.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='KAVIAR by swtdr34mz.')
+M['kaviar']['tips'] = {k: v for c in M['kaviar']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k != '? AND THE CUP'}
 # ========================================================================================================== HEISSE LUFT ===
 M['heisse-luft'] = manual('heisse-luft', 'HEISSE LUFT',
     'A tenor saxophone, solo: dark, smoky, one player and one breath. The notes are real recordings, how they are played is calculated while you play. The keys on the picture follow a real tenor\'s fingering.',
