@@ -2994,6 +2994,50 @@ M['fluegelschlag'] = manual('fluegelschlag', 'FLÜGELSCHLAG',
     disclaimer='FLÜGELSCHLAG by swtdr34mz. Resonances measured on the Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0).')
 M['fluegelschlag']['tips'] = {k: v for c in M['fluegelschlag']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
 
+# ========================================================================================================== HEISSE LUFT ===
+M['heisse-luft'] = manual('heisse-luft', 'HEISSE LUFT',
+    'A tenor saxophone, solo: dark, smoky, one player and one breath. The notes are real recordings, how they are played is calculated while you play. The keys on the picture follow a real tenor\'s fingering.',
+    'Hi. I\'m <b>P0TI</b>. A saxophone runs on hot air. So does this manual. We\'ll get along.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEISSE LUFT on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Bind two notes', 'text': 'Hold a key, press the next one. One breath, two notes. Let go and play again: a new breath, and he slides in from below.'},
+     {'no': 'STEP 3', 'title': 'Turn PUMPE', 'text': 'Down for half breath, up for the roof. Press harder into a held key and he blows harder. Then click the arrows in the display for the other sounds.'}],
+    [S('THE WORKS', 'The instrument', 'orange', 'works', 'Not a video. The keys move with what you play.', [
+        ['THE WORKS', 'The keys close as on a real tenor: low notes close them all, high ones open them. They glow with the breath.']]),
+     S('PUMPE', 'The breath', 'orange', 'pump', 'The big one. Everything hangs on it.', [
+        ['PUMPE', 'How hard he blows: tone, bite, loudness and growl hang on it. The lights round it show the breath.']]),
+     S('TONE', 'Tone', 'yellow', 'tone', 'The body and the mouth.', [['BOTTOM', 'The weight of the low notes.'], ['MOUTH', 'How far the mouth moves with every note.']]),
+     S('BREATH', 'Breath', 'grey', 'breath', 'What comes out beside the tone.', [['AIR', 'The breath you hear beside the tone.'], ['GROWL', 'The throat sings along when you blow hard.']]),
+     S('PLAYER', 'The player', 'green', 'player', 'His habits. Good ones, for once.', [['SCOOP', 'How far a new phrase starts from below.'], ['VIBRATO', 'The jaw, late and on held notes.']]),
+     S('STAGE', 'The stage', 'blue', 'stage', 'Where he stands. Alone, of course.', [['ROOM', 'Down: dry. Middle: a dark, empty room at night. Past the middle: the whole city, long and wide.'], ['VOLUME', 'The level at the end. It is not part of a sound.']]),
+     S('SAG, TAPE', 'The rail', 'yellow', 'rail', 'Two switches beside the name, and a display that is a menu.', [
+        ['SAG', 'The breath that has to build up first: off, light, medium, heavy. Every note gets its own: a little late, its own time to speak. It belongs to your playing, not to the sound.'],
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. Off, light, warm, dark. No hiss, no crackle.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list and the MPE switch.'], ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'], ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'Blow', 'text': 'Aftertouch blows harder. A breath controller (CC 2) takes over the whole breath. CC 11 fades, the mod wheel adds vibrato.'},
+     {'icon': 'phone', 'title': 'MPE', 'text': 'On by default: pressure and bend belong to the finger. Switch it in the display\'s menu.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any knob, pick MIDI Learn, move a knob on your controller.'}, SIZE],
+    [{'icon': 'ear', 'title': 'Feels late?', 'text': 'That is SAG. Set it to light or off; it remembers your choice.'}, {'icon': 'ear', 'title': 'Sounds stiff?', 'text': 'Bind the notes, leave gaps to breathe, and press into the long ones. He has only one mouth: chords won\'t work.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The plain tenor. Start here'], ['LAST TRAIN', 'A ballad, half breath, close to you'], ['ROOFTOP', 'The lungs out, with growl'], ['BASEMENT', 'Low lines with a fat bottom'], ['NIGHT RAIN', 'Slow and singing, the whole city as the room']]},
+     {'summary': 'The engine', 'rows': [['Voices', 'One. It is a saxophone'], ['Range', 'Best from MIDI note 44 to 88 (G sharp 1 to E 5 when C 3 is middle C). Beyond that it stretches'], ['Recordings', 'Versilian Community Sample Library, tenor saxophone, CC0'], ['Calculated', 'Breath, bound notes, scoop, vibrato, growl, SAG, the fat bottom, the room and the city, TAPE'], ['CPU', 'Next to nothing when nothing sounds']]}],
+    env=None, cc74=False, sec_text='The instrument on top, one rail, nine knobs below.', sec_say='Nine knobs, and the one in the middle is gold. I applied for that position. They said I lack breath.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='HEISSE LUFT by swtdr34mz. Recordings: Versilian Community Sample Library, CC0.')
+M['heisse-luft']['tips'] = {
+    'SAG': 'The breath that has to build up first: off, light, medium, heavy. Every note gets its own: a little late, its own time to speak. It belongs to your playing, not to the sound.',
+    'TAPE': 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle.',
+    'PUMPE': 'How hard he blows. Left: half breath, dark and airy. Right: bright, with bite, up to the growl. Pressure on the key, a breath controller or an MPE keyboard blow on top of it. The lights show the breath.',
+    'BOTTOM': 'The weight of the low notes: a stronger ground tone and a still one an octave below. Fades out towards the top.',
+    'MOUTH': 'How far the mouth moves with every note. More: the notes speak.',
+    'AIR': 'The breath you hear beside the tone.',
+    'GROWL': 'The throat sings along. Comes in when you blow hard; the further up, the earlier.',
+    'SCOOP': 'New phrases start from below and slide up into the note. Bound notes do not.',
+    'VIBRATO': 'The jaw. It comes late, on held notes only. The mod wheel adds more.',
+    'ROOM': 'A dark, empty room at night. Down: dry. Past the middle: the whole city, long and wide.',
+    'VOLUME': 'The level at the end. Not part of a sound.',
+    'THE DISPLAY': 'The sound that is loaded. Click: all sounds, your own ones, MPE on or off.',
+    'SAVE': 'Keeps the sound under a name of yours. Updates leave it alone.',
+    'THE WORKS': "The keys follow your notes, close to a real tenor's fingering. Keys that are down glow with the breath.",
+}
 # ========================================================================================================== HEILANDZACK ===
 M['heilandzack'] = manual('heilandzack', 'HEILANDZACK',
     'A church organ you don\'t need a diploma for: five drawstops, eight knobs, a church at night. Every pipe is calculated while you play, wind included. No samples. The pipes on the picture light up while they speak.',

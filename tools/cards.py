@@ -26,6 +26,7 @@ CARDS = {
     "SCHALL-RAUM": ("schall-raum.jpg", "panel.png"),
     "TIMEZONE": ("timezone.jpg", "panel-0.png"),
     "NACHTEULE": ("nachteule.jpg", "swing.png"),
+    "HEISSE-LUFT": ("heisse-luft.jpg", "panel.png"),
     "FLUEGELSCHLAG": ("fluegelschlag.jpg", "swing.png"),
     "PUSTEKUCHEN": ("pustekuchen.jpg", "play.png"),
     "HEILANDZACK": ("heilandzack.jpg", "play.png"),
@@ -60,7 +61,7 @@ def newest_panel(repo):
 
 
 # the whole panel, not its top left: long racks whose name stands at the far right, and fronts of nearly 16:9
-WHOLE = {"durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg", "pustekuchen.jpg", "heilandzack.jpg", "heiligs-blechle.jpg", "fluegelschlag.jpg", "grain-piano-vst.jpg"}
+WHOLE = {"heisse-luft.jpg", "durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg", "pustekuchen.jpg", "heilandzack.jpg", "heiligs-blechle.jpg", "fluegelschlag.jpg", "grain-piano-vst.jpg"}
 
 
 def card(png, whole=False):
