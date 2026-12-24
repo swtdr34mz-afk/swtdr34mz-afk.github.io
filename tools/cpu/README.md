@@ -20,6 +20,17 @@ the measuring program and its workflow, written for PROBLEM-12: class and parame
 
 D4WN 8.2 fixed something else: on every Mac the graphics card had been left out since 3.5 and the processor drew it all.
 
+## The general bench (24 Dec 2026)
+`host/` loads any finished VST3 like a DAW and measures it: nothing touched (idle), notes, one and ten knobs automated, the window
+resized; percent of one core. Push a branch `bench/<name>` whose `tools/cpu/list.txt` names the plugins (`host/scan.py`: release
+against a build run, on the same machine, with a picture of each); the workflow is `cpu-scan.yml`. The columns in STATUS.md
+are before -> after on Windows.
+- swtd-common `SwtdPicture.h` holds changes 1 and 2 for all (`swtd::picture`, `soft`, `SoftWindow`, `Settle`). `main` has it;
+  move `stable` to it only when the round is released.
+- **Not enough where the panel is painted live**: KONSEQUENT 73, CRUISE and SCHULTZ got slower at first. The whole panel has to be
+  kept as one picture (`KeptPanel.h` in SCHULTZ), and displays and lamps repaint only when what they show changes.
+- Resizing gets a little slower on Windows for most (the processor stretches the picture).
+
 ## Traps
 - Measure with the editor inside an **opaque** parent (`Host` in bench.cpp). A bare editor counts as transparent, Windows then
   redraws all of it every time and the numbers are nonsense.

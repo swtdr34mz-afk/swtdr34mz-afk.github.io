@@ -1522,7 +1522,7 @@ M['oberbuergermeister'] = manual('oberbuergermeister', 'OBERBÜRGERMEISTER',
 
 def _jd_pages():
     pages, cur = {}, None
-    for line in open('/tmp/man/jd/pages.txt'):
+    for line in open(os.path.dirname(os.path.abspath(__file__)) + '/jd/pages.txt'):
         line = line.rstrip('\n')
         if line.startswith('== '):
             cur = line[3:]; pages[cur] = []
@@ -1531,7 +1531,7 @@ def _jd_pages():
             pages[cur].append([t[1:-1], ', '.join(i.title() for i in items)])
     return pages
 _jp = _jd_pages()
-_jw = json.load(open('/tmp/man/waves.json'))
+_jw = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/jd/waves.json'))
 M['jd-nein'] = manual('jd-nein', 'JEIN',
     'A 24-voice synth in the spirit of the Roland JD-990. Four synths in every sound, 89 waves, shiny effects. Free.',
     'Hi. I\'m <b>P0TI</b>. A knob. I\'ve explained 30 synths this week and played none of them. No hands, you see. Anyway. Let\'s get this over with.',
@@ -2862,6 +2862,51 @@ M['nachteule'] = manual('nachteule', 'NACHTEULE',
 M['nachteule']['tips'] = {k: v for c in M['nachteule']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
 M['nachteule']['tips']['CLEAR LOW'] = M['nachteule']['tips'].pop('CL')
 
+# ====================================================================================================== HEILIGS BLECHLE ===
+M['heiligs-blechle'] = manual('heiligs-blechle', 'HEILIGS BLECHLE',
+    'Trumpet, trombone, French horn and tuba, an ensemble with its own mixer and a deep choir, in a city that never sees the sun. The soloists are recorded notes, bound by a player who follows your keys. The deep choir is calculated while you play.',
+    'Hi. I\'m <b>P0TI</b>. Brass is a pipe, a funnel and someone out of breath. I\'m a potentiometer. I don\'t breathe. I\'ve been told it shows.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEILIGS BLECHLE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Hold a chord', 'text': 'Both hands. Every key gets a player of its own, and no two of them start exactly together. That\'s <b>SAG</b>. People do that.'},
+     {'no': 'STEP 3', 'title': 'Pick another', 'text': 'Click a bell. The big one in the middle is the <b>DEEP CHOIR</b>. Hold something low. Sit down first.'}],
+    [S('THE CITY', 'The bells', 'yellow', 'city', 'Eight bells above a dark city. Click one to play it. It glows as hard as it is blown.', [
+        ['Trumpet and trombone', 'Above, left and right.'],
+        ['Tuba and French horn', 'The two big ones, left and right.'],
+        ['DEEP CHOIR', 'The great bell in the middle: tubas, low trombones, horns and a flugelhorn, a small section for every key. Made for slow, low chords.'],
+        ['ENSEMBLE', 'The three small ones: the whole band over the keyboard. Tuba at the bottom, then trombones, horns, trumpets on top.'],
+        ['MIXER', 'Below the great bell while the ENSEMBLE plays: four faders with meters, one for each kind of instrument. It is saved with the sound. CITY brings the bells back.']]),
+     S('THE MIXER', 'The mixer', 'orange', 'mixer', 'Four faders. Too much tuba is a matter of opinion. Now it\'s yours.', [
+        ['The faders', 'Tuba, trombone, French horn, trumpet. Double-click: back to 0. All the way down: off.'],
+        ['The lamps', 'How loud each of them is right now.']]),
+     S('NAME RAIL', 'The middle', 'yellow', 'rail', 'Two lamps, one display.', [
+        ['SAG', 'The breath that has to build up first: off, light, medium, heavy. Every note gets its own: a little late, its own time to speak, its own tongue, another recording. It belongs to your playing, not to the sound.'],
+        ['CL', 'Clean up. Keeps low chords clear: only the lowest note keeps its full weight, the ones above it make room.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('PLAY', 'Play', 'green', 'sec0', 'One player, or many.', [
+        ['SOLO', 'One player. Held notes are bound in one breath. Let a key go and the line returns to the one you still hold.'],
+        ['POLY', 'Every key gets a player of its own: chords.'],
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.'],
+        ['SLIDE', 'How far a bound note glides in SOLO. Off in every sound, turn it up when you want it. The trombone really moves its slide, the others only lean on the lips.'],
+        ['TONGUE', 'How the note starts: down for a soft breath, up for a hard tongue.']]),
+     S('SOUND', 'Sound', 'red', 'sec1', 'From velvet to scrapyard.', [
+        ['METAL', 'Dark and round, or bright and brassy.'], ['BODY', 'The weight below. Down for slim, up for fat. Not in the DEEP CHOIR.'], ['LIFE', 'How human it is: pitch and strength wander a little.']]),
+     S('VIBRATO', 'Vibrato', 'purple', 'sec2', 'It comes in late, as a player does it.', [
+        ['DEPTH', 'How deep it gets. The mod wheel adds more.'], ['RATE', 'How fast it is, 3 to 7 Hz.']]),
+     S('ROOM', 'Room', 'blue', 'sec3', 'Where they stand.', [['HALL', 'How much of the hall you hear, the stage around the players included.'], ['SIZE', 'From a small room to a hall.']]),
+     S('OUT', 'Out', 'grey', 'sec4', 'The last two before the cable.', [
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle. At zero it is off.'], ['VOLUME', 'What goes out.']])],
+    [{'icon': 'hand', 'title': 'Blow harder', 'text': 'Key pressure swells the tone and turns it to metal. A breath controller (CC 2) or expression (CC 11) works too.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'No chords?', 'text': 'Then you are in SOLO. One player, one note. Press POLY.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The trumpet, POLY. Start here'], ['DEEP CHOIR', 'Low brass, a big room. Hold a chord and wait'], ['ENSEMBLE', 'Everybody. Left hand low, right hand tune, then the mixer'], ['NIGHT TRUMPET', 'A soft trumpet, late, in a hall']]},
+     {'summary': 'The engine', 'rows': [['The soloists', '460 recorded notes. A player binds them, tunes them and never plays the same beginning twice in a row'], ['The deep choir', 'Calculated, every overtone of it'], ['Balance', 'Low players hold back when somebody plays above them'], ['Trumpet notes', 'University of Iowa Musical Instrument Samples'], ['Trombone, horn and tuba notes', 'TinySOL by C. E. Cella, D. Ghisi, V. Lostanlen, F. Lévy, J. Fineberg and Y. Maresz, CC BY 4.0, cut and evened out']]}],
+    env=None, cc74=False, sec_text='The city on top, two lamps in the middle, one row of knobs.', sec_say='Click a section\'s name and it zooms in. Eleven knobs in the dark. I feel seen. I don\'t like it.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='HEILIGS BLECHLE by swtdr34mz.')
+
 # ========================================================================================================== PUSTEKUCHEN ===
 M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
     'Eight woodwinds in an open case: five flutes from concert to contrabass, oboe, cor anglais and bassoon, plus a deep choir and an ensemble. Everything is calculated while you play, breath included. No samples. The keys on the picture follow your fingers.',
@@ -2874,15 +2919,20 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
         ['The reeds', 'Oboe, cor anglais and bassoon. With SLIDE up they only pull a note briefly with the lips. No long slides. They have standards.'],
         ['The keys', 'They close and open with your notes, close to a real player\'s fingering.'],
         ['The dandelion', 'It loses seeds when you blow. It always grows back. I\'m told that\'s healthy.']]),
+     S('THE MIXER', 'The mixer', 'orange', 'mixer', 'Three faders for the ENSEMBLE. The MIXER button is in the case while it plays, CASE leads back.', [
+        ['DEEP FLUTES', 'How loud the choir at the bottom is. All the way down: off.'], ['ALTO FLUTES', 'How loud the middle is.'], ['SOLO FLUTE', 'How loud the melody on top is. The mix is saved with the sound.']]),
      S('NAME RAIL', 'The middle', 'yellow', 'rail', 'Two groups, one display.', [
         ['DEEP CHOIR', 'Contrabass, bass and alto flutes together over the whole keyboard. Made for low chords. The same button again: back to your solo instrument.'],
         ['ENSEMBLE', 'Layers over the keyboard: the low flutes of the choir at the bottom, alto flutes in the middle, a solo flute on top for the melody. Chords up there get a flute for every key. The choir alone, everywhere: DEEP CHOIR.'],
+        ['SAG', 'The breath that has to build up first: off, light, medium, heavy. Every note gets its own: a little late, its own time to speak, a little below at first. A chord becomes a group of people. DEEP CHOIR is loaded with SAG and CL off.'],
+        ['CL', 'Clean up. Keeps low chords clear: only the lowest note keeps its full weight, the ones above it make room.'],
         ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
         ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
         ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
      S('PLAY', 'Play', 'orange', 'sec0', 'One player, or many.', [
         ['SOLO', 'One player. Held notes are bound in one breath. Let a key go and the line returns to the one you still hold. While a choir plays: back to your solo instrument.'],
         ['POLY', 'Every key gets a player of its own: chords.'],
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.'],
         ['SLIDE', 'How long a bound note glides, blown and not bent. Off in every sound, turn it up when you want it. Fast runs stay clean on their own. Pressure hurries it. DEEP CHOIR does not slide.']]),
      S('BREATH', 'Breath', 'cyan', 'sec1', 'The part that makes it alive.', [
         ['AIR', 'The breath in the tone.'], ['LIFE', 'How human it is: small swells, gusts, lungs that empty.'], ['INHALE', 'The breath the player takes before a phrase. Down for ghosts. DEEP CHOIR never lets you hear it.']]),
@@ -2890,21 +2940,22 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
         ['DEPTH', 'How deep it gets. The mod wheel adds more.'], ['RATE', 'How fast it is, 3 to 7 Hz.']]),
      S('TONE', 'Tone', 'red', 'sec3', 'One knob. Imagine the peace.', [['WARM', 'Dark and round, or open and bright.']]),
      S('ROOM', 'Room', 'blue', 'sec4', 'Where they stand.', [['MIX', 'How much of the room you hear.'], ['SIZE', 'From a small room to a hall.']]),
-     S('OUT', 'Out', 'grey', 'sec5', 'What belongs to your setup, not to a sound.', [
-        ['VOLUME', 'What goes out.'], ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.']])],
+     S('OUT', 'Out', 'grey', 'sec5', 'The last two before the cable.', [
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle. At zero it is off.'], ['VOLUME', 'What goes out.']])],
     [{'icon': 'hand', 'title': 'Blow harder', 'text': 'Key pressure swells the tone. A breath controller (CC 2) or expression (CC 11) works too.'},
      {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
      {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
     [{'icon': 'ear', 'title': 'No chords?', 'text': 'Then you are in SOLO. One player, one note. Press POLY.'}, LOST, SAVEIT],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The bass flute, solo. Start here'], ['DEEP CHOIR', 'Low flutes, a big room. Hold a chord and wait'], ['ENSEMBLE', 'Low flutes below, a melody flute above. Left hand chords, right hand tune'], ['BASSOON', 'The low reed, solo']]},
      {'summary': 'The engine', 'rows': [['Solo and poly', '48 overtones a player, each with a life of its own, plus air, tongue and keys'], ['The choir', 'A jet of air against an edge, and a tube that answers'], ['Where to play', 'Flute from C4, alto from G3, bass from C3, contra-alto from G2, contrabass from C2, oboe from Bb3, cor anglais from E3, bassoon from Bb1. They go further. Nobody stops you'], ['Ensemble', 'Choir below A3, alto flutes from A3, the solo flute from G4 (middle C is C4), more flutes when you hold more keys'], ['Method', 'No samples']]}],
-    env=None, cc74=False, sec_text='The case on top, the choirs in the middle, one row of knobs.', sec_say='Click a section\'s name and it zooms in. Ten knobs in grenadilla. They smell expensive, I assume.',
+    env=None, cc74=False, sec_text='The case on top, the choirs in the middle, one row of knobs.', sec_say='Click a section\'s name and it zooms in. Eleven knobs in grenadilla. They smell expensive, I assume.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='PUSTEKUCHEN by swtdr34mz.')
 _t = {k: v for c in M['pustekuchen']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and k != '? AND THE CUP'}
 _t['VIBRATO'], _t['ROOM'] = _t.pop('DEPTH'), _t.pop('MIX')
 _t['THE CASE'] = 'Click an instrument to play it. Its keys follow your notes, the dandelion follows your breath.'
 _t['INHALE'] = 'The breath the player takes before a phrase. Not in DEEP CHOIR.'
+_t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each group. It is saved with the sound.'
 M['pustekuchen']['tips'] = _t
 
 # ======================================================================================================== FLUEGELSCHLAG ===
@@ -2987,6 +3038,47 @@ M['heisse-luft']['tips'] = {
     'SAVE': 'Keeps the sound under a name of yours. Updates leave it alone.',
     'THE WORKS': "The keys follow your notes, close to a real tenor's fingering. Keys that are down glow with the breath.",
 }
+# ========================================================================================================== HEILANDZACK ===
+M['heilandzack'] = manual('heilandzack', 'HEILANDZACK',
+    'A church organ you don\'t need a diploma for: five drawstops, eight knobs, a church at night. Every pipe is calculated while you play, wind included. No samples. The pipes on the picture light up while they speak.',
+    'Hi. I\'m <b>P0TI</b>. Sixty-one pipes, and they all get to shine. I get to explain them. By candlelight. Nobody thought of my eyes.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HEILANDZACK on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Hold a low chord', 'text': 'Slowly. Left hand low, right hand calm. That\'s <b>BREATH</b>, it opens with that one for a reason.'},
+     {'no': 'STEP 3', 'title': 'Pull another stop', 'text': 'Click a porcelain knob while you still hold the chord. The old pipes ring out, the new ones take over.'}],
+    [S('THE CHURCH', 'The church', 'blue', 'church', 'An organ, candles, windows, and nobody else there.', [
+        ['The pipes', 'Sixty-one, one for every key from C2 to C7. The lowest stand in the middle and at the sides. They light up at the mouth while they speak.'],
+        ['A click', 'On a pipe plays it. No, you may not lean on it.'],
+        ['The dust', 'It rises when a pipe speaks. Nobody has cleaned up there since the consecration.']]),
+     S('NAME RAIL', 'The middle', 'yellow', 'rail', 'A plate, a name, a display.', [
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('STOPS', 'Stops', 'orange', 'sec0', 'Five registrations. One is always out.', [
+        ['BREATH', 'A carpet of bass and air under calm, dark flutes. Made for slow, deep chords.'],
+        ['WARM', 'Soft flutes and stopped pipes. Round, quiet, close.'],
+        ['CHORALE', 'Principals, the voice an organ is known for. Clear enough to sing to.'],
+        ['DEEP', 'Big, low pipes under soft flutes. For low, long notes.'],
+        ['FULL', 'All of it, trumpets and mixture included. Mind the neighbours.']]),
+     S('PIPES', 'Pipes', 'red', 'sec1', 'In the middle BASS, SHINE and WIND are as the pipes were voiced.', [
+        ['BASS', 'The pedal: the lowest key you hold, up to D4, plays the big pipes by itself. Louder or softer, 9 dB each way.'],
+        ['SHINE', 'Dark to the left, bright to the right.'],
+        ['WIND', 'How much air you hear, most of all in the bass. The mod wheel adds more while you play.'],
+        ['TREMULANT', 'Shakes the wind like a real tremulant. The bass stays calm.']]),
+     S('CHURCH', 'Church', 'purple', 'sec2', 'The building. No heating.', [['MIX', 'How much of the church you hear.'], ['SIZE', 'From a chapel to a cathedral.']]),
+     S('OUT', 'Out', 'grey', 'sec3', 'The way out.', [
+        ['SWELL', 'The box around the pipes: closed is softer and darker. The expression pedal moves it too.'],
+        ['VOLUME', 'What goes out. It is not part of a sound.']])],
+    [{'icon': 'hand', 'title': 'No feet needed', 'text': 'The lowest key plays the pedal pipes. Leave some room between it and the next one, the bass will thank you.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Hit it harder?', 'text': 'Changes nothing. An organ doesn\'t care how hard you play. SWELL and the expression pedal do loud and soft.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'BREATH as it was voiced. Start here'], ['SILENT NIGHT', 'WARM in a slightly larger church'], ['MIDNIGHT MASS', 'DEEP, darker, with more wind'], ['HALLELUJAH', 'FULL. You will know when']]},
+     {'summary': 'The engine', 'rows': [['The pipes', 'Up to 40 overtones each, with the attack, unrest and wind measured on real pipes'], ['The church', 'In BREATH every single pipe is voiced in it, as an organ builder does'], ['Sustain pedal', 'Works. A real organ has none. Don\'t tell anyone'], ['Method', 'No samples'], ['CPU', 'Nothing sounds, nothing is calculated']]},
+     {'summary': 'Where the numbers come from', 'rows': [['Measured on', 'Free recordings of real pipes: the organ of the Pite&aring; School of Music by Lars Palo, Graham Goode and Panos Ghekas (CC BY-SA 2.5), the GrandOrgue demo set by Lars Palo (CC BY-SA 2.5), the Huber organ extension by sclause2412 (CC BY-SA 4.0)'], ['In the plugin', 'Only the numbers. No recording']]}],
+    env=None, cc74=False, sec_text='The organ on top, one rail, stops and knobs below.', sec_say='Five stops, eight knobs. I counted twice. It was quiet in there.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='HEILANDZACK by swtdr34mz. Pipes measured on recordings from the GrandOrgue community, CC BY-SA.')
+M['heilandzack']['tips'] = {k: v for c in M['heilandzack']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and k != '? AND THE CUP'}
 
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
