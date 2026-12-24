@@ -3004,7 +3004,7 @@ M['kaviar'] = manual('kaviar', 'KAVIAR',
     [S('THE FLUTE', 'The instrument', 'orange', 'flute', 'Not a video. It plays along. Better than I would.', [
         ['THE FLUTE', 'Its keys follow your notes, your breath glows in the open holes, deep notes draw rings in the water.']]),
      S('BODY', 'The body', 'yellow', 'body', 'Three things that sound, one breath that moves them.', [
-        ['PIPE', 'The blown pipe: the voice you hear. Down for a dark rumble, up for the front row.'], ['SUB', 'An organ pipe an octave below the note. You feel it before you hear it.'], ['AIR', 'The breath that rushes through the tube.']]),
+        ['PIPE', 'The blown pipe: the voice you hear. Down for a dark rumble, up for the front row.'], ['SUB', 'An organ pipe an octave below the note. You feel it before you hear it. It fades out below F 1, where the pipe is deep enough by itself, and at the very bottom it holds the note.'], ['AIR', 'The breath that rushes through the tube.']]),
      S('PLAYER', 'The player', 'green', 'player', 'Lips, fingers and a very big pair of lungs.', [
         ['BITE', 'How hard the lips press. Left: round and soft. Right: brass, growl, attitude.'], ['GLIDE', 'How long a bound note slides into the next one. Hold a key, press the next: left almost at once, right a long slow slide.'], ['KEYS', 'The big padded keys closing. Up for a player sitting next to you, zero for none.']]),
      S('SPACE, OUT', 'The room and the end', 'blue', 'out', 'Where it stands, and how much of it you get.', [['ROOM', 'The hall around it. The lows stay dry, so it stays clear.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
