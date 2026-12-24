@@ -33,12 +33,12 @@ code{background:var(--panel);padding:1px 5px;border-radius:4px}
 <p>D4WN is a DAW for making music until the sun comes up. Every SWTD plugin is in it and found by itself.
 This page explains every part of it. The help line at the bottom of the window always says what is under the mouse,
 and the <strong>tour</strong> (SETUP &gt; HOLOGRAM) walks you through the basics in two minutes.</p>
-<p>Updated for D4WN 9.6.</p>
-<nav class="toc"><a href="#first-start">First start</a> <a href="#topbar">THE TOP BAR</a> <a href="#setup">SETUP</a> <a href="#the-frame">THE FRAME</a> <a href="#safe-by-itself">SAFE BY ITSELF</a> <a href="#beat">BEAT</a> <a href="#k1t">K1T</a> <a href="#track">TRACK</a> <a href="#keyeditor">KEY EDITOR</a> <a href="#automation">Automation</a> <a href="#mod">MOD</a> <a href="#note-fx">NOTE FX</a> <a href="#chord-mode-f6">CHORD MODE (F6)</a> <a href="#live">LIVE</a> <a href="#mix">MIX</a> <a href="#assist">ASSIST</a> <a href="#stimmbruch">STIMMBRUCH</a> <a href="#mastering">MASTERING</a> <a href="#another-computer">To another computer</a> <a href="#export">Export</a> <a href="#ear-protection">Ear protection</a> <a href="#old-computer">Old computer</a> <a href="#keys">KEYS</a> <a href="#bugs-and-ideas">Bugs and ideas</a></nav>
+<p>Updated for D4WN 9.7.</p>
+<nav class="toc"><a href="#first-start">First start</a> <a href="#topbar">THE TOP BAR</a> <a href="#setup">SETUP</a> <a href="#the-frame">THE FRAME</a> <a href="#safe-by-itself">SAFE BY ITSELF</a> <a href="#beat">BEAT</a> <a href="#k1t">K1T</a> <a href="#track">TRACK</a> <a href="#keyeditor">KEY EDITOR</a> <a href="#automation">Automation</a> <a href="#mod">MOD</a> <a href="#note-fx">NOTE FX</a> <a href="#chord-mode-f6">CHORD MODE (F6)</a> <a href="#live">LIVE</a> <a href="#mix">MIX</a> <a href="#assist">ASSIST</a> <a href="#stimmbruch">STIMMBRUCH</a> <a href="#mastering">MASTERING</a> <a href="#another-computer">To another computer</a> <a href="#export">Export</a> <a href="#ear-protection">Ear protection</a> <a href="#old-computer">Old computer</a> <a href="#keys">KEYS</a> <a href="#say-it">Say it</a> <a href="#bugs-and-ideas">Bugs and ideas</a></nav>
 <h2 id="first-start">First start</h2>
 <p><strong>WHAT DO YOU WANT TO MAKE?</strong> Pick BEATS, SYNTHS, VOICE and/or GUITAR / BASS and BEGINNER or PRO. D4WN sets up
 the tracks and shows only what you need. Everything else can be added later.</p>
-<p>Keys: <strong>Space</strong> play/stop, <strong>R</strong> record, <strong>C</strong> metronome, <strong>O</strong> loop on / off, <strong>T</strong> tap tempo, <strong>F1-F5</strong> workspaces, <strong>F6</strong> CHORD MODE, <strong>Ctrl+K</strong> find anything (<strong>?</strong> lists all keys), <strong>Ctrl+S</strong> save (<strong>Ctrl+Shift+S</strong> save as), <strong>Ctrl+E</strong> export, <strong>Ctrl+Z / Y</strong> undo / redo.</p>
+<p>Keys: <strong>Space</strong> play/stop, <strong>R</strong> record, <strong>C</strong> metronome, <strong>O</strong> loop on / off, <strong>T</strong> tap tempo, <strong>F1-F5</strong> workspaces, <strong>F6</strong> CHORD MODE, <strong>Ctrl+K</strong> find anything or <a href="#say-it">say what to do</a> (<strong>?</strong> lists all keys), <strong>Ctrl+S</strong> save (<strong>Ctrl+Shift+S</strong> save as), <strong>Ctrl+E</strong> export, <strong>Ctrl+Z / Y</strong> undo / redo.</p>
 <p>Autosave: every two minutes a copy; after a crash D4WN offers the song back.</p>
 <p><strong>Controllers</strong>: plug one in and play. The pads play the selected drum machine's voices, the 8 knobs follow the selected track's best knobs (with pick-up). A Launchkey MK4 is set up by itself; other controllers learn their knobs when you turn them once (SETUP &gt; CONTROLLERS).</p>
 <p><strong>The start screen</strong> lists your songs, newest first. <strong>DEFAULT FOLDER</strong> shows where new songs are saved.
@@ -427,8 +427,16 @@ NONE, DUO, TRIO and FULL set all four.</td></tr>
 <li><b>WIDTH:</b> the wider the cloud, the wider the song. The line in the middle is the bass, it stays mono.</li>
 <li><b>MAXIMIZER:</b> the song between two plates. Where they glow, the limiter works.</li>
 </ul>
-<p><strong>LISTEN AND MASTER</strong> listens to your mix
-and sets everything; targets -14 / -10 / -8 LUFS. <strong>REFERENCE</strong>: load a song you like and switch A/B at the same
+<p><strong>LISTEN AND MASTER</strong>: play the loudest, fullest part. D4WN listens for 15 seconds (a shorter loop is fine too) and finds out what it is: only drums, only a bass, a voice alone, one instrument alone, chords, drums and bass, or a whole song. Then it tries several masters, holds each against your mix at the same loudness and keeps the one that still has the bass and the punch of your mix. Sometimes that is your sound as it is, only at the right level.</p>
+<img src="img/listen.jpg" alt="The report of LISTEN AND MASTER: what it heard, what it did, bass and punch afterwards">
+<ul>
+<li><b>HEARD:</b> what it took your music for. Wrong? Click it, say what it is, and it thinks again.</li>
+<li><b>-14 / -10 / -8 LUFS:</b> the target. It goes there as long as the music stands it. LOUDER WOULD HURT IT means it stopped before.</li>
+<li><b>CHARACTER:</b> a taste on top. After listening, a click thinks again with the same 15 seconds.</li>
+<li><b>Ctrl+Z:</b> takes the master back.</li>
+</ul>
+<p>A song you mastered before 9.7 sounds as it did, until you click LISTEN AND MASTER or a character.</p>
+<p><strong>REFERENCE</strong>: load a song you like and switch A/B at the same
 loudness. <strong>PHONE</strong>: hear the mix on your phone (STR34M1X).</p>
 <p><strong>CHECK</strong>: hear the mix the way others will - on a PHONE, EARBUDS, a LAPTOP, in a CAR or a CLUB - and how SPOTIFY,
 YOUTUBE, APPLE or TIDAL would turn it down. CHECK only changes what you hear, never the export.</p>
@@ -467,11 +475,21 @@ REFERENCE - they are for your ears only.</p>
 <tr><td>I (key editor)</td><td>STEP on / off</td></tr>
 <tr><td>F (key editor)</td><td>fold to the used pitches</td></tr>
 <tr><td>L</td><td>LEARN a controller knob</td></tr>
-<tr><td>Ctrl+K</td><td>the command palette</td></tr>
+<tr><td>Ctrl+K</td><td>the command palette: find anything, or say what to do</td></tr>
 <tr><td>Home</td><td>back to bar 1</td></tr>
 <tr><td>Shift+Esc</td><td>PANIC: every note off</td></tr>
 </tbody>
 </table>
+<h2 id="say-it">Say it</h2>
+<p>Ctrl+K takes sentences too, in English and German, without internet. The first line says what will happen, <strong>Enter</strong> does it, and one <strong>Ctrl+Z</strong> takes the whole sentence back. Two tracks could be meant? Then you pick one, it never guesses.</p>
+<ul>
+<li>group kick, snare and hats</li>
+<li>duck the bass to the kick</li>
+<li>mute alles ausser drums</li>
+<li>reverb on the vocals</li>
+<li>tempo 128</li>
+</ul>
+<img src="img/say.jpg" alt="Ctrl+K: which kick is meant?">
 <h2 id="bugs-and-ideas">Bugs and ideas</h2>
 <p>The bug button on the top right sends a report straight into the Discord forum - no login.</p>
 <p><a href="https://github.com/swtdr34mz-afk/D4WN/releases/latest">Download D4WN</a> &middot; <a href="https://discord.gg/QEp8KqBcdG">Discord</a></p>
