@@ -3080,6 +3080,24 @@ M['heilandzack'] = manual('heilandzack', 'HEILANDZACK',
     disclaimer='HEILANDZACK by swtdr34mz. Pipes measured on recordings from the GrandOrgue community, CC BY-SA.')
 M['heilandzack']['tips'] = {k: v for c in M['heilandzack']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and k != '? AND THE CUP'}
 
+
+# UNDO | REDO and D4WN's BEAT in the drum machines (24 Dec 2026): two more signs in each one's Extras
+for _slug, _undo, _beat in [
+    ('drumfruit', 'In the top bar, for steps, song and kit.', 'my pattern lies there as steps, and I add my accents, Color, repeats, locks, shift and swing. The song plays from there too.'),
+    ('hexenkessel', 'In the top bar, for steps, song and kit.', 'my pattern lies there as steps, and I add accents, ratchets, odds, locks, shift and shuffle. The song plays from there too.'),
+    ('hd-0815', 'In the top bar, for steps, chain and kit.', 'my pattern lies there as steps, my chain is the song, and I add ratchets, odds, locks, shuffle and groove.'),
+    ('mf-franzb-r', 'Beside the kit keys, for steps, patterns and kit.', 'my pattern lies there as steps, and I add accents, flams, rolls, shuffle and fills.'),
+    ('pilsner-23', 'In the top bar, for loops, cables and presets.', 'my four loops lie there as steps. Each hit keeps its loudness and its own timing, and the cables play along.'),
+    ('herzrasen', 'In the SEQ view, with a HISTORY list, for whatever you just did to the steps, the song or the kit.', 'my pattern or song lies there as steps, and I add locks, retrigs, conditions, slides and swing.'),
+    ('dauerwelle', 'Beside the views, for steps, patterns and kit.', 'my parts A, B and both fills lie there as steps, and I add swing and humanize.'),
+    ('dampf', 'Beside the name, for everything your hand changes: knobs, steps, cables, presets.', 'the steps of my layers lie there, and I add pitch, chance, ratchets, timing and locks.'),
+    ('t000r', 'In the top bar, for steps and presets.', 'my variations A to H lie there as steps, the chain is the song, and I add chance, HAT TRICK, OFFSIDE, swing, accents and fills.'),
+    ('collapse-vst', 'Beside RESET, for steps, RESET and LOAD.', 'my pattern lies there as steps. The physics stay mine: every hit still pushes its neighbours, drifts and bounces.')]:
+    _ex = next(c for c in M[_slug]['chapters'] if c.get('title') == 'Extras')
+    _ex['signs'] += [
+        {'icon': 'save', 'title': 'UNDO, REDO', 'text': _undo + ' Ctrl/Cmd + Z works too, with Shift to go forward. I forget your mistakes. You should try it.'},
+        {'icon': 'seq', 'title': 'BEAT in D4WN', 'text': 'Load me in D4WN and open BEAT: ' + _beat + ' A step changed on one side is there on the other.'}]
+
 if __name__ == '__main__':
     os.makedirs('/tmp/man/json', exist_ok=True)
     for slug in (sys.argv[1:] or list(M)):
