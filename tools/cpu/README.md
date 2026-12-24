@@ -25,11 +25,14 @@ D4WN 8.2 fixed something else: on every Mac the graphics card had been left out 
 resized; percent of one core. Push a branch `bench/<name>` whose `tools/cpu/list.txt` names the plugins (`host/scan.py`: release
 against a build run, on the same machine, with a picture of each); the workflow is `cpu-scan.yml`. The columns in STATUS.md
 are before -> after on Windows.
-- swtd-common `SwtdPicture.h` holds changes 1 and 2 for all (`swtd::picture`, `soft`, `SoftWindow`, `Settle`). `main` has it;
-  move `stable` to it only when the round is released.
+- swtd-common `SwtdPicture.h` holds changes 1 and 2 for all (`swtd::picture`, `soft`, `SoftWindow`, `Settle`). `main` and `stable` have it.
 - **Not enough where the panel is painted live**: KONSEQUENT 73, CRUISE and SCHULTZ got slower at first. The whole panel has to be
   kept as one picture (`KeptPanel.h` in SCHULTZ), and displays and lamps repaint only when what they show changes.
-- Resizing gets a little slower on Windows for most (the processor stretches the picture).
+- Dragging the window: from the second step on `SoftWindow` hangs one picture of the whole editor on it and only stretches that
+  (Windows only; the quick way of stretching - the smooth one took HERZRASEN 0.06 s a step, the quick one 0.03). Without it 47 of 81
+  were slower to drag than before. Judge `drag_med` / `drag_max` too: a hitch at the start (DRUMFRUIT, 0.25 s) is a reason to skip.
+- TIMEZONE prepares its other eras after opening: on one core and longer now (36 s instead of 15 s on all cores). `CPU_WAIT` is
+  240 s in the bench for that; a shorter wait counts it as idle load.
 
 ## Traps
 - Measure with the editor inside an **opaque** parent (`Host` in bench.cpp). A bare editor counts as transparent, Windows then
