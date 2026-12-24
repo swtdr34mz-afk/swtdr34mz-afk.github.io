@@ -8,7 +8,7 @@ The file: its first line '# Title' is the post's title, the rest its text.
   python3 tools/discord_post.py announcements/FILE.md vst [--dry]
 The channel's webhook: DISCORD_WEBHOOK_VST / _MPC / _FM1.
 """
-import json, os, sys, urllib.request
+import json, os, re, sys, urllib.request
 
 COLOR = 0x22E5FF
 path, area = sys.argv[1], sys.argv[2].lower()
@@ -18,7 +18,7 @@ title = lines[0].lstrip("# ").strip() if lines and lines[0].startswith("#") else
 text = "\n".join(lines[1:] if title else lines).strip()
 # a picture beside the file (same name, .png): shown large under the text (from main, there as soon as the PR is merged)
 picture = os.path.splitext(path)[0] + ".png"
-payload = {"username": "swtdr34mz releases", "content": "🔧 News for all Mac users!" if "mac" in title.lower() else "📣 News",
+payload = {"username": "swtdr34mz releases", "content": "🔧 News for all Mac users!" if re.search(r"\bmac\b", title.lower()) else "📣 News",
            "embeds": [{"title": title[:256], "description": text[:4000], "color": COLOR,
                        "url": "https://swtdr34mz-afk.github.io/"}]}
 if os.path.exists(picture):
