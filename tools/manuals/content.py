@@ -2920,10 +2920,11 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
         ['The keys', 'They close and open with your notes, close to a real player\'s fingering.'],
         ['The dandelion', 'It loses seeds when you blow. It always grows back. I\'m told that\'s healthy.']]),
      S('THE MIXER', 'The mixer', 'orange', 'mixer', 'Three faders for the ENSEMBLE. The MIXER button is in the case while it plays, CASE leads back.', [
-        ['DEEP FLUTES', 'How loud the choir at the bottom is. All the way down: off.'], ['ALTO FLUTES', 'How loud the middle is.'], ['SOLO FLUTE', 'How loud the melody on top is. The mix is saved with the sound.']]),
+        ['LOW LEVEL', 'How loud the ones at the bottom are. All the way down: off.'], ['MIDDLE LEVEL', 'How loud the middle is.'], ['TOP LEVEL', 'How loud the melody on top is.'],
+        ['The name below', 'Who plays there. The arrows step through the woods, a click on the name shows them all. A bassoon at the bottom, a cor anglais in the middle, an oboe on top: go on. The choice and the mix are saved with the sound.']]),
      S('NAME RAIL', 'The middle', 'yellow', 'rail', 'Two groups, one display.', [
         ['DEEP CHOIR', 'Contrabass, bass and alto flutes together over the whole keyboard. Made for low chords. The same button again: back to your solo instrument.'],
-        ['ENSEMBLE', 'Layers over the keyboard: the low flutes of the choir at the bottom, alto flutes in the middle, a solo flute on top for the melody. Chords up there get a flute for every key. The choir alone, everywhere: DEEP CHOIR.'],
+        ['ENSEMBLE', 'Layers over the keyboard: the low flutes of the choir at the bottom, alto flutes in the middle, a solo flute on top for the melody. Chords up there get a player for every key. Other woods: in the MIXER. The choir alone, everywhere: DEEP CHOIR.'],
         ['SAG', 'The breath that has to build up first: off, light, medium, heavy. Every note gets its own: a little late, its own time to speak, a little below at first. A chord becomes a group of people. DEEP CHOIR is loaded with SAG and CL off.'],
         ['CL', 'Clean up. Keeps low chords clear: only the lowest note keeps its full weight, the ones above it make room.'],
         ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
@@ -2947,7 +2948,7 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
      {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
     [{'icon': 'ear', 'title': 'No chords?', 'text': 'Then you are in SOLO. One player, one note. Press POLY.'}, LOST, SAVEIT],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The bass flute, solo. Start here'], ['DEEP CHOIR', 'Low flutes, a big room. Hold a chord and wait'], ['ENSEMBLE', 'Low flutes below, a melody flute above. Left hand chords, right hand tune'], ['BASSOON', 'The low reed, solo']]},
-     {'summary': 'The engine', 'rows': [['Solo and poly', '48 overtones a player, each with a life of its own, plus air, tongue and keys'], ['The choir', 'A jet of air against an edge, and a tube that answers'], ['Where to play', 'Flute from C4, alto from G3, bass from C3, contra-alto from G2, contrabass from C2, oboe from Bb3, cor anglais from E3, bassoon from Bb1. They go further. Nobody stops you'], ['Ensemble', 'Choir below A3, alto flutes from A3, the solo flute from G4 (middle C is C4), more flutes when you hold more keys'], ['Method', 'No samples']]}],
+     {'summary': 'The engine', 'rows': [['Solo and poly', '48 overtones a player, each with a life of its own, plus air, tongue and keys'], ['The choir', 'A jet of air against an edge, and a tube that answers'], ['Where to play', 'Flute from C4, alto from G3, bass from C3, contra-alto from G2, contrabass from C2, oboe from Bb3, cor anglais from E3, bassoon from Bb1. They go further. Nobody stops you'], ['Ensemble', 'Choir below A3, alto flutes from A3, the solo flute from G4 (middle C is C4), more flutes when you hold more keys'], ['Who sits where', 'The low ones in the middle, the middle group a little left, the melody a little right. A line stays with one player in one chair, a chord fills the chairs around it'], ['Method', 'No samples']]}],
     env=None, cc74=False, sec_text='The case on top, the choirs in the middle, one row of knobs.', sec_say='Click a section\'s name and it zooms in. Eleven knobs in grenadilla. They smell expensive, I assume.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='PUSTEKUCHEN by swtdr34mz.')
@@ -2955,7 +2956,7 @@ _t = {k: v for c in M['pustekuchen']['chapters'] if c['type'] == 'sections' for 
 _t['VIBRATO'], _t['ROOM'] = _t.pop('DEPTH'), _t.pop('MIX')
 _t['THE CASE'] = 'Click an instrument to play it. Its keys follow your notes, the dandelion follows your breath.'
 _t['INHALE'] = 'The breath the player takes before a phrase. Not in DEEP CHOIR.'
-_t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each group. It is saved with the sound.'
+_t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each group and a name to choose who plays it. It is saved with the sound.'
 M['pustekuchen']['tips'] = _t
 
 # ======================================================================================================== FLUEGELSCHLAG ===
