@@ -32,19 +32,19 @@ code{background:var(--panel);padding:1px 5px;border-radius:4px}
 <h1>D4WN - the manual</h1>
 <p>D4WN is a DAW for making music until the sun comes up. Every SWTD plugin is in it and found by itself.
 This page explains every part of it. The help line at the bottom of the window always says what is under the mouse,
-and the <strong>tour</strong> (SETUP &gt; Tour) walks you through the basics in two minutes.</p>
-<p>Updated for D4WN 7.3.</p>
-<nav class="toc"><a href="#first-start">First start</a> <a href="#topbar">THE TOP BAR</a> <a href="#the-frame">THE FRAME</a> <a href="#safe-by-itself">SAFE BY ITSELF</a> <a href="#beat">BEAT</a> <a href="#k1t">K1T</a> <a href="#track">TRACK</a> <a href="#keyeditor">KEY EDITOR</a> <a href="#automation">Automation</a> <a href="#mod">MOD</a> <a href="#note-fx">NOTE FX</a> <a href="#chord-mode-f6">CHORD MODE (F6)</a> <a href="#live">LIVE</a> <a href="#mix">MIX</a> <a href="#assist">ASSIST</a> <a href="#stimmbruch">STIMMBRUCH</a> <a href="#mastering">MASTERING</a> <a href="#another-computer">To another computer</a> <a href="#export">Export</a> <a href="#ear-protection">Ear protection</a> <a href="#old-computer">Old computer</a> <a href="#keys">KEYS</a> <a href="#bugs-and-ideas">Bugs and ideas</a></nav>
+and the <strong>tour</strong> (SETUP &gt; HOLOGRAM) walks you through the basics in two minutes.</p>
+<p>Updated for D4WN 9.1.</p>
+<nav class="toc"><a href="#first-start">First start</a> <a href="#topbar">THE TOP BAR</a> <a href="#setup">SETUP</a> <a href="#the-frame">THE FRAME</a> <a href="#safe-by-itself">SAFE BY ITSELF</a> <a href="#beat">BEAT</a> <a href="#k1t">K1T</a> <a href="#track">TRACK</a> <a href="#keyeditor">KEY EDITOR</a> <a href="#automation">Automation</a> <a href="#mod">MOD</a> <a href="#note-fx">NOTE FX</a> <a href="#chord-mode-f6">CHORD MODE (F6)</a> <a href="#live">LIVE</a> <a href="#mix">MIX</a> <a href="#assist">ASSIST</a> <a href="#stimmbruch">STIMMBRUCH</a> <a href="#mastering">MASTERING</a> <a href="#another-computer">To another computer</a> <a href="#export">Export</a> <a href="#ear-protection">Ear protection</a> <a href="#old-computer">Old computer</a> <a href="#keys">KEYS</a> <a href="#bugs-and-ideas">Bugs and ideas</a></nav>
 <h2 id="first-start">First start</h2>
 <p><strong>WHAT DO YOU WANT TO MAKE?</strong> Pick BEATS, SYNTHS, VOICE and/or GUITAR / BASS and BEGINNER or PRO. D4WN sets up
 the tracks and shows only what you need. Everything else can be added later.</p>
 <p>Keys: <strong>Space</strong> play/stop, <strong>R</strong> record, <strong>C</strong> metronome, <strong>O</strong> loop on / off, <strong>T</strong> tap tempo, <strong>F1-F5</strong> workspaces, <strong>F6</strong> CHORD MODE, <strong>Ctrl+K</strong> find anything (<strong>?</strong> lists all keys), <strong>Ctrl+S</strong> save (<strong>Ctrl+Shift+S</strong> save as), <strong>Ctrl+E</strong> export, <strong>Ctrl+Z / Y</strong> undo / redo.</p>
 <p>Autosave: every two minutes a copy; after a crash D4WN offers the song back.</p>
-<p><strong>Controllers</strong>: plug one in and play. The pads play the selected drum machine's voices, the 8 knobs follow the selected track's best knobs (with pick-up). A Launchkey MK4 is set up by itself; other controllers learn their knobs when you turn them once (SETUP &gt; Teach the knobs again).</p>
+<p><strong>Controllers</strong>: plug one in and play. The pads play the selected drum machine's voices, the 8 knobs follow the selected track's best knobs (with pick-up). A Launchkey MK4 is set up by itself; other controllers learn their knobs when you turn them once (SETUP &gt; CONTROLLERS).</p>
 <p><strong>The start screen</strong> lists your songs, newest first. <strong>DEFAULT FOLDER</strong> shows where new songs are saved.
 A new song you never save and never touch leaves nothing behind: no file, no empty entry in the list.</p>
-<p><strong>The tour</strong>: at the first start D4WN offers it (HER or HIM as your guide - SETUP switches later). Everything goes
-dark except one spot; most steps wait until you really did the thing. SKIP TOUR ends it, SETUP &gt; Tour starts it again.</p>
+<p><strong>The tour</strong>: at the first start D4WN offers it. Everything goes
+dark except one spot; most steps wait until you really did the thing. SKIP TOUR ends it, SETUP &gt; HOLOGRAM starts it again.</p>
 <p><strong>Closing</strong>: with unsaved changes D4WN asks <em>Save the song?</em> - Save, Don't save or Cancel. The question always sits
 on top, even over an open synth window, and only one is ever open.</p>
 <img src="img/track.jpg" alt="D4WN, the TRACK view">
@@ -52,7 +52,7 @@ on top, even over an open synth window, and only one is ever open.</p>
 <table>
 <thead><tr><th>Button</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>PLAY / STOP</td><td>Space does both. SETUP &gt; "What STOP does": back to the start, back to where PLAY began, or stay.</td></tr>
+<tr><td>PLAY / STOP</td><td>Space does both. SETUP &gt; AUDIO: back to the start, back to where PLAY began, or stay.</td></tr>
 <tr><td>REC</td><td>Records on the armed tracks. Nothing armed: the selected track is armed for you.</td></tr>
 <tr><td>PRE</td><td>Count-in before recording. Click: on / off, right-click: 1 beat to 2 bars.</td></tr>
 <tr><td>LOOP</td><td>The round arrow. On / off, also with the key O or / on the number block. Loops the range in the ruler (Ctrl+drag in the ruler draws a new one).</td></tr>
@@ -66,9 +66,20 @@ on top, even over an open synth window, and only one is ever open.</p>
 </table>
 <p><strong>Controllers</strong>: a Novation Launchkey's PLAY, STOP and REC buttons run D4WN; its DAW port only sends buttons and
 knobs, never notes into your instrument.</p>
-<p><strong>SETUP</strong> has audio and MIDI, the songs folder ("Songs folder: ..." picks where new songs go, "back to Documents/D4WN"
-undoes it), "Open an instrument when I add it" (a new synth opens straight away, like Cubase), the GRAPHITE look,
-the guide (HER / HIM, talking on or off) and the tour.</p>
+<p><strong>SETUP</strong> opens a window with seven places. See <a href="#setup">SETUP</a>.</p>
+<h2 id="setup">SETUP</h2>
+<img src="img/setup.jpg" alt="The SETUP window, the place LOOK">
+<p>Seven places on the left, one at a time on the right, in BEGINNER and PRO. Settings count at once; the few that need a restart say so.</p>
+<ul>
+<li><strong>AUDIO</strong>: sound card, input, sample rate, buffer. What STOP does with the playhead. It crackles: SAFE AUDIO. A note hangs: PANIC. ALL CHANNELS picks single ins, outs and MIDI inputs.</li>
+<li><strong>RECORDING</strong>: your notes land late or early? EARLIER / LATER moves them. Learn and forget controller knobs.</li>
+<li><strong>PLUGINS</strong>: find, hide, remove them; inside D4WN or in windows of their own; open a new instrument at once.</li>
+<li><strong>CONTROLLERS</strong>: which keyboard was found, teach its knobs and buttons, the MIDI ports, the MIDI monitor.</li>
+<li><strong>SONGS</strong>: the folder new songs go to.</li>
+<li><strong>LOOK</strong>: the size of everything, GRAPHITE, CALM LIGHTS, LIGHT GRAPHICS.</li>
+<li><strong>HOLOGRAM</strong>: show her, let her dance, let her talk, take the tour again.</li>
+</ul>
+<p>The search on top finds every setting (<strong>Ctrl+F</strong>). <strong>Up / Down</strong> changes the place, <strong>Esc</strong> or a click beside the window closes it, <strong>Space</strong> still plays.</p>
 <h2 id="the-frame">THE FRAME</h2>
 <p>One part stays while the view in the middle (BEAT, TRACK, MIX, LIVE) changes:
 - <strong>INSPECTOR</strong> (left, F7): whatever you clicked last - a rack lane (its SAMPLE, SHAPE and PLAY pages), a clip
@@ -82,11 +93,11 @@ the guide (HER / HIM, talking on or off) and the tour.</p>
   them in. Right-click: presets, move, remove.
 - Under it <strong>SENDS</strong> (REVERB, DELAY) and <strong>CHANNEL</strong> (VOLUME, PAN, where it comes from and where it goes).
 - <strong>Plugins open inside D4WN</strong>: in TRACK's lower zone, in a tab with the plugin's name (the beat's machine in BEAT's
-  plugin view). <strong>OWN WINDOW</strong> takes it out, for a second screen. SETUP: "Plugins open inside D4WN" off = windows.</p>
+  plugin view). <strong>OWN WINDOW</strong> takes it out, for a second screen. SETUP &gt; PLUGINS: "Open inside D4WN" off = windows.</p>
 <p><strong>LEARN</strong> (key L, SETUP, or right-click an effect's knob in the INSPECTOR): move a knob in the plugin with the mouse, then turn a
 knob on your controller. From then on that controller knob turns it - saved with the track, for any plugin. D4WN
 owns the controller's knobs (they go to the selected track by themselves), so a plugin's own MIDI learn does not get
-them: LEARN is the way. SETUP: "Forget the learned knobs of this track".</p>
+them: LEARN is the way. SETUP &gt; RECORDING: "Forget the learned knobs".</p>
 <h2 id="safe-by-itself">SAFE BY ITSELF</h2>
 <ul>
 <li>Saving writes a copy first and swaps it in only when it reads back; the last 10 versions of each song are in
@@ -166,7 +177,7 @@ duplicate, move, rename, delete with everything in it) and the <strong>CHORDS</s
 make a chord clip with smooth voicings, or fit MIDI clips to the chords).</p>
 <p><strong>The playhead</strong>: click in the ruler and it jumps there. With <strong>SNAP</strong> on it lands on the nearest grid line - a click
 just before bar 9 starts exactly on 9, so drum machines with their own patterns start in time.</p>
-<p><strong>Too small?</strong> SETUP &gt; Size of everything: 100 to 200 %, as far as it fits your screen. Fonts, buttons and menus grow together.</p>
+<p><strong>Too small?</strong> SETUP &gt; LOOK: 100 to 200 %, as far as it fits your screen. Fonts, buttons and menus grow together.</p>
 <p><strong>BARS or TIME</strong>: right-click the position in the top bar. TIME counts minutes and seconds and shows how long the song is.</p>
 <p><strong>FULL</strong> (top bar, Shift+F) zooms out to the whole song and scrolls back to the first track. Ctrl + mouse wheel over
 the arrangement zooms around the mouse.</p>
@@ -408,8 +419,8 @@ REFERENCE - they are for your ears only.</p>
 <h2 id="old-computer">Old computer, many synths</h2>
 <ul>
 <li><strong>CALM LIGHTS</strong> (SETUP &gt; LOOK): softer, dimmer lights with less blue, no flicker and no pulsing - for long nights. Works with GRAPHITE too. After a restart; your songs keep their own colours.</li>
-<li><strong>LIGHT GRAPHICS</strong> (SETUP): when your synths need the processor, D4WN stops the show by itself. The hologram stands still, the neon rests, the song scrolls with half the pictures. ALWAYS is right for an old laptop, NEVER keeps the show.</li>
-<li>SETUP &gt; Draw with the graphics card (Mac, Linux) should be on. Without it the processor draws every picture.</li>
+<li><strong>LIGHT GRAPHICS</strong> (SETUP &gt; LOOK): when your synths need the processor, D4WN stops the show by itself. The hologram stands still, the neon rests, the song scrolls with half the pictures. ALWAYS is right for an old laptop, NEVER keeps the show.</li>
+<li>SETUP &gt; LOOK &gt; Draw with the graphics card (Mac, Linux) should be on. Without it the processor draws every picture.</li>
 <li>A bigger buffer in the audio settings gives the synths more time.</li>
 </ul>
 <h2 id="keys">KEYS</h2>
