@@ -2919,8 +2919,8 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
         ['The reeds', 'Oboe, cor anglais and bassoon. With SLIDE up they only pull a note briefly with the lips. No long slides. They have standards.'],
         ['The keys', 'They close and open with your notes, close to a real player\'s fingering.'],
         ['The dandelion', 'It loses seeds when you blow. It always grows back. I\'m told that\'s healthy.']]),
-     S('THE MIXER', 'The mixer', 'orange', 'mixer', 'Three faders for the ENSEMBLE. The MIXER button is in the case while it plays, CASE leads back.', [
-        ['DEEP FLUTES', 'How loud the choir at the bottom is. All the way down: off.'], ['ALTO FLUTES', 'How loud the middle is.'], ['SOLO FLUTE', 'How loud the melody on top is. The mix is saved with the sound.']]),
+     S('THE MIXER', 'The mixer', 'orange', 'mixer', 'Three parts of the ENSEMBLE, a fader for each. Click a picture to choose who plays that part. The MIXER button is in the case while it plays, CASE leads back.', [
+        ['LOW', 'How loud the bottom is, up to G sharp below middle C. All the way down: off.'], ['MIDDLE', 'How loud the middle is, from there to F sharp above middle C.'], ['TOP', 'How loud the melody on top is. The mix and the players are saved with the sound.']]),
      S('NAME RAIL', 'The middle', 'yellow', 'rail', 'Two groups, one display.', [
         ['DEEP CHOIR', 'Contrabass, bass and alto flutes together over the whole keyboard. Made for low chords. The same button again: back to your solo instrument.'],
         ['ENSEMBLE', 'Layers over the keyboard: the low flutes of the choir at the bottom, alto flutes in the middle, a solo flute on top for the melody. Chords up there get a flute for every key. The choir alone, everywhere: DEEP CHOIR.'],
@@ -2955,7 +2955,7 @@ _t = {k: v for c in M['pustekuchen']['chapters'] if c['type'] == 'sections' for 
 _t['VIBRATO'], _t['ROOM'] = _t.pop('DEPTH'), _t.pop('MIX')
 _t['THE CASE'] = 'Click an instrument to play it. Its keys follow your notes, the dandelion follows your breath.'
 _t['INHALE'] = 'The breath the player takes before a phrase. Not in DEEP CHOIR.'
-_t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each group. It is saved with the sound.'
+_t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each part. Click a picture to choose who plays it. It is saved with the sound.'
 M['pustekuchen']['tips'] = _t
 
 # ======================================================================================================== FLUEGELSCHLAG ===
