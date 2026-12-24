@@ -66,6 +66,7 @@ for repo in repos:
     # downloads of every release ever made: MPC files apart from the rest, data files not counted
     dl = {"mpc": 0, "main": 0}
     rels_first = []
+    born = None      # the oldest release: when the project first came out (the NEW badge counts from it)
     page = 1
     while True:
         rels = (first_page if page == 1 else get(f"https://api.github.com/repos/{OWNER}/{repo}/releases?per_page=100&page={page}")) or []
@@ -75,6 +76,8 @@ for repo in repos:
             history[repo] = [{"tag": r.get("tag_name"), "date": r.get("published_at"), "notes": (r.get("body") or "")[:4000]}
                              for r in rels if not r.get("draft") and not r.get("prerelease")][:12]
         for r in rels:
+            if r.get("published_at") and not r.get("draft") and (born is None or r["published_at"] < born):
+                born = r["published_at"]
             for a in r.get("assets", []):
                 name = a["name"].lower()
                 if name.endswith(".json"):
@@ -143,6 +146,7 @@ for repo in repos:
         "downloads": dl,
         "tag": rel["tag_name"],
         "date": rel.get("published_at"),
+        "first": born or rel.get("published_at"),
         "url": rel.get("html_url"),
         "assets": {a["name"]: a["browser_download_url"] for a in rel.get("assets", [])},
         "notes": (rel.get("body") or "")[:2400],

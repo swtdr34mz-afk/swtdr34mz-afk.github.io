@@ -3499,7 +3499,7 @@
         const h = card.querySelector('h3');
         const name = h ? h.firstChild.textContent.trim() : repo;
         const img = card.querySelector('.shot img');
-        seen.set(repo, {repo, name, tags: [label], tag: rel.tag, date: Date.parse(rel.date),
+        seen.set(repo, {repo, name, tags: [label], tag: rel.tag, date: Date.parse(rel.date), first: rel.first ? Date.parse(rel.first) : 0,
           src: img ? img.getAttribute('src') : '', px: sec === 'fm1', target: card.id});
       });
     }
@@ -3510,8 +3510,7 @@
     document.getElementById('fresh-h').textContent = fresh ? 'NEW THIS WEEK' : 'NEWEST RELEASES';
     const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const item = it => {
-      const first = FIRST.test(it.tag), recent = (Date.now() - it.date) / 864e5 < (first ? NEW_DAYS : UPD_DAYS);
-      const lab = recent ? (first ? '<i>NEW</i>' : '<i class="upd">UPDATED</i>') : '';
+      const lab = (Date.now() - (it.first || (FIRST.test(it.tag) ? it.date : 0))) / 864e5 < NEW_DAYS ? '<i>NEW</i>' : '';
       return `<a class="tk" href="#${esc(it.target)}" data-t="${esc(it.target)}">
         <img src="${esc(it.src)}" alt="" class="${it.px ? 'px' : ''}" loading="lazy">
         <span><b>${esc(it.name)}</b><small>${lab}${esc(it.tags.join(' · '))} · ${esc(it.tag)}</small></span></a>`;
@@ -3628,12 +3627,12 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
         if (!rel || !rel.tag) continue;
         const ver = card.querySelector('[data-ver]');
         if (ver) ver.textContent = rel.tag.replace(/^(v\d+\.\d+)\.0$/, '$1');   // versions are two-part since 17 Dec 2026; old x.y.0 tags read as x.y
-        const age = (Date.now() - Date.parse(rel.date)) / 86400000;
-        if (age < (FIRST.test(rel.tag) ? NEW_DAYS : UPD_DAYS) && !card.querySelector('.ver.new')) {
+        // NEW only, for a project whose first release is 7 days old or younger (updates come too often to mark)
+        const age = (Date.now() - Date.parse(rel.first || rel.date)) / 86400000;
+        if ((rel.first || FIRST.test(rel.tag)) && age < NEW_DAYS && !card.querySelector('.ver.new')) {
           const b = document.createElement('span');
-          const first = FIRST.test(rel.tag);
-          b.className = 'ver new' + (first ? '' : ' upd');
-          b.textContent = first ? 'NEW' : 'UPDATED';
+          b.className = 'ver new';
+          b.textContent = 'NEW';
           const shot = card.querySelector('.shot');
           if (shot) { b.classList.add('onshot'); shot.append(b); } else if (ver) ver.parentNode.prepend(b);
         }
