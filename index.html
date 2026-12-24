@@ -345,7 +345,6 @@
   #feed .new{color:#fff;text-shadow:0 0 8px var(--cyan)}
   .spk svg{display:block;width:100%;height:84px;filter:drop-shadow(0 0 4px #00f6ff88)}
   .spk .ax{display:flex;justify-content:space-between;font:10px var(--mono);color:#4d8f93;letter-spacing:.1em;margin-top:4px}
-  .hot{font:700 10px var(--mono);letter-spacing:.14em;padding:3px 7px;background:#ff5a1f;color:#000;box-shadow:0 0 12px #ff5a1f88;margin-right:6px}
   .dls .pl{color:#3cff7a;margin-left:10px}
   @media (max-width:700px){.live{grid-template-columns:minmax(0,1fr)}}
   .stats .dlbox b.bump{animation:bump 1.6s ease-out}
@@ -429,7 +428,9 @@
   @media (max-width:420px){.fresh .tk img{width:48px;height:32px}}
   .tk small i.upd,.ver.upd{color:var(--cyan);background:none;border:1px solid var(--cyan)}
   .ver.upd{margin-left:auto}
-  .shot .ver.onshot{position:absolute;top:10px;left:10px;margin:0;z-index:2;color:#000;background:var(--cyan);border-color:var(--cyan);font-weight:700;box-shadow:0 2px 10px #000c}
+  .shot .bdg{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:6px}
+  .ver.hot,.shot .ver.onshot.hot{color:#000;background:#ff5a1f;border-color:#ff5a1f;box-shadow:0 0 12px #ff5a1f88;margin-left:auto}
+  .shot .ver.onshot{margin:0;color:#000;background:var(--cyan);border-color:var(--cyan);font-weight:700;box-shadow:0 2px 10px #000c}
   .cfoot .hwm{width:11px;height:11px;border-radius:50%;flex:none;cursor:help;background:radial-gradient(circle at 35% 35%,#ff7a6e,#e0281c 55%,#8e120b);box-shadow:0 0 6px #ff2a1466}
   /* ---------- milestone ---------- */
   .mile{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--cyan);
@@ -3622,6 +3623,20 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
     .then(data => {
       if (!data || !data.repos) return;
       hubLinks(data.repos.P0RT4L);
+      // a badge on the card picture (several side by side), or before the version when there is no picture
+      const badge = (card, b, ver) => {
+        const shot = card.querySelector('.shot');
+        if (!shot) { if (ver) ver.parentNode.prepend(b); return; }
+        let row = shot.querySelector('.bdg');
+        if (!row) { row = document.createElement('div'); row.className = 'bdg'; shot.append(row); }
+        b.classList.add('onshot'); row.append(b);
+      };
+      // HOT: the 10 plugins (VST and FX) downloaded most
+      const plug = [...document.querySelectorAll('#vst [data-repo], #fx [data-repo]')];
+      const dl = c => ((data.repos[c.dataset.repo] || {}).downloads || {}).main || 0;
+      const hot = new Set([...new Set(plug.map(c => c.dataset.repo))]
+        .map(r => plug.find(c => c.dataset.repo === r)).sort((a, b) => dl(b) - dl(a)).slice(0, 10)
+        .filter(c => dl(c) > 0).map(c => c.dataset.repo));
       for (const card of document.querySelectorAll('[data-repo]')) {
         const rel = data.repos[card.dataset.repo];
         if (!rel || !rel.tag) continue;
@@ -3633,8 +3648,13 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
           const b = document.createElement('span');
           b.className = 'ver new';
           b.textContent = 'NEW';
-          const shot = card.querySelector('.shot');
-          if (shot) { b.classList.add('onshot'); shot.append(b); } else if (ver) ver.parentNode.prepend(b);
+          badge(card, b, ver);
+        }
+        if (hot.has(card.dataset.repo) && card.closest('#vst, #fx') && !card.querySelector('.ver.hot')) {
+          const h = document.createElement('span');
+          h.className = 'ver hot';
+          h.textContent = 'HOT';
+          badge(card, h, ver);
         }
         // how often it was downloaded (MPC cards count the MPC files, the others everything else)
         if (rel.downloads) {
@@ -3718,13 +3738,6 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
       if (n > 0) { if (!pl) { pl = document.createElement('span'); pl.className = 'pl'; el.append(pl); } pl.textContent = '+' + n + ' today'; }
       else if (pl) pl.remove();
     }
-    // HOT: the most downloaded in the last 24 hours (at least 3)
-    const d24 = since(now - 86400);
-    let hot = null, best = 2;
-    for (const r of Object.keys(last.r)) { const v = delta(d24, last, r); if (v[0] + v[1] > best) { best = v[0] + v[1]; hot = r; } }
-    document.querySelectorAll('.hot').forEach(e => e.remove());
-    if (hot) document.querySelectorAll('article.card[data-repo="' + hot + '"] .vers').forEach(v => {
-      const s = document.createElement('span'); s.className = 'hot'; s.textContent = 'HOT'; v.prepend(s); });
     // (the download feed and the 24-hour curve were removed from the page)
 
   }
