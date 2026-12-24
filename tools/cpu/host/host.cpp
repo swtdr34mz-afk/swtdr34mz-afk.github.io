@@ -1,3 +1,5 @@
+#include <vector>
+#include <algorithm>
 /* CpuHost <plugin.vst3> <label> [warm|full] [picture.png]
  * Loads a finished VST3 as a DAW does and prints one line of JSON: the processor load (percent of one core) of the sound
  * and of the open window. "window" numbers (idle, notes, one, ten) are the whole process without the time
@@ -130,14 +132,16 @@ int main(int argc, char **argv)
     double tenK = b->gui([&](int i) { for (int k = 0; k < ten.size(); k++) move(ten[k], i + k * 7); });
     for (int k = 0; k < ten.size(); k++) ten[k]->setValue(was[k]);
     b->chord(false); b->blocks(300); loop(800);
-    double dragCpu = -1, dragWall = -1;
+    double dragCpu = -1, dragWall = -1, dragMax = -1, dragMed = -1; std::vector<double> steps;
     if (ed->isResizable()) {
         c = cpu(); t = now();
-        for (int i = 1; i <= 30; i++) { int w = W - i * 6; ed->setSize(w, (int)std::lround((double)w * H / W)); loop(20); }
+        for (int i = 1; i <= 30; i++) { int w = W - i * 6; double s0 = now(); ed->setSize(w, (int)std::lround((double)w * H / W)); loop(20); steps.push_back(now() - s0); }
         dragWall = now() - t; dragCpu = cpu() - c;
+        for (auto d : steps) std::fprintf(stderr, "%.0f ", d * 1000);
+        std::sort(steps.begin(), steps.end()); dragMax = steps.back(); dragMed = steps[steps.size() / 2];
         ed->setSize(W, H); loop(900);   /* (the size is remembered: as it was) */
     }
-    std::printf("{\"label\":\"%s\",\"w\":%d,\"h\":%d,\"silent\":%.1f,\"playing\":%.1f,\"open_s\":%.2f,\"open_cpu\":%.2f,\"busy_s\":%.1f,\"base\":%.1f,\"idle\":%.1f,\"notes\":%.1f,\"one\":%.1f,\"ten\":%.1f,\"drag_s\":%.2f,\"drag_cpu\":%.2f,\"knobs\":%d,\"knob\":\"%s\"}\n",
-        argv[2], W, H, silent, playing, openWall, openCpu, busy, base, idle, notes, oneK, tenK, dragWall, dragCpu, knobs.size(), one ? one->getName(40).replace("\"", "").toRawUTF8() : "");
+    std::printf("{\"label\":\"%s\",\"w\":%d,\"h\":%d,\"silent\":%.1f,\"playing\":%.1f,\"open_s\":%.2f,\"open_cpu\":%.2f,\"busy_s\":%.1f,\"base\":%.1f,\"idle\":%.1f,\"notes\":%.1f,\"one\":%.1f,\"ten\":%.1f,\"drag_s\":%.2f,\"drag_cpu\":%.2f,\"drag_max\":%.3f,\"drag_med\":%.3f,\"knobs\":%d,\"knob\":\"%s\"}\n",
+        argv[2], W, H, silent, playing, openWall, openCpu, busy, base, idle, notes, oneK, tenK, dragWall, dragCpu, dragMax, dragMed, knobs.size(), one ? one->getName(40).replace("\"", "").toRawUTF8() : "");
     std::fflush(stdout); std::_Exit(0);
 }
