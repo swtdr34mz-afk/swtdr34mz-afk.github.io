@@ -94,8 +94,8 @@ int main(int argc, char **argv)
         ed->setSize(to, (int)std::lround((double)to * h / w)); loop(2000);
     }
     /* some panels render their parts in the background after opening: wait until that is done (at most 45 s) */
-    double busy = now(); for (int calm = 0; calm < 3 && now() - busy < 45;) { double c1 = cpu(), t1 = now(); loop(400); calm = (cpu() - c1) / (now() - t1) < 0.3 ? calm + 1 : 0; }
-    busy = now() - busy - 1.2;
+    double busy = now(); for (int calm = 0; calm < 8 && now() - busy < juce::SystemStats::getEnvironmentVariable("CPU_WAIT", "45").getDoubleValue();) { double c1 = cpu(), t1 = now(); loop(400); calm = (cpu() - c1) / (now() - t1) < 0.3 ? calm + 1 : 0; }
+    busy = now() - busy - 3.2;
     const int W = ed->getWidth(), H = ed->getHeight();
 
     /* the knobs to move: continuous, automatable, no MIDI controllers, nothing global */
