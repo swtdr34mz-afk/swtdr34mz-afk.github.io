@@ -53,10 +53,18 @@ def clean(notes):
     return re.sub(r"\n{3,}", "\n\n", notes).strip()
 
 
+def shown_history(repo, rel):
+    """the notes from the release that is offered on down. A newer one that is still being built (its Mac files come
+    last) is not offered yet, so its notes must not be there either: P0RT4L had 9.0 and showed the text of 9.1"""
+    all_ = [h for h in history.get(repo.lower(), []) if h.get("tag")]
+    at = next((i for i, h in enumerate(all_) if h["tag"] == rel.get("tag")), None)
+    return all_[at:] if at is not None else []
+
+
 def releases_of(repo, rel):
     """[{version, date, notes}], newest first - at least the newest release"""
     out = [{"version": version(h.get("tag")), "date": h.get("date") or "", "notes": clean(h.get("notes"))}
-           for h in history.get(repo.lower(), []) if h.get("tag")]
+           for h in shown_history(repo, rel)]
     if not out and rel.get("tag"):
         out = [{"version": version(rel.get("tag")), "date": rel.get("date") or "", "notes": clean(rel.get("notes"))}]
     return out
