@@ -3024,11 +3024,11 @@ M['fluegelschlag'] = manual('fluegelschlag', 'FLÜGELSCHLAG',
     disclaimer='FLÜGELSCHLAG by swtdr34mz. Resonances measured on the Salamander Grand Piano by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0).')
 M['fluegelschlag']['tips'] = {k: v for c in M['fluegelschlag']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
 
-# ========================================================================================================== KAVIAR ===
-M['kaviar'] = manual('kaviar', 'KAVIAR',
+# ========================================================================================================== PEQUOD ===
+M['pequod'] = manual('pequod', 'PEQUOD',
     'One huge contrabass flute that does not exist: a blown pipe, an organ pipe an octave below it and the air that runs through both, all on one breath. It goes down to C 1 and below, and it stays clear. Everything is calculated while you play, no samples.',
-    'Hi. I\'m <b>P0TI</b>. It is called KAVIAR and there is no caviar in it. I asked. Twice. There is a flute the size of a drainpipe instead.',
-    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put KAVIAR on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Use headphones or a subwoofer: laptop speakers will show you nothing.'},
+    'Hi. I\'m <b>P0TI</b>. It is called PEQUOD, after a ship. The ship sank. I was not asked. There is a flute the size of a drainpipe on board.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PEQUOD on an instrument track. It\'s under the maker <b>swtdr34mz</b>. Use headphones or a subwoofer: laptop speakers will show you nothing.'},
      {'no': 'STEP 2', 'title': 'Go low and bind', 'text': 'Play around C 1 to C 3. Hold a key, press the next one: one breath, and the whole instrument slides into the new note.'},
      {'no': 'STEP 3', 'title': 'Lean in', 'text': 'Press harder into a held key and it blows harder. Then click the arrows in the display for the other sounds.'}],
     [S('THE FLUTE', 'The instrument', 'orange', 'flute', 'Not a video. It plays along. Better than I would.', [
@@ -3050,8 +3050,8 @@ M['kaviar'] = manual('kaviar', 'KAVIAR',
      {'summary': 'The engine', 'rows': [['Voices', 'One. It is one flute, and it is big enough'], ['Range', 'Best from MIDI note 24 to 60 (C 1 to C 4 when C 4 is middle C)'], ['Samples', 'None. Pipe, organ pipe, air, keys and room are calculated'], ['The organ pipe', 'From HEILANDZACK, measured on recordings from the GrandOrgue community, CC BY-SA'], ['CPU', 'Next to nothing when nothing sounds']]}],
     env=None, cc74=False, sec_text='The instrument on top, one rail, eight knobs below.', sec_say='Eight knobs in mother of pearl. Real sea life after all.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
-    disclaimer='KAVIAR by swtdr34mz.')
-M['kaviar']['tips'] = {k: v for c in M['kaviar']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k != '? AND THE CUP'}
+    disclaimer='PEQUOD by swtdr34mz. Version 1.0 was called KAVIAR.')
+M['pequod']['tips'] = {k: v for c in M['pequod']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k != '? AND THE CUP'}
 # ========================================================================================================== HEISSE LUFT ===
 M['heisse-luft'] = manual('heisse-luft', 'HEISSE LUFT',
     'A tenor saxophone, solo: dark, smoky, one player and one breath. The notes are real recordings, how they are played is calculated while you play. The keys on the picture follow a real tenor\'s fingering.',
