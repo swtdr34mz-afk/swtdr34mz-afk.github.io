@@ -2879,6 +2879,8 @@ M['pustekuchen'] = manual('pustekuchen', 'PUSTEKUCHEN',
      S('NAME RAIL', 'The middle', 'yellow', 'rail', 'Two groups, one display.', [
         ['DEEP CHOIR', 'Contrabass, bass and alto flutes together over the whole keyboard. Made for low chords. The same button again: back to your solo instrument.'],
         ['ENSEMBLE', 'Layers over the keyboard: the low flutes of the choir at the bottom, alto flutes in the middle, a solo flute on top for the melody. Chords up there get a flute for every key. The choir alone, everywhere: DEEP CHOIR.'],
+        ['SAG', 'The breath that has to build up first: off, light, medium, heavy. Every note gets its own: a little late, its own time to speak, a little below at first. A chord becomes a group of people. DEEP CHOIR is loaded with SAG and CL off.'],
+        ['CL', 'Clean up. Keeps low chords clear: only the lowest note keeps its full weight, the ones above it make room.'],
         ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
         ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
         ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
