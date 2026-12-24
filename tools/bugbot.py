@@ -5,8 +5,10 @@ Every run (GitHub Actions, every 15 minutes):
   1. each new post in the bug forum becomes an issue here (label "bug" + the plugin's name, found in the title or
      text), and the bot answers in the post that it is logged;
   2. new replies in a logged post are added to its issue as comments (extra info, screenshots);
-  3. when an issue is closed as done (e.g. a plugin PR with "Fixes swtdr34mz-afk/swtdr34mz-afk.github.io#12"), the bot
-     answers in the post that it is fixed and tags the post "Fixed".
+  3. when a plugin PR with "Fixes swtdr34mz-afk/swtdr34mz-afk.github.io#12" is merged, the post waits as "in progress"
+     until the release with that fix is out for everyone: every platform's file there, shown on the page (the same rule
+     as the page, P0RT4L and the Discord news). Then the bot answers that it is fixed, tags the post "fixed" and closes
+     it. An issue closed by hand with no such PR counts as out. Test: tools/bugbot_test.py
 
   python3 tools/bugbot.py              normal run
   python3 tools/bugbot.py setup        once: create the forum "bug-reports" with its tags (if missing)
@@ -34,7 +36,8 @@ BLOCKED = {x.strip().lower() for x in os.environ.get("BUGBOT_BLOCKED", "xtremeso
 MAX_NEW = int(os.environ.get("BUGBOT_MAX", "25"))   # (a lost state file must never flood the issues)
 
 MSG_LOGGED = "Logged ✓ – thanks! I'm tracking this as #{n}. I'll reply here as soon as it's fixed."
-MSG_FIXED = "Fixed ✓ – the fix ships with the next update."
+MSG_FIXED = "Fixed ✓ in {what}, it's out now."
+SITE = "https://swtdr34mz-afk.github.io/"
 
 
 # ---------- HTTP ----------
@@ -332,47 +335,103 @@ def follow_ups(st, me):
 
 
 def merged_fix(n):
-    """A merged plugin PR whose text says "Fixes ...github.io#n" (GitHub itself doesn't close issues across repos
-    when the bot merges): True."""
+    """The merged plugin PR (or commit) whose text says "Fixes ...github.io#n" (GitHub itself doesn't close issues
+    across repos when the bot merges): (repo "owner/name", the commit on main). The newest one; None if there is none."""
     try:
         events = gh(f"/issues/{n}/timeline?per_page=100")
     except RuntimeError:
-        return False
+        return None
     pat = re.compile(r"(fix(es|ed)?|close[sd]?|resolve[sd]?)\s+" + re.escape(REPO) + r"#" + str(n) + r"\b", re.I)
+    auth, found = {"Authorization": "Bearer " + GTOKEN}, None
     for e in events or []:
         src = (e.get("source") or {}).get("issue") or {}
         pr = src.get("pull_request") or {}
-        if e.get("event") == "cross-referenced" and pr.get("merged_at") and pat.search(src.get("body") or ""):
-            return True
-        if e.get("event") == "referenced" and e.get("commit_url"):   # (a commit pushed straight to a main branch)
-            try:
-                c = call(e["commit_url"], headers={"Authorization": "Bearer " + GTOKEN})
+        try:
+            if e.get("event") == "cross-referenced" and pr.get("merged_at") and pat.search(src.get("body") or ""):
+                sha = call(pr["url"], headers=auth).get("merge_commit_sha")
+                found = (pr["url"].split("/repos/")[1].split("/pulls/")[0], sha)
+            elif e.get("event") == "referenced" and e.get("commit_url"):   # (a commit pushed straight to a main branch)
+                c = call(e["commit_url"], headers=auth)
                 if pat.search(c.get("message") or (c.get("commit") or {}).get("message") or ""):
-                    return True
-            except RuntimeError:
-                pass
-    return False
+                    found = (e["commit_url"].split("/repos/")[1].split("/commits/")[0].split("/git/")[0], c["sha"])
+        except RuntimeError as err:
+            print(f"fix of #{n} not readable:", err)
+    return found
 
 
-def fixes(st, f):
+def live():
+    """What the page shows right now: {repo name, lower case: {tag, url, ...}}. update_releases.py puts a release there
+    only when the files of every platform are up."""
+    data = call(SITE + f"releases.json?t={int(time.time())}")
+    out = {}
+    for repo, r in (data.get("repos") or {}).items():
+        out[repo.lower()] = r
+        m = re.search(r"github\.com/[^/]+/([^/]+)/releases", r.get("url") or "")   # (a renamed repo: its new name too)
+        if m:
+            out.setdefault(m.group(1).lower(), r)
+    return out
+
+
+def shipped(fix, page):
+    """The version that brought this fix to everyone ("1.5"), or None while it is still being built."""
+    repo, sha = fix
+    if repo.lower() == REPO.lower():
+        return ""        # (the website or this bot: out with the merge)
+    r = page.get(repo.split("/")[1].lower())
+    if not r or not r.get("tag") or not sha:
+        return None
+    c = call(f"https://api.github.com/repos/{repo}/compare/{sha}...{urllib.parse.quote(r['tag'])}",
+             headers={"Authorization": "Bearer " + GTOKEN})
+    return r["tag"].lstrip("v") if c.get("status") in ("ahead", "identical") else None
+
+
+def fixes(st, f, me=None):
+    page = None
     for key, p in st["posts"].items():
         if p.get("fixed"):
             continue
         issue = gh(f"/issues/{p['issue']}")
-        if issue["state"] != "closed" and merged_fix(p["issue"]):
-            gh(f"/issues/{p['issue']}", "PATCH", {"state": "closed", "state_reason": "completed"})
-            issue = gh(f"/issues/{p['issue']}")
-        if issue["state"] != "closed":
+        by_hand = issue["state"] == "closed"
+        if by_hand and issue.get("state_reason") != "completed":
+            p["fixed"] = True   # (closed as duplicate / not planned: no "fixed" message)
+            save(st)
             continue
+        fix = merged_fix(p["issue"])
+        if not fix and not by_hand:
+            continue
+        version = ""
+        if fix:
+            try:
+                page = live() if page is None else page
+                version = shipped(fix, page)
+            except RuntimeError as e:   # (not known: wait, the next run asks again)
+                print(f"release of #{p['issue']}:", e)
+                version = None
+            if version is None:
+                print(f"waiting for the release: #{p['issue']} ({fix[0]})")
+                if not p.get("waiting"):
+                    try:
+                        set_tag(dc(f"/channels/{p['channel']}"), f, "in progress")
+                        p["waiting"] = True
+                        save(st)
+                    except RuntimeError as e:
+                        print("tag:", e)
+                continue
+        if not by_hand:
+            gh(f"/issues/{p['issue']}", "PATCH", {"state": "closed", "state_reason": "completed"})
+        p.pop("waiting", None)
         p["fixed"] = True
         save(st)
-        if issue.get("state_reason") != "completed":
-            continue   # (closed as duplicate / not planned: no "fixed" message)
         try:
-            reply(p["channel"], MSG_FIXED, p.get("message"), user(p))
+            last = dc(f"/channels/{p['channel']}/messages?limit=1")
+            told = bool(last and me and last[0]["author"]["id"] == me and re.search(r"\bis out\b", last[0].get("content") or ""))
+            if not told:   # (an answer "1.5 is out ..." already says it)
+                name = fix[0].split("/")[1] if fix and version else ""
+                reply(p["channel"], MSG_FIXED.format(what=f"{name} {version}") if name else "Fixed ✓", p.get("message"), user(p))
             if not p.get("backfill"):
                 set_tag(dc(f"/channels/{p['channel']}"), f, "fixed")
-            print(f"fixed: #{p['issue']}")
+                dc(f"/channels/{p['channel']}", "PATCH", {"archived": True})
+            print(f"fixed: #{p['issue']} {version}")
         except RuntimeError as e:
             print("fixed message:", e)
 
@@ -499,6 +558,7 @@ def main():
             if p["issue"] in want:
                 if p.get("fixed"):   # (reported again after the fix: open again, the fix wasn't the whole story)
                     p["fixed"] = False
+                    p.pop("waiting", None)
                     save(st)
                     gh(f"/issues/{p['issue']}", "PATCH", {"state": "open"})
                 try:
@@ -511,7 +571,7 @@ def main():
                     print(f"progress #{p['issue']}:", e)
         return
     if mode == "close":   # (once: every fixed post gets its tag and is closed in the forum; no new issues)
-        fixes(st, f)
+        fixes(st, f, me)
         for p in st["posts"].values():
             if not p.get("fixed"):
                 continue
@@ -535,7 +595,7 @@ def main():
     purge(st, f)
     new_posts(st, f, names, made)
     follow_ups(st, me)
-    fixes(st, f)
+    fixes(st, f, me)
 
 
 if __name__ == "__main__":
