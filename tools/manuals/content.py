@@ -3035,6 +3035,55 @@ M['klapperschlange'] = manual('klapperschlange', 'KLAPPERSCHLANGE',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='KLAPPERSCHLANGE by swtdr34mz.')
 
+# ======================================================================================================== HATSCHI ===
+M['hatschi'] = manual('hatschi', 'HATSCHI',
+    'A shakuhachi, the bamboo flute of Japan, in three lengths, with eight Japanese scales. Everything is calculated while you play, by a player whose breath runs out, comes back and sometimes bursts right through the tone. No samples. Hatschi is what Germans say when they sneeze.',
+    'Hi. I\'m <b>P0TI</b>. Full moon, cherry blossoms, a bamboo flute. So peaceful. Then somebody sneezed.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put HATSCHI on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'White keys only', 'text': '<b>SCALE</b> is on: the white keys play the scale, tone by tone. Hold one, press the next: a finger opens a hole, the tone moves on in one breath.'},
+     {'no': 'STEP 3', 'title': 'Sneeze', 'text': 'Hold a note and push the mod wheel, or press the red seal. Watch the petals. Bless you.'}],
+    [S('THE FLUTE', 'Three flutes', 'orange', 'flute', 'They share the keyboard, and only one plays at a time. The one that plays glows. I have never glowed.', [
+        ['SPLIT', 'The switch on top. On: SHAKU plays from D4, LONG from A3, BASS below. With SCALE on the borders move with the root. A bound line goes from one to the next in the same breath.'],
+        ['One flute alone', 'Click its name on the bamboo: SPLIT goes off and that flute plays every key.'],
+        ['The holes', 'The open ones glow. A half-closed one glows by half, and it sounds softer and with more breath, like on the real flute.']]),
+     S('THE MOON', 'The scale', 'yellow', 'moon', 'Twelve tones written on the moon in ink. The gold ring shows which ones you get.', [
+        ['The middle', 'Click it for the list: Miyako, Insen, Iwato, Hirajoshi, Kumoi, Min\'yo, Ritsu, Ryukyu.'],
+        ['The tones', 'Click one: that is the root. The pipe gets longer or shorter with it, as a player would take another flute.'],
+        ['SCALE', 'On: the white keys play the five tones one after the other, middle C is the root, five white keys further it comes round again. The black keys are silent. Off: all twelve keys, normal tuning.'],
+        ['BLACK KEYS', 'With SCALE on: the five tones lie on the five black keys instead, and the white ones are silent.']]),
+     S('HAKUSHON!', 'The red seal', 'red', 'seal', 'It says hakushon. That is Japanese for hatschi. I looked it up. I have time.', [
+        ['A click', 'One sneeze, at once, into the tone you hold. If nobody plays he sneezes alone.'],
+        ['On a button', 'Right-click it, pick MIDI Learn, press a button on your controller.'],
+        ['The petals', 'Your breath makes them tremble, a sneeze blows them away, new ones fall. When nobody plays they lie still, and so does the work for your computer.']]),
+     S('THE TOP', 'The line on top', 'grey', 'rail', 'Four red beads that are switches, and a display that is a menu.', [
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: channel pressure and a bend of 2.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('EDGE TO BAMBOO', 'The tone', 'teal', 'sec0', 'Sword guards of iron with a fire below, as far as you turn. I am a potentiometer too. Nobody lights a fire for me.', [
+        ['EDGE', 'How sharp the breath meets the edge. Down: soft and round. Up: more overtones, brighter.'],
+        ['AIR', 'The breath around the tone.'],
+        ['BAMBOO', 'How loud the pipe itself speaks, thick raw bamboo.']]),
+     S('WARM TO SNEEZE', 'The player', 'purple', 'sec1', 'Who plays. He may have hay fever.', [
+        ['WARM', 'Dark and round, or open and bright.'],
+        ['LIFE', 'How freely he plays: held tones move, bend, brush a neighbour. Never twice the same.'],
+        ['SNEEZE', 'How often and how hard the breath bursts out by itself. At zero never, the mod wheel and the seal still work.']]),
+     S('VIB TO SLIDE', 'The movement', 'green', 'sec2', 'What happens while a note is held, and between two of them.', [
+        ['VIB', 'How deep the vibrato gets on long notes. It comes late.'], ['RATE', 'How fast it is, 2.5 to 7 Hz.'],
+        ['SLIDE', 'At zero, bound notes change like a finger on a hole, quick and precise. Up: the fingers roll slowly off the holes and the tone glides.']]),
+     S('ROOM TO VOLUME', 'The place', 'blue', 'sec3', 'From a small room to a temple. Bring your own monk.', [
+        ['ROOM', 'How much of the room you hear.'], ['SIZE', 'From a small room to a temple hall. Near the top it rings for a very long time.'], ['VOLUME', 'What goes out. It is not part of a sound.']])],
+    [{'icon': 'hand', 'title': 'The mod wheel', 'text': 'Is the sneeze by hand: slowly up for a swell of breath, all the way for the storm.'},
+     {'icon': 'ear', 'title': 'Blow harder', 'text': 'Key pressure swells the tone and keeps it from fading. A breath controller (CC 2) or expression (CC 11) works too.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Silent keys?', 'text': 'SCALE is on. Then either the white or the black keys play, the moon says which. Switch SCALE off for all twelve.'}, {'icon': 'ear', 'title': 'No chords?', 'text': 'One player, one mouth, one note. He is alone with the moon. He likes it.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'All three flutes, Miyako on D. Start here'], ['MOON OVER FUJI', 'SHAKU alone: much breath, slow wide vibrato, a wide room'], ['SNOW ON CEDAR', 'LONG alone: soft and round, for held notes'], ['HAY FEVER', 'BASS alone: dry, near, and he sneezes all the time']]},
+     {'summary': 'The engine', 'rows': [['The tone', '48 overtones, each with a life of its own, plus breath, bamboo and room'], ['The colour', 'Measured on a concert recording of a shakuhachi. The recording is not in the plugin. LONG and BASS are worked out from it'], ['The letters', 'Kaisei Tokumin and Protest Revolution, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='One flute, one moon, one seal, twelve knobs in twelve sword guards.', sec_say='Click a knob\'s name and that part comes near. Go on, look at the iron. Somebody forged clouds for a knob. For a KNOB.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='HATSCHI by swtdr34mz.')
+
 # ======================================================================================================== TRAUERKLOSS ===
 M['trauerkloss'] = manual('trauerkloss', 'TRAUERKLOSS',
     'A duduk, the weeping double reed of Armenia, with a low duduk and a bass duduk beside it, a second player who holds the root, eight scales and their quarter tones. Everything is calculated while you play, by a player who never holds a note the same way twice. No samples. The more you blow, the wetter the wood.',
