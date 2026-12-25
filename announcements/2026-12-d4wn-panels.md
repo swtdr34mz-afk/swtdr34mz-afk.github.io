@@ -1,6 +1,4 @@
-<!-- wait: D4WN >10.6 -->
-<!-- area: vst -->
-# D4WN {D4WN}: see it before you load it
+# D4WN 10.7: see it before you load it
 
 Rest the mouse on a synth in the list and a small picture of its panel shows beside it.
 
