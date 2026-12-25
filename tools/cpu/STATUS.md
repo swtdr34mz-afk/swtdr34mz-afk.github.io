@@ -8,7 +8,7 @@
 | BREITWAND | v1.1 | 8.0.15 | yes | released; idle 1 -> 2, one 77 -> 24, ten 174 -> 34, resize 2.8 -> 1.1 s |
 | BRUTKASTEN | v2.8 | 8.0.15 | yes | released; idle 4 -> 3, one 18 -> 6, ten 24 -> 8, resize 3.1 -> 1.7 s |
 | C0PYC4T | v2.4 | 8.0.10 | yes | skipped: not better (something repaints all the time); idle 30 -> 35, one 29 -> 36, ten 34 -> 34, resize 0.9 -> 2.2 s |
-| CL0N3 | v1.4 | 8.0.10 | no | rebuilt, PR on hold; could not be measured yet |
+| CL0N3 | v1.5 | 8.0.10 | yes | released; idle 45 -> 9, one 68 -> 15, ten 80 -> 20, resize 0.8 -> 1.1 s |
 | COLLAPSE-VST | v1.5 | 8.0.15 | no | skipped: worse (its whole picture moves 30 times a second): needs its own rebuild; idle 99 -> 116, one 98 -> 110, ten 122 -> 125, resize 0.9 -> 2.8 s |
 | CRUISE | v2.9 | 8.0.15 | yes | released; idle 20 -> 2, one 26 -> 5, ten 42 -> 7, resize 1.5 -> 1.1 s |
 | D4WN | v8.5 |  | no | done (D4WN has its own) |
@@ -58,7 +58,7 @@
 | KLEBSTOFF | v1.1 | 8.0.15 | yes | released; idle 1 -> 0, one 74 -> 6, ten 133 -> 12, resize 2.1 -> 1.1 s |
 | Konsequent-37 | v1.8 | 8.0.15 | yes | released; idle 11 -> 2, one 9 -> 5, ten 37 -> 6, resize 1.5 -> 1.0 s |
 | LUFTPUMPE | v1.2 | 8.0.15 | yes | released; idle 0 -> 1, one 96 -> 28, ten 133 -> 31, resize 2.2 -> 1.1 s |
-| M1CR0 |  | 8.0.10 | no | rebuilt, PR on hold; could not be measured yet |
+| M1CR0 | v1.3 | 8.0.10 | no | released; idle 6 -> 1, one 27 -> 11, ten 81 -> 38, resize 0.9 -> 1.1 s |
 | MF-FRANZB-R | v1.6 | 8.0.15 | yes | released; idle 1 -> 0, one 19 -> 10, ten 12 -> 6, resize 0.8 -> 1.0 s |
 | Matratze | v1.9 | 8.0.15 | yes | released; idle 13 -> 3, one 10 -> 4, ten 23 -> 6, resize 0.9 -> 1.1 s |
 | NACHTEULE | v1.0 | 8.0.15 | no | open |
@@ -74,7 +74,7 @@
 | PROBLEM-6-VST | v2.6 | 8.0.15 | yes | released; idle 2 -> 2, one 6 -> 4, ten 19 -> 6, resize 0.9 -> 0.9 s |
 | PUMP3 | v1.4 | 8.0.10 | yes | released; idle 7 -> 9, one 11 -> 10, ten 28 -> 20, resize 1.0 -> 1.2 s |
 | PUSTEKUCHEN | v1.3 | 8.0.15 | no | open |
-| R3PL1C4 | v1.2 | 8.0.10 | no | rebuilt, PR on hold; could not be measured yet |
+| R3PL1C4 | v1.3 | 8.0.10 | no | released; idle 1 -> 1, one 8 -> 1, ten 116 -> 88, resize 0.9 -> 1.1 s |
 | R3W1ND |  | 8.0.10 | no | open |
 | REEVES | v3.2 | 8.0.15 | yes | released; idle 2 -> 2, one 5 -> 4, ten 10 -> 2, resize 1.0 -> 1.1 s |
 | REPLIKANT | v1.5 | 8.0.15 | yes | released; idle 25 -> 5, one 23 -> 6, ten 71 -> 17, resize 0.9 -> 1.0 s |
