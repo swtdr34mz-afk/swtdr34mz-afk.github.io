@@ -56,6 +56,17 @@ def orders(text):
     return wait, area, ORDER.sub("", text).strip() + "\n"
 
 
+def versions(repos):
+    """{name: tag}; a renamed repository under its name of today too (the page knows F1VE as FAKE5, PIPAPO as PEEK)"""
+    shown = {}
+    for n, r in repos.items():
+        if r.get("tag"):
+            m = re.match(r"https://github\.com/[^/]+/([^/]+)/", r.get("url") or "")
+            shown.setdefault(m[1] if m else n, r["tag"])
+            shown[n] = r["tag"]
+    return shown
+
+
 def missing(wait, shown):
     """what is not out yet, in words; shown: {repo: tag}"""
     out = []
@@ -216,7 +227,7 @@ def report(late):
 
 def main():
     dry = "--dry" in sys.argv
-    shown = {n: r["tag"] for n, r in json.load(open(sys.argv[1], encoding="utf-8"))["repos"].items() if r.get("tag")}
+    shown = versions(json.load(open(sys.argv[1], encoding="utf-8"))["repos"])
     if len(shown) < 50:   # (a list made while GitHub did not answer)
         sys.exit(f"only {len(shown)} projects in the list: nothing is decided on that")
     late = pull_requests(shown, dry)

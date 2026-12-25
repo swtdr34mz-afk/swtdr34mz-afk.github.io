@@ -20,6 +20,9 @@ def fails(f, *a):
     return False
 
 
+# the page's list: a renamed repository answers to both names
+U = "https://github.com/swtdr34mz-afk/%s/releases/tag/%s"
+assert p.versions({"FAKE5": {"tag": "v3.4", "url": U % ("F1VE", "v3.4")}, "OASE": {"tag": "v2.1"}, "NEW": {}}) == {"FAKE5": "v3.4", "F1VE": "v3.4", "OASE": "v2.1"}
 # reading the orders
 wait, area, text = p.orders(POST)
 assert wait == [("HYDRATE", True, "3.8"), ("D4WN", False, "9.6")] and area == "vst"
