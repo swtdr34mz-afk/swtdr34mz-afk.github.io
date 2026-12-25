@@ -1,6 +1,4 @@
-<!-- wait: D4WN >10.5 -->
-<!-- area: vst -->
-# D4WN {D4WN}: a lot more stable
+# D4WN 10.6: a lot more stable
 
 I built a robot that clicks, drags and types its way through D4WN at random, thousands of steps at a time. It found several crashes, and they are fixed now.
 
