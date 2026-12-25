@@ -3035,6 +3035,53 @@ M['klapperschlange'] = manual('klapperschlange', 'KLAPPERSCHLANGE',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='KLAPPERSCHLANGE by swtdr34mz.')
 
+# ======================================================================================================== PETER MAIER ===
+M['peter-maier'] = manual('peter-maier', 'PETER MAIER',
+    'A baritone pan flute: 22 pipes of cane in two rows, from G3 to G6, with seven South American scales. Everything is calculated while you play. No samples. Peter Maier is about the most ordinary name a German can have.',
+    'Hi. I\'m <b>P0TI</b>. This is Peter Maier. He plays the pan flute. That is all anybody knows about him.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PETER MAIER on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'White keys only', 'text': '<b>SCALE</b> is on: the white keys play the scale, tone by tone. Hold one, press the next: the breath goes on to the next pipe.'},
+     {'no': 'STEP 3', 'title': 'Run over the pipes', 'text': 'Turn <b>GLISS</b> up a little, hold a low key and press a high one. He takes every pipe on the way.'}],
+    [S('THE PIPES', '22 pipes, one mouth', 'orange', 'pipes', 'One pipe for every tone, front and back row in turn. The one he blows glows, and his breath comes out on top. I have no breath. I have a cable.', [
+        ['A click', 'Blows the pipe under the mouse, as long as you hold the button.'],
+        ['Draw across them', 'Keep the button down and pull the mouse over the pipes: a run, as fast as your hand.'],
+        ['Straight and tilted', 'The pipes stand in G major. For another scale he takes another flute. What still is not in it is played on a tilted pipe: darker, a little unsteady.']]),
+     S('THE SUN', 'The scale', 'yellow', 'sun', 'A disc of beaten silver, twelve tones around a black mirror. The ones alight are the ones you get.', [
+        ['The middle', 'Click it for the list: Huayno, Sikuri, Baguala, Tango, Baiao, Frevo, Nordeste.'],
+        ['The tones', 'Click one: that is the root.'],
+        ['SCALE', 'On: the white keys play the tones of the scale one after the other, middle C is the root, the black keys are silent. Off: all twelve keys, normal tuning.'],
+        ['BLACK KEYS', 'With SCALE on: the scale lies on the black keys instead, and the white ones are silent.'],
+        ['HUAYNO and SIKURI', 'The five tones of the Andes, from the minor and from the major side.'],
+        ['BAGUALA', 'Three tones, from the north-west of Argentina. That is not a bug. That is the scale.'],
+        ['TANGO', 'Harmonic minor, from the Rio de la Plata.'],
+        ['BAIAO, FREVO, NORDESTE', 'Three from the north-east of Brazil: raised fourth and low seventh, the everyday one, and the minor one.']]),
+     S('THE TOP', 'The line on top', 'grey', 'rail', 'A name sewn onto the cloth, three turquoise stones that are switches, and a display that is a menu.', [
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: channel pressure and a bend of 2.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('EDGE TO WOOD', 'The tone', 'teal', 'sec0', 'Turquoise in silver. The stone turns, the light stays where it is. I am made of plastic.', [
+        ['EDGE', 'How sharp the breath meets the edge. Down: soft and round. Up: more overtones, brighter.'],
+        ['AIR', 'The breath around the tone.'],
+        ['WOOD', 'How loud the cane itself speaks.']]),
+     S('WARM TO GLISS', 'The player', 'purple', 'sec1', 'What Peter does with it. There are llamas on one of these knobs. Nobody asked me.', [
+        ['WARM', 'Dark and round, or open and bright.'],
+        ['LIFE', 'How freely he plays: held tones move, bend, brush a neighbour. Never twice the same.'],
+        ['GLISS', 'At zero, a bound note goes straight to its pipe. Up: he runs over all the pipes in between, with SCALE on over the tones of the scale. Further up he takes more time.']]),
+     S('VIB TO VOLUME', 'The movement and the place', 'blue', 'sec2', 'From a shop doorway to a valley. He has played in both. Mostly in the doorway.', [
+        ['VIB', 'How deep the vibrato gets on long notes. It comes late.'], ['RATE', 'How fast it is, 2.5 to 7 Hz.'],
+        ['ROOM', 'How much of the room you hear.'], ['SIZE', 'From a shop doorway to a valley. Near the top it rings for a very long time.'], ['VOLUME', 'What goes out. It is not part of a sound.']])],
+    [{'icon': 'hand', 'title': 'The mod wheel', 'text': 'Makes him wilder: more goes on inside a held note.'},
+     {'icon': 'ear', 'title': 'Blow harder', 'text': 'Key pressure swells the tone. A breath controller (CC 2) or expression (CC 11) works too.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Silent keys?', 'text': 'SCALE is on. Then either the white or the black keys play. With BAGUALA the outer keys are silent too: three tones run off the pipes quickly. Switch SCALE off for all twelve.'}, {'icon': 'ear', 'title': 'No chords?', 'text': 'One player, one mouth, one note. For a chord you need three Peters.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'Huayno on E. Start here'], ['CONDOR AT DAWN', 'Much breath, a slow deep vibrato, a wide valley'], ['ALTIPLANO', 'Dark, round and close, for the deep pipes'], ['PEDESTRIAN ZONE', 'Bright and near, and he runs into every leap']]},
+     {'summary': 'The engine', 'rows': [['The tone', 'Closed pipes: the odd overtones carry it, the even ones come in towards the top, plus breath, cane and room'], ['A bound note', 'The old pipe rings out for a moment while the breath already fills the next one. Nothing glides'], ['The letters', 'Barlow Condensed, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='22 pipes, one sun, eleven stones in eleven silver discs.', sec_say='Click a knob\'s name and that part comes near. Every thread of that cloth was computed. Every one. For a cloth nobody will ever wear.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='PETER MAIER by swtdr34mz.')
+
 # ======================================================================================================== HATSCHI ===
 M['hatschi'] = manual('hatschi', 'HATSCHI',
     'A shakuhachi, the bamboo flute of Japan, in three lengths, with eight Japanese scales. Everything is calculated while you play, by a player whose breath runs out, comes back and sometimes bursts right through the tone. No samples. Hatschi is what Germans say when they sneeze.',
