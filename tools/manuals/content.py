@@ -3042,9 +3042,9 @@ M['peter-maier'] = manual('peter-maier', 'PETER MAIER',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put PETER MAIER on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'White keys only', 'text': '<b>SCALE</b> is on: the white keys play the scale, tone by tone. Hold one, press the next: the breath goes on to the next pipe.'},
      {'no': 'STEP 3', 'title': 'Run over the pipes', 'text': 'Turn <b>GLISS</b> up a little, hold a low key and press a high one. He takes every pipe on the way.'}],
-    [S('THE PIPES', '22 pipes, one mouth', 'orange', 'pipes', 'One pipe for every tone, front and back row in turn. The one he blows glows, and his breath comes out on top. I have no breath. I have a cable.', [
+    [S('THE PIPES', '22 pipes, one mouth', 'orange', 'pipes', 'A major scale of pipes, front and back row in turn. The one he blows glows, and his breath comes out on top. I have no breath. I have a cable.', [
         ['A click', 'Blows the pipe under the mouse, as long as you hold the button.'],
-        ['Draw across them', 'Keep the button down and pull the mouse over the pipes: a run, as fast as your hand.'],
+        ['Draw across them', 'Keep the button down and pull the mouse over the pipes: a run, as fast as your hand. The mouse gets every pipe, also those that are not in the scale.'],
         ['Straight and tilted', 'The pipes stand in G major. For another scale he takes another flute. What still is not in it is played on a tilted pipe: darker, a little unsteady.']]),
      S('THE SUN', 'The scale', 'yellow', 'sun', 'A disc of beaten silver, twelve tones around a black mirror. The ones alight are the ones you get.', [
         ['The middle', 'Click it for the list: Huayno, Sikuri, Baguala, Tango, Baiao, Frevo, Nordeste.'],
