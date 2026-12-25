@@ -18,6 +18,7 @@
 - Change questions: edit quiz/questions.json and push – the worker redeploys by itself.
 
 ## Postman (live since 25 Dec 2026)
+- 25 Dec: the MPE slide post for the 22 synths (promised in the bug chat) is in the queue, with a round of small fixes. It goes out by itself: do not write a second one.
 - `tools/postman.py`, last job of "Update website": a post in `announcements/queue/` with `<!-- wait: HYDRATE >3.8 -->` goes to Discord
   once the page shows that version; a DRAFT pull request with the label `after-release` and the same line is merged then.
   So no chat has to wait for a release. How to write one: `announcements/queue/README.txt`.
