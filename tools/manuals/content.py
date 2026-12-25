@@ -3035,6 +3035,50 @@ M['klapperschlange'] = manual('klapperschlange', 'KLAPPERSCHLANGE',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='KLAPPERSCHLANGE by swtdr34mz.')
 
+# ======================================================================================================== TRAUERKLOSS ===
+M['trauerkloss'] = manual('trauerkloss', 'TRAUERKLOSS',
+    'A duduk, the weeping double reed of Armenia, with a low duduk and a bass duduk beside it, a second player who holds the root, eight scales and their quarter tones. Everything is calculated while you play, by a player who never holds a note the same way twice. No samples. The more you blow, the wetter the wood.',
+    'Hi. I\'m <b>P0TI</b>. It is night, it is raining, and the instrument is crying. Finally a place where I fit in.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put TRAUERKLOSS on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Bind two notes', 'text': 'Hold a key, press the next one. A finger opens a hole, the tone moves on in one breath. <b>SCALE</b> is on: whatever you press belongs to the scale.'},
+     {'no': 'STEP 3', 'title': 'Hold one', 'text': 'Now hold a note and wait. It opens up, and then the lip gives way: it sobs. Turn up <b>DAM</b> and somebody holds the root for you. I hold nothing. I have no hands.'}],
+    [S('THE REED', 'Three duduks', 'orange', 'reed', 'They share the keyboard, and only one plays at a time. The wooden ring shows whose turn it is. It is called a bridle. Mine is a nut.', [
+        ['SPLIT', 'The switch on top. On: DUDUK plays from F#3, LOW from C#3, BASS below. A bound line goes from one to the next in the same breath.'],
+        ['One duduk alone', 'Click its name on the reed: SPLIT goes off, the ring slides there and that duduk plays every key.'],
+        ['The tear', 'It gathers at the lips of the reed and falls when he sobs, or when your line is over.'],
+        ['The water', 'Drops grow with your breath and run down between the knobs. Stop and they stop. So does the work for your computer.']]),
+     S('THE DROP', 'The scale', 'yellow', 'drop', 'One heavy drop with twelve names in it, and twenty-four small ones around it. The names are the tones you know, between them lie the quarter tones.', [
+        ['The middle', 'Click it for the list: Hijaz, Bayati, Rast, Saba, Nahawand, Kurd, Ajam, Sikah.'],
+        ['The drops and names', 'Click one: that is the root. Drops with light in them are the tones you get, the bright one is what sounds.'],
+        ['SCALE', 'On: only tones of the scale come out, every key moves to the nearest one, so some neighbours play the same tone. Off: all twelve keys, normal tuning.'],
+        ['WHITE KEYS', 'The seven white keys are the seven tones, C is the root, the black keys are silent. You cannot play a wrong note. You can still play a boring one.']]),
+     S('THE TOP', 'The line on top', 'grey', 'rail', 'Four drops that are switches, and a display that is a menu.', [
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: channel pressure and a bend of 2.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('REED TO WARM', 'The instrument', 'red', 'sec0', 'Gold, lapis lazuli, a tear of crystal. I am a potentiometer too. I got grey plastic.', [
+        ['REED', 'How hard the reed beats. In the middle like a duduk played softly. Up: dry, nasal, biting.'],
+        ['WOOD', 'The apricot wood: how loud the tube itself speaks.'],
+        ['AIR', 'The breath around the tone, warm and behind it.'],
+        ['WARM', 'Dark and round, or open and bright.']]),
+     S('LIFE TO RATE', 'The player', 'purple', 'sec1', 'Who plays. He has had a hard day.', [
+        ['LIFE', 'How untamed he is: held tones break out, sob, brush a neighbour. Never twice the same.'],
+        ['SLIDE', 'At zero, bound notes change like a finger on a hole, quick and precise. Up: he rolls slowly off the holes and the tone glides.'],
+        ['VIB', 'How deep the vibrato gets on long notes. It comes late, and every wave is its own.'], ['RATE', 'How fast it is, 3 to 7 Hz.']]),
+     S('DAM TO VOLUME', 'The others', 'blue', 'sec2', 'The one who sits beside him, and the room around both.', [
+        ['DAM', 'The second player. He holds the root under your melody for as long as you play and never seems to breathe. At zero you play alone.'],
+        ['ROOM', 'How much of the room you hear.'], ['SIZE', 'From a small room to a hall.'], ['VOLUME', 'What goes out. It is not part of a sound.']])],
+    [{'icon': 'hand', 'title': 'The mod wheel', 'text': 'Makes the player wilder, whatever LIFE says, and the vibrato deeper. Any keyboard will do, no MPE needed.'},
+     {'icon': 'ear', 'title': 'Blow harder', 'text': 'Key pressure swells the tone. A breath controller (CC 2) or expression (CC 11) works too.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Two keys, one tone?', 'text': 'SCALE is on and both are nearest to the same tone. Try WHITE KEYS, or switch SCALE off.'}, {'icon': 'ear', 'title': 'No chords?', 'text': 'One player, one mouth, one note. DAM brings a friend. That makes two. That is the party.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'All three duduks, a hard dry reed, Hijaz on D. Start here'], ['LAST CANDLE', 'With DAM: one melody over a held root'], ['EMPTY CHAIR', 'The low duduk alone, soft, in a bigger room'], ['DEEP WATER', 'The bass duduk, with DAM']]},
+     {'summary': 'The engine', 'rows': [['The tone', '48 overtones, each with a life of its own, plus air, wood and room'], ['The colour', 'Measured on real duduks: "Duduk.wav" by juskiddink, played by Steen (freesound.org/s/180004, CC BY 4.0), "Duduk Armenian Sample Sound" by ethnictune (freesound.org/s/352572, CC0) and "duduk-improvisation2" by SERGO.TEL (Wikimedia Commons, CC BY 3.0). None of them is in the plugin. LOW and BASS are worked out from them'], ['The letters', 'Kufam, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='One reed, one heavy drop, twelve knobs of gold.', sec_say='Click a knob\'s name and that part comes near. Do it once, just for the gold. I did. Then I cried a little. It is that kind of plugin.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='TRAUERKLOSS by swtdr34mz.')
+
 # ======================================================================================================== WUESTENWIND ===
 M['wuestenwind'] = manual('wuestenwind', 'WÜSTENWIND',
     'A ney, the reed flute of the Middle East, with a low ney and a bass ney beside it, eight Arabic scales and their quarter tones. Everything is calculated while you play, by a player who never holds a note the same way twice. No samples. Your breath is the wind over the sand.',
