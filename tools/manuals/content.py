@@ -2996,8 +2996,10 @@ M['wuestenwind'] = manual('wuestenwind', 'WÜSTENWIND',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put WUESTENWIND on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Bind two notes', 'text': 'Hold a key, press the next one. A finger opens a hole, the tone moves on in one breath. <b>SCALE</b> is on: whatever you press belongs to the scale.'},
      {'no': 'STEP 3', 'title': 'Hold one', 'text': 'Now hold a note and wait. It tries to break out. Push the mod wheel and it tries harder. I know the feeling.'}],
-    [S('THE NEYS', 'Three reeds', 'orange', 'neys', 'One plays at a time. Click a ney, that\'s the one. It lies in the sun, the other two get the shade.', [
-        ['NEY, LOW NEY, BASS NEY', 'From A3, from E3 and from A2 upwards. They go lower than that if you insist.'],
+    [S('THE NEYS', 'Three reeds', 'orange', 'neys', 'They share the keyboard, and only one plays at a time. The one whose turn it is glows. I never get a turn.', [
+        ['SPLIT', 'The switch on top. On: NEY plays from A3, LOW NEY from E3, BASS NEY below. A bound line goes from one to the next in the same breath.'],
+        ['One ney alone', 'Click it: SPLIT goes off and that ney plays every key. The other two get the shade.'],
+        ['NEY, LOW NEY, BASS NEY', 'Alone, each reaches from its lowest tone upwards: A3, E3, A2. They go lower than that if you insist.'],
         ['The holes', 'Open holes glow with your notes. In the lowest tones all of them are covered: then they glow dark red under the fingers.'],
         ['The wind', 'Your breath. Play and the sand moves, stop and it lies down again. So does the work for your computer.']]),
      S('THE DISC', 'The scale', 'yellow', 'disc', 'Twenty-four beads. The big ones are the tones you know, the small ones are the quarter tones between them.', [
