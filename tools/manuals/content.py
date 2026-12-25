@@ -2989,6 +2989,43 @@ _t['INHALE'] = 'The breath the player takes before a phrase. Not in DEEP CHOIR.'
 _t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each part. Click a picture to choose who plays it. It is saved with the sound.'
 M['pustekuchen']['tips'] = _t
 
+# ==================================================================================================== KLAPPERSCHLANGE ===
+M['klapperschlange'] = manual('klapperschlange', 'KLAPPERSCHLANGE',
+    'Five timpani, a bass drum, a taiko and a gong, seen from much too close, and a rattlesnake on top of them. Everything is calculated while you play. No samples. Strokes add up as they do on a real skin: keep hitting and it builds.',
+    'Hi. I\'m <b>P0TI</b>. Here the knobs are the tuning screws of a huge kettle drum. People hit the thing I\'m screwed into. And there\'s a snake. I\'d like to speak to someone.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put KLAPPERSCHLANGE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Hit something', 'text': 'Play a low C, then the keys from C1 up. Or click a drum. It glows as hard as you hit it.'},
+     {'no': 'STEP 3', 'title': 'Roll', 'text': 'Hold a key and push the mod wheel up slowly. Let go when the neighbours knock.'}],
+    [S('THE DRUMS', 'What you hit', 'orange', 'drums', 'Click to strike, near the hoop for the rim. Hold the button and it rolls: up is louder, down is softer. Shift is a soft stroke, Alt a hard one.', [
+        ['The five kettles', 'The timpani, C1 to B2, two octaves in tune. A new note stops the ones you have let go, as a player does with a hand. The sustain pedal lets them all ring.'],
+        ['The bass drum', 'Top left. C and D are two hands, C# is the rim, D# is muted.'],
+        ['The taiko', 'Top right. E and F are two hands, F# is the rim.'],
+        ['The gong', 'G and A are two hands, B is a hard mallet, G# is a hand that stops it. Hit it again while it rings: it builds up to a roar.'],
+        ['Every octave', 'The three big ones lie on the same keys in every octave below C1 and above B2. A# is a hand on everything.']]),
+     S('THE BOTTOM', 'Name, lamps, display', 'yellow', 'rail', 'Burnt into the hide.', [
+        ['KEYS', 'Shows on the drums which key strikes what. The same button closes it.'],
+        ['SAG', 'A hard chord pulls the level down for a moment, then it blooms: off, light, medium, heavy. It belongs to your playing, not to the sound.'],
+        ['TAPE', 'A worn tape machine at the end: rounder, warmer, a little unsteady. Off, light, medium, heavy.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('PLAY', 'The player', 'red', 'sec0', 'Five screws for the one who hits.', [
+        ['MALLET', 'Soft felt on the left, hard wood on the right.'], ['PLACE', 'From the usual spot out to the rim.'], ['LIFE', 'How much one stroke differs from the next. At zero you play like a machine.'],
+        ['ROLL', 'Strokes per second while you roll.'], ['DAMP', 'The hand on the skin when you let a key go. Zero: it rings out, until a new timpani note takes its place.']]),
+     S('DRUMS', 'The levels', 'green', 'sec1', 'Who is how loud. All the way down: off.', [
+        ['BASS DRUM, TIMPANI, TAIKO, GONG', 'A level for each.'], ['RATTLE', 'The snake joins in: her rattle shivers with every roll and jumps at a hard stroke. At zero you see her, but you don\'t hear her.']]),
+     S('ROOM', 'The room', 'blue', 'sec2', 'Where all of this stands. Not here, please.', [
+        ['HALL', 'How much of the hall you hear.'], ['SIZE', 'How long it lives, in seconds.'], ['VOLUME', 'What goes out. It is not part of a sound.']])],
+    [{'icon': 'hand', 'title': 'Wheels and pressure', 'text': 'The mod wheel or key pressure rolls every held key. The pitch wheel is the pedal of the timpani: up to a fourth up or down, also while they ring.'},
+     {'icon': 'ear', 'title': 'Microtuning', 'text': 'Load M1CR0, or any other MTS-ESP master, in your project: the timpani follow its scale.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'It gets louder?', 'text': 'Yes. That is what drums do when you keep hitting them. It settles by itself.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'All drums as they are, a medium hall. Start here'], ['CANYON STORM', 'Harder mallets, a big room, tape and a nervous snake'], ['DRY BONES', 'Close, short and damped, the snake in front'], ['MOON RITUAL', 'Soft felt, slow rolls, the gong far away']]},
+     {'summary': 'The engine', 'rows': [['The skins', 'Up to 900 resonances each. One skin per drum that keeps moving when the next stroke comes'], ['The gong', 'The low tones feed the high ones step by step. That is why it blooms'], ['The rattle', 'Hollow rings of horn, knocking some fifty times a second'], ['Measured on', 'Recordings of VCSL and VSCO 2 CE by Versilian Studios (CC0). None of them is in the plugin']]}],
+    env=None, cc74=False, sec_text='The drums on top, thirteen tuning screws on the rim, two lamps below.', sec_say='Click PLAY, DRUMS or ROOM and that part comes near. Thirteen of us, screwed into a rim that gets hit. We have a group chat.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='KLAPPERSCHLANGE by swtdr34mz.')
+
 # ======================================================================================================== WUESTENWIND ===
 M['wuestenwind'] = manual('wuestenwind', 'WÜSTENWIND',
     'A ney, the reed flute of the Middle East, with a low ney and a bass ney beside it, eight Arabic scales and their quarter tones. Everything is calculated while you play, by a player who never holds a note the same way twice. No samples. Your breath is the wind over the sand.',
