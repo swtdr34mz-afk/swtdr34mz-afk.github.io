@@ -1,0 +1,36 @@
+# Deploys T1LT's meeting point (tools/t1lt-link, a Cloudflare Worker): phone and computer find each other there.
+name: T1LT link deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/t1lt-link/**']
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          cd tools/t1lt-link && npx -y wrangler@3 deploy
+      - name: check - two sides in one room hear each other
+        run: |
+          sleep 15; pip install -q websockets
+          python3 - <<'P'
+          import asyncio, websockets
+          async def main():
+              u = 'wss://t1lt-link.swtdr34mz.workers.dev/room/TESTTEST?role='
+              for k in range(6):
+                  try:
+                      async with websockets.connect(u + 'pc', origin='https://swtdr34mz-afk.github.io') as a, websockets.connect(u + 'phone', origin='https://swtdr34mz-afk.github.io') as b:
+                          await b.send('hi'); assert await asyncio.wait_for(a.recv(), 5) == 'hi'
+                          await a.send('yo'); assert await asyncio.wait_for(b.recv(), 5) == 'yo'; print('room: ok'); return
+                  except Exception as e: print(repr(e)); await asyncio.sleep(10)
+              raise SystemExit('no room')
+          asyncio.run(main())
+          P

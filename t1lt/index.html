@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>T1LT – Your phone plays D4WN · SWTD AUDIO</title>
+<meta name="description" content="T1LT turns your phone into a controller for D4WN: tilt, turn, spin and shake it to move the knobs, tap its pads to play notes. No app, scan a code, free.">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face { font-family: G; src: url(../fonts/SpaceGrotesk.woff) format('woff'); }
+@font-face { font-family: M; src: url(../fonts/JetBrainsMono.woff) format('woff'); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #000; color: #eaf3f6; font: 500 17px/1.45 G, system-ui, sans-serif; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; }
+h1 { font-size: clamp(56px, 9vw, 104px); line-height: 1; margin: 0; color: #00d4ff; letter-spacing: .04em; }
+.m { font: 700 12px M, monospace; letter-spacing: .14em; color: #9db4bc; }
+/* the computer */
+#pc { min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 28px; text-align: center; background: radial-gradient(ellipse at 50% 0, #06313c, #000 62%); }
+#qr { background: #fff; padding: 18px; border-radius: 18px; } #qr svg { display: block; width: min(44vh, 300px); height: auto; }
+#pc p { margin: 0; max-width: 34em; color: #b9cad0; } #pc .big { font-size: 22px; color: #fff; }
+.lamps { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; } .lamp { display: flex; gap: 10px; align-items: center; border: 1px solid #1d3d47; border-radius: 12px; padding: 10px 16px; background: #061014; }
+.lamp i { width: 10px; height: 10px; border-radius: 50%; background: #ff5a5a; } .lamp.on i { background: #66f2a8; }
+.bars { display: grid; grid-template-columns: repeat(4, 120px); gap: 12px; } .bars div { text-align: left; } .bars u { display: block; height: 8px; border-radius: 4px; background: #10242b; overflow: hidden; margin-top: 5px; } .bars u b { display: block; height: 100%; background: #00d4ff; transform-origin: left; }
+/* the phone */
+#phone { position: fixed; inset: 0; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
+#top { display: flex; justify-content: space-between; align-items: center; padding: 0 6px; } #top b { font-size: 24px; color: #00d4ff; letter-spacing: .05em; }
+#moves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 0 6px; } #moves div { min-width: 0; } #moves span { display: flex; justify-content: space-between; gap: 8px; font: 700 11px M, monospace; color: #9db4bc; white-space: nowrap; overflow: hidden; } #moves span em { font-style: normal; color: #00d4ff; overflow: hidden; text-overflow: ellipsis; }
+#moves u { display: block; height: 7px; border-radius: 4px; background: #10242b; overflow: hidden; margin-top: 4px; } #moves u b { display: block; height: 100%; background: #00d4ff; transform-origin: left; }
+#pads { display: grid; grid-template: repeat(4, 1fr) / 1fr 1fr; gap: 10px; min-height: 0; } @media (orientation: landscape) { #pads { grid-template: repeat(2, 1fr) / repeat(4, 1fr); } }
+.pad { border-radius: 18px; border: 2px solid #155766; background: linear-gradient(#07161b, #04090b); font-size: clamp(26px, 9vw, 46px); font-weight: 700; touch-action: none; } .pad.on { background: #00d4ff; color: #00151a; border-color: #00d4ff; } #pads.off { opacity: .25; }
+#low { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; } #low button { height: 72px; border-radius: 18px; background: #0b1a20; border: 2px solid #1d3d47; font-weight: 700; letter-spacing: .06em; touch-action: none; } #freeze.on { background: #dff7ff; color: #00151a; border-color: #dff7ff; }
+#go { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 26px; text-align: center; background: radial-gradient(ellipse at 50% 20%, #06313c, #000 65%); } #go button { width: min(78vw, 340px); height: 92px; border-radius: 24px; background: #00d4ff; color: #00151a; font-size: 30px; font-weight: 700; } #go p { margin: 0; max-width: 22em; color: #b9cad0; }
+</style>
+</head>
+<body>
+<main id="pc" hidden>
+  <h1>T1LT</h1>
+  <p class="big" id="pcSay">Scan the code with your phone. Both have to be in the same WiFi.</p>
+  <div id="qr"></div>
+  <div class="bars" id="pcBars" hidden></div>
+  <div class="lamps"><div class="lamp" id="lPhone"><i></i><span></span></div><div class="lamp" id="lDaw"><i></i><span></span></div></div>
+  <p id="pcMore">Leave this page open, it can be behind D4WN. If the browser asks to reach apps on this computer: allow it, that is D4WN.</p>
+</main>
+<main id="phone" hidden>
+  <div id="top"><b>T1LT</b><span class="m" id="state"></span></div>
+  <div id="moves"></div>
+  <div id="pads"></div>
+  <div id="low"><button id="centre">CENTRE</button><button id="freeze">HOLD TO FREEZE</button></div>
+  <section id="go"><h1>T1LT</h1><button id="start">START</button><p id="goSay">Hold the phone the way you want to play, then tap START.</p></section>
+</main>
+<script src="qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
