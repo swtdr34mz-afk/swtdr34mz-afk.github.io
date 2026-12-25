@@ -81,9 +81,10 @@ jobs:
       - name: Collect the site
         run: |
           mkdir _site
-          cp -r index.html impressum.html datenschutz.html robots.txt fonts releases.json img manuals _site/
+          cp -r index.html impressum.html datenschutz.html robots.txt fonts releases.json img manuals t1lt _site/
           python3 tools/split_pages.py index.html _site
           touch _site/.nojekyll
+          for p in t1lt/index.html t1lt/app.js t1lt/motion.js t1lt/qrcode.js; do test -s "_site/$p"; done   # (D4WN opens this page)
           # the sitemap for search engines: the page and every manual
           ( cd _site && { echo '<?xml version="1.0" encoding="UTF-8"?>'; echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
             echo '  <url><loc>https://swtdr34mz-afk.github.io/</loc></url>'; for d in mpc/ fm1/; do echo "  <url><loc>https://swtdr34mz-afk.github.io/$d</loc></url>"; done;
