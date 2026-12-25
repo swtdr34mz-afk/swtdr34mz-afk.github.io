@@ -12,6 +12,7 @@ jobs:
         with: { sparse-checkout: tools/cpu }
       - id: p
         run: |
+          grep -v '^#' tools/cpu/list.txt | grep -q '[^[:space:]]' || { echo '::error::tools/cpu/list.txt names no plugin: nothing would be measured'; exit 1; }
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import re, json
           h = open('tools/cpu/list.txt').readline(); v = lambda k, d: int((re.search(k + r'=(\d+)', h) or [0, d])[1])
