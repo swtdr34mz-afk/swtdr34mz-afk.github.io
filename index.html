@@ -273,15 +273,21 @@
   .ext .srch svg{width:18px;height:18px}
   .ext .srch:hover,.ext .srch[aria-expanded="true"]{background:var(--cyan);color:#000;box-shadow:0 0 16px #00f6ffaa}
   .ext .srch.tip::after{color:var(--cyan)}
-  .sbar{position:absolute;top:100%;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px clamp(16px,4vw,48px);background:#000f;border-bottom:1px solid var(--cyan-dim);box-shadow:0 10px 30px #000c}
+  .sbar{position:absolute;top:100%;left:0;right:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;background:#000f;border:1px solid var(--cyan-dim);border-top:0;box-shadow:0 10px 30px #000c}
   .sbar[hidden]{display:none}
-  .sbar input{flex:1;min-width:0;font:15px var(--mono);letter-spacing:.04em;padding:12px 12px 12px 42px;background:#000;color:var(--text);border:1px solid var(--cyan);outline:none;box-shadow:0 0 14px #00f6ff33}
+  .sbar input{flex:1;min-width:0;font:13px var(--mono);letter-spacing:.04em;padding:8px 8px 8px 34px;background:#000;color:var(--text);border:1px solid var(--cyan);outline:none;box-shadow:0 0 14px #00f6ff33}
   .jumps{display:flex;flex-wrap:wrap;gap:6px}.jumps:empty{display:none}
   .jumps a{font:600 11px var(--mono);letter-spacing:.12em;padding:7px 10px;color:#000;background:var(--cyan);white-space:nowrap}
   .jumps a.tp{color:var(--cyan);background:#000;border:1px solid var(--cyan)}
   article.card{scroll-margin-top:150px}
   .sbar .hits{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);min-width:7ch}
-  .sbar .sx{background:none;border:1px solid #1d3133;color:var(--muted);font:20px/1 var(--mono);width:40px;height:40px;cursor:pointer}
+  .sbar .sx{flex:none;background:none;border:1px solid #1d3133;color:var(--muted);font:18px/1 var(--mono);width:32px;height:32px;cursor:pointer}
+  .sbin svg{left:9px!important;width:17px!important;height:17px!important}
+  .sbar .jumps a{padding:5px 8px;font-size:10px}
+  .sbar .hits{min-width:0;white-space:nowrap}
+  .sbar .sbin{flex:1 1 calc(100% - 44px);order:0}.sbar .sx{order:1}.sbar .jumps{order:2}.sbar .hits{order:3;margin-left:auto}
+  .sbar .hits:empty{display:none}
+  .sbar input::-webkit-search-cancel-button{display:none}
   .sbar .sx:hover{color:var(--cyan);border-color:var(--cyan)}
   /* the symbols on the right: Discord, Ko-fi, YouTube, 90s MODE; the name shows on hover */
   .ext .dc,.ext .kofi,.ext .yt,.ext .m90{position:relative;font-size:0;gap:0;padding:0;width:38px;height:32px;justify-content:center;letter-spacing:0}
@@ -736,7 +742,7 @@
   <button class="m90 tip" id="m90" type="button" aria-pressed="false" data-l="90s MODE" title="90s MODE: pop-ups, ICQ and ads like it's 1999"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5h10.2l2.8 2.8v10.2h-13z" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="4" y="1.5" width="6.5" height="4.3" fill="currentColor"/><rect x="8.2" y="2.3" width="1.4" height="2.6" fill="#000"/><rect x="3.6" y="8.6" width="8.8" height="5.9" rx=".4" fill="currentColor" opacity=".55"/></svg></button>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
-  <div class="sbar" id="sbar" hidden><label class="sbin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6.5 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><input type="search" id="sq" placeholder="Search plugins: a name or an original (Prophet, Juno, 303 ...)" autocomplete="off" aria-label="Search the plugins"></label><span class="jumps"></span><span class="hits" id="shits"></span><button type="button" class="sx" id="sx" aria-label="Close the search">&times;</button></div>
+  <div class="sbar" id="sbar" hidden><label class="sbin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6.5 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><input type="search" id="sq" placeholder="Search: name or original synth" autocomplete="off" aria-label="Search the plugins"></label><span class="jumps"></span><span class="hits" id="shits"></span><button type="button" class="sx" id="sx" aria-label="Close the search">&times;</button></div>
 </nav>
 
 <header class="hero" id="top">
@@ -3928,8 +3934,16 @@ document.addEventListener('click', e => {
   const openS = on => {
     if (!sbar) return;
     sbar.hidden = !on; srch.setAttribute('aria-expanded', on);
-    if (on) { sq.value = q.value; jumped = false; setTimeout(() => sq.focus(), 0); }
+    if (on) { place(); sq.value = q.value; jumped = false; setTimeout(() => sq.focus(), 0); }
   };
+  // the field hangs under the bar from the end of the P0RT4L box to the right edge of the magnifier (full width on the phone)
+  const place = () => {
+    const nav = sbar.parentElement.getBoundingClientRect(), hub = document.querySelector('nav .hubglow'), r = srch.getBoundingClientRect();
+    const h = hub && hub.offsetParent ? hub.getBoundingClientRect() : null;
+    if (h && innerWidth > 640) { sbar.style.left = (Math.min(h.right, r.right - 320) - nav.left) + 'px'; sbar.style.right = (nav.right - r.right) + 'px'; }
+    else { sbar.style.left = ''; sbar.style.right = ''; }
+  };
+  addEventListener('resize', () => { if (sbar && !sbar.hidden) place(); });
   if (srch) {
     srch.addEventListener('click', () => openS(sbar.hidden));
     document.getElementById('sx').addEventListener('click', () => openS(false));
