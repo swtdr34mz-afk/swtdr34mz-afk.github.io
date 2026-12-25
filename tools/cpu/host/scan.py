@@ -50,10 +50,15 @@ def fetch(spec):
 
 def run(path, label, mode, extra=()):
     try:
-        r = subprocess.run([HOST, path, label, mode, *extra], capture_output=True, text=True, timeout=180, encoding='utf-8', errors='replace')
+        r = subprocess.run([HOST, path, label, mode, *extra], capture_output=True, text=True, timeout=420, encoding='utf-8', errors='replace')
         l = [l for l in r.stdout.splitlines() if l.startswith('{')]
         return l[-1] if l else json.dumps({'label': label, 'error': f'exit {r.returncode} {r.stderr[-120:]}'})
     except subprocess.TimeoutExpired: return json.dumps({'label': label, 'error': 'timeout'})
+
+bad = 0
+def say(l):                             # (an error makes the job red at the end: a green run that measured nothing went unseen)
+    global bad
+    bad += '"error"' in l; print(l, flush=True)
 
 os.makedirs('pics', exist_ok=True)      # (before and after on one line: also a picture of each)
 for i, line in enumerate(l.split() for l in open(LIST) if l.strip()):
@@ -61,8 +66,9 @@ for i, line in enumerate(l.split() for l in open(LIST) if l.strip()):
     ready = []
     for spec in line:
         try: p = fetch(spec); run(p, spec, 'warm'); ready.append((spec, p))
-        except Exception as e: print(json.dumps({'label': spec, 'error': f'{type(e).__name__} {e}'[:160]}), flush=True)
+        except Exception as e: say(json.dumps({'label': spec, 'error': f'{type(e).__name__} {e}'[:160]}))
     for n in range(ROUNDS):
         for spec, p in ready:
             pic = [os.path.abspath('pics/' + re.sub(r'[^\w.-]', '_', spec) + '.png')] if not n and OS != 'Linux' and len(ready) > 1 else []
-            print(run(p, spec, 'full', pic), flush=True)
+            say(run(p, spec, 'full', pic))
+sys.exit(1 if bad else 0)
