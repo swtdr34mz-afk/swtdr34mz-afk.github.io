@@ -17,6 +17,13 @@
   members then got Member, @everyone lost View channels, #rules is readable for everyone. Undo: mode `unlock`.
 - Change questions: edit quiz/questions.json and push – the worker redeploys by itself.
 
+## Postman (live since 25 Dec 2026)
+- `tools/postman.py`, last job of "Update website": a post in `announcements/queue/` with `<!-- wait: HYDRATE >3.8 -->` goes to Discord
+  once the page shows that version; a DRAFT pull request with the label `after-release` and the same line is merged then.
+  So no chat has to wait for a release. How to write one: `announcements/queue/README.txt`.
+- What waits longer than 12 hours: issue "Postman: something waits too long". Its first runs had an empty queue; the first real post is still to come.
+- auto-merge.yml cannot merge a pull request that changes a workflow (GitHub refuses): merge it with the owner's access.
+
 ## Open
 - First real run of the link check: look at the list if it is red (it may find old dead links on cards).
 
