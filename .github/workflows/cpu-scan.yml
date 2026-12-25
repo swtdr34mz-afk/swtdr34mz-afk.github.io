@@ -43,7 +43,7 @@ jobs:
           cmake --build b --config Release --target CpuHost --parallel 4 | tail -3
           mkdir -p bin; cp "$(find b -type f \( -name CpuHost -o -name CpuHost.exe \) | head -1)" bin/
       - shell: bash
-        env: { GH_TOKEN: "${{ github.token }}", PYTHONUTF8: 1 }
+        env: { GH_TOKEN: "${{ github.token }}", PYTHONUTF8: 1, CPU_WAIT: 30 }
         run: |
           grep -v '^#' tools/cpu/list.txt > list; [ "$RUNNER_OS" = Linux ] && X="xvfb-run -a -s '-screen 0 2600x1600x24'" || X=
           PY=python3; [ "$RUNNER_OS" = Windows ] && PY=python
