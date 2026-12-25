@@ -1,0 +1,17 @@
+# T1LT as it is online: does a phone get through to the computer and to D4WN? By hand, and after each change of the test.
+name: T1LT live check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/t1lt_live_test.py', '.github/workflows/t1lt-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CHROME: /usr/bin/google-chrome
+        run: pip install -q playwright websockets && python3 -u tools/t1lt_live_test.py
