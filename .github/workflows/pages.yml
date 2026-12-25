@@ -181,3 +181,34 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run bugbot.yml -R "$GITHUB_REPOSITORY" -f mode=run
+
+  postman:
+    # posts and pull requests that wait for releases (announcements/queue/, label "after-release"): sent and merged as soon
+    # as the page shows those versions, without anyone looking (tools/postman.py)
+    needs: [deploy, announce]
+    if: always() && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: releases-diff
+          path: diff
+      - name: What is out now goes out
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCORD_WEBHOOK_VST: ${{ secrets.DISCORD_WEBHOOK_VST }}
+          DISCORD_WEBHOOK_MPC: ${{ secrets.DISCORD_WEBHOOK_MPC }}
+          DISCORD_WEBHOOK_FM1: ${{ secrets.DISCORD_WEBHOOK_FM1 }}
+        run: |
+          cp diff/releases.json /tmp/shown.json; rm -rf diff
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/postman_test.py > /dev/null     # (a mistake in here must not reach the channel)
+          python3 tools/postman.py /tmp/shown.json
