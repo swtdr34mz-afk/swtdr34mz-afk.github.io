@@ -39,6 +39,18 @@ assert not p.missing([("HYDRATE", False, "3.9")], SHOWN)
 assert not p.missing([("HD-0815", True, "1.9")], SHOWN)       # 1.10 comes after 1.9
 assert p.missing([("NOBODY", True, "1.0")], SHOWN) == ["NOBODY is not on the page"]
 
+# a plugin without a card: its first release counts when the files of all three systems are in it
+def release(*files):
+    return lambda path, data=None, method=None: {"tag_name": "v1.0", "assets": [{"name": f, "state": "uploaded"} for f in files]}
+def none_yet(path, data=None, method=None):
+    raise RuntimeError("404")
+keep = p.gh
+for answer, want in ((release("X-1.0-Windows.zip", "X-1.0-macOS.pkg", "X-1.0-Linux.tar.gz"), "v1.0"), (release(), None),
+                     (release("X-1.0-Windows.zip", "X-1.0-Linux.tar.gz"), None), (none_yet, None)):
+    p.gh = answer
+    assert p.first_release("X") == want, want
+p.gh = keep
+
 # the versions in the text
 assert p.fill(text, SHOWN) == "# Smooth\n\nDURST 3.9, D4WN 9.6\n"
 assert fails(p.fill, "{HYDRAT}", SHOWN)
