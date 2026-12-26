@@ -10,10 +10,10 @@ static juce::AudioProcessorParameter *param(juce::AudioProcessor &p, const juce:
 }
 struct Voices {
     Bench &b; juce::AudioProcessor &p;
-    float peak = 0;
+    float peak = 0; int chans = 1;
     double block() { b.buf.clear(); juce::MidiBuffer m; m.swapWith(midi); double t = now(); p.processBlock(b.buf, m); t = now() - t; peak = 0; for (int c = 0; c < juce::jmin(2, b.buf.getNumChannels()); c++) peak = juce::jmax(peak, b.buf.getMagnitude(c, 0, 512)); return t; }
     juce::MidiBuffer midi;
-    void quiet() { midi.clear(); for (int k = 0; k < 128; k++) midi.addEvent(juce::MidiMessage::noteOff(1, k), 0); midi.addEvent(juce::MidiMessage::controllerEvent(1, 64, 0), 0);
+    void quiet() { midi.clear(); for (int c = 1; c <= chans; c++) for (int k = 0; k < 128; k++) midi.addEvent(juce::MidiMessage::noteOff(c, k), 0); midi.addEvent(juce::MidiMessage::controllerEvent(1, 64, 0), 0);
         block(); midi.addEvent(juce::MidiMessage::allNotesOff(1), 0); int calm = 0; for (int i = 0; i < 1400 && calm < 40; i++) { block(); calm = peak < 1e-4f ? calm + 1 : 0; } }
     struct R { double mean, worst; float level; };
     R run(int n)
@@ -22,7 +22,7 @@ struct Voices {
         for (int k = 0; k < 3; k++) {
             quiet();
             const int lo = n > 40 ? 24 : 36, span = n > 40 ? 78 : 54; std::vector<int> used;
-            for (int i = 0; i < n; i++) { int key = n == 1 ? 57 : lo + (int)std::lround((double)i * span / (n - 1)); midi.addEvent(juce::MidiMessage::noteOn(1, key, (juce::uint8)100), juce::jmin(511, i)); }
+            for (int i = 0; i < n; i++) { int key = n == 1 ? 57 : lo + (int)std::lround((double)i * span / (n - 1)); midi.addEvent(juce::MidiMessage::noteOn(1 + i % chans, key, (juce::uint8)100), juce::jmin(511, i)); }
             for (int i = 0; i < 6; i++) block();
             std::vector<double> t; float lv = 0; for (int i = 0; i < 94; i++) { t.push_back(block()); lv = juce::jmax(lv, peak); }
             std::sort(t.begin(), t.end()); double s = 0; for (int i = 0; i < 90; i++) s += t[(size_t)i];   /* (four of 94 left out: the machine's own hiccups) */
@@ -42,6 +42,7 @@ static void voicesMode(Bench &b, int argc, char **argv)
     juce::StringArray sets, notes; notes.addTokens(argv[4], ",", ""); juce::String said;
     for (int i = 5; i < argc; i++) {
         const auto a = juce::String::fromUTF8(argv[i]).replace("_", " "); const auto name = a.upToFirstOccurrenceOf("=", false, false), val = a.fromFirstOccurrenceOf("=", false, false);
+        if (name == "chan") { v.chans = juce::jlimit(1, 16, val.getIntValue()); continue; }
         if (auto *q = param(p, name)) { const auto was = q->getCurrentValueAsText(); q->setValueNotifyingHost(val == "max" ? 1.0f : val == "min" ? 0.0f : val.startsWith("#") ? val.substring(1).getFloatValue() : q->getValueForText(val)); b.blocks(8); loop(60);
             said << (said.isEmpty() ? "" : ",") << esc(name) << ":[" << esc(was) << "," << esc(q->getCurrentValueAsText()) << "]"; }
         else said << (said.isEmpty() ? "" : ",") << esc(name) << ":null";
@@ -55,6 +56,12 @@ static void voicesMode(Bench &b, int argc, char **argv)
         const float was = q->getValue(); out << ",\"quality\":{\"is\":" << esc(q->getCurrentValueAsText());
         for (float x : { 0.0f, 1.0f }) { q->setValueNotifyingHost(x); b.blocks(8); loop(80); out << "," << esc((x < 0.5f ? "lo " : "hi ") + q->getCurrentValueAsText()) << ":" << num(v.run(top).mean); }
         out << "}"; q->setValueNotifyingHost(was); b.blocks(8); loop(80); break;
+    }
+    /* is the number of voices the sound's (another program sets it) or the project's? */
+    if (auto *q = param(p, "Voices")) if (p.getNumPrograms() > 2) {
+        const float was = q->getValue(), to = was > 0.5f ? 0.0f : 1.0f; q->setValueNotifyingHost(to); b.blocks(8); loop(80); const auto set = q->getCurrentValueAsText();
+        p.setCurrentProgram(2); b.blocks(8); loop(250); b.blocks(8); out << ",\"kept\":[" << esc(set) << "," << esc(q->getCurrentValueAsText()) << "]";
+        q->setValueNotifyingHost(was); p.setCurrentProgram(0); b.blocks(8); loop(250);
     }
     const int np = juce::jmin(5, p.getNumPrograms()); int dear = -1; double most = 0; juce::String progs;
     juce::StringArray seen;

@@ -1,52 +1,30 @@
 # win=2 mac=0 linux=0 rounds=1
-UNFASSBAR-M voices:1,4,8,16 Voices=max
-UNFASSBAR-M voices:1,4,8,16 Voices=max
-F1VE voices:1,4,8,10 Voices=max
-REEVES voices:1,4,8,16 Voices=max
-TREEGONE voices:1,4,8,12 Voices=max
-PROBLEM-6-VST voices:1,4,6,8
-PROBLEM-10 voices:1,4,8,10 Voices=max
-PROBLEM-12 voices:1,4,8,12 Voices=max
-BRUTKASTEN voices:1,4,8,24 Voices=max
-OBERBUERGERMEISTER voices:1,4,8,12 Voices=max
-PIPAPO voices:1,4,8,16 Voices=max
-HYDRATE voices:1,4,8,16 Voices=max
-GALA_SH-1T voices:1,4,8,32,64 Voices=max
-HARTERMIST voices:1,4,8 Voices=max
-HOLYMOLY voices:1,4,8,16 Voices=max
-VORSPIEL voices:1,4,8,16 Voices=max
-STABLO9000 voices:1,4,6,8
-DIGGATONI voices:1,4,8,16,32
-CRUISE voices:1,4,8
-DR34MLESS voices:1,4,8 Voices=max
-JD-NEIN voices:1,4,8,24
-KIRRE voices:1,4,8,32 Voices=max
-OASE voices:1,4,8,32 Voices=max
-SUPERLOVA voices:1,4,8,32 Voices=max
-SUPER-GEMEIN voices:1,4,8,20
-ULIS-DMNA voices:1,4,8
-YR-1998 voices:1,4,8,16 Voices=max
-SUEDPOL-1A voices:1,4,8,26,64
-Matratze voices:1,4,8
-SAUNA voices:1,4,8
-FR4NKY voices:1,4,8,16 Voices=max
-GARGOYLE-VST voices:1,4,8
-GRAIN-PIANO-VST voices:1,4,8,64
-PONYHOF voices:1,4,8 Voices=max
-SOLARIUM-23A voices:1,4,8
-DROHNE voices:1,4,8
-SZPIEG voices:1,4,8
-HEULSUSE voices:1,4,8,12
-NACHTEULE voices:1,4,8,16,64
-FLUEGELSCHLAG voices:1,4,8,16,64
-KLAPPERSCHLANGE voices:1,4,8,16,64
-HEILANDZACK voices:1,4,8,16,32
-HEILIGS-BLECHLE voices:1,4,8,20
-PUSTEKUCHEN voices:1,4,8,10
-WUESTENWIND voices:1,4,8,10
-TRAUERKLOSS voices:1,4,8,10
-HATSCHI voices:1,4,8,10
-PETER-MAIER voices:1,4,8,10
-PEQUOD voices:1,4,8,10
-DROEHNT voices:1,4,8,10
-HEISSE-LUFT voices:1,4,8,10
+UNFASSBAR-M voices:1,4,8,32
+UNFASSBAR-M voices:1,4,8,32
+F1VE voices:1,4,8,32
+TREEGONE voices:1,4,8,32
+BRUTKASTEN voices:1,4,8,32
+PIPAPO voices:1,4,8,32
+GALA_SH-1T voices:1,4,8,64
+HOLYMOLY voices:1,4,8,32
+OASE voices:1,4,8,64
+YR-1998 voices:1,4,8,32
+FR4NKY voices:1,4,8,32
+HYDRATE voices:1,4,8,32
+HARTERMIST voices:1,4,8,32
+SUPERLOVA voices:1,4,8,64
+REEVES voices:1,4,8,32
+PROBLEM-12 voices:1,4,8,32
+PROBLEM-10 voices:1,4,8,32
+OBERBUERGERMEISTER voices:1,4,8,32
+VORSPIEL voices:1,4,8,32
+DR34MLESS voices:1,4,8,32
+KIRRE voices:1,4,8,64
+PONYHOF voices:1,4,8,32
+Matratze voices:1,4,6,8 Voice_Mode=max
+HOLYMOLY voices:8,12,16,32 Voices=max
+JD-NEIN voices:1,2,4,6,8,12,16,24
+SUEDPOL-1A voices:1,2,4,6,8,12,16,32
+DIGGATONI voices:16,32,64,128 chan=16
+SUPER-GEMEIN voices:1,2,4,6,8,10,12,20
+ULIS-DMNA voices:1,2,4,8,10
