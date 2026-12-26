@@ -3045,8 +3045,8 @@ M['droehnt'] = manual('droehnt', 'DRÖHNT',
     [S('THE FLUTE', 'Two tubes, one breath', 'orange', 'flute', 'Cherry wood, a leather strap, two dark blocks. All of it computed. The leather too.', [
         ['The holes', 'The ones that glow are open. That is your tone.'],
         ['The burnt cells', 'They pulse with the beat of the two tubes. Fast beat, fast pulse.'],
-        ['DRONE FLUTE and BASS', 'Click the word. The bass plays an octave lower on the same keys, and its drone starts at E1, 41 Hz.'],
-        ['OCT', '0, -1 or -2: everything you play sounds that many octaves lower. With SCALE on, what you played before starts five white keys further right for each octave. The drone goes down with it, but never below E1. BASS at -2 starts at about 20 Hz. You feel that. Your neighbours too.']]),
+        ['DRONE FLUTE and BASS', 'Click the word. The bass plays an octave lower on the same keys, and its drone is an E1, 41 Hz. It moves with the root.'],
+        ['OCT', '0, -1 or -2: everything you play sounds that many octaves lower. With SCALE on, what you played before starts five white keys further right for each octave. The drone goes down with it, as far as the bass flute\'s. BASS at -2 starts at about 20 Hz. You feel that. Your neighbours too.']]),
      S('THE DISC', 'The scale', 'yellow', 'disc', 'Twelve tones around a brass ring. The ones alight are the ones you get. There are no wrong ones. I checked.', [
         ['The middle', 'Click it for the list: Minor, Major, Open, Doric, Dark, Blues, East, Cold. All of them have five tones.'],
         ['The tones', 'Click one: that is the root. The flute gets longer or shorter with it, and the drone follows.'],
