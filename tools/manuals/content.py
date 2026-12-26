@@ -3249,7 +3249,7 @@ M['wuestenwind'] = manual('wuestenwind', 'WÜSTENWIND',
         ['The wind', 'Your breath. Play and the sand flies and the sun burns, stop and it calms down. So does the work for your computer.']]),
      S('THE DISC', 'The scale', 'yellow', 'disc', 'An eclipse with twenty-four stones around it. The big ones are the tones you know, the small ones are the quarter tones between them.', [
         ['The middle', 'Click it for the list: Hijaz, Bayati, Rast, Saba, Nahawand, Kurd, Ajam, Sikah.'],
-        ['The stones and names', 'Click one: that is the root. Glowing stones are the tones you get, the bright one is what sounds.'],
+        ['The tones', 'Click one: that is the root. Glowing stones are the tones you get, the bright one is what sounds.'],
         ['SCALE', 'On: only tones of the scale come out, every key moves to the nearest one, so some neighbours play the same tone. Off: all twelve keys, normal tuning.'],
         ['WHITE KEYS', 'The seven white keys are the seven tones, C is the root, the black keys are silent. You cannot play a wrong note. Believe me, people try.']]),
      S('NAME RAIL', 'The row on top', 'grey', 'rail', 'A red stone beside a word is a switch. It glows: it is on. Even I got that one.', [
