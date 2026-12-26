@@ -3093,6 +3093,67 @@ M['droehnt'] = manual('droehnt', 'DRÖHNT',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='DRÖHNT by swtdr34mz.')
 
+# ======================================================================================================== DÖDEL ===
+M['doedel'] = manual('doedel', 'DÖDEL',
+    'A bagpipe, twice: the Scottish one everybody knows, and a German medieval one that is really a bass. Three drones and a tune, or two drones and a tune, or both pipes at once. Everything is calculated while you play. No samples. The name is German for a harmless fool.',
+    'Hi. I\'m <b>P0TI</b>. Somebody looked at the loudest instrument in the world and said: let\'s put two in one plugin.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DOEDEL on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'White keys only', 'text': '<b>SCALE</b> is on: middle C is the root, and every white key is one finger hole. No wrong notes. Play on without gaps, a bagpipe cannot pause.'},
+     {'no': 'STEP 3', 'title': 'Let go', 'text': 'The bag gives up. First the tune sinks, then one drone after the other. That moan is a feature. <b>BAG</b> sets how long it lasts.'}],
+    [S('SCOTTISH', 'The bright one', 'red', 'pipes', 'Blackwood, silver, tartan. The tartan belongs to no clan. No clan has complained so far.', [
+        ['The holes', 'The ones that glow are open. That is your tone.'],
+        ['The drones', 'A bass and two tenors. The stone on each one is a switch: click, and that drone is silent.'],
+        ['SCOTTISH and GERMAN', 'Click the word: the whole panel changes. Each pipe keeps its own knobs, scale and root, so the other one is still as you left it.'],
+        ['OCT', 'For the Scot 0, -1 and -2: one or two octaves lower. The drones go down with it.']]),
+     S('GERMAN', 'The dark one', 'orange', 'german', 'Turned plum wood, leather, two dangling plugs nobody can explain. A medieval pipe that eats bass for breakfast.', [
+        ['The pitch', 'An octave below a real one, so he is a bass bagpipe. Hardly anybody has ever seen one. Now you own one.'],
+        ['The drones', 'Two: a bass and a fifth.'],
+        ['OCT', 'He is low enough, so he has +1, 0 and -1. At +1 he sings where a real medieval pipe sings.']]),
+     S('THE BROOCH', 'The scale', 'yellow', 'brooch', 'Twelve tones in a silver ring. The ones alight are yours.', [
+        ['The middle', 'Click it for the list: Highland, Major, Dorian, Minor, Harmonic, Phrygian, East, Lydian. All of them have seven tones, like a chanter.'],
+        ['PURE and EQUAL', 'In the same list. PURE: every tone locks to the drones, like on real pipes. Next to a piano that can sound a little off. Then take EQUAL.'],
+        ['The tones', 'Click one: that is the root. The drones follow.']]),
+     S('DRONES', 'The hum', 'teal', 'drones', 'The big knob. It turns up the part that never changes its mind.', [
+        ['The knob', 'How loud the drones are against the tune.'],
+        ['HOLD', 'The drones go on when you let go of the keys. Switch it off, or stop your DAW, and they end.'],
+        ['SPLIT', 'Both pipes at once: the German below middle C, the Scot from middle C up. They share scale and root. The words SCOTTISH and GERMAN then say whose knobs you turn.']]),
+     S('REED TO WARM', 'The tone', 'purple', 'tone', 'A real pipe is loudest exactly where your ears hurt. This one was asked nicely not to.', [
+        ['REED', 'How hard the reeds are. Down: soft and round. Up: hard and bright.'],
+        ['WOOD', 'How much the thick wall of the pipe speaks.'],
+        ['WARM', 'Takes away what hurts.']]),
+     S('JUICE TO LIFE', 'The fingers', 'green', 'fingers', 'You play normally. He adds the hard part. I wish somebody did that for me.', [
+        ['JUICE', 'How fat the step from one tone to the next is. Up: it starts dark, slides in from below and melts into the last tone.'],
+        ['GRACE', 'The tiny notes between the notes. At 0 only when you repeat a tone. Above the middle come the figures pipers learn by name: birls, throws, grips, doublings.'],
+        ['LIFE', 'How human the piper is. On the Scot also how much the reed rattles.']]),
+     S('BEAT TO BAG', 'The arm', 'orange', 'arm', 'One bag, one arm, no pause. It is basically a job.', [
+        ['BEAT', 'How far apart the drones are tuned. At 0 they stand still. Up: they swell and sink against each other.'],
+        ['VIBRATO', 'How deep a long tone starts to sway. The mod wheel adds more.'],
+        ['BAG', 'Down: small and firm, it starts and stops at once. Up: big and soft, it wails when you begin and moans for a long time when you stop.']]),
+     S('ROOM TO VOLUME', 'The place', 'blue', 'place', 'From a small room to a valley. The neighbours vote for the valley.', [
+        ['ROOM', 'How much of the room you hear.'], ['SIZE', 'From a small room to a valley. Near the top it rings for a very long time.'],
+        ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('SAG AND TAPE', 'Tired arm, warm tape', 'teal', 'words', 'Two rows of words. Click one.', [
+        ['SAG', 'The arm gives way at every new tone: a little late, a little low, then the pressure comes back. It belongs to your playing, not to the sound, and it remembers your choice.'],
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle.']]),
+     S('THE SWITCHES', 'Three stones', 'pink', 'switches', 'Three stones that are switches. Medieval technology.', [
+        ['SCALE', 'On: the white keys play the scale, the black keys are silent. Off: all twelve tones, every key sounds as itself.'],
+        ['BLACK KEYS', 'With SCALE on: five tones of the scale lie on the five black keys instead, and the white keys are silent.'],
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. The tune bends, the drones stand still.']]),
+     S('THE TOP', 'The line on top', 'grey', 'rail', 'Stitched leather, two words, three numbers, and a display that is a menu.', [
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list, the arrows step through it.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'How hard you hit', 'text': 'Changes nothing. A real bagpipe has no loud and soft either. It has loud.'},
+     {'icon': 'ear', 'title': 'Press and swell', 'text': 'Key pressure presses the bag, the mod wheel is vibrato. Expression (CC 11) and a breath controller (CC 2) are the volume.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Silent keys?', 'text': 'SCALE is on. Then either the white or the black keys play. Switch SCALE off for all twelve.'}, {'icon': 'ear', 'title': 'It will not stop at once?', 'text': 'That is the bag. Turn BAG down and it stops when you stop.'}, {'icon': 'ear', 'title': 'No chords?', 'text': 'One piper, one tune, and the drones are your chord. For two tunes switch SPLIT on.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The Scottish one on B flat. Start here'], ['DARK AGES', 'The German bass, on A, in minor'], ['HIGH MOOR', 'Alone on a hill: soft reed, slow fat steps, much air'], ['LAST ROUND', 'In the corner of the pub: near, dry, quick fingers, drones that quarrel']]},
+     {'summary': 'The engine', 'rows': [['The tone', 'Every overtone of every reed moves by itself. One bag presses all of them, so they lean together'], ['The scale', 'Tuned pure against the drones, the low and the high seventh too'], ['Measured, not sampled', 'The Scottish overtones were measured on public domain recordings by IowaSpaceWizard (freesound, CC0). No recording is inside'], ['The letters', 'Alegreya Sans SC and Chango, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='Two pipes, one brooch, thirteen knobs. Each knob is the end of a drone, seen from above.', sec_say='Click a knob\'s name and that part comes near. The stones around it light up as far as you turn. Pretty. I have no stones.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='DÖDEL by swtdr34mz.')
+
 # ======================================================================================================== PETER MAIER ===
 M['peter-maier'] = manual('peter-maier', 'PETER MAIER',
     'A baritone pan flute: 22 pipes of cane in two rows, from G3 to G6, with seven South American scales. Everything is calculated while you play. No samples. Peter Maier is about the most ordinary name a German can have.',
