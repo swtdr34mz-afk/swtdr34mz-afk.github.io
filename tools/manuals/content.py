@@ -1671,7 +1671,7 @@ M['c0pyc4t'] = manual('c0pyc4t', 'C0PYC4T',
         {'icon': 'hand', 'warn': True, 'title': 'The sound never changes', 'text': 'The synth takes no settings: <b>parameter receive</b> on the synth (CC / NRPN), the same <b>MIDI channel</b>, and the DAW not holding the synth\'s MIDI port.'},
         {'icon': 'fire', 'warn': True, 'title': 'Noise, vibrato, a filter that stays open', 'text': 'A wrong number in the device. <b>MAP CHECK</b> finds which one. Or <b>LEARN ALL</b>: turn each knob on the synth once, C0PYC4T writes them down. Then SAVE and send me the file.'},
         {'icon': 'clock', 'title': 'Too quiet or clipping', 'text': 'CHECK again and turn the interface\'s gain: BEST is -24 to -14 dB. A ZIP made too quiet is no use: do it again.'},
-        {'icon': 'list', 'title': 'Stuck?', 'text': 'Ask on the <a href="https://discord.gg/38wPnGZb7">Discord</a>: a screenshot of C0PYC4T and which DAW. I\'m a knob. Humans answer there.'}]}],
+        {'icon': 'list', 'title': 'Stuck?', 'text': 'Ask on the <a href="https://discord.gg/QEp8KqBcdG">Discord</a>: a screenshot of C0PYC4T and which DAW. I\'m a knob. Humans answer there.'}]}],
     env=None, sec_text='Four sections, left to right: the synth, the tests, the input, the run.',
     disclaimer='C0PYC4T by swtdr34mz (SWTD AUDIO). Not affiliated with any synth maker; Prophet Rev2 is a product of Sequential.')
 
