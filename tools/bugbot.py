@@ -334,6 +334,30 @@ def follow_ups(st, me):
         save(st)
 
 
+def late_replies(st, f, me):
+    """Somebody wrote again in a post that was already fixed and closed (that opens it again on Discord; #415: "now it
+    stutters every time" went unseen for an hour). Shown at every run until it is answered - posts nothing by itself."""
+    active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
+    open_now = {t["id"] for t in active if t.get("parent_id") == f["id"]}
+    for p in st["posts"].values():
+        if not p.get("fixed") or p["channel"] not in open_now:
+            continue
+        try:
+            msgs = sorted(dc(f"/channels/{p['channel']}/messages?limit=10"), key=lambda m: int(m["id"]), reverse=True)
+        except RuntimeError as e:
+            print("read:", e)
+            continue
+        new = []
+        for m in msgs:
+            if m["author"]["id"] == me:
+                break
+            if text_of(m):
+                new.append(m)
+        for m in reversed(new):
+            print(f"LATE REPLY #{p['issue']} [{m.get('timestamp', '')[:16]}] {m['author'].get('username', '?')}: "
+                  + text_of(m).replace("\n", " | ")[:600])
+
+
 def merged_fix(n):
     """The merged plugin PR (or commit) whose text says "Fixes ...github.io#n" (GitHub itself doesn't close issues
     across repos when the bot merges): (repo "owner/name", the commit on main). The newest one; None if there is none."""
@@ -596,6 +620,7 @@ def main():
     new_posts(st, f, names, made)
     follow_ups(st, me)
     fixes(st, f, me)
+    late_replies(st, f, me)
 
 
 if __name__ == "__main__":

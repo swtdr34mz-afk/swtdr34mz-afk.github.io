@@ -76,5 +76,22 @@ log, p = run(pr=False)
 ok(log == [] and not p.get("fixed"), "no fix yet: left alone")
 log, p = run(down=True, page_tag="v8.9")
 ok(not p.get("fixed") and "say" not in " ".join(log), "the page does not answer: waits")
+
+
+def late(msgs, fixed=True, active=True):
+    """what a run prints about a fixed post somebody wrote in again (the newest message first, as Discord gives them)"""
+    import contextlib, io
+    b.dc = lambda path, method="GET", body=None: ({"threads": [{"id": "1", "parent_id": "f"}] if active else []}
+                                                  if "threads/active" in path else msgs)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        b.late_replies({"posts": {"1": {"channel": "1", "issue": 415, "fixed": fixed}}}, {"id": "f"}, "me")
+    return out.getvalue()
+
+
+mine, his = {"id": "1", "author": {"id": "me"}, "content": "1.8 is out"}, {"id": "2", "author": {"id": "u", "username": "u"}, "content": "it stutters"}
+ok("LATE REPLY #415" in late([his, mine]) and "it stutters" in late([his, mine]), "written again after the fix: shown")
+ok(late([dict(mine, id="3"), his]) == "" and late([his, mine], active=False) == "" and late([his, mine], fixed=False) == "",
+   "answered, closed or still open: not shown")
 print("all good" if not bad else f"{bad} FAILED")
 sys.exit(bool(bad))
