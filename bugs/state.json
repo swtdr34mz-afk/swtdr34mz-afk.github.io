@@ -605,19 +605,17 @@
   },
   "1586161006625816657": {
    "channel": "1586161006625816657",
-   "fixed": false,
+   "fixed": true,
    "issue": 403,
    "last": "1586273667946385493",
-   "user": null,
-   "waiting": true
+   "user": null
   },
   "1586163128033484912": {
    "channel": "1586163128033484912",
-   "fixed": false,
+   "fixed": true,
    "issue": 404,
    "last": "1586273882749542504",
-   "user": null,
-   "waiting": true
+   "user": null
   },
   "1586229037280534706": {
    "channel": "1586229037280534706",
