@@ -3709,7 +3709,7 @@
      if(Math.random()<.18)pass(120+Math.random()*260);else pass(d+2500+Math.random()*9000)},delay);
    pass(1500+Math.random()*3000)})();
   // D4WN wordmark: one neon line at a time glitches
-  (()=>{const L=[...document.querySelectorAll('.d4x .nl')];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  (()=>{const L=[...document.querySelectorAll('.d4x .nl')];if(!L.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0),h=4*(1+(Math.random()<.25)),dx=(Math.random()<.5?-1:1)*(2+Math.random()*9);
  g.querySelector('.bl').setAttribute('y',row);g.querySelector('.bl').setAttribute('height',h);
  const cb=g.parentNode.ownerSVGElement.querySelector('#d4xc'+g.dataset.k+' .cb');cb.setAttribute('y',row);cb.setAttribute('height',h);
