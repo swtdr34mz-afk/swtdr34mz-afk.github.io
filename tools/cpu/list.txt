@@ -1,30 +1,11 @@
-# win=2 mac=0 linux=0 rounds=1
+# win=1 mac=0 linux=0 rounds=1
 UNFASSBAR-M voices:1,4,8,32
-UNFASSBAR-M voices:1,4,8,32
-F1VE voices:1,4,8,32
-TREEGONE voices:1,4,8,32
-BRUTKASTEN voices:1,4,8,32
-PIPAPO voices:1,4,8,32
-GALA_SH-1T voices:1,4,8,64
-HOLYMOLY voices:1,4,8,32
-OASE voices:1,4,8,64
-YR-1998 voices:1,4,8,32
-FR4NKY voices:1,4,8,32
-HYDRATE voices:1,4,8,32
-HARTERMIST voices:1,4,8,32
-SUPERLOVA voices:1,4,8,64
-REEVES voices:1,4,8,32
-PROBLEM-12 voices:1,4,8,32
-PROBLEM-10 voices:1,4,8,32
-OBERBUERGERMEISTER voices:1,4,8,32
-VORSPIEL voices:1,4,8,32
-DR34MLESS voices:1,4,8,32
-KIRRE voices:1,4,8,64
-PONYHOF voices:1,4,8,32
-Matratze voices:1,4,6,8 Voice_Mode=max
-HOLYMOLY voices:8,12,16,32 Voices=max
-JD-NEIN voices:1,2,4,6,8,12,16,24
-SUEDPOL-1A voices:1,2,4,6,8,12,16,32
-DIGGATONI voices:16,32,64,128 chan=16
-SUPER-GEMEIN voices:1,2,4,6,8,10,12,20
-ULIS-DMNA voices:1,2,4,8,10
+VORSPIEL voices:1,4,8,32 Voices=#0
+REEVES voices:1,4,8,32 Voices=#0
+PROBLEM-12 voices:1,4,8,32 Voices=#0
+GALA_SH-1T voices:1,4,8,32 Voices=#0
+SUPERLOVA voices:1,4,8,32 Voices=#0
+OBERBUERGERMEISTER voices:1,4,8,32 Voices=#0
+PROBLEM-10 voices:1,4,8,32 Voices=#0
+HYDRATE voices:1,4,8,32 Voices=#0
+PIPAPO voices:1,4,8,32 Voices=#0
