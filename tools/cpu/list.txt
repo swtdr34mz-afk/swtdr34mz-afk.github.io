@@ -1,11 +1,12 @@
 # win=1 mac=0 linux=0 rounds=1
 UNFASSBAR-M voices:1,4,8,32
-VORSPIEL voices:1,4,8,32 Voices=#0
-REEVES voices:1,4,8,32 Voices=#0
-PROBLEM-12 voices:1,4,8,32 Voices=#0
-GALA_SH-1T voices:1,4,8,32 Voices=#0
-SUPERLOVA voices:1,4,8,32 Voices=#0
-OBERBUERGERMEISTER voices:1,4,8,32 Voices=#0
-PROBLEM-10 voices:1,4,8,32 Voices=#0
-HYDRATE voices:1,4,8,32 Voices=#0
-PIPAPO voices:1,4,8,32 Voices=#0
+GELENKBUSFAHRER voices:1,4,6,8 Voices=#0.5 Voice_Mode=#0.5
+DOPPELKOPF voices:1,4,8 Playmode=#0.8
+BA-55-VST voices:1,4,8
+AR5CH voices:1,4,8
+PAPAGEI voices:1,4,8
+Konsequent-37 voices:1,4,8
+SCHULTZ voices:1,4,8 Voices=max
+FIKH-ST voices:1,4,8
+HOLZWEG voices:1,4,8
+U-BOOT voices:1,4,8
