@@ -1,6 +1,4 @@
-<!-- wait: D4WN >11.5 -->
-<!-- area: vst -->
-# D4WN {D4WN}: the STAGE
+# D4WN 11.6: the STAGE
 
 LIVE was a clip launcher with a row of pads. Now there is a stage under the clips, and you play it.
 
