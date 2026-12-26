@@ -608,14 +608,16 @@
    "fixed": false,
    "issue": 403,
    "last": "1586273667946385493",
-   "user": null
+   "user": null,
+   "waiting": true
   },
   "1586163128033484912": {
    "channel": "1586163128033484912",
    "fixed": false,
    "issue": 404,
    "last": "1586273882749542504",
-   "user": null
+   "user": null,
+   "waiting": true
   },
   "1586229037280534706": {
    "channel": "1586229037280534706",
