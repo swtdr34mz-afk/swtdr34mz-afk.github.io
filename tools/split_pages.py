@@ -82,8 +82,58 @@ for sid in ("vst", "fx", "mpc", "fm1"):
     src = src.replace(f'data-of="{sid}"', f'data-of="{sid}" data-n="{count(src, sid)}"', 1)
 boxes = {sid: src[slice(*install_box(src, SUBS[sid][1]))] for sid in SUBS}
 
+# the main page shows the cards on shelves: one row each, a button opens the rest. index.html keeps ONE grid in #vst;
+# a card goes on its shelf by its data-cat, so a new card needs nothing but the right data-cat (newest first, as before)
+SHELVES = [  # id, data-cat, heading, word on the button, line under the heading
+    ("synths", "synth", "SYNTHS", "SYNTHS", None),   # None: the line of the VST section
+    ("drums", "drum", "DRUM MACHINES", "DRUM MACHINES", "Drum computers, drum synths and grooveboxes, from the warehouse to the eighties."),
+    ("instruments", "instrument", "INSTRUMENTS", "INSTRUMENTS",
+     "The real thing instead of a synth: flutes, sax, brass, woodwinds, church organ, grand piano, electric piano, timpani."),
+]
+
+
+def more(n, word):
+    return (f'  <div class="shmore"><button type="button" aria-expanded="false" data-more="SHOW ALL {n} {word}">'
+            f'<span>SHOW ALL {n} {word}</span> <i aria-hidden="true"></i></button></div>\n')
+
+
+def shelves(html):
+    a, b = section(html, "vst")
+    sec = html[a:b]
+    line = re.search(r'<div class="sec-head">.*?<p>(.*?)</p>', sec, re.S).group(1)
+    cards = re.findall(r'[ \t]*<article class="card".*?</article>\n?', sec, re.S)
+    by = {}
+    for c in cards:
+        cat = re.search(r'data-cat="([^"]*)"', c[:c.index(">")])
+        cat = cat.group(1) if cat else "synth"
+        by.setdefault(cat if cat in ("drum", "instrument") else "synth", []).append(c)
+    out_ = ['<section id="vst">\n']
+    for sid, cat, head, word, text in SHELVES:
+        cs = by.get(cat, [])
+        if not cs:
+            continue
+        out_.append(f'<div class="shelf shut" id="{sid}">\n  <div class="sec-head">\n    <span class="idx">00</span><h2>{head} <small>{len(cs)}</small></h2>\n'
+                    f'    <p>{text or line}</p>\n  </div>\n  <div class="grid plugins">\n' + "".join(cs) + "  </div>\n" + more(len(cs), word) + "</div>\n")
+    if sum(len(x) for x in by.values()) != count(html, "vst"):
+        raise SystemExit("shelves: a card got lost")
+    html = html[:a] + "".join(out_) + "</section>\n\n" + html[b:]
+    # effects and tools: the whole section is one shelf (its first grid gives the row)
+    for sid, word in (("fx", "EFFECTS"), ("tools", "TOOLS")):
+        a, b = section(html, sid)
+        sec, n = html[a:b], count(html, sid)
+        sec = sec.replace(f'<section id="{sid}">', f'<section id="{sid}" class="shelf shut">', 1)
+        sec = re.sub(r'(<h2>)([^<]*)(</h2>)', lambda m: f'<h2>{"EFFECTS" if sid == "fx" else m.group(2)} <small>{n}</small></h2>', sec, count=1)
+        i = sec.rindex("</section>")
+        html = html[:a] + sec[:i] + more(n, word) + sec[i:] + html[b:]
+    return html
+
+
+# the menu names the shelves
+src = src.replace('<li><a href="#vst">VST</a></li>', "".join(f'<li><a href="#{x[0]}">{x[2].replace(" MACHINES", "S")}</a></li>' for x in SHELVES), 1)
+src = src.replace('<li><a href="#fx">FX</a></li>', '<li><a href="#fx">EFFECTS</a></li>', 1)
+
 # the main page
-main = src
+main = shelves(src)
 for sid in SUBS:
     main = drop(main, sid)
     a, b = install_box(main, SUBS[sid][1])

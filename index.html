@@ -417,6 +417,7 @@
   .d4band.big:hover .d4c{text-shadow:0 0 12px #00f6ff}
   @media (prefers-reduced-motion:reduce){.d4band.big::before{animation:none}}
   /* ---------- finder: filter + search over all cards ---------- */
+  .shelf{scroll-margin-top:90px}
   .finder{scroll-margin-top:150px;max-width:1680px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,48px) 0}
   .finder .fin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);background:var(--panel)}
   .finder .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -439,6 +440,40 @@
   .finder .none{display:none;margin-top:14px;font:13px var(--mono);color:var(--muted)}
   .finder.empty .none{display:block}
   section.f-hide,article.card.f-hide,.grid.f-hide,.sub.f-hide{display:none!important}
+  /* ---------- shelves (made by tools/split_pages.py): one row, a glimpse of the next one, a button for the rest ---------- */
+  .shelf .sec-head h2 small{font-size:.42em;font-weight:600;letter-spacing:.1em;color:var(--cyan);vertical-align:.75em;margin-left:.2em}
+  #vst .shelf + .shelf{margin-top:clamp(56px,7vw,110px)}
+  .shelf{--n:4}
+  .shelf .grid.plugins{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  @media (max-width:1339px){.shelf{--n:3}} @media (max-width:1019px){.shelf{--n:2}} @media (max-width:699px){.shelf{--n:1}}
+  body:not(.monly) .shelf.shut:not(.filt) .grid.plugins{grid-template-rows:auto 104px;overflow:hidden;position:relative}
+  body:not(.monly) .shelf.shut:not(.filt) .grid.plugins::after{content:"";position:absolute;left:0;right:0;bottom:0;height:104px;background:linear-gradient(#00000059,#000 92%);pointer-events:none}
+  body:not(.monly) .shelf.shut:not(.filt) .grid.plugins ~ :is(.grid,.pack,.sec-head){display:none}
+  @media (min-width:1340px){body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+9){display:none}
+    body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+5){height:104px;min-height:0;overflow:hidden;pointer-events:none}}
+  @media (min-width:1020px) and (max-width:1339px){body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+7){display:none}
+    body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+4){height:104px;min-height:0;overflow:hidden;pointer-events:none}}
+  @media (min-width:700px) and (max-width:1019px){body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+5){display:none}
+    body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+3){height:104px;min-height:0;overflow:hidden;pointer-events:none}}
+  @media (max-width:699px){body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+4){display:none}
+    body:not(.monly) .shelf.shut:not(.filt) .grid.plugins{grid-template-rows:auto auto 104px}
+    body:not(.monly) .shelf.shut:not(.filt) article.card:nth-child(n+3){height:104px;min-height:0;overflow:hidden;pointer-events:none}}
+  .shelf article.card .shot{flex:none}
+  /* a row that is already everything in the first grid (EFFECTS): no glimpse, the button right under it */
+  @media (min-width:1340px){body:not(.monly) .shelf.shut:not(.filt) .grid.plugins:not(:has(> article:nth-child(5))){grid-template-rows:auto}
+    body:not(.monly) .shelf.shut:not(.filt) .grid.plugins:not(:has(> article:nth-child(5)))::after{display:none}
+    .shelf.shut:not(:has(.sec-head + .grid > article:nth-child(5))) .shmore{margin-top:22px!important}}
+  #fx.shelf,#tools.shelf{max-width:1680px}
+  section.shelf{padding-top:0}
+  .shmore{display:flex;justify-content:center;position:relative;z-index:3;margin-top:22px;pointer-events:none}
+  .shelf.shut .shmore{margin-top:-58px}
+  .shelf:not(.shut) .shmore{position:sticky;bottom:0;margin-top:0;padding:56px 0 18px;background:linear-gradient(#0000,#000c 45%,#000 80%)}
+  .shmore button{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;font:700 13px var(--mono);letter-spacing:.14em;padding:14px 22px;background:#000;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;box-shadow:0 0 18px #00f6ff44,0 0 0 6px #000a;transition:all .2s}
+  .shmore button:hover,.shmore button:focus-visible{background:var(--cyan);color:#000;box-shadow:0 0 26px #00f6ff99}
+  .shmore i{width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+  .shelf:not(.shut) .shmore i{transform:translateY(2px) rotate(-135deg)}
+  .shelf.filt .shmore,body.monly .shmore,.shelf.f-hide,.pack.f-hide,.sec-head.f-hide{display:none!important}
+  body.monly .shelf:not(:has(.hwm)){display:none!important}
   /* ---------- new this week ---------- */
   .fresh{margin-top:18px}
   .fresh .fh{display:flex;align-items:center;gap:10px;font:600 10px var(--mono);letter-spacing:.18em;color:var(--cyan);margin-bottom:8px}
@@ -3628,6 +3663,7 @@
       const a = e.target.closest('.tk'); if (!a) return;
       e.preventDefault();
       const card = document.getElementById(a.dataset.t); if (!card) return;
+      const shelf = card.closest('.shelf'); if (shelf && shelf.setOpen) shelf.setOpen(true);
       card.classList.add('in');
       card.scrollIntoView({behavior: 'smooth', block: 'center'});
       card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
@@ -3884,6 +3920,29 @@ document.addEventListener('click', e => {
 });
 </script>
 <script>
+/* the shelves: open and close, and open by themselves when a link leads to a card inside */
+(() => {
+  const all = [...document.querySelectorAll('.shelf')]; if (!all.length) return;
+  for (const sh of all) {
+    const b = sh.querySelector('.shmore button'), t = b.querySelector('span');
+    // the cards of the glimpse are only to look at: not for the keyboard (asked anew each time: the page sorts the cards by release)
+    sh.sync = () => { const n = +getComputedStyle(sh).getPropertyValue('--n'), row = n === 1 ? 2 : n;
+      const shut = sh.classList.contains('shut') && !sh.classList.contains('filt') && !document.body.classList.contains('monly');
+      sh.querySelectorAll('article.card').forEach((c, i) => { c.inert = shut && i >= row; }); };
+    sh.querySelectorAll('.grid').forEach(g => new MutationObserver(() => sh.sync()).observe(g, {childList: true}));
+    sh.setOpen = on => { sh.classList.toggle('shut', !on); b.setAttribute('aria-expanded', String(on)); t.textContent = on ? 'SHOW LESS' : b.dataset.more; sh.sync(); };
+    b.addEventListener('click', () => { const on = sh.classList.contains('shut'); sh.setOpen(on);
+      if (!on) sh.scrollIntoView({behavior: 'instant', block: 'start'}); });
+    sh.sync();
+  }
+  addEventListener('resize', () => all.forEach(s => s.sync()));
+  new MutationObserver(() => all.forEach(s => s.sync())).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  const lead = id => { const el = id && document.getElementById(id), sh = el && el.closest('.shelf'); if (sh && sh !== el) sh.setOpen(true); return el; };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) lead(decodeURIComponent(a.getAttribute('href').slice(1))); }, true);
+  const el = lead(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView();
+})();
+</script>
+<script>
 /* the VST categories: a click shows only that kind (the numbers: how many of each) */
 (() => {
   const box = document.getElementById('vstcats'); if (!box) return;
@@ -3996,7 +4055,12 @@ document.addEventListener('click', e => {
         card.classList.toggle('f-hide', !ok);
         if (ok) { vis++; card.classList.add('in'); }
       }
-      for (const g of sec.querySelectorAll('.grid')) g.classList.toggle('f-hide', !g.querySelector('article.card:not(.f-hide)'));
+      for (const g of sec.querySelectorAll('.grid')) {
+        const none = !g.querySelector('article.card:not(.f-hide)'), pk = g.previousElementSibling;
+        g.classList.toggle('f-hide', none);
+        if (pk && pk.classList.contains('pack')) pk.classList.toggle('f-hide', none);
+      }
+      const coll = sec.querySelector('.sec-head.coll'); if (coll) coll.classList.toggle('f-hide', !sec.querySelector('.pack:not(.f-hide)'));
       sec.classList.toggle('f-hide', !showSec || ((words.length > 0 || id === 'vst') && vis === 0));
       n += vis;
     }
@@ -4005,6 +4069,12 @@ document.addEventListener('click', e => {
       return '<a href="#' + c.id + '" class="tp">' + c.querySelector('h3').firstChild.textContent.trim() + ' &rarr;</a>'; }).join('');
     for (const el of document.querySelectorAll('.jumps')) el.innerHTML = tl + jl;
     const filtered = kind !== 'all' || words.length > 0;
+    // a search or a category shows all its cards, open or not
+    for (const sh of document.querySelectorAll('.shelf')) {
+      sh.classList.toggle('filt', filtered);
+      if (sh.tagName !== 'SECTION') sh.classList.toggle('f-hide', !sh.querySelector('article.card:not(.f-hide)'));
+      if (sh.sync) sh.sync();
+    }
     hits.textContent = filtered ? n + ' / ' + total : '';
     if (shits) shits.textContent = words.length ? n + ' found' : '';
     fin.classList.toggle('empty', filtered && n === 0);
