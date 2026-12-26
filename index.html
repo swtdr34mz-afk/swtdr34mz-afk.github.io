@@ -3941,9 +3941,12 @@ document.addEventListener('click', e => {
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) lead(decodeURIComponent(a.getAttribute('href').slice(1))); }, true);
   const el = lead(decodeURIComponent(location.hash.slice(1))); if (el) {
     el.scrollIntoView();
-    // the release list and the sorting move the page a little after that: once more, unless the visitor scrolls already
-    let own = false; for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { own = true; }, {once: true, passive: true});
-    addEventListener('load', () => setTimeout(() => { if (!own) el.scrollIntoView({behavior: 'instant'}); }, 700));
+    // the release list, the pictures and the sorting still move the page after that: stay on it until all is still, unless the visitor scrolls
+    let own = false, n = 0; for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { own = true; }, {once: true, passive: true});
+    addEventListener('load', () => { const t = setInterval(() => {
+      if (own || ++n > 14) { clearInterval(t); return; }
+      if (Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop)) > 40) el.scrollIntoView({behavior: 'instant'});
+    }, 200); });
   }
 })();
 </script>
