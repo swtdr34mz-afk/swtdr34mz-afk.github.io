@@ -34,7 +34,7 @@ jobs:
         with: { name: kit, path: tools/cpu }
       - id: c
         uses: actions/cache@v4
-        with: { path: bin, key: "cpuhost-${{ matrix.os }}-${{ hashFiles('tools/cpu/host/host.cpp', 'tools/cpu/host/CMakeLists.txt') }}" }
+        with: { path: bin, key: "cpuhost-${{ matrix.os }}-${{ hashFiles('tools/cpu/host/host.cpp', 'tools/cpu/host/voices.h', 'tools/cpu/host/CMakeLists.txt') }}" }
       - if: steps.c.outputs.cache-hit != 'true'
         shell: bash
         run: |

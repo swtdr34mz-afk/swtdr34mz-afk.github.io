@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """scan.py <host binary> <list file> <shard> <shards> [rounds]
 Each line of the list: REPO (its latest release), REPO@v1.2 (that release) or REPO#123456 (the artifacts of that build run).
-Several on one line are measured in turn, round by round (before and after on the same machine). One JSON line each."""
+Several on one line are measured in turn, round by round (before and after on the same machine). One JSON line each.
+With "voices:1,4,8,16" (and "Voices=max", "_" for a space in a name) after them: only the sound, with that many keys held (host/voices.h)."""
 import glob, io, json, os, re, subprocess, sys, tarfile, time, urllib.request, zipfile
 HOST, LIST, SHARD, SHARDS = os.path.abspath(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 ROUNDS = int(sys.argv[5]) if len(sys.argv) > 5 else 1
@@ -64,11 +65,14 @@ os.makedirs('pics', exist_ok=True)      # (before and after on one line: also a 
 for i, line in enumerate(l.split() for l in open(LIST) if l.strip()):
     if i % SHARDS != SHARD: continue
     ready = []
+    notes = [x[7:] for x in line if x.startswith('voices:')]; opts = [x for x in line if '=' in x]
+    line = [x for x in line if not x.startswith('voices:') and '=' not in x]
     for spec in line:
         try: p = fetch(spec); run(p, spec, 'warm'); ready.append((spec, p))
         except Exception as e: say(json.dumps({'label': spec, 'error': f'{type(e).__name__} {e}'[:160]}))
     for n in range(ROUNDS):
         for spec, p in ready:
+            if notes: say(run(p, spec, 'voices', [notes[0], *opts])); continue
             pic = [os.path.abspath('pics/' + re.sub(r'[^\w.-]', '_', spec) + '.png')] if not n and OS != 'Linux' and len(ready) > 1 else []
             say(run(p, spec, 'full', pic))
 sys.exit(1 if bad else 0)

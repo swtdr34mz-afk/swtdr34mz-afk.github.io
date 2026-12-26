@@ -38,7 +38,7 @@ struct Host : juce::Component {
 struct Bench {
     std::unique_ptr<juce::AudioPluginInstance> p;
     juce::AudioBuffer<float> buf;
-    double guiSeconds = 5;
+    double guiSeconds = 5; juce::String version;
     void blocks(int n, juce::MidiBuffer m = {}) { for (int i = 0; i < n; i++) { buf.clear(); p->processBlock(buf, m); m.clear(); } }
     double audio(int n = 560) { double c = cpu(); blocks(n); return (cpu() - c) / (n * 512 / 48000.0) * 100; }
     void chord(bool on) { juce::MidiBuffer m; for (int i = 0; i < 6; i++) m.addEvent(on ? juce::MidiMessage::noteOn(1, 40 + i * 5, (juce::uint8)100) : juce::MidiMessage::noteOff(1, 40 + i * 5), i); blocks(1, m); }
@@ -52,6 +52,8 @@ struct Bench {
         return g / (now() - t0) * 100;
     }
 };
+
+#include "voices.h"
 
 int main(int argc, char **argv)
 {
@@ -76,6 +78,8 @@ int main(int argc, char **argv)
     p.prepareToPlay(48000, 512);
     b->buf.setSize(juce::jmax(2, p.getTotalNumInputChannels(), p.getTotalNumOutputChannels()), 512);
     b->blocks(100);
+    b->version = found[0]->version;
+    if (argc > 4 && juce::String(argv[3]) == "voices") voicesMode(*b, argc, argv);
     double silent = 0, playing = 0, base = 0;
     if (!warm) { silent = b->audio(); b->chord(true); playing = b->audio(); b->chord(false); b->blocks(600); b->guiSeconds = 2; base = b->gui([](int) {}); b->guiSeconds = 5; }
 
