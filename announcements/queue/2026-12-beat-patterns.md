@@ -1,4 +1,4 @@
-<!-- wait: D4WN >11.1, HEXENKESSEL >2.0, HD-0815 >1.8, DAMPF >1.5, MF-FRANZB-R >1.6, T000R >2.0, DRUMFRUIT >2.7, DAUERWELLE >1.6, COLLAPSE-VST >1.6 -->
+<!-- wait: D4WN >11.1, HEXENKESSEL >2.0, HD-0815 >1.7, DAMPF >1.5, MF-FRANZB-R >1.6, T000R >1.9, DRUMFRUIT >2.7, DAUERWELLE >1.6, COLLAPSE-VST >1.6 -->
 <!-- area: vst -->
 # BEAT and the drum machines: your patterns are safe
 
