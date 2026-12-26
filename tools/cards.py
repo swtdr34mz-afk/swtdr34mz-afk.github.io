@@ -27,7 +27,7 @@ CARDS = {
     "TIMEZONE": ("timezone.jpg", "panel-0.png"),
     "NACHTEULE": ("nachteule.jpg", "swing.png"),
     "KLAPPERSCHLANGE": ("klapperschlange.jpg", "two.png"),
-    "WUESTENWIND": ("wuestenwind.jpg", "panel.png"),
+    "WUESTENWIND": ("wuestenwind.jpg", "play.png"),
     "DROEHNT": ("droehnt.jpg", "play.png"),
     "PETER-MAIER": ("peter-maier.jpg", "play.png"),
     "HATSCHI": ("hatschi.jpg", "panel.png"),

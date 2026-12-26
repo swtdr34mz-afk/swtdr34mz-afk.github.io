@@ -3241,39 +3241,41 @@ M['wuestenwind'] = manual('wuestenwind', 'WÜSTENWIND',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put WUESTENWIND on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Bind two notes', 'text': 'Hold a key, press the next one. A finger opens a hole, the tone moves on in one breath. <b>SCALE</b> is on: whatever you press belongs to the scale.'},
      {'no': 'STEP 3', 'title': 'Hold one', 'text': 'Now hold a note and wait. It tries to break out. Push the mod wheel and it tries harder. I know the feeling.'}],
-    [S('THE NEYS', 'Three reeds', 'orange', 'neys', 'They share the keyboard, and only one plays at a time. The one whose turn it is glows. I never get a turn.', [
+    [S('THE NEYS', 'One cane, three voices', 'orange', 'neys', 'Their names are burnt into the cane. They share the keyboard, and only one plays at a time: its name glows. I never get a turn.', [
         ['SPLIT', 'The switch on top. On: NEY plays from A3, LOW NEY from E3, BASS NEY below. A bound line goes from one to the next in the same breath.'],
-        ['One ney alone', 'Click it: SPLIT goes off and that ney plays every key. The other two get the shade.'],
+        ['One ney alone', 'Click its name: SPLIT goes off and that ney plays every key. The other two get the shade.'],
         ['NEY, LOW NEY, BASS NEY', 'Alone, each reaches from its lowest tone upwards: A3, E3, A2. They go lower than that if you insist.'],
         ['The holes', 'Open holes glow with your notes. In the lowest tones all of them are covered: then they glow dark red under the fingers.'],
-        ['The wind', 'Your breath. Play and the sand moves, stop and it lies down again. So does the work for your computer.']]),
-     S('THE DISC', 'The scale', 'yellow', 'disc', 'Twenty-four beads. The big ones are the tones you know, the small ones are the quarter tones between them.', [
+        ['The wind', 'Your breath. Play and the sand flies and the sun burns, stop and it calms down. So does the work for your computer.']]),
+     S('THE DISC', 'The scale', 'yellow', 'disc', 'An eclipse with twenty-four stones around it. The big ones are the tones you know, the small ones are the quarter tones between them.', [
         ['The middle', 'Click it for the list: Hijaz, Bayati, Rast, Saba, Nahawand, Kurd, Ajam, Sikah.'],
-        ['The beads and names', 'Click one: that is the root. Glowing beads are the tones you get, the bright one is what sounds.'],
+        ['The stones and names', 'Click one: that is the root. Glowing stones are the tones you get, the bright one is what sounds.'],
         ['SCALE', 'On: only tones of the scale come out, every key moves to the nearest one, so some neighbours play the same tone. Off: all twelve keys, normal tuning.'],
         ['WHITE KEYS', 'The seven white keys are the seven tones, C is the root, the black keys are silent. You cannot play a wrong note. Believe me, people try.']]),
-     S('NAME RAIL', 'The board on top', 'grey', 'rail', 'Burnt into the wood, by hand. Not mine. I don\'t have any.', [
+     S('NAME RAIL', 'The row on top', 'grey', 'rail', 'A red stone beside a word is a switch. It glows: it is on. Even I got that one.', [
         ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: channel pressure and a bend of 2.'],
         ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
         ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
         ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
-     S('REED TO WOOD', 'The player and the cane', 'red', 'sec0', 'Who plays, and on what. The embers show how far each knob is turned.', [
+     S('REED TO AIR', 'The cane', 'red', 'sec0', 'What he plays on. The carnelians around each knob show how far it is turned.', [
         ['REED', 'Dry and nasal like an oboe: the strong middle of a woodwind. Down: soft and round.'],
-        ['SLIDE', 'At zero, bound notes change like a finger on a hole, quick and precise. Up: the player rolls slowly off the holes and the tone glides. Fast runs stay clean.'],
-        ['AIR', 'The breath around the tone, warm and behind it.'],
+        ['WOOD', 'Raw cane: how much the breath rubs inside the tube, and how loud the tube itself speaks.'],
+        ['AIR', 'The breath around the tone, warm and behind it.']]),
+     S('WARM TO SLIDE', 'The player', 'purple', 'sec1', 'Who plays, and how well he behaves.', [
+        ['WARM', 'Dark and round, or open and bright.'],
         ['LIFE', 'How untamed the player is: held tones break out for a moment or jump to the octave, released ones tip into the next tone. Never twice the same.'],
-        ['WOOD', 'Raw cane: how much the breath rubs inside the tube, and how loud the tube itself speaks.']]),
-     S('VIB TO WARM', 'The breath', 'purple', 'sec1', 'It comes from the belly, late, and every wave is its own.', [
-        ['VIB', 'How deep the vibrato gets on long notes.'], ['RATE', 'How fast it is, 3 to 7 Hz.'], ['WARM', 'Dark and round, or open and bright.']]),
-     S('ROOM TO VOLUME', 'The place', 'blue', 'sec2', 'Where he stands.', [
-        ['ROOM', 'How much of the room you hear.'], ['SIZE', 'From a small room to a hall.'], ['VOLUME', 'What goes out. It is not part of a sound.']])],
+        ['SLIDE', 'At zero, bound notes change like a finger on a hole, quick and precise. Up: the player rolls slowly off the holes and the tone glides. Fast runs stay clean.']]),
+     S('VIB TO ROOM', 'The breath', 'blue', 'sec2', 'It comes from the belly, late, and every wave is its own.', [
+        ['VIB', 'How deep the vibrato gets on long notes.'], ['RATE', 'How fast it is, 3 to 7 Hz.'], ['ROOM', 'How much of the room you hear.']]),
+     S('SIZE AND VOLUME', 'The place', 'yellow', 'sec3', 'Where he stands.', [
+        ['SIZE', 'From a small room to a hall.'], ['VOLUME', 'What goes out. It is not part of a sound.']])],
     [{'icon': 'hand', 'title': 'The mod wheel', 'text': 'Makes the player wilder, whatever LIFE says. Any keyboard will do, no MPE needed.'},
      {'icon': 'ear', 'title': 'Blow harder', 'text': 'Key pressure swells the tone. A breath controller (CC 2) or expression (CC 11) works too.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
-     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, {'icon': 'zoom', 'title': 'Section zoom', 'text': 'Switch it on in the <b>?</b> menu, then click a knob\'s name: that part of the board fills the window. <kbd>Esc</kbd> goes back.'}, SIZE],
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, {'icon': 'zoom', 'title': 'Section zoom', 'text': 'Switch it on in the <b>?</b> menu, then click a knob\'s name: that part of the panel fills the window. <kbd>Esc</kbd> goes back.'}, SIZE],
     [{'icon': 'ear', 'title': 'Two keys, one tone?', 'text': 'SCALE is on and both are nearest to the same tone. Try WHITE KEYS, or switch SCALE off.'}, {'icon': 'ear', 'title': 'No chords?', 'text': 'One player, one mouth, one note. He is sorry. He isn\'t.'}, SAVEIT],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The ney, dry cane, a little slide, Hijaz on D. Start here'], ['CARAVAN', 'The ney, softer and wilder, in a bigger room'], ['NIGHT DUNES', 'The low ney, round and far away'], ['DEEP WELL', 'The bass ney, dry and close']]},
      {'summary': 'The engine', 'rows': [['The tone', '48 overtones, each with a life of its own, plus air, cane and room'], ['The colour', 'Measured on real tones: "Scale of Huzzam Makam" by ajaysm (freesound.org/s/194637, CC BY 4.0) and "Ney Phrase Single Note" by yurci (freesound.org/s/328744, CC BY 3.0). None of them is in the plugin'], ['The letters', 'Kufam, SIL Open Font License']]}],
-    env=None, cc74=False, sec_text='Three neys, the disc of the scales, eleven knobs in burnt holes.', sec_say='Too small? The <b>?</b> menu has a section zoom. Eleven knobs in burnt holes. I have seen better places. I have seen worse ones too.',
+    env=None, cc74=False, sec_text='One big ney, the eclipse with the scales, eleven silver knobs.', sec_say='Too small? The <b>?</b> menu has a section zoom. Eleven silver knobs with red stones. Someone here is worth more than me. All eleven of them.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='WÜSTENWIND by swtdr34mz.')
 
