@@ -13,6 +13,8 @@ Every new card and every release that touches a card follows these rules, so all
   e.g. "Polysynth in the spirit of the Novation Peak, 8 or 16 voices: three oscillators with ...".
 - **swtdr34mz's own ideas** name no original. If a mod is inspired by or based on someone else's work, add a small
   credit line under the description: `<p class="cred">Inspired by ...</p>` / `Based on ...`.
+- **`data-cat` puts the card on its shelf** on the main page (`synth`, `drum`, `instrument`; effects go into `#fx`, tools into
+  `#tools`). Just add the card on top of the one grid in `#vst`; `tools/split_pages.py` makes the shelves, their numbers and buttons.
 - Tags (`.tags`) and buttons (`.actions`) are pinned to the bottom of the card by the CSS; don't add spacing.
 - Linux download buttons are added by the page itself when the release has a Linux file; a hand-written one is fine
   too (it is not doubled).
