@@ -3035,6 +3035,60 @@ M['klapperschlange'] = manual('klapperschlange', 'KLAPPERSCHLANGE',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='KLAPPERSCHLANGE by swtdr34mz.')
 
+# ======================================================================================================== DRÖHNT ===
+M['droehnt'] = manual('droehnt', 'DRÖHNT',
+    'A drone flute: two tubes, one breath. One tube has finger holes and plays the melody, the other has none and hums along. Two flutes, one of them a bass. Everything is calculated while you play. No samples. The name is German for it booms.',
+    'Hi. I\'m <b>P0TI</b>. This flute has two tubes. One of them plays the same note all day. I feel seen.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put DROEHNT on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'White keys only', 'text': '<b>SCALE</b> is on: middle C is the flute\'s lowest tone, and the white keys above it play the scale, tone by tone. Hold one, press the next.'},
+     {'no': 'STEP 3', 'title': 'Go down to the root', 'text': 'Hold middle C. Now both tubes play the same tone and beat against each other. <b>BEAT</b> sets how fast.'}],
+    [S('THE FLUTE', 'Two tubes, one breath', 'orange', 'flute', 'Cherry wood, a leather strap, two dark blocks. All of it computed. The leather too.', [
+        ['The holes', 'The ones that glow are open. That is your tone.'],
+        ['The burnt cells', 'They pulse with the beat of the two tubes. Fast beat, fast pulse.'],
+        ['DRONE FLUTE and BASS', 'Click the word. The bass plays an octave lower on the same keys, and its drone is an E1, 41 Hz. It moves with the root.'],
+        ['OCT', '0, -1 or -2: everything you play sounds that many octaves lower. With SCALE on, what you played before starts five white keys further right for each octave. The drone goes down with it, as far as the bass flute\'s. BASS at -2 starts at about 20 Hz. You feel that. Your neighbours too.']]),
+     S('THE DISC', 'The scale', 'yellow', 'disc', 'Twelve tones around a brass ring. The ones alight are the ones you get. There are no wrong ones. I checked.', [
+        ['The middle', 'Click it for the list: Minor, Major, Open, Doric, Dark, Blues, East, Cold. All of them have five tones.'],
+        ['The tones', 'Click one: that is the root. The flute gets longer or shorter with it, and the drone follows.'],
+        ['SCALE', 'On: the white keys play the scale, the black keys are silent. Off: all twelve keys, normal tuning.'],
+        ['BLACK KEYS', 'With SCALE on: the scale lies on the five black keys instead, one octave stays one octave, and the white keys are silent.']]),
+     S('DRONE', 'The second tube', 'teal', 'drone', 'The big knob. It turns up the tube that only knows one note. Somebody had to get the big knob.', [
+        ['The knob', 'How loud the second tube is.'],
+        ['OFF, ROOT, FIFTH, OCTAVE', 'What it plays. You can change it while it sounds.'],
+        ['HOLD', 'The drone goes on when you let go of the keys. Switch it off, or stop your DAW, and it ends.'],
+        ['2 HANDS', 'Your left hand plays the drone, your right hand the melody. Middle C and above is the melody, below it is the drone, and the C an octave down is its lowest tone.']]),
+     S('AIR TO EDGE', 'The tone', 'purple', 'tone', 'Knobs on slices of a tree with resin in the cracks. No tree was harmed. No tree was there.', [
+        ['AIR', 'The breath around the tone.'], ['WOOD', 'How loud the flute\'s body speaks.'],
+        ['EDGE', 'How sharp the breath meets the edge. Down: soft and round. Up: more overtones, brighter.']]),
+     S('LIFE TO VOLUME', 'The player', 'blue', 'player', 'How much of a human you want in there. I would have said zero.', [
+        ['LIFE', 'How freely he plays: held tones move, bend, brush a neighbour. Never twice the same.'],
+        ['SLIDE', 'At zero, a bound note changes like a finger on a hole. Up: the fingers roll slowly off the holes and the tone glides.'],
+        ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('BEAT TO RATE', 'The two against each other', 'orange', 'beat', 'Two tubes, almost in tune. That is the whole trick. People pay for that.', [
+        ['BEAT', 'How far apart the two tubes are tuned. At zero they stand still. Blow harder and they come closer.'],
+        ['VIBRATO', 'How deep the vibrato gets on long notes.'], ['RATE', 'How fast it is.']]),
+     S('WARBLE TO SIZE', 'The rocking and the place', 'yellow', 'place', 'From a small room to a canyon. I live in a small room. It is a housing.', [
+        ['WARBLE', 'Hold the lowest tone and it rocks into its octave. This is how much. The mod wheel does it on any tone.'],
+        ['ROOM', 'How much of the room you hear.'], ['SIZE', 'From a small room to a canyon. Near the top it rings for a very long time.']]),
+     S('SAG AND TAPE', 'Slow breath, warm tape', 'teal', 'words', 'Two rows of words. Click one. That is the entire interface. Respect.', [
+        ['SAG', 'The breath that has to build up first. Every note comes a little late, and in its own way. It belongs to your playing, not to the sound, and it remembers your choice.'],
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle.']]),
+     S('THE TOP', 'The line on top', 'grey', 'rail', 'Leather, stitched. Three stones that are switches, and a display that is a menu.', [
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. The melody bends, the drone stands still.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list, the arrows step through it.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'The mod wheel', 'text': 'Rocks any tone into its octave, not only the lowest.'},
+     {'icon': 'ear', 'title': 'Blow harder', 'text': 'Key pressure swells the tone, and both tubes follow. A breath controller (CC 2) or expression (CC 11) works too.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Silent keys?', 'text': 'SCALE is on. Then either the white or the black keys play. Switch SCALE off for all twelve.'}, {'icon': 'ear', 'title': 'Where is the bass?', 'text': 'On small speakers you only hear half of BASS, and at OCT -2 hardly any. Use headphones or big speakers, and start quietly.'}, {'icon': 'ear', 'title': 'No chords?', 'text': 'One player, one breath. The drone is your chord: put it on FIFTH.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The drone flute on E. Start here'], ['LOW THUNDER', 'The bass, wide and slow'], ['FOG IN THE VALLEY', 'Much breath, the drone a fifth up, the tubes nearly still'], ['BY THE FIRE', 'Near and dry, two tubes that quarrel']]},
+     {'summary': 'The engine', 'rows': [['The tone', 'Every overtone moves by itself, plus the breath in the tube, the wood and the room'], ['Two tubes', 'Every push and every tremble of the breath reaches both. The harder you blow, the closer they come'], ['The letters', 'Alegreya Sans SC and Dela Gothic One, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='One flute, one disc, thirteen slices of a tree.', sec_say='Click a knob\'s name and that part comes near. Every ring in that wood was counted. By a computer. That\'s us now.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='DRÖHNT by swtdr34mz.')
+
 # ======================================================================================================== PETER MAIER ===
 M['peter-maier'] = manual('peter-maier', 'PETER MAIER',
     'A baritone pan flute: 22 pipes of cane in two rows, from G3 to G6, with seven South American scales. Everything is calculated while you play. No samples. Peter Maier is about the most ordinary name a German can have.',
