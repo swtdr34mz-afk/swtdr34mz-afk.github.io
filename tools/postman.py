@@ -14,6 +14,9 @@
 The versions are the ones the page has just published (releases.json), so everything tools/update_releases.py looks at
 is true already: every platform's file is there and the card shows the new picture.
 
+A brand-new plugin has no card yet, so the page cannot know its version: for a pull request that waits for one (it brings
+the card) the plugin's own first release counts, once the files for Windows, Mac and Linux are all in it.
+
 Never twice: a post leaves the queue (commit, push) before it is sent; when the push fails, nothing is sent. When the
 sending fails, the run turns red and the post lies in announcements/, to be sent by hand (Actions -> "Discord post").
 What waits longer than LATE hours goes into one issue ("Postman: ..."), which GitHub mails to the owner; it closes by itself.
@@ -77,6 +80,16 @@ def missing(wait, shown):
         elif number(have) < number(version) or (newer and number(have) == number(version)):
             out.append(f"{name} {'newer than ' if newer else ''}{version} (the page shows {have.lstrip('v')})")
     return out
+
+
+def first_release(name):
+    """the version of a plugin the page does not know yet, once its release has the files of all three systems; else None"""
+    try:
+        rel = gh(f"repos/{REPO.split('/')[0]}/{name}/releases/latest")
+    except RuntimeError:
+        return None          # (no release yet)
+    files = " ".join(a["name"].lower() for a in (rel or {}).get("assets", []) if a.get("state", "uploaded") == "uploaded")
+    return rel["tag_name"] if all(re.search(k, files) for k in ("windows", r"macos|-mac[-_.]", "linux")) else None
 
 
 def fill(text, shown):
@@ -156,7 +169,9 @@ def pull_requests(shown, dry):
             continue
         what = f"#{p['number']} {p['title']}"
         try:
-            gap = missing(orders(p["body"] or "")[0], shown)
+            wait = orders(p["body"] or "")[0]
+            new = {n: first_release(n) for n, _, _ in wait if n not in shown}
+            gap = missing(wait, {**shown, **{n: v for n, v in new.items() if v}})
         except ValueError as e:
             gap = [str(e)]
         if gap:
