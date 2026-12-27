@@ -606,7 +606,9 @@ def main():
                 except RuntimeError as e:
                     print(f"progress #{p['issue']}:", e)
         return
-    if mode == "close":   # (once: every fixed post gets its tag and is closed in the forum; no new issues)
+    if mode == "close":   # (once: every fixed post gets its tag and is closed in the forum; no new issues. BUGBOT_ISSUES=358,401:
+        # their last replies were read and are only a thank you, so these close too)
+        thanked = {int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x.strip()}
         fixes(st, f, me)
         for p in st["posts"].values():
             if not p.get("fixed"):
@@ -615,7 +617,7 @@ def main():
                 t = dc(f"/channels/{p['channel']}")
                 if not t.get("thread_metadata", {}).get("archived"):
                     last = dc(f"/channels/{p['channel']}/messages?limit=1")
-                    if last and last[0]["author"]["id"] != me:   # (the reporter wrote again after the fix: leave it open)
+                    if last and last[0]["author"]["id"] != me and p["issue"] not in thanked:   # (the reporter wrote again after the fix: leave it open)
                         print(f"NEW REPLY after fix, left open: #{p['issue']}")
                         continue
                     set_tag(t, f, "fixed")
