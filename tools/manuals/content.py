@@ -3141,6 +3141,65 @@ M['droehnt'] = manual('droehnt', 'DRÖHNT',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='DRÖHNT by swtdr34mz.')
 
+# ================================================================================================= LUFTGITARRE ===
+M['luftgitarre'] = manual('luftgitarre', 'LUFTGITARRE',
+    'An electric guitar that nobody has to hold. Real strings, recorded one by one, a hand that mutes them, a finger that slides from fret to fret, an amp and a neon sign. The low keys change how it is played while you play. The name is German for air guitar.',
+    'Hi. I\'m <b>P0TI</b>. This is an air guitar that makes a sound. You need two hands for it. Go on, rub it in.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put LUFTGITARRE on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Change hands', 'text': 'Play from E1 up. Now tap <b>C#0</b> and go on: palm mute. Tap <b>C0</b>: open strings again.'},
+     {'no': 'STEP 3', 'title': 'Let it play', 'text': 'Click the pearl plectrum <b>PATTERN</b> and hold a chord. You are in a band now. Tell your parents.'}],
+    [S('THE GUITAR', 'The guitar', 'teal', 'guitar', 'Three knobs and a switch, right where you would look for them. The strings swing, the frets glow. Mine never do.', [
+        ['VOLUME', 'What goes out. It is not part of a sound.'],
+        ['TONE', 'The guitar\'s own tone knob. Down: the treble goes, a soft bump stays.'],
+        ['MUTE', 'How firmly the hand lies on the strings. Up it\'s a click, down a palm mute that nearly rings.'],
+        ['The switch', 'Neck, middle, bridge and the two places in between.']]),
+     S('THE PEARL BLOCKS', 'How it is played', 'yellow', 'pearl', 'Twelve ways to touch a string. The low keys C0 to B0 do the same as a click.', [
+        ['OPEN, MUTE, HARMONIC, TREMOLO, DEAD', 'C0 to E0. Tap the key and it stays. Hold it while you play and it goes back when you let go.'],
+        ['SLIDE', 'F0. Play a note, hold F0, play the next one: the finger slides there, fret by fret, without a new pick. Chords slide too. A click leaves it on.'],
+        ['RING, STOP', 'F#0: everything rings on. G0: the hand stops all strings.'],
+        ['DOWN, UP', 'G#0 and A0: what rings slides down or up the neck and ends.'],
+        ['KNOCK, SCRATCH', 'A#0: knuckles on the wood. B0: the pick over dead strings. The key below C0 drags the pick along a string.']]),
+     S('THE PLECTRUMS', 'The patterns', 'orange', 'picks', 'Hold a chord, the hand does the rest. In time with your song. Finally somebody is.', [
+        ['PATTERN', 'On: hold a chord and it plays. The pitch wheel says how hard it hits.'],
+        ['The four plectrums', 'Click one, or hold its key, C1 to D#1, for a pattern now and then. The small arrow opens the list of sixteen.'],
+        ['AS PLAYED', 'What one key becomes while a pattern plays: only itself, or a whole chord.'],
+        ['NORMAL', 'The pattern in half, normal or double time.']]),
+     S('HAND', 'The hand', 'purple', 'hand', 'Where it is, how it squeaks, how it shakes. I don\'t have one. Have I mentioned that?', [
+        ['FRET', 'Where the hand is on the neck. Low is bright. High is round: the same note sits on a thicker string.'],
+        ['NOISE', 'Fingers on the strings: squeaks, slides, lifting off.'],
+        ['VIBRATO', 'The finger starts to rock when a note is held. The mod wheel adds to it.']]),
+     S('GROOVE', 'The player', 'blue', 'groove', 'How human it gets. Two knobs is all it takes. Good to know.', [
+        ['HUMAN', 'How far the playing drifts from the grid, and how slowly a chord is strummed.'],
+        ['SWING', 'Every second sixteenth of a pattern comes later.']]),
+     S('PEDALS', 'The pedals', 'orange', 'pedals', 'On the floor, where guitarists look all evening.', [
+        ['SQUEEZE', 'A compressor: evens the picking out and lets notes hang on.'],
+        ['DRIVE', 'An overdrive in front of the amp. A little for crunch, a lot for the neighbours.']]),
+     S('AMP', 'The amp', 'teal', 'amp', 'Clean, on the edge, broken up. Like me, from Monday to Wednesday.', [
+        ['GAIN', 'How far the amp breaks up. It stays about as loud.'],
+        ['BASS, MIDDLE, TREBLE', 'In the centre they change nothing.']]),
+     S('SPACE', 'The room', 'yellow', 'space', 'Everything behind the amp.', [
+        ['CHORUS', 'Two more guitars that are not quite in tune.'], ['DELAY', 'Repeats, in time with the song.'], ['HALL', 'The room.']]),
+     S('BESIDE THE KNOBS', 'Switches and sounds', 'grey', 'side', 'A display, a save button and four small jewels. They glow. I\'m not jealous.', [
+        ['The display', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['DOUBLE', 'Two guitarists play the same, one left, one right. Off: one in the middle.'],
+        ['SOLO', 'One note at a time. Hold a key and play the next one: it is hammered on, or slid to if it is further away.'],
+        ['MPE', 'Every finger bends its own string. Set your keyboard\'s bend range to 48.'],
+        ['SPREAD', 'The notes of a chord stand side by side from left to right. A note on its own stays in the middle.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'Big chords', 'text': 'Six strings, and ten more beside them. Every key you hold keeps sounding, even chords no hand could grip.'},
+     {'icon': 'hand', 'title': 'SLIDE with a foot', 'text': 'Right-click SLIDE and give it a button or a pedal. A portamento or legato pedal works at once.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'The low keys do nothing?', 'text': 'C3 is the middle C here. FL Studio calls it C5, so C0 is C2 there. On a small keyboard use the octave buttons, or click the pearl blocks.'},
+     {'icon': 'ear', 'title': 'No sound on the lowest keys?', 'text': 'Below E1 there are no strings, only switches. As on a real guitar, just without the switches.'},
+     {'icon': 'ear', 'title': 'Still muted?', 'text': 'A tapped low key stays. Tap C0 for open strings.'}],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The guitar as it was recorded, with a little room. Start here'], ['MIDNIGHT TOLL', 'Palm mutes in a pattern, echo and a long street at night'], ['GLASS HOTEL', 'The neck pickup, chorus and a big hall'], ['OPEN ROAD', 'Open strings with a light crunch']]},
+     {'summary': 'The engine', 'rows': [['The strings', 'A real guitar with three single coils, recorded for this plugin: open strings, palm mutes, slides from fret to fret, the pick over dead strings and along one'], ['The slides', 'A recorded finger over one to seven frets, up and down. It gets quicker when you do'], ['Calculated', 'Harmonics, the bridge pickup, the places in between, the amp, the pedals and the room'], ['The letters', 'Barlow, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='The guitar on top, twelve pearl blocks, fourteen knobs, one neon sign.', sec_say='Fourteen knobs with little lights around them. Fourteen. And I got a cartoon face.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'Type a name, press Enter: the sound is yours and stays through every update.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='LUFTGITARRE by swtdr34mz.')
+
 # ======================================================================================================== ENGELBERT ===
 M['engelbert'] = manual('engelbert', 'ENGELBERT',
     'A harp, played by a marble angel. A big concert harp and a small celtic one, seven pedals, glissandos on the white keys. Every string is calculated while you play. No samples.',
