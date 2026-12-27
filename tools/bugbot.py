@@ -560,6 +560,18 @@ def main():
                     if m["author"]["id"] != me and text_of(m):
                         print(f"  [{m['timestamp'][:16]}] {m['author']['username']}: " + text_of(m).replace("\n", " | ")[:2500])
         return
+    if mode == "files":   # (read only: what people attached to the given issues' posts, into ./files; a run keeps it for one day)
+        want = {int(x) for x in os.environ.get("BUGBOT_ISSUES", "").split(",") if x.strip()}
+        for p in st["posts"].values():
+            if p["issue"] in want:
+                for m in dc(f"/channels/{p['channel']}/messages?limit=50"):
+                    for a in [] if m["author"]["id"] == me else m.get("attachments", []):
+                        os.makedirs("files", exist_ok=True)
+                        name = f"{p['issue']}-{a['id']}-" + re.sub(r"[^A-Za-z0-9._-]", "_", a["filename"])
+                        with urllib.request.urlopen(urllib.request.Request(a["url"], headers={"User-Agent": "swtdr34mz-bugbot"}), timeout=60) as r:
+                            open(os.path.join("files", name), "wb").write(r.read())
+                        print(name, a["size"])
+        return
     if mode == "list":   # (read only: every open forum post with its messages, for the bug chat; posts nothing)
         active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
         for t in sorted([t for t in active if t.get("parent_id") == f["id"]], key=lambda t: int(t["id"])):
