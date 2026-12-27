@@ -474,16 +474,35 @@
   .shelf:not(.shut) .shmore i{transform:translateY(2px) rotate(-135deg)}
   .shelf.filt .shmore,body.monly .shmore,.shelf.f-hide,.pack.f-hide,.sec-head.f-hide{display:none!important}
   body.monly .shelf:not(:has(.hwm)){display:none!important}
-  /* ---------- new this week (made by tools/split_pages.py): the newest plugins as cards, a row to swipe on the phone ---------- */
-  #new{max-width:1680px;padding-top:clamp(20px,3vw,40px);padding-bottom:0}
-  #new .grid.plugins{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* ---------- new this week (made by tools/split_pages.py): the newest plugins under a neon sign, a row to swipe on the phone ---------- */
+  #new{max-width:1680px;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(8px,2vw,24px);--pink:#ff2bd6;--in:clamp(36px,3vw,46px)}
+  .nbox{position:relative;padding:calc(var(--in) + 6px) var(--in) var(--in);isolation:isolate}
+  .nbox::before{content:"";position:absolute;inset:0;z-index:-2;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px);
+    background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 4px),radial-gradient(90% 50% at 12% 0,#ff2bd61f,#0000 70%),radial-gradient(80% 46% at 100% 22%,#00f6ff17,#0000 70%),radial-gradient(80% 46% at 90% 100%,#ff2bd61a,#0000 70%),radial-gradient(70% 46% at 0 88%,#00f6ff17,#0000 70%),#04070a}
+  #new{overflow-x:clip}
+  .ntube{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+  .nhead{display:flex;align-items:center;gap:clamp(14px,2vw,30px);margin-bottom:clamp(20px,2.4vw,34px)}
+  .nhead h2{margin:0;font:800 clamp(24px,4vw,38px) var(--mono);letter-spacing:.06em}
+  .nhead h2.lit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nword{display:block;height:auto;width:min(100%,640px);flex:0 1 auto;min-width:0;overflow:visible}
+  .nhead p{margin:0 0 0 auto;color:var(--muted);font-size:14px;text-align:right}
+  .nkan{flex:none;display:block;width:clamp(38px,3.6vw,54px);height:auto;overflow:visible}
+  .nled{margin:clamp(18px,2.2vw,30px) 0 0;padding:9px 0;overflow:hidden;background:#020304;border:1px solid #1a2226;box-shadow:inset 0 0 18px #000,inset 0 1px 0 #ffffff0a}
+  .nled div{display:inline-flex;white-space:nowrap;font:800 22px/26px var(--mono);letter-spacing:.12em;color:#ff5fe0;text-shadow:0 0 9px #ff2bd6aa;
+    -webkit-mask:radial-gradient(circle at center,#000 60%,#0000 84%) 0 0/3px 3px;mask:radial-gradient(circle at center,#000 60%,#0000 84%) 0 0/3px 3px;animation:nled 46s linear infinite}
+  .nled span{padding-right:1.4em}.nled i{font-style:normal;color:var(--cyan);text-shadow:0 0 9px #00f6ffaa;padding:0 .5em}
+  @keyframes nled{to{transform:translateX(-50%)}}
+  #new .grid.plugins{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  #new article.card{background:#05090af2}
   #new article.card .shot{flex:none}
   #new article.card:nth-child(9){display:none}
   @media (max-width:1339px){#new .grid.plugins{grid-template-columns:repeat(3,minmax(0,1fr))}#new article.card:nth-child(9){display:flex}}
-  @media (max-width:1019px){#new .grid.plugins{grid-template-columns:repeat(2,minmax(0,1fr))}#new article.card:nth-child(9){display:none}}
-  @media (max-width:699px){#new .grid.plugins{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,340px);overflow-x:auto;scroll-snap-type:x mandatory;
-      margin:0 calc(-1*clamp(16px,4vw,48px));padding:4px clamp(16px,4vw,48px) 14px;scroll-padding:0 clamp(16px,4vw,48px);scrollbar-width:thin;scrollbar-color:var(--cyan-dim) #0000}
-    #new article.card{scroll-snap-align:start}}
+  @media (max-width:1019px){#new .grid.plugins{grid-template-columns:repeat(2,minmax(0,1fr))}#new article.card:nth-child(9){display:none}.nhead p{display:none}.nkan{margin-left:auto}}
+  @media (max-width:699px){#new{padding-left:10px;padding-right:10px;--in:27px}
+    #new article.card.rv{opacity:1;transform:none}
+    #new .grid.plugins{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,340px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--cyan-dim) #0000}
+    #new article.card{scroll-snap-align:start}.nled div{font-size:18px;line-height:21px}}
+  @media (prefers-reduced-motion:reduce){.nled div{animation:none}}
   body.monly #new{display:none}
   .ver.upd{color:var(--cyan);background:none;border:1px solid var(--cyan)}
   .ver.upd{margin-left:auto}
@@ -3914,6 +3933,61 @@ document.addEventListener('click', e => {
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
   else { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); done(); }
 });
+</script>
+<script>
+/* NEW THIS WEEK: the neon sign. Four tubes around the cards and the letters, drawn to the size of the box; they light up when the sign
+   comes into view, and now and then one of them flickers: at a random moment, never on a beat */
+(() => {
+  const box = document.querySelector('.nbox'); if (!box) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
+  const PINK = ['#ff2bd6', '#ffd9f7', '#3a1430'], CYAN = ['#00f6ff', '#dcfeff', '#0d2f33'];
+  // a tube: the dark glass, then (what lights up) its light on the wall, the colour and the white core
+  const tube = (d, c, w, cls = '') => {
+    const p = (col, sw, o) => `<path d="${d}" stroke="${col}" stroke-width="${sw}" opacity="${o}"/>`;
+    return `<g class="nt ${cls}" fill="none" stroke-linecap="round" stroke-linejoin="round">${p('#000', w * 1.5, .7)}${p(c[2], w * 1.1, 1)}${p('#ffffff', w * .22, .16)}
+      <g class="on" opacity="0">${[[17, .012], [14, .015], [11.6, .018], [9.6, .023], [7.9, .03], [6.4, .038], [5.2, .05], [4.1, .07], [3.2, .1], [2.4, .16], [1.7, .3]].map(([f, a]) => p(c[0], w * f, a)).join('')}${p(c[0], w * 1.15, 1)}${p(c[1], w * .5, .95)}</g></g>`;
+  };
+  // the ends: a black cap, the cable into the wall and its screw
+  const end = (x, y, dx, dy, nx, ny) => `<path d="M${x} ${y}q${dx * 15} ${dy * 15} ${dx * 9 + nx * 17} ${dy * 9 + ny * 17}" fill="none" stroke="#0b0d10" stroke-width="3.4"/><path d="M${x} ${y}q${dx * 15} ${dy * 15} ${dx * 9 + nx * 17} ${dy * 9 + ny * 17}" fill="none" stroke="#3a4248" stroke-width="1"/>
+    <circle cx="${x + dx * 9 + nx * 17}" cy="${y + dy * 9 + ny * 17}" r="3" fill="#20272b" stroke="#566068" stroke-width=".8"/>
+    <path d="M${x - dx * 5} ${y - dy * 5}L${x + dx * 6} ${y + dy * 6}" stroke="#0a0c0e" stroke-width="9"/><path d="M${x - dx * 4 - Math.abs(dy) * 2.4} ${y - dy * 4 - Math.abs(dx) * 2.4}L${x + dx * 5 - Math.abs(dy) * 2.4} ${y + dy * 5 - Math.abs(dx) * 2.4}" stroke="#4a545b" stroke-width="1.2"/>`;
+  const clip = (x, y, up) => `<g transform="translate(${x} ${y})${up ? ' rotate(90)' : ''}"><rect x="-3" y="-8" width="6" height="16" rx="1.5" fill="#14191c" stroke="#465057" stroke-width=".8"/><path d="M-1.4 -6v12" stroke="#8a979f" stroke-width=".7" opacity=".7"/></g>`;
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ntube'); svg.setAttribute('aria-hidden', 'true'); box.prepend(svg);
+  let lit = false, size = '';
+  function frame() {
+    const W = box.clientWidth, H = box.clientHeight; if (W + 'x' + H === size) return; size = W + 'x' + H;
+    const m = W < 700 ? 11 : 15, c = m + (W < 700 ? 22 : 30), w = W < 700 ? 3.6 : 5, R = W - m, B = H - m, r = R - c + m, b = B - c + m;
+    const x1 = Math.round(W * .64), y1 = Math.round(H * .56), x2 = Math.round(W * .34), y2 = Math.round(Math.min(H * .3, 330)), g = 17;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const every = (a, z, f) => { const n = Math.max(1, Math.round((z - a) / 250)); let o = ''; for (let i = 0; i < n; i++) o += f(a + (z - a) * (i + .5) / n); return o; };
+    svg.innerHTML = tube(`M${m} ${y2 - g}V${c}L${c} ${m}H${x1 - g}`, PINK, w) + tube(`M${x1 + g} ${m}H${r}L${R} ${c}V${y1 - g}`, CYAN, w)
+      + tube(`M${R} ${y1 + g}V${b}L${r} ${B}H${x2 + g}`, PINK, w) + tube(`M${x2 - g} ${B}H${c}L${m} ${b}V${y2 + g}`, CYAN, w)
+      + every(c + 20, x1 - 30, x => clip(x, m)) + every(x1 + 30, r - 20, x => clip(x, m)) + every(c + 20, x2 - 30, x => clip(x, B)) + every(x2 + 30, r - 20, x => clip(x, B))
+      + every(c + 20, y2 - 30, y => clip(m, y, 1)) + every(y2 + 30, b - 20, y => clip(m, y, 1)) + every(c + 20, y1 - 30, y => clip(R, y, 1)) + every(y1 + 30, b - 20, y => clip(R, y, 1))
+      + end(x1 - g, m, 1, 0, 0, 1) + end(x1 + g, m, -1, 0, 0, 1) + end(x2 - g, B, 1, 0, 0, -1) + end(x2 + g, B, -1, 0, 0, -1)
+      + end(m, y2 - g, 0, 1, 1, 0) + end(m, y2 + g, 0, -1, 1, 0) + end(R, y1 - g, 0, 1, -1, 0) + end(R, y1 + g, 0, -1, -1, 0);
+    if (lit) svg.querySelectorAll('.on').forEach(e => e.setAttribute('opacity', 1));
+  }
+  // the letters: bent tubes, 40 wide, 56 high
+  const G = {N: [44, 'M0 56V0L40 56V0'], E: [36, 'M36 0H8L0 8V48L8 56H36', 'M9 28H31'], W: [54, 'M0 0L11 56L25 20L39 56L50 0'], T: [40, 'M0 0H40', 'M20 9V56'], H: [40, 'M0 0V56', 'M40 0V56', 'M9 28H31'], I: [2, 'M1 0V56'],
+    S: [38, 'M38 0H8L0 8V20L8 28H30L38 36V48L30 56H0'], K: [38, 'M0 0V56', 'M37 0L9 28L38 56'], P: [38, 'M0 56V0H30L38 8V23L30 31H9'], L: [34, 'M0 0V48L8 56H34'], U: [40, 'M0 0V48L8 56H32L40 48V0'], G: [40, 'M40 8L32 0H8L0 8V48L8 56H32L40 48V32H24']};
+  const h = box.querySelector('h2'), words = h.textContent.trim().split(/\s+/), wd = document.createElementNS(NS, 'svg');
+  if ([...words.join('')].every(c => G[c])) {
+    let x = 0, o = ''; const move = (d, dx) => d.replace(/([MLHV])([\d.]+)(?: ([\d.]+))?/g, (_, k, a, b) => k === 'V' ? k + a : k + (+a + dx) + (b === undefined ? '' : ' ' + b));
+    words.forEach((t, i) => { for (const c of t) { const [gw, ...ps] = G[c]; o += ps.map(d => tube(move(d, x), i ? CYAN : PINK, 4.6, 'l')).join(''); x += gw + 20; } x += 22; });
+    wd.setAttribute('viewBox', `-6 -8 ${x - 42 + 14} 72`); wd.setAttribute('class', 'nword'); wd.setAttribute('aria-hidden', 'true'); wd.innerHTML = o; h.after(wd); h.classList.add('lit');
+  }
+  frame(); new ResizeObserver(() => requestAnimationFrame(frame)).observe(box);
+  const all = () => [...box.querySelectorAll('.nt .on')];
+  // a starter: two or three tries, then it burns
+  const start = (e, wait) => { if (calm) { e.setAttribute('opacity', 1); return; }
+    const t = [0, .7, 0, 0, .35, 0, .9, .2, 1]; e.animate(t.map((v, i) => ({opacity: v, offset: i / 8, easing: 'steps(1,end)'})), {duration: 380 + Math.random() * 420, delay: wait, fill: 'backwards'}).onfinish = () => e.setAttribute('opacity', 1); };
+  const flick = e => { const n = 2 + Math.floor(Math.random() * 5), f = [{opacity: 1}]; for (let i = 0; i < n; i++) f.push({opacity: Math.random() < .5 ? .08 : .3 + Math.random() * .4, easing: 'steps(1,end)'}, {opacity: 1, easing: 'steps(1,end)'}); e.animate(f, {duration: 70 + n * (30 + Math.random() * 70)}); };
+  let seen = false;
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (!seen || lit) return; lit = true;
+    all().forEach(e => start(e, 120 + Math.random() * 900)); setTimeout(() => all().forEach(e => e.setAttribute('opacity', 1)), 2200); }, {rootMargin: '0px 0px -28% 0px'}).observe(box);
+  if (!calm) { const next = () => setTimeout(() => { if (seen && !document.hidden) { const a = all(); flick(a[Math.floor(Math.random() * a.length)]); } next(); }, 2600 + Math.random() * 7000); next(); }
+})();
 </script>
 <script>
 /* the shelves: open and close, and open by themselves when a link leads to a card inside */
