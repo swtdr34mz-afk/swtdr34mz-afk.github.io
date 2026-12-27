@@ -3153,8 +3153,8 @@ M['luftgitarre'] = manual('luftgitarre', 'LUFTGITARRE',
         ['TONE', 'The guitar\'s own tone knob. Down: the treble goes, a soft bump stays.'],
         ['MUTE', 'How firmly the hand lies on the strings. Up it\'s a click, down a palm mute that nearly rings.'],
         ['The switch', 'Neck, middle, bridge and the two places in between.']]),
-     S('THE PEARL BLOCKS', 'How it is played', 'yellow', 'pearl', 'Twelve ways to touch a string. The low keys C0 to B0 do the same as a click.', [
-        ['OPEN, MUTE, HARMONIC, TREMOLO, DEAD', 'C0 to E0. Tap the key and it stays. Hold it while you play and it goes back when you let go.'],
+     S('THE PEARL BLOCKS', 'How it is played', 'yellow', 'pearl', 'Ten ways to touch a string. The low keys C0 to B0 do the same as a click.', [
+        ['OPEN, MUTE, DEAD', 'C0, C#0 and E0. Tap the key and it stays. Hold it while you play and it goes back when you let go.'],
         ['SLIDE', 'F0. Play a note, hold F0, play the next one: the finger slides there, fret by fret, without a new pick. Chords slide too. A click leaves it on.'],
         ['RING, STOP', 'F#0: everything rings on. G0: the hand stops all strings.'],
         ['DOWN, UP', 'G#0 and A0: what rings slides down or up the neck and ends.'],
@@ -3195,8 +3195,8 @@ M['luftgitarre'] = manual('luftgitarre', 'LUFTGITARRE',
      {'icon': 'ear', 'title': 'No sound on the lowest keys?', 'text': 'Below E1 there are no strings, only switches. As on a real guitar, just without the switches.'},
      {'icon': 'ear', 'title': 'Still muted?', 'text': 'A tapped low key stays. Tap C0 for open strings.'}],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The guitar as it was recorded, with a little room. Start here'], ['MIDNIGHT TOLL', 'Palm mutes in a pattern, echo and a long street at night'], ['GLASS HOTEL', 'The neck pickup, chorus and a big hall'], ['OPEN ROAD', 'Open strings with a light crunch']]},
-     {'summary': 'The engine', 'rows': [['The strings', 'A real guitar with three single coils, recorded for this plugin: open strings, palm mutes, slides from fret to fret, the pick over dead strings and along one'], ['The slides', 'A recorded finger over one to seven frets, up and down. It gets quicker when you do'], ['Calculated', 'Harmonics, the bridge pickup, the places in between, the amp, the pedals and the room'], ['The letters', 'Barlow, SIL Open Font License']]}],
-    env=None, cc74=False, sec_text='The guitar on top, twelve pearl blocks, fourteen knobs, one neon sign.', sec_say='Fourteen knobs with little lights around them. Fourteen. And I got a cartoon face.',
+     {'summary': 'The engine', 'rows': [['The strings', 'A real guitar with three single coils, recorded for this plugin: open strings, palm mutes, slides from fret to fret, the pick over dead strings and along one'], ['The slides', 'A recorded finger over one to seven frets, up and down. It gets quicker when you do'], ['Calculated', 'The bridge pickup, the places in between, the amp, the pedals and the room'], ['The letters', 'Barlow, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='The guitar on top, a row of pearl blocks, fourteen knobs, one neon sign.', sec_say='Fourteen knobs with little lights around them. Fourteen. And I got a cartoon face.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'Type a name, press Enter: the sound is yours and stays through every update.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='LUFTGITARRE by swtdr34mz.')
 
