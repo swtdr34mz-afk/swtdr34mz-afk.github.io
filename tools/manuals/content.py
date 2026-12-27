@@ -2920,8 +2920,9 @@ M['saitensprung'] = manual('saitensprung', 'SAITENSPRUNG',
         ['The light', 'What sounds glows out of its f-holes, and the strings that are played swing.'],
         ['The bows', 'Every instrument draws one bow. It turns with a new stroke, or when it runs out of hair.'],
         ['The curtain', 'Velvet, moved by the low notes. It hangs still when you do.']]),
-     S('THE RAIL', 'The rail', 'orange', 'rail', 'Two lamps, one display.', [
+     S('THE RAIL', 'The rail', 'orange', 'rail', 'Three lamps, one display.', [
         ['LEGATO', 'On: hold a key and press the next one, and the bow stays on the strings and is drawn over to it. Keys struck together are still a chord. Off: every key gets players of its own.'],
+        ['CONCERT', 'Where the quartet and the orchestra sit. Off, modern: basses in the middle, the higher the wider, violins to both sides. On, concert: from the bass on the left to the violins on the right, as on the stage. The lowest notes stay in the middle either way.'],
         ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.'],
         ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
         ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
@@ -2949,7 +2950,7 @@ M['saitensprung'] = manual('saitensprung', 'SAITENSPRUNG',
     [{'icon': 'ear', 'title': 'Only one instrument?', 'text': 'Then one is picked. Click the curtain: all four.'}, LOST, SAVEIT],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The cello, one player, LEGATO. Start here'], ['NIGHT SECTION', 'The orchestra. Hold a low chord and wait'], ['STRING QUARTET', 'Four players. Every note of your chord goes to one of them, from the cello up'], ['LOW CELLO', 'Down where the wood talks']]},
      {'summary': 'The engine', 'rows': [['The tones', 'Real recordings, taken apart into string and wood. Fingers and bow move only the string, the wood stands still'], ['The player', 'Calculated: picks string, bow direction and tone, and never plays the same beginning twice in a row'], ['Cello tones', 'Karoryfer x bigcat cello, CC0'], ['Double bass tones', 'D. Smolken, CC0'], ['Violins, violas, celli', 'Versilian Studios Chamber Orchestra 2 Community Edition, CC0, and Sonatina Symphonic Orchestra by Mattias Westlund, CC Sampling Plus 1.0, cut and evened out']]}],
-    env=None, cc74=False, sec_text='The stage on top, two lamps on the rail, one row of buttons and knobs.', sec_say='Click a section\'s name and it zooms in. The knobs have mother of pearl on top. I have a plastic cap. It\'s fine. I\'m fine.',
+    env=None, cc74=False, sec_text='The stage on top, three lamps on the rail, one row of buttons and knobs.', sec_say='Click a section\'s name and it zooms in. The knobs have mother of pearl on top. I have a plastic cap. It\'s fine. I\'m fine.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='SAITENSPRUNG by swtdr34mz.')
 
