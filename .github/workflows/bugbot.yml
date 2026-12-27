@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run, purge, setup, backfill, cleanup, say, fixed, close or list'
+        description: 'run, purge, setup, backfill, cleanup, say, fixed, close, list, show or files'
         default: 'run'
       issues:
         description: 'cleanup only: issue numbers, e.g. 154,155'
@@ -45,6 +45,14 @@ jobs:
           BUGBOT_TEXT: ${{ inputs.text }}
           BACKFILL_SINCE: ${{ inputs.since }}
         run: python3 tools/bugbot.py ${{ inputs.mode || 'run' }}
+      - name: the attached files, for one day
+        if: inputs.mode == 'files'
+        uses: actions/upload-artifact@v4
+        with:
+          name: files
+          path: files/
+          retention-days: 1
+          if-no-files-found: ignore
       - name: keep which post is which issue
         if: always()
         run: |
