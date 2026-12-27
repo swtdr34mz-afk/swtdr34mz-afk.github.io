@@ -9,8 +9,10 @@ For the site it becomes three pages:
 
 usage: split_pages.py index.html <outdir>
 """
+import json
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 src = Path(sys.argv[1]).read_text(encoding="utf-8")
@@ -137,11 +139,43 @@ def shelves(html):
     return html
 
 
+# the newest plugins (by their first release, an update does not count) as copies of their cards, above everything else.
+# NEW + 1: the page shows eight, nine where a row holds three
+NEW = 8
+
+
+def newest(html):
+    try:
+        repos = json.loads(Path("releases.json").read_text(encoding="utf-8")).get("repos", {})
+    except (OSError, ValueError):
+        return ""
+    cards = []
+    for sid in ("vst", "fx", "tools"):
+        a, b = section(html, sid)
+        for c in re.findall(r'[ \t]*<article class="card".*?</article>\n?', html[a:b], re.S):
+            repo = re.search(r'data-repo="([^"]*)"', c[:c.index(">")])
+            first = repo and (repos.get(repo.group(1)) or {}).get("first")
+            if first:
+                cards.append((first, sid, c))
+    cards = sorted(cards, key=lambda x: x[0], reverse=True)[:NEW + 1]
+    if len(cards) < NEW:
+        return ""
+    week = datetime.fromisoformat(cards[NEW - 1][0].replace("Z", "+00:00")) > datetime.now(timezone.utc) - timedelta(days=7)
+    out_ = []
+    for _, sid, c in cards:
+        c = re.sub(r'\s(?:id|data-pin)="[^"]*"', "", c)     # (a copy: the card on its shelf keeps its name)
+        out_.append(c.replace('<article class="card"', f'<article class="card" data-from="{sid}"', 1))
+    return (f'<section id="new">\n  <div class="sec-head">\n    <span class="idx">00</span><h2>{"NEW THIS WEEK" if week else "NEWEST PLUGINS"}</h2>\n'
+            f'    <p>Fresh out of the lab: the newest plugins.</p>\n  </div>\n  <div class="grid plugins">\n' + "".join(out_) + "  </div>\n</section>\n\n")
+
+
 # the menu names the shelves
 src = src.replace('<li><a href="#vst">VST</a></li>', "".join(f'<li><a href="#{x[0]}">{x[2]}</a></li>' for x in SHELVES), 1)
 
 # the main page
 main = shelves(src)
+b = section(main, "what")[1]
+main = main[:b] + newest(src) + main[b:]
 for sid in SUBS:
     main = drop(main, sid)
     a, b = install_box(main, SUBS[sid][1])

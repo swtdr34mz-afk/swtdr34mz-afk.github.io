@@ -474,17 +474,18 @@
   .shelf:not(.shut) .shmore i{transform:translateY(2px) rotate(-135deg)}
   .shelf.filt .shmore,body.monly .shmore,.shelf.f-hide,.pack.f-hide,.sec-head.f-hide{display:none!important}
   body.monly .shelf:not(:has(.hwm)){display:none!important}
-  /* ---------- new this week ---------- */
-  .fresh{margin-top:18px}
-  .fresh .fh{display:flex;align-items:center;gap:10px;font:600 10px var(--mono);letter-spacing:.18em;color:var(--cyan);margin-bottom:8px}
-  .fresh .fh::after{content:'';flex:1;height:1px;background:var(--line)}
-  .fresh .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .fresh .tk{min-width:0;white-space:normal}
-  .fresh .tk span{min-width:0}
-  .fresh .tk b,.fresh .tk small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @media (max-width:900px){.fresh .fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:420px){.fresh .tk img{width:48px;height:32px}}
-  .tk small i.upd,.ver.upd{color:var(--cyan);background:none;border:1px solid var(--cyan)}
+  /* ---------- new this week (made by tools/split_pages.py): the newest plugins as cards, a row to swipe on the phone ---------- */
+  #new{max-width:1680px;padding-top:clamp(20px,3vw,40px);padding-bottom:0}
+  #new .grid.plugins{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #new article.card .shot{flex:none}
+  #new article.card:nth-child(9){display:none}
+  @media (max-width:1339px){#new .grid.plugins{grid-template-columns:repeat(3,minmax(0,1fr))}#new article.card:nth-child(9){display:flex}}
+  @media (max-width:1019px){#new .grid.plugins{grid-template-columns:repeat(2,minmax(0,1fr))}#new article.card:nth-child(9){display:none}}
+  @media (max-width:699px){#new .grid.plugins{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,340px);overflow-x:auto;scroll-snap-type:x mandatory;
+      margin:0 calc(-1*clamp(16px,4vw,48px));padding:4px clamp(16px,4vw,48px) 14px;scroll-padding:0 clamp(16px,4vw,48px);scrollbar-width:thin;scrollbar-color:var(--cyan-dim) #0000}
+    #new article.card{scroll-snap-align:start}}
+  body.monly #new{display:none}
+  .ver.upd{color:var(--cyan);background:none;border:1px solid var(--cyan)}
   .ver.upd{margin-left:auto}
   .shot .bdg{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:6px}
   .shot .ver.onshot{margin:0;color:#000;background:var(--cyan);border-color:var(--cyan);font-weight:700;box-shadow:0 2px 10px #000c}
@@ -503,14 +504,7 @@
   .track{display:flex;gap:12px;width:max-content;padding:10px 0;animation:marquee var(--dur,40s) linear infinite}
   .ticker:hover .track{animation-play-state:paused}
   @keyframes marquee{to{transform:translateX(-50%)}}
-  .tk{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid #143235;background:var(--panel);color:var(--text);
       text-align:left;white-space:nowrap;transition:border-color .2s, box-shadow .2s}
-  .tk:hover{border-color:var(--cyan);box-shadow:0 0 18px #00f6ff33}
-  .tk img{width:64px;height:40px;object-fit:cover;object-position:left top;background:#000}
-  .tk img.px{image-rendering:pixelated;object-position:center}
-  .tk b{display:block;font:700 13px var(--mono);letter-spacing:.06em}
-  .tk small{display:block;font:11px var(--mono);color:var(--muted);letter-spacing:.06em}
-  .tk small i{font-style:normal;color:#000;background:var(--cyan);padding:0 5px;margin-right:6px}
   .card.flash{animation:flash 1.6s ease-out}
   @keyframes flash{0%{box-shadow:0 0 0 2px var(--cyan),0 0 60px #00f6ffaa}100%{box-shadow:0 0 0 0 transparent}}
   @media (max-width:700px){.ticker{margin:-22px -20px 4px}.ticker .lbl{display:none}}
@@ -853,7 +847,6 @@
     <div><b>FREE</b><span>For all</span></div>
   </div>
   <div class="mile" id="mile" hidden><span>&#9733;</span><span><b id="mile-n">500,000</b> DOWNLOADS</span><span>&#9733;</span><small>Thank you. Every single one of them.</small></div>
-  <div class="fresh" id="fresh" hidden><div class="fh" id="fresh-h">NEW THIS WEEK</div><div class="fg" id="freshg"></div></div>
 </section>
 
 <section id="p0rt4l">
@@ -3669,50 +3662,8 @@
 {
   /* Fills in the newest version of every project from releases.json,
      which a GitHub Action refreshes every hour. */
-  const NEW_DAYS = 7, UPD_DAYS = 3;
+  const NEW_DAYS = 7;
   const FIRST = /^v?(0\.1\.0|1\.0\.0|1\.0)$/;   // a first release: NEW; anything later: UPDATED
-  /* newest releases, running along the top of the page */
-  function buildTicker(data) {
-    const seen = new Map();
-    for (const sec of ['vst', 'mpc', 'fm1']) {
-      document.querySelectorAll('#' + sec + ' article.card').forEach(card => {
-        const repo = card.dataset.repo, rel = data.repos[repo];
-        if (!rel || !rel.date) return;
-        if (!card.id) card.id = sec + '-' + repo.toLowerCase();
-        const label = {vst: 'VST', mpc: 'MPC', fm1: 'FM-1'}[sec];
-        if (seen.has(repo)) { seen.get(repo).tags.push(label); return; }
-        const h = card.querySelector('h3');
-        const name = h ? h.firstChild.textContent.trim() : repo;
-        const img = card.querySelector('.shot img');
-        seen.set(repo, {repo, name, tags: [label], tag: rel.tag, date: Date.parse(rel.date), first: rel.first ? Date.parse(rel.first) : 0,
-          src: img ? img.getAttribute('src') : '', px: sec === 'fm1', target: card.id});
-      });
-    }
-    const all = [...seen.values()].sort((a, b) => b.date - a.date);
-    const list = all.slice(0, 4);
-    if (list.length < 4) return;
-    const fresh = Date.now() - list[3].date < 7 * 864e5;
-    document.getElementById('fresh-h').textContent = fresh ? 'NEW THIS WEEK' : 'NEWEST RELEASES';
-    const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const item = it => {
-      const lab = (Date.now() - (it.first || (FIRST.test(it.tag) ? it.date : 0))) / 864e5 < NEW_DAYS ? '<i>NEW</i>' : '';
-      return `<a class="tk" href="#${esc(it.target)}" data-t="${esc(it.target)}">
-        <img src="${esc(it.src)}" alt="" class="${it.px ? 'px' : ''}" loading="lazy">
-        <span><b>${esc(it.name)}</b><small>${lab}${esc(it.tags.join(' · '))} · ${esc(it.tag)}</small></span></a>`;
-    };
-    const g = document.getElementById('freshg');
-    g.innerHTML = list.map(item).join('');
-    document.getElementById('fresh').hidden = false;
-    g.addEventListener('click', e => {
-      const a = e.target.closest('.tk'); if (!a) return;
-      e.preventDefault();
-      const card = document.getElementById(a.dataset.t); if (!card) return;
-      const shelf = card.closest('.shelf'); if (shelf && shelf.setOpen) shelf.setOpen(true);
-      card.classList.add('in');
-      card.scrollIntoView({behavior: 'smooth', block: 'center'});
-      card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
-    });
-  }
   // a line under the buttons of every card for the download count (empty until known)
   // ...in one row with MANUAL and DETAILS as quiet links on the right, so the buttons above are only the
   // downloads and every card's buttons fit in one row
@@ -3729,7 +3680,7 @@
   const OS = /android|iphone|ipad|ipod/i.test(UA) ? null
            : /windows/i.test(UA) ? 'win' : /macintosh|mac os/i.test(UA) ? 'mac' : /linux|x11|cros/i.test(UA) ? 'linux' : null;
   const hubBtns = [];
-  document.querySelectorAll('#vst article.card[data-repo] .actions, #fx article.card[data-repo] .actions, #tools article.card[data-repo] .actions').forEach(acts => {
+  document.querySelectorAll('#new article.card[data-repo] .actions, #vst article.card[data-repo] .actions, #fx article.card[data-repo] .actions, #tools article.card[data-repo] .actions').forEach(acts => {
     if (!acts.querySelector('.btn.solid')) return;
     const box = document.createElement('div'); box.className = 'getit';
     const a = document.createElement('a');
@@ -3751,7 +3702,7 @@
   }
   /* a Linux build in the release: a third download button (and the LINUX tag), on its own */
   function addLinux(card, url) {
-    if (!card.closest('#vst')) return;
+    if (!card.closest('#vst') && card.dataset.from !== 'vst') return;
     // a card that already has a Linux button (written into the page by hand) keeps it: only the link is refreshed
     const have = card.querySelector('.btn.lin') || [...card.querySelectorAll('.actions a')].find(a => /linux/i.test(a.textContent));
     const mac = [...card.querySelectorAll('.actions .btn.solid')].pop();
@@ -3862,12 +3813,12 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
         return rel && rel.date ? Date.parse(rel.date) : -Infinity;
       };
       for (const grid of document.querySelectorAll('.grid')) {
+        if (grid.closest('#new')) continue;   // (in order of the first release)
         const cards = [...grid.querySelectorAll(':scope > article.card')];
         cards.map((c, i) => [c, when(c), i])
              .sort((a, b) => (pin(a[0]) - pin(b[0])) || (b[1] - a[1]) || (a[2] - b[2]))
              .forEach(([c]) => grid.append(c));
       }
-      buildTicker(data);
       // all downloads of all synths together
       const total = Object.values(data.repos).reduce((a, r) => a + (r.downloads ? r.downloads.main + r.downloads.mpc : 0), 0);
       { const m = document.getElementById('mile'); if (m && total >= 500000) { const k = Math.floor(total / 100000) * 100000; document.getElementById('mile-n').textContent = k.toLocaleString('en-US'); m.hidden = false; } }

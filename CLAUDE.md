@@ -16,6 +16,8 @@ Every new card and every release that touches a card follows these rules, so all
 - **`data-cat` puts the card on its shelf** on the main page (`synth`, `drum`, `instrument`; effects go into `#fx`, tools into
   `#tools`). Just add the card on top of the one grid in `#vst`; `tools/split_pages.py` makes the shelves, their numbers and buttons.
   `data-pin="1"` to `"4"` gives a card a fixed place at the front of its shelf; behind those: newest release first.
+- **NEW THIS WEEK** (top of the page): `tools/split_pages.py` copies the cards of the eight newest plugins (VST, FX, tools; by
+  first release, updates do not count) when the site is built. Nothing to do for a new card.
   **HEULSUSE is a synth** (decided 27 Dec 2026): `synth` here, Synths in `tools/manuals/gen_index.py`, SYNTH in D4WN. Don't move it back.
 - Tags (`.tags`) and buttons (`.actions`) are pinned to the bottom of the card by the CSS; don't add spacing.
 - Linux download buttons are added by the page itself when the release has a Linux file; a hand-written one is fine
