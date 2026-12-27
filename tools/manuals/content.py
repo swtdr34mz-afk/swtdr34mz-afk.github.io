@@ -3141,6 +3141,58 @@ M['droehnt'] = manual('droehnt', 'DRÖHNT',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='DRÖHNT by swtdr34mz.')
 
+# ======================================================================================================== ENGELBERT ===
+M['engelbert'] = manual('engelbert', 'ENGELBERT',
+    'A harp, played by a marble angel. A big concert harp and a small celtic one, seven pedals, glissandos on the white keys. Every string is calculated while you play. No samples.',
+    'Hi. I\'m <b>P0TI</b>. She has wings, a golden harp and perfect hair. I have one knob. It\'s me.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put ENGELBERT on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Switch WHITE KEYS on', 'text': 'Now the white keys are the harp\'s strings, tuned to the scale on the tablet.'},
+     {'no': 'STEP 3', 'title': 'Slide', 'text': 'Pull a finger over the white keys. That was a glissando. You are a harpist now. It took her a few thousand years.'}],
+    [S('THE STRINGS', 'Eighteen you see, eighty-two you hear', 'orange', 'harp', 'They are dead straight. I measured. Twice.', [
+        ['Play', 'Every string that sounds swings and glows. The red ones are the C strings, as on a real harp.'],
+        ['With the mouse', 'Click a string to pluck it, drag across them to strum. The faster you drag, the firmer she plucks.'],
+        ['Higher or lower notes', 'The panel shows F5 on the left to C3 on the right. Whatever lies outside swings on the string an octave nearer.']]),
+     S('THE PEDALS', 'The scale', 'yellow', 'pedals', 'A real harp has seven pedals. Harpists have two feet. Think about that before you complain about your job.', [
+        ['The first line', 'Click the key for another root, click the scale\'s name for another scale. The mouse wheel works too.'],
+        ['D C B, E F G A', 'One pedal for all strings of that name: flat, natural or sharp. Click one to move it, and you have your own scale: MY PEDALS.'],
+        ['PENTA and DREAM', 'The classic harp glissandos. Some neighbours sound the same, that is how harpists do it.'],
+        ['SCALE', 'On: every key takes the nearest string of the scale. Off: all twelve tones.'],
+        ['WHITE KEYS', 'The white keys are the seven strings, the black ones are silent. It switches SCALE on.']]),
+     S('HARP AND OCTAVE', 'Which one, how low', 'teal', 'harps', 'Two harps. One angel. She did not ask for overtime.', [
+        ['CONCERT', 'The big one, with the low strings.'], ['CELTIC', 'A small folk harp, thinner and more wooden. What still rings on one keeps ringing when you switch.'],
+        ['OCTAVE', '0, -1 or -2: everything you play sounds that many octaves lower.']]),
+     S('FINGER TO WOOD', 'The pluck', 'purple', 'pluck', 'Knobs turned from the same marble as the angel. She keeps asking where the rest of the wing went.', [
+        ['FINGER', 'Down: the flesh of the fingertip, round and soft. Up: almost the nail, bright and hard.'],
+        ['WARM', 'In the middle nothing happens. Up: more belly, softer top. Down: lean and clear.'],
+        ['WOOD', 'What is no tone: the finger on the string, the soundboard, the air.']]),
+     S('RING TO LIFE', 'What happens after', 'blue', 'ring', 'A harp has no dampers. It simply never shuts up. I know someone like that.', [
+        ['RING', 'What happens when you let go of a key. At 100 the string rings on, as on a real harp. Further down a hand returns to it, sooner and firmer.'],
+        ['HALO', 'How much the strings you don\'t play answer the ones you do.'],
+        ['LIFE', 'How different one pluck is from the next. At 0 every one is the same.']]),
+     S('TOUCH TO STAGE', 'Your hand, her place', 'orange', 'touch', 'Where she sits and how much she listens to you.', [
+        ['TOUCH', 'How far soft and hard notes are apart.'], ['WIDTH', 'How wide the harp stands in front of you.'],
+        ['STAGE', 'The first echoes of floor and walls: how far away the harp stands.']]),
+     S('ROOM TO VOLUME', 'The hall', 'yellow', 'room', 'From a small room to a cathedral. She prefers the cathedral. Obviously.', [
+        ['ROOM', 'How much of the hall you hear.'], ['SIZE', 'From a small room to a cathedral.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('SAG AND TAPE', 'Hands and tape', 'teal', 'words', 'Click a word. It glows. Heaven is easy to operate.', [
+        ['SAG', 'How your hands fall on the strings. Chords are rolled from below, single notes come a little late. It belongs to your playing, not to the sound, and it remembers your choice.'],
+        ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle.']]),
+     S('THE TOP', 'The line on top', 'grey', 'rail', 'Dark marble, gold pearls, three switches and a display that is a menu.', [
+        ['MPE', 'Bend and pressure for every finger on its own. Set your keyboard\'s bend range to 48.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list, the arrows step through it.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'The mod wheel', 'text': 'Bisbigliando, the whispering tremolo: the strings you hold are brushed again and again, very softly. Key pressure does it too.'},
+     {'icon': 'hand', 'title': 'The sustain pedal', 'text': 'Keeps the hand away from the strings, wherever RING stands.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Wrong notes?', 'text': 'SCALE is on and set to E flat major when you open it, so an E plays E flat. Pick your key on the tablet, or switch SCALE off for all twelve.'}, {'icon': 'ear', 'title': 'Silent black keys?', 'text': 'WHITE KEYS is on. The black ones have the day off.'}, {'icon': 'ear', 'title': 'Too much ringing?', 'text': 'Turn RING down, or the ROOM. Low chords want space on every harp.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The concert harp in E flat major. Start here'], ['CHOIR LOFT', 'Soft fingertips in a chapel, every other string answers'], ['ON THE KNEE', 'The celtic harp, near and wooden'], ['FALLEN ANGEL', 'Nails, a dry room, an old dark tape, an octave down']]},
+     {'summary': 'The engine', 'rows': [['The strings', 'Up to 168 long and 220 short resonances for every pluck, set by measurements of real harps. Two different plucks for each string, never twice the same'], ['The measurements', 'Taken from the Versilian Community Sample Library (CC0). No audio is inside'], ['The letters', 'Fraunces, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='One angel, two harps, twelve knobs, one tablet.', sec_say='Click a knob\'s name or a heading on the tablet and that part comes near. She will not look up. She is busy.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='ENGELBERT by swtdr34mz.')
+
 # ======================================================================================================== DÖDEL ===
 M['doedel'] = manual('doedel', 'DÖDEL',
     'A bagpipe, twice: the Scottish one everybody knows, and a German medieval one that is really a bass. Three drones and a tune, or two drones and a tune, or both pipes at once. Everything is calculated while you play. No samples. The name is German for a harmless fool.',
