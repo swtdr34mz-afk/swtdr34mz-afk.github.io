@@ -7,7 +7,7 @@ name: Preset posts
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'tools/preset_threads.py']
+    paths: ['index.html', 'img/**', 'tools/preset_threads.py', 'tools/preset_thread_pictures.py']
   schedule:
     - cron: "41 */2 * * *"   # (many new cards on one day: three posts at a time until each has its own)
   workflow_dispatch:
@@ -16,7 +16,7 @@ on:
         description: 'most posts in this run'
         default: '3'
       tidy:
-        description: "effects' posts: list, or delete (tools/preset_threads_tidy.py); empty: post the missing ones"
+        description: "effects' posts: list, or delete (tools/preset_threads_tidy.py); pictures: list what each post shows; empty: post the missing ones"
         required: false
         default: ''
 permissions:
@@ -48,10 +48,17 @@ jobs:
           DISCORD_WEBHOOK_PRESETS: ${{ secrets.DISCORD_WEBHOOK_PRESETS }}
           PRESETS_MAX: ${{ inputs.max || '3' }}
         run: python3 tools/preset_threads.py
+      - name: every post with its card's picture
+        if: ${{ !inputs.tidy || inputs.tidy == 'pictures' }}
+        env:
+          DISCORD_WEBHOOK_PRESETS: ${{ secrets.DISCORD_WEBHOOK_PRESETS }}
+          DISCORD_BOT_PRESETS: ${{ secrets.DISCORD_BOT_PRESETS }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python3 tools/preset_thread_pictures.py ${{ inputs.tidy == 'pictures' && 'list' || '' }}
       - name: keep which ones have their post
         if: always()
         run: |
-          git add presets/threads.json 2>/dev/null || exit 0
+          git add presets/threads.json presets/thread_pictures.json 2>/dev/null || git add presets/threads.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "Preset posts: done [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
