@@ -28,7 +28,7 @@ CARDS = {
     "NACHTEULE": ("nachteule.jpg", "swing.png"),
     "KLAPPERSCHLANGE": ("klapperschlange.jpg", "two.png"),
     "WUESTENWIND": ("wuestenwind.jpg", "play.png"),
-    "DOEDEL": ("doedel.jpg", "play.png"),
+    "DOEDEL": ("doedel.jpg", "mist.png"),
     "DROEHNT": ("droehnt.jpg", "play.png"),
     "PETER-MAIER": ("peter-maier.jpg", "play.png"),
     "HATSCHI": ("hatschi.jpg", "panel.png"),
