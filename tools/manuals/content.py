@@ -2908,6 +2908,51 @@ M['nachteule'] = manual('nachteule', 'NACHTEULE',
 M['nachteule']['tips'] = {k: v for c in M['nachteule']['chapters'] if c['type'] == 'sections' for s in c['sections'] for k, v in s['rows'] if k.isupper() and 'THE ' not in k and k != '? AND THE CUP'}
 M['nachteule']['tips']['CLEAR LOW'] = M['nachteule']['tips'].pop('CL')
 
+# ========================================================================================================= SAITENSPRUNG ===
+M['saitensprung'] = manual('saitensprung', 'SAITENSPRUNG',
+    'Double bass, cello, viola and violin, alone, as a string quartet or as a whole orchestra, in front of a velvet curtain at night. Real recorded tones, moved by a player who is calculated while you play: the bow stays on the string and is drawn over to the next note.',
+    'Hi. I\'m <b>P0TI</b>. Four instruments made of wood, horse hair and patience. I\'m made of carbon and plastic. We don\'t talk much.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put SAITENSPRUNG on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Bind two notes', 'text': 'Hold a key, press the next one. The bow doesn\'t let go, it is drawn over. That\'s the cello. It opens with that one for a reason.'},
+     {'no': 'STEP 3', 'title': 'Fill the stage', 'text': 'Click the curtain: all four play. Turn <b>PLAYERS</b> up and hold a low chord. The curtain feels it too.'}],
+    [S('THE STAGE', 'The stage', 'yellow', 'stage', 'Bass, cello, viola, violin. Click one to play it.', [
+        ['THE INSTRUMENTS', 'Click one to play it alone. Click it again, or the curtain, for all four over the keyboard: low keys the bass, high keys the violins.'],
+        ['The light', 'What sounds glows out of its f-holes, and the strings that are played swing.'],
+        ['The bows', 'Every instrument draws one bow. It turns with a new stroke, or when it runs out of hair.'],
+        ['The curtain', 'Velvet, moved by the low notes. It hangs still when you do.']]),
+     S('THE RAIL', 'The rail', 'orange', 'rail', 'Two lamps, one display.', [
+        ['LEGATO', 'On: hold a key and press the next one, and the bow stays on the strings and is drawn over to it. Keys struck together are still a chord. Off: every key gets players of its own.'],
+        ['MPE', 'Pressure and bend for every finger on its own. Set your keyboard\'s bend range to 48. Off: one pressure for all and a bend of 2.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('STROKE', 'Stroke', 'red', 'stroke', 'Four ways to bother a string.', [
+        ['ARCO', 'The bow stays on the string.'],
+        ['SPICCATO', 'Short strokes, the bow jumps.'],
+        ['TREMOLO', 'The bow is drawn to and fro, as fast as the arm allows.'],
+        ['PIZZICATO', 'No bow: plucked with the finger.']]),
+     S('BOW', 'Bow', 'green', 'bow', 'The right hand.', [
+        ['BITE', 'How hard the bow takes the string when a phrase begins. Down for a breath, up for a grip.'],
+        ['HAIR', 'How much you hear of the hundreds of bow hairs that rub over the string.'],
+        ['PLACE', 'Where the bow lies: down over the fingerboard, soft and dark, up at the bridge, glassy and sharp.']]),
+     S('LEFT HAND', 'Left hand', 'purple', 'hand', 'The other one.', [
+        ['VIBRATO', 'How wide the left hand rocks. The mod wheel adds to it.'],
+        ['SLIDE', 'How far a bound note glides on the string. Off in every sound; in a section one or another still slips a little, as people do.']]),
+     S('SECTION', 'Section', 'blue', 'section', 'How many, and how well behaved.', [
+        ['PLAYERS', '1 is a soloist. Up to 5 are friends at one table, from 6 on the whole section. With all four instruments: 1 is a string quartet, more is the orchestra.'],
+        ['SLOPPY', 'How human it is: a little late, a little beside the note, never the same way twice.']]),
+     S('ROOM', 'Room', 'grey', 'room', 'The last two before the cable.', [['HALL', 'The room around the players.'], ['VOLUME', 'What goes out.']])],
+    [{'icon': 'hand', 'title': 'Lean on it', 'text': 'Key pressure swells the note. A breath controller (CC 2) or expression (CC 11) moves the strength too. The pedal (CC 64) holds.'},
+     {'icon': 'ear', 'title': 'Microtuning', 'text': 'Load M1CR0, or any other MTS-ESP master, in your project: every key takes the pitch of its scale. Held notes follow.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for the list and the folder. Files can be shared: put a friend\'s into the same folder.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Only one instrument?', 'text': 'Then one is picked. Click the curtain: all four.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The cello, one player, LEGATO. Start here'], ['NIGHT SECTION', 'The orchestra. Hold a low chord and wait'], ['STRING QUARTET', 'Four players. Every note of your chord goes to one of them, from the cello up'], ['LOW CELLO', 'Down where the wood talks']]},
+     {'summary': 'The engine', 'rows': [['The tones', 'Real recordings, taken apart into string and wood. Fingers and bow move only the string, the wood stands still'], ['The player', 'Calculated: picks string, bow direction and tone, and never plays the same beginning twice in a row'], ['Cello tones', 'Karoryfer x bigcat cello, CC0'], ['Double bass tones', 'D. Smolken, CC0'], ['Violins, violas, celli', 'Versilian Studios Chamber Orchestra 2 Community Edition, CC0, and Sonatina Symphonic Orchestra by Mattias Westlund, CC Sampling Plus 1.0, cut and evened out']]}],
+    env=None, cc74=False, sec_text='The stage on top, two lamps on the rail, one row of buttons and knobs.', sec_say='Click a section\'s name and it zooms in. The knobs have mother of pearl on top. I have a plastic cap. It\'s fine. I\'m fine.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='SAITENSPRUNG by swtdr34mz.')
+
 # ====================================================================================================== HEILIGS BLECHLE ===
 M['heiligs-blechle'] = manual('heiligs-blechle', 'HEILIGS BLECHLE',
     'Trumpet, trombone, French horn and tuba, an ensemble with its own mixer and a deep choir, in a city that never sees the sun. The soloists are recorded notes, bound by a player who follows your keys. The deep choir is calculated while you play.',
