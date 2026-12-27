@@ -9,7 +9,8 @@ is the repository secret DISCORD_WEBHOOK_PRESETS; without it nothing is posted.
 """
 import json, os, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
-from announce import cards, intro   # (the same card reading as the release posts)
+from announce import cards, intro, picture_file, with_picture   # (the same card reading as the release posts)
+import preset_thread_pictures as pictures
 
 STATE = "presets/threads.json"
 dry = "--dry" in sys.argv
@@ -39,17 +40,27 @@ for repo, c in todo:
                    "the file, its name and one line on what it is. A short audio clip makes it easy to pick. "
                    "The best sound of the month becomes the Preset of the Month.",
     }
-    if what.get("img"):
+    pic = picture_file(what.get("img") or "")
+    if what.get("img") and not pic:   # (waits: the post comes with its picture or not yet)
+        print(f"{c['name']}: its picture is not there yet, posted on a later run")
+        continue
+    if pic:
         payload["embeds"] = [{"image": {"url": what["img"]}}]
     if dry:
         print(json.dumps(payload, ensure_ascii=False)[:300])
         continue
-    req = urllib.request.Request(hook + "?wait=true", data=json.dumps(payload).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "User-Agent": "swtdr34mz-site"})
+    body, kind = with_picture(payload, pic) if pic else (json.dumps(payload).encode(), "application/json")
+    req = urllib.request.Request(hook + "?wait=true", data=body, method="POST",
+                                 headers={"Content-Type": kind, "User-Agent": "swtdr34mz-site"})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 print(f"{c['name']}: posted {r.status}")
+                tid = json.loads(r.read() or b"{}").get("channel_id")
+            if pic and tid:
+                st = pictures.load()
+                st[repo] = {"thread": tid, "picture": pictures.digest(pic)}
+                pictures.save(st)
             done.append(repo)
             json.dump(sorted(done), open(STATE, "w"), indent=1)   # (written at once, not only at the end)
             break
