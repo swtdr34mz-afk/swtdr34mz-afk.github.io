@@ -3107,7 +3107,7 @@ M['doedel'] = manual('doedel', 'DÖDEL',
         ['The drones', 'A bass and two tenors. The stone on each one is a switch: click, and that drone is silent.'],
         ['SCOTTISH and GERMAN', 'Click the word: the whole panel changes. Each pipe keeps its own knobs, scale and root, so the other one is still as you left it.'],
         ['OCT', 'For the Scot 0, -1 and -2: one or two octaves lower. The drones go down with it.']]),
-     S('GERMAN', 'The dark one', 'orange', 'german', 'Turned plum wood, leather, two dangling plugs nobody can explain. A medieval pipe that eats bass for breakfast.', [
+     S('GERMAN', 'The dark one', 'orange', 'german', 'Turned plum wood, leather, two dangling plugs that do have a job (see MIST). A medieval pipe that eats bass for breakfast.', [
         ['The pitch', 'An octave below a real one, so he is a bass bagpipe. Hardly anybody has ever seen one. Now you own one.'],
         ['The drones', 'Two: a bass and a fifth.'],
         ['OCT', 'He is low enough, so he has +1, 0 and -1. At +1 he sings where a real medieval pipe sings.']]),
@@ -3134,6 +3134,10 @@ M['doedel'] = manual('doedel', 'DÖDEL',
      S('ROOM TO VOLUME', 'The place', 'blue', 'place', 'From a small room to a valley. The neighbours vote for the valley.', [
         ['ROOM', 'How much of the room you hear.'], ['SIZE', 'From a small room to a valley. Near the top it rings for a very long time.'],
         ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('MIST', 'The tassels', 'blue', 'mist', 'Everybody has asked a piper to play a bit further away. Now there is a cord for it.', [
+        ['The tassels', 'Pull them down, on the German the two plugs. The piper walks away, over the water: duller, softer, and more of him comes back from the hills. All the way down he is on the other side.'],
+        ['The wind', 'It carries him here and there while he plays. Nothing is added, no wind noise, only bagpipe.'],
+        ['Back again', 'Double-click the tassels and he stands beside you. You did that.']]),
      S('SAG AND TAPE', 'Tired arm, warm tape', 'teal', 'words', 'Two rows of words. Click one.', [
         ['SAG', 'The arm gives way at every new tone: a little late, a little low, then the pressure comes back. It belongs to your playing, not to the sound, and it remembers your choice.'],
         ['TAPE', 'Recorded on tape: warmer, darker, loud moments bend softly. No hiss, no crackle.']]),
@@ -3152,7 +3156,7 @@ M['doedel'] = manual('doedel', 'DÖDEL',
     [{'icon': 'ear', 'title': 'Silent keys?', 'text': 'SCALE is on. Then either the white or the black keys play. Switch SCALE off for all twelve.'}, {'icon': 'ear', 'title': 'It will not stop at once?', 'text': 'That is the bag. Turn BAG down and it stops when you stop.'}, {'icon': 'ear', 'title': 'No chords?', 'text': 'One piper, one tune, and the drones are your chord. For two tunes switch SPLIT on.'}, SAVEIT],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The Scottish one on B flat. Start here'], ['DARK AGES', 'The German bass, on A, in minor'], ['HIGH MOOR', 'Alone on a hill: soft reed, slow fat steps, much air'], ['LAST ROUND', 'In the corner of the pub: near, dry, quick fingers, drones that quarrel']]},
      {'summary': 'The engine', 'rows': [['The tone', 'Every overtone of every reed moves by itself. One bag presses all of them, so they lean together'], ['The scale', 'Tuned pure against the drones, the low and the high seventh too'], ['Measured, not sampled', 'The Scottish overtones were measured on public domain recordings by IowaSpaceWizard (freesound, CC0). No recording is inside'], ['The letters', 'Alegreya Sans SC and Chango, SIL Open Font License']]}],
-    env=None, cc74=False, sec_text='Two pipes, one brooch, thirteen knobs. Each knob is the end of a drone, seen from above.', sec_say='Click a knob\'s name and that part comes near. The stones around it light up as far as you turn. Pretty. I have no stones.',
+    env=None, cc74=False, sec_text='Two pipes, one brooch, thirteen knobs, two tassels. Each knob is the end of a drone, seen from above.', sec_say='Click a knob\'s name and that part comes near. The stones around it light up as far as you turn. Pretty. I have no stones.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='DÖDEL by swtdr34mz.')
 
