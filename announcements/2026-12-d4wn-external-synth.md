@@ -1,6 +1,4 @@
-<!-- wait: D4WN >11.6 -->
-<!-- area: vst -->
-# D4WN {D4WN}: your own synth is a track now
+# D4WN 11.7: your own synth is a track now
 
 I wanted my hardware in the song without setting up two tracks and a routing for it. So a real synth is one track now, like any plugin.
 
