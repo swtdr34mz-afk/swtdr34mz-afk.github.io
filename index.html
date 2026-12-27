@@ -68,11 +68,6 @@
   .d4h-bar .d4h-cap{margin-left:auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);letter-spacing:.1em}
   @media (max-width:600px){.d4h-bar .d4h-cap{font-size:9px;letter-spacing:.04em}}
   .d4h-stage{position:relative;aspect-ratio:16/9}
-  .d4h-box{position:relative}
-  .d4h-snd{position:absolute;right:clamp(8px,1.4vw,18px);bottom:clamp(8px,1.4vw,18px);display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:6px 12px;border:1px solid #00f6ff66;background:#05090ae0;color:#cfe;font:700 11px var(--mono);letter-spacing:.14em;cursor:pointer;transition:border-color .2s,color .2s}
-  .d4h-snd:hover,.d4h-snd[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
-  .d4h-snd .won,.d4h-snd[aria-pressed=true] .woff{display:none}.d4h-snd[aria-pressed=true] .won{display:inline}
-  @media (max-width:600px){.d4h-snd{min-height:28px;padding:4px 9px;font-size:10px}}
   .d4h-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
   .d4h-stage video.on{opacity:1}
   .d4h-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.1s ease,transform 4.2s ease}
@@ -836,10 +831,10 @@
 </svg><span>THE NEXT EXPERIENCE</span></h2>
     <p class="d4h-sub">a new era of music production</p>
   </div>
-  <div class="d4h-box"><a class="d4h-win" href="manuals/d4wn/" aria-label="The D4WN manual">
+  <a class="d4h-win" href="manuals/d4wn/" aria-label="The D4WN manual">
     <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">TRACK</span></div>
     <div class="d4h-stage" id="d4hstage"><video class="on" src="img/d4wn/film/song.mp4" poster="img/d4wn/film/song.jpg" muted playsinline autoplay loop preload="metadata" aria-label="D4WN plays a song: the arrangement, three drum machines in BEAT, the synths with their pictures, the mixer and the mastering, clips and effects in LIVE"></video></div>
-  </a><button type="button" class="d4h-snd" id="d4hsnd" aria-pressed="false" title="Hear the song"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1 6v4h3l4 3.5v-11L4 6z" fill="currentColor"/><path class="won" d="M10.5 5.2a4 4 0 0 1 0 5.6M12.6 3.2a7 7 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="woff" d="M10.8 6l4 4m0-4l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>SOUND</span></button></div>
+  </a>
   <ul class="d4h-feat">
     <li>Every SWTD synth and effect already inside</li><li>Mastering built in</li><li>Light on your CPU</li><li>Type &ldquo;synthwave drums&rdquo;, get a beat</li>
   </ul>
@@ -3777,13 +3772,7 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
     const CAPS = [[0, 'TRACK'], [5.62, 'BEAT'], [11.24, 'SYNTHS'], [14.99, 'MIX'], [16.86, 'MASTERING'], [20.62, 'LIVE'], [26.24, 'D4WN']];   // from which second on
     const upd = () => { let t = ''; for (const [at, w] of CAPS) if (v.currentTime >= at) t = w; if (cap.textContent !== t) cap.textContent = t; };
     if (v && cap) { v.addEventListener('timeupdate', upd); v.addEventListener('seeked', upd); }
-    // it starts silent; SOUND plays the song from the top, and scrolling away turns it off again
-    const snd = document.getElementById('d4hsnd');
-    if (v && snd) {
-      const sound = on => { v.muted = !on; snd.setAttribute('aria-pressed', on); if (on) { v.volume = .8; v.currentTime = 0; v.play().catch(() => {}); } };
-      snd.addEventListener('click', () => sound(v.muted));
-      if (window.IntersectionObserver) new IntersectionObserver(e => { if (!e[0].isIntersecting && !v.muted) sound(false); }).observe(v);
-    } }
+  }
   fetch('releases.json', {cache: 'no-store'})
     .then(r => r.ok ? r.json() : null)
     .then(data => {
