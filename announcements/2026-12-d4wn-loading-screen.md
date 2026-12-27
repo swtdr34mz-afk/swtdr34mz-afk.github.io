@@ -1,6 +1,4 @@
-<!-- wait: D4WN >11.7 -->
-<!-- area: vst -->
-# D4WN {D4WN}: 4 in the morning
+# D4WN 11.8: 4 in the morning
 
 D4WN used to throw you straight into "which project?". Now it wakes up first.
 
