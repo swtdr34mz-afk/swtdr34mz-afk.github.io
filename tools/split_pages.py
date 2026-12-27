@@ -83,7 +83,8 @@ for sid in ("vst", "fx", "mpc", "fm1"):
 boxes = {sid: src[slice(*install_box(src, SUBS[sid][1]))] for sid in SUBS}
 
 # the main page shows the cards on shelves: one row each, a button opens the rest. index.html keeps ONE grid in #vst;
-# a card goes on its shelf by its data-cat, so a new card needs nothing but the right data-cat (newest first, as before)
+# a card goes on its shelf by its data-cat, so a new card needs nothing but the right data-cat (newest first, as before;
+# data-pin="1" ... "4" on a card: a fixed place at the front of its shelf)
 SHELVES = [  # id, data-cat, heading (also in the menu and on the button), line under the heading
     ("synths", "synth", "SYNTHESIZERS", None),   # None: the line of the VST section
     ("instruments", "instrument", "INSTRUMENTS",
@@ -95,6 +96,11 @@ SHELVES = [  # id, data-cat, heading (also in the menu and on the button), line 
 def more(n, word):
     return (f'  <div class="shmore"><button type="button" aria-expanded="false" data-more="SHOW ALL {n} {word}">'
             f'<span>SHOW ALL {n} {word}</span> <i aria-hidden="true"></i></button></div>\n')
+
+
+def pinned(cards):
+    pin = lambda c: int((re.search(r'data-pin="(\d+)"', c[:c.index(">")]) or [0, 99])[1])
+    return sorted(cards, key=pin)
 
 
 def shelves(html):
@@ -109,7 +115,7 @@ def shelves(html):
         by.setdefault(cat if cat in ("drum", "instrument") else "synth", []).append(c)
     out_ = ['<section id="vst">\n']
     for sid, cat, head, text in SHELVES:
-        cs = by.get(cat, [])
+        cs = pinned(by.get(cat, []))
         if not cs:
             continue
         out_.append(f'<div class="shelf shut" id="{sid}">\n  <div class="sec-head">\n    <span class="idx">00</span><h2>{head} <small>{len(cs)}</small></h2>\n'
@@ -123,6 +129,9 @@ def shelves(html):
         sec, n = html[a:b], count(html, sid)
         sec = sec.replace(f'<section id="{sid}">', f'<section id="{sid}" class="shelf shut">', 1)
         sec = re.sub(r'(<h2>)([^<]*)(</h2>)', f"<h2>{word} <small>{n}</small></h2>", sec, count=1)
+        cs = re.findall(r'[ \t]*<article class="card".*?</article>\n?', sec, re.S)
+        for old, new in zip(cs, ["\0%d\0" % k for k in range(len(cs))]): sec = sec.replace(old, new, 1)
+        for k, c in enumerate(pinned(cs)): sec = sec.replace("\0%d\0" % k, c, 1)
         i = sec.rindex("</section>")
         html = html[:a] + sec[:i] + more(n, word) + sec[i:] + html[b:]
     return html
