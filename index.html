@@ -475,26 +475,30 @@
   .shelf.filt .shmore,body.monly .shmore,.shelf.f-hide,.pack.f-hide,.sec-head.f-hide{display:none!important}
   body.monly .shelf:not(:has(.hwm)){display:none!important}
   /* ---------- new this week (made by tools/split_pages.py): the newest plugins under a neon sign, a row to swipe on the phone ---------- */
-  #new{max-width:1680px;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(8px,2vw,24px);--pink:#ff2bd6;--in:clamp(36px,3vw,46px)}
+  #new{max-width:1680px;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(8px,2vw,24px);--blood:#ff3b14;--grape:#ff7a66;--cream:#ffe7cf;--in:clamp(36px,3vw,46px)}
   .nbox{position:relative;padding:calc(var(--in) + 6px) var(--in) var(--in);isolation:isolate}
   .nbox::before{content:"";position:absolute;inset:0;z-index:-2;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px);
-    background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 4px),radial-gradient(90% 50% at 12% 0,#ff2bd61f,#0000 70%),radial-gradient(80% 46% at 100% 22%,#00f6ff17,#0000 70%),radial-gradient(80% 46% at 90% 100%,#ff2bd61a,#0000 70%),radial-gradient(70% 46% at 0 88%,#00f6ff17,#0000 70%),#04070a}
+    background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 4px),radial-gradient(90% 50% at 12% 0,#ff3b1420,#0000 70%),radial-gradient(80% 46% at 100% 22%,#ff7a6614,#0000 70%),radial-gradient(80% 46% at 90% 100%,#ff3b141a,#0000 70%),radial-gradient(70% 46% at 0 88%,#ff7a6614,#0000 70%),#080505}
   #new{overflow-x:clip}
   .ntube{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
   .nhead{display:flex;align-items:center;gap:clamp(14px,2vw,30px);margin-bottom:clamp(20px,2.4vw,34px)}
   .nhead h2{margin:0;font:800 clamp(24px,4vw,38px) var(--mono);letter-spacing:.06em}
   .nhead h2.lit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .nword{display:block;height:auto;width:min(100%,640px);flex:0 1 auto;min-width:0;overflow:visible}
-  .nhead p{margin:0 0 0 auto;color:var(--muted);font-size:14px;text-align:right}
+  .nhead p{margin:0 0 0 auto;color:#a59389;font-size:14px;text-align:right}
   .nkan{flex:none;display:block;width:clamp(38px,3.6vw,54px);height:auto;overflow:visible}
-  .nled{margin:clamp(18px,2.2vw,30px) 0 0;padding:9px 0;overflow:hidden;background:#020304;border:1px solid #1a2226;box-shadow:inset 0 0 18px #000,inset 0 1px 0 #ffffff0a}
-  .nled div{display:inline-flex;white-space:nowrap;font:800 22px/26px var(--mono);letter-spacing:.12em;color:#ff5fe0;text-shadow:0 0 9px #ff2bd6aa;
+  .nled{margin:clamp(18px,2.2vw,30px) 0 0;padding:9px 0;overflow:hidden;background:#020304;border:1px solid #2a1c18;box-shadow:inset 0 0 18px #000,inset 0 1px 0 #ffffff0a}
+  .nled div{display:inline-flex;white-space:nowrap;font:800 22px/26px var(--mono);letter-spacing:.12em;color:#ff6a3c;text-shadow:0 0 9px #ff3b14aa;
     -webkit-mask:radial-gradient(circle at center,#000 60%,#0000 84%) 0 0/3px 3px;mask:radial-gradient(circle at center,#000 60%,#0000 84%) 0 0/3px 3px;animation:nled 46s linear infinite}
-  .nled span{padding-right:1.4em}.nled i{font-style:normal;color:var(--cyan);text-shadow:0 0 9px #00f6ffaa;padding:0 .5em}
+  .nled span{padding-right:1.4em}.nled i{font-style:normal;color:var(--cream);text-shadow:0 0 9px #ffc79a88;padding:0 .5em}
   @keyframes nled{to{transform:translateX(-50%)}}
   #new .grid.plugins{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
   #new article.card{background:#05090af2}
   #new article.card .shot{flex:none}
+  #new article.card{--cyan:#ff7a5c;--cyan-dim:#ff7a5c33;--line:#38221c;--text:#fff1e6;--muted:#a59389;color:var(--text)}
+  #new article.card:hover{box-shadow:0 0 0 1px var(--cyan-dim),0 0 40px #ff5a3a2e}
+  #new .btn.solid:hover{box-shadow:0 0 24px #ff5a3aaa}#new .actions.direct .btn.solid{border-bottom-color:#4a332b}#new .actions.direct .btn.solid:hover{text-shadow:0 0 10px #ff7a5c;box-shadow:none}
+  #new .tags span{border-color:#4d3027;color:#f3c3ae}#new .card p.cred{color:#b0745f}
   #new article.card:nth-child(9){display:none}
   @media (max-width:1339px){#new .grid.plugins{grid-template-columns:repeat(3,minmax(0,1fr))}#new article.card:nth-child(9){display:flex}}
   @media (max-width:1019px){#new .grid.plugins{grid-template-columns:repeat(2,minmax(0,1fr))}#new article.card:nth-child(9){display:none}.nhead p{display:none}.nkan{margin-left:auto}}
@@ -3940,7 +3944,7 @@ document.addEventListener('click', e => {
 (() => {
   const box = document.querySelector('.nbox'); if (!box) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
-  const PINK = ['#ff2bd6', '#ffd9f7', '#3a1430'], CYAN = ['#00f6ff', '#dcfeff', '#0d2f33'];
+  const BLOOD = ['#ff3b14', '#ffd2b8', '#3a150c'], GRAPE = ['#ff7a66', '#ffe6dc', '#3a1d18'], CREAM = ['#ffc79a', '#fffaf2', '#3a2f26'];   // blood orange, grapefruit, warm white
   // a tube: the dark glass, then (what lights up) its light on the wall, the colour and the white core
   const tube = (d, c, w, cls = '') => {
     const p = (col, sw, o) => `<path d="${d}" stroke="${col}" stroke-width="${sw}" opacity="${o}"/>`;
@@ -3960,8 +3964,8 @@ document.addEventListener('click', e => {
     const x1 = Math.round(W * .64), y1 = Math.round(H * .56), x2 = Math.round(W * .34), y2 = Math.round(Math.min(H * .3, 330)), g = 17;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const every = (a, z, f) => { const n = Math.max(1, Math.round((z - a) / 250)); let o = ''; for (let i = 0; i < n; i++) o += f(a + (z - a) * (i + .5) / n); return o; };
-    svg.innerHTML = tube(`M${m} ${y2 - g}V${c}L${c} ${m}H${x1 - g}`, PINK, w) + tube(`M${x1 + g} ${m}H${r}L${R} ${c}V${y1 - g}`, CYAN, w)
-      + tube(`M${R} ${y1 + g}V${b}L${r} ${B}H${x2 + g}`, PINK, w) + tube(`M${x2 - g} ${B}H${c}L${m} ${b}V${y2 + g}`, CYAN, w)
+    svg.innerHTML = tube(`M${m} ${y2 - g}V${c}L${c} ${m}H${x1 - g}`, BLOOD, w) + tube(`M${x1 + g} ${m}H${r}L${R} ${c}V${y1 - g}`, GRAPE, w)
+      + tube(`M${R} ${y1 + g}V${b}L${r} ${B}H${x2 + g}`, BLOOD, w) + tube(`M${x2 - g} ${B}H${c}L${m} ${b}V${y2 + g}`, GRAPE, w)
       + every(c + 20, x1 - 30, x => clip(x, m)) + every(x1 + 30, r - 20, x => clip(x, m)) + every(c + 20, x2 - 30, x => clip(x, B)) + every(x2 + 30, r - 20, x => clip(x, B))
       + every(c + 20, y2 - 30, y => clip(m, y, 1)) + every(y2 + 30, b - 20, y => clip(m, y, 1)) + every(c + 20, y1 - 30, y => clip(R, y, 1)) + every(y1 + 30, b - 20, y => clip(R, y, 1))
       + end(x1 - g, m, 1, 0, 0, 1) + end(x1 + g, m, -1, 0, 0, 1) + end(x2 - g, B, 1, 0, 0, -1) + end(x2 + g, B, -1, 0, 0, -1)
@@ -3974,7 +3978,7 @@ document.addEventListener('click', e => {
   const h = box.querySelector('h2'), words = h.textContent.trim().split(/\s+/), wd = document.createElementNS(NS, 'svg');
   if ([...words.join('')].every(c => G[c])) {
     let x = 0, o = ''; const move = (d, dx) => d.replace(/([MLHV])([\d.]+)(?: ([\d.]+))?/g, (_, k, a, b) => k === 'V' ? k + a : k + (+a + dx) + (b === undefined ? '' : ' ' + b));
-    words.forEach((t, i) => { for (const c of t) { const [gw, ...ps] = G[c]; o += ps.map(d => tube(move(d, x), i ? CYAN : PINK, 4.6, 'l')).join(''); x += gw + 20; } x += 22; });
+    words.forEach((t, i) => { for (const c of t) { const [gw, ...ps] = G[c]; o += ps.map(d => tube(move(d, x), i ? CREAM : BLOOD, 4.6, 'l')).join(''); x += gw + 20; } x += 22; });
     wd.setAttribute('viewBox', `-6 -8 ${x - 42 + 14} 72`); wd.setAttribute('class', 'nword'); wd.setAttribute('aria-hidden', 'true'); wd.innerHTML = o; h.after(wd); h.classList.add('lit');
   }
   frame(); new ResizeObserver(() => requestAnimationFrame(frame)).observe(box);
