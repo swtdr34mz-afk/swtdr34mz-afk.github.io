@@ -1,6 +1,4 @@
-<!-- wait: D4WN >11.9 -->
-<!-- area: vst -->
-# D4WN {D4WN}: less is more
+# D4WN 12.0: less is more
 
 I looked at the new loading screen for a few hours and threw the city out again. Now it is just the sign on black, like on the homepage, and one thin line of light that shows how far D4WN is.
 
