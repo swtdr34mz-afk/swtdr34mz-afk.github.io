@@ -35,6 +35,9 @@ def put(k, t, tag):
         tips.setdefault(key, t)
 
 for ch in m['chapters']:
+    for sg in ch.get('signs', []):
+        if sg['title'] == 'VOICE LIMIT':          # (a card, not a row of the panel's: the same line in every synth)
+            put('VOICE LIMIT', 'Never more voices than this at once: less CPU. Kept with your project, not with the sound.', '')
     for sec in ch.get('sections', []):
         for label, text in sec.get('rows', []):
             label, text = clean(label), clean(text)
