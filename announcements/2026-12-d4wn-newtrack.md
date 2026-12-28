@@ -1,6 +1,4 @@
-<!-- wait: D4WN >12.8 -->
-<!-- area: vst -->
-# D4WN {D4WN}: fewer clicks, no accidents
+# D4WN 13.0: fewer clicks, no accidents
 
 - **The plugins on the right:** a plain click does nothing any more, so nothing lands in your song by accident. **Drag** one in, or **right-click** it: ADD NEW TRACK, or REPLACE with the name of the track it is about. Your notes stay.
 - **Effects** the same way, and a new one opens at once.
