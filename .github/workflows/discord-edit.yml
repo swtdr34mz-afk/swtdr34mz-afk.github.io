@@ -31,8 +31,6 @@ jobs:
       - name: edit
         env:
           DISCORD_WEBHOOK_VST: ${{ secrets.DISCORD_WEBHOOK_VST }}
-          DISCORD_WEBHOOK_MPC: ${{ secrets.DISCORD_WEBHOOK_MPC }}
-          DISCORD_WEBHOOK_FM1: ${{ secrets.DISCORD_WEBHOOK_FM1 }}
           MESSAGE: ${{ github.event.inputs.message }}
           AREA: ${{ github.event.inputs.area }}
           TEXT: ${{ github.event.inputs.text }}

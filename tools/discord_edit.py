@@ -10,13 +10,13 @@ text replaces the part under "What's new in ..." (the heading and the links belo
 """
 import json, os, re, sys, urllib.request
 
-from announce import clean, for_area   # (the channel's own lines, without the marks: as the post itself is made)
+from announce import clean, for_area, hook_of   # (the channel's own lines, without the marks: as the post itself is made)
 
 link, area, text = sys.argv[1].strip(), sys.argv[2].lower(), sys.argv[3]
 mid = link.rstrip("/").split("/")[-1]
 if not mid.isdigit():
     sys.exit("no message id in " + link)
-hook = os.environ.get(f"DISCORD_WEBHOOK_{area.upper()}", "")
+hook = hook_of(area)
 if not hook:
     sys.exit(f"no webhook for {area}")
 delete = "--delete" in sys.argv

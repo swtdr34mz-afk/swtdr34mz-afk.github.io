@@ -8,6 +8,11 @@
 - Nightly link check: `.github/workflows/links.yml` runs `tools/check_links.py` against the live site at 02:41 UTC and
   turns red on a dead download link (links the page script repoints to a real file count as fine).
 
+## Discord news: one channel (since 28 Dec 2026)
+- Everything (VST, FX, MPC, FM-1, P0RT4L) goes to #plugin-news through DISCORD_WEBHOOK_VST; one post per release, an MPC version
+  is named in it. The MPC, FM-1, BETA and SWTD.audio channels and the beta poster (beta.yml, tools/beta.py) are gone.
+- The secrets DISCORD_WEBHOOK_MPC, _FM1 and _BETA are no longer used.
+
 ## Rules quiz (live since 21 Dec 2026)
 - New members only see #rules until they pass a 5-question quiz (quiz/questions.json). Buttons are answered by the
   Cloudflare worker `rules-quiz` (quiz/worker.js); one-off Discord setup in tools/rules_quiz.py, run by

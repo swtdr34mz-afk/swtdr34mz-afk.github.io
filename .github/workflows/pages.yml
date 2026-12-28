@@ -166,9 +166,6 @@ jobs:
       - name: Post new releases in Discord
         env:
           DISCORD_WEBHOOK_VST: ${{ secrets.DISCORD_WEBHOOK_VST }}
-          DISCORD_WEBHOOK_FX: ${{ secrets.DISCORD_WEBHOOK_FX }}
-          DISCORD_WEBHOOK_MPC: ${{ secrets.DISCORD_WEBHOOK_MPC }}
-          DISCORD_WEBHOOK_FM1: ${{ secrets.DISCORD_WEBHOOK_FM1 }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           F=""; if [ -n "${{ github.event.inputs.announce }}" ]; then F="--force ${{ github.event.inputs.announce }}"; fi
@@ -205,8 +202,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCORD_WEBHOOK_VST: ${{ secrets.DISCORD_WEBHOOK_VST }}
-          DISCORD_WEBHOOK_MPC: ${{ secrets.DISCORD_WEBHOOK_MPC }}
-          DISCORD_WEBHOOK_FM1: ${{ secrets.DISCORD_WEBHOOK_FM1 }}
         run: |
           cp diff/releases.json /tmp/shown.json; rm -rf diff
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
