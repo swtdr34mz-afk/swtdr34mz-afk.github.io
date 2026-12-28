@@ -1,6 +1,4 @@
-<!-- wait: D4WN >13.1 -->
-<!-- area: vst -->
-# D4WN {D4WN}: AUTO GAIN
+# D4WN 13.2: AUTO GAIN
 
 One of you asked for auto gain staging. Here it is.
 
