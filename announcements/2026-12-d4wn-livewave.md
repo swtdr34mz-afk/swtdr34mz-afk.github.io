@@ -1,6 +1,4 @@
-<!-- wait: D4WN >12.7 -->
-<!-- area: vst -->
-# D4WN {D4WN}: see what you record
+# D4WN 12.8: see what you record
 
 - **The wave is there while you record,** in TRACK, in BEAT and in the slots of LIVE. Too loud is bright red. With LOOP the round before stays next to it.
 - **One click on a track only selects it.** A double-click on its name opens its synth below, another one closes the panel.
