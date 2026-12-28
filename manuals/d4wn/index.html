@@ -176,7 +176,7 @@ It listens to the files, so names and loudness don't matter. The first time take
 <p><strong>The sample browser</strong> (SAMPLES tab): click a sample to hear it. <strong>VOL</strong> sets how loud the preview is,
 <strong>AUTO LEVEL</strong> brings quiet and loud samples to the same loudness, and a limiter at -1 dBFS keeps every preview from
 blasting your ears.</p>
-<p><strong>Several drum machines at once</strong>: click the next one under DRUM on the right (or + TRACK). It gets a BEAT track of its own with its own pattern, the first one stays. An empty BEAT track is used first. To swap a machine, drag the new one onto its track. DRUMS shows the BEAT track that is selected; RACKS switches there.</p>
+<p><strong>Several drum machines at once</strong>: drag the next one from DRUM on the right under the tracks (or right-click it: ADD NEW TRACK). It gets a BEAT track of its own with its own pattern, the first one stays. An empty BEAT track is used first. To swap a machine, drag the new one onto its track. DRUMS shows the BEAT track that is selected; RACKS switches there.</p>
 <h2 id="track">TRACK</h2>
 <p>The arrangement with the <strong>ARRANGER</strong> lane (double-click: INTRO, VERSE, DROP ...; click: loop it; right-click:
 duplicate, move, rename, delete with everything in it) and the <strong>CHORDS</strong> lane (double-click: a chord; right-click:
@@ -285,6 +285,10 @@ of a take: that part plays, the others at that time go quiet. Click a piece to u
 <p><strong>The wave while you record</strong>: an audio track that records shows its wave as it comes in, exactly where the clip will be. What is too loud
 and gets cut off is bright red. With LOOP the round before stays to the right of the playhead.</p>
 <img src="img/recording.jpg" alt="An audio track while it records: the wave grows up to the playhead">
+<p><strong>+ TRACK</strong> asks what it will be: <strong>SYNTH</strong> (the 4AM), <strong>DRUMS</strong> (the K1T), <strong>MIC / GUITAR</strong> or <strong>EXTERNAL SYNTH</strong>. THE WHOLE LIST has every instrument you own.</p>
+<img src="img/newtrack.jpg" alt="+ TRACK: four tiles, synth, drums, mic or guitar, external synth">
+<p>A microphone or a guitar is asked for its <strong>input</strong>: make a sound and take the one that moves. REC there records at once.</p>
+<img src="img/input.jpg" alt="Which input is it: every input with its level">
 <p><strong>A track's name</strong>: one click selects the track, a double-click opens its synth below, another one closes the panel. Del deletes the track and goes on to the next.</p>
 <p><strong>PLAY and STOP</strong>: right-click one of them to choose where the playhead goes. Each has its own answer: PLAY can pause, for example, while STOP goes back to the start.</p>
 <p><strong>Hear yourself (MONITOR)</strong>: the speaker on an audio track. On: you hear its input through the track, with its effects and
@@ -305,7 +309,7 @@ Drum Machine ...): <strong>MIX</strong> (the faders, F3), <strong>EDIT</strong> 
 <strong>REMOTE</strong> (your controller, its 8 knobs, LEARN) and <strong>MODS</strong>. Click a tab: open, click again: closed, double-click:
 big. LIVE stays apart, for the stage.</p>
 <p>Lower zone: <strong>EDITOR</strong> (piano roll: Ctrl+drag selects, Ctrl+A all, arrows transpose / nudge, Q quantizes,
-right-click for the menu), <strong>MIXER</strong>, <strong>MOD</strong>. Right: the plugin shelf - <strong>SYNTH</strong>, <strong>INSTR</strong> (pianos, wind, brass, strings), <strong>DRUM</strong> and <strong>FX</strong> as icons; the search looks through all of them. A new kind of plugin can bring a shelf of its own. Click: a new track / onto the selected track; drag onto a track. Rest the mouse on an SWTD plugin, here or in a plugin menu, and a small picture of its panel shows beside it (it comes from the homepage the first time, then it stays on your computer). Right-click a plugin: favourite, add to your own folders (BASS, PADS ...), hide it. Every plugin menu shows your folders first. <strong>One missing? FIND PLUGINS</strong> under the last tile opens the plugin search: SCAN FOR NEW looks for plugins of every maker (D4WN only looks for the SWTD ones by itself, also for those you install while it is open). A plugin that was skipped is named there, with a button to try it again.</p>
+right-click for the menu), <strong>MIXER</strong>, <strong>MOD</strong>. Right: the plugin shelf - <strong>SYNTH</strong>, <strong>INSTR</strong> (pianos, wind, brass, strings), <strong>DRUM</strong> and <strong>FX</strong> as icons; the search looks through all of them. A new kind of plugin can bring a shelf of its own. <strong>Drag</strong> one into the song: a new track. Onto a track: it takes that synth's place, the notes stay. <strong>Right-click</strong> does the same by name: ADD NEW TRACK, REPLACE and the selected track's name, for an effect ADD TO. A plain click changes nothing. Pick an audio track and the shelf shows FX by itself. Rest the mouse on an SWTD plugin, here or in a plugin menu, and a small picture of its panel shows beside it (it comes from the homepage the first time, then it stays on your computer). The right-click also has: favourite, add to your own folders (BASS, PADS ...), hide it. Every plugin menu shows your folders first. <strong>One missing? FIND PLUGINS</strong> under the last tile opens the plugin search: SCAN FOR NEW looks for plugins of every maker (D4WN only looks for the SWTD ones by itself, also for those you install while it is open). A plugin that was skipped is named there, with a button to try it again.</p>
 <p>Key editor: <strong>F</strong> folds it to the pitches the clip uses, <strong>I</strong> is step input (play notes in one grid step at a time, right arrow = rest). Key editor extras: the scale lights up, ghost notes of the other tracks, move into the scale, humanize. Track right-click: duplicate, bounce to audio.</p>
 <h2 id="finish">F1N1SH: from the loop to the song</h2>
 <p>You have eight good bars and no song. <strong>F1N1SH</strong>, next to IDEA, lays your loop out as a whole arrangement.</p>
@@ -348,7 +352,7 @@ while the song is stopped. A marker appears where the playhead is.</p>
 <strong>KEYS</strong> (the note played). <strong>+ TARGET</strong> picks any knob on the track - synth, effects, EQ, compressor, volume - each
 with its own amount (left of the middle: the other way). In the song and in the export.</p>
 <h2 id="note-fx">NOTE FX</h2>
-<p>Devices that sit <strong>in front of</strong> the instrument and change the notes before it plays them (other programs call them MIDI effects). In the INSPECTOR above INSTRUMENT: <strong>+ ADD</strong>, or click one on the shelf under <strong>FX</strong>. They run from top to bottom: ARP into NOTE ECHO is something else than NOTE ECHO into ARP. Drag them to change that, the dot switches one off. They work on every track with an instrument and on hardware tracks, not on BEAT.</p>
+<p>Devices that sit <strong>in front of</strong> the instrument and change the notes before it plays them (other programs call them MIDI effects). In the INSPECTOR above INSTRUMENT: <strong>+ ADD</strong>, or drag one from the shelf under <strong>FX</strong>. They run from top to bottom: ARP into NOTE ECHO is something else than NOTE ECHO into ARP. Drag them to change that, the dot switches one off. They work on every track with an instrument and on hardware tracks, not on BEAT.</p>
 <img src="img/notefx.jpg" alt="ARP: the chord in red, what comes out in cyan">
 <table>
 <tbody>
