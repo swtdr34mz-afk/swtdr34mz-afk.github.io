@@ -18,7 +18,7 @@ FM-1 mods also get an **⚡ Install** button that links to their card on The Fir
 ## Discord announcements
 
 After every deploy, `tools/announce.py` compares the releases the site showed before with the new ones and posts each
-new release in the **#announcements** channel of its area (the card's section: VST, MPC, FM-1 mods). A project that
-was not on the page before is announced as a new instrument. The channels are Discord webhooks in the repository
-secrets `DISCORD_WEBHOOK_VST`, `DISCORD_WEBHOOK_MPC`, `DISCORD_WEBHOOK_FM1`. To post a release again by hand:
+new release in **#plugin-news**: VST, FX, MPC and FM-1 mods together, one post per release. A project that
+was not on the page before is announced as a new instrument. The channel is a Discord webhook in the repository
+secret `DISCORD_WEBHOOK_VST`. To post a release again by hand:
 Actions → "Update website" → Run workflow, and type the repo name (e.g. `RAND`).

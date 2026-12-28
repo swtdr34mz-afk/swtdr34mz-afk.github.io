@@ -6,9 +6,11 @@ release, e.g. one joint post when many plugins get the same change (their own re
 The file: its first line '# Title' is the post's title, the rest its text.
 
   python3 tools/discord_post.py announcements/FILE.md vst [--dry]
-The channel's webhook: DISCORD_WEBHOOK_VST / _MPC / _FM1.
+vst, mpc or fm1: all go to #plugin-news (webhook DISCORD_WEBHOOK_VST).
 """
 import json, os, re, sys, urllib.request
+
+from announce import hook_of   # (every area goes to the one news channel, #plugin-news)
 
 COLOR = 0x22E5FF
 path, area = sys.argv[1], sys.argv[2].lower()
@@ -26,7 +28,7 @@ if os.path.exists(picture):
 if dry:
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     sys.exit(0)
-hook = os.environ.get(f"DISCORD_WEBHOOK_{area.upper()}", "")
+hook = hook_of(area)
 if not hook:
     sys.exit(f"no webhook for {area}")
 req = urllib.request.Request(hook, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", "User-Agent": "swtdr34mz-site"})

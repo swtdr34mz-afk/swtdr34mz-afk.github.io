@@ -3,13 +3,12 @@
 
 Compares the releases.json that is live on the site (what visitors saw until
 now) with the one just built. Every project with a new tag gets a post in the
-announcements channel of its area (unless its notes carry <!-- no-announce -->): the card's section on the page decides
-(vst, fx, mpc, fm1; an FX plugin in the FX channel, or the VST one while there is none; a project in two sections is posted in both; P0RT4L, the plugin hub, in the VST channel). A project that
-was not on the page before is announced as a new instrument.
+one news channel, #plugin-news (unless its notes carry <!-- no-announce -->): VST, FX, MPC, FM-1 and P0RT4L together
+since 28 Dec 2026, one post per release. A plugin that also runs on the MPC gets one post that says so, an FM-1 mod is
+named as one. A project that was not on the page before is announced as a new instrument.
 
-The channels are Discord webhooks, kept as repository secrets:
-  DISCORD_WEBHOOK_VST, DISCORD_WEBHOOK_FX, DISCORD_WEBHOOK_MPC, DISCORD_WEBHOOK_FM1
-A missing secret: that area is skipped. Without the old file (first run, or
+The channel is a Discord webhook, kept as a repository secret: DISCORD_WEBHOOK_VST (the name is from the time when
+MPC and FM-1 had their own channels). Without the secret nothing is posted. Without the old file (first run, or
 the site unreachable) nothing is posted, so nothing is announced twice.
 
   python3 tools/announce.py OLD.json NEW.json [--force REPO,REPO [--as-new]] [--only vst,mpc,fm1] [--dry]
@@ -19,20 +18,22 @@ import html as htmlmod, json, os, re, sys, urllib.request
 SITE = "https://swtdr34mz-afk.github.io/"
 OWNER = "swtdr34mz-afk"
 AREA = {"vst": "VST plugin", "fx": "FX plugin", "mpc": "MPC plugin", "fm1": "FM-1 mod", "p0rt4l": "plugin hub"}
-HOOK = {"p0rt4l": "vst"}                # P0RT4L, the plugin hub: posted in the VST channel
+HOOK = {"p0rt4l": "vst", "fx": "vst", "mpc": "vst", "fm1": "vst"}   # everything goes to one channel, #plugin-news
+def hook_of(area):
+    return os.environ.get(f"DISCORD_WEBHOOK_{HOOK.get(area, area).upper()}", "")
 COLOR = 0x22E5FF                        # the cyan of the site
 # a release whose notes carry this (in CHANGES.md: an invisible HTML comment) is not posted on its own, e.g. when many
 # plugins get the same small change and one joint post says it (tools/discord_post.py)
 QUIET = "<!-- no-announce -->"
 # a line of the notes that is not about the MPC / FM-1 version (e.g. the phone remote, only in the desktop plugin):
-# end it with this, and the post in the MPC (and FM-1) channel leaves it out. Lines about the phone remote are left
-# out there even without it. When nothing is left for that channel, it gets no post for this release.
+# end it with this, and the post of a project that is only an MPC plugin or FM-1 mod leaves it out. Lines about the phone
+# remote are left out there even without it. When nothing is left, there is no post for this release.
 DESKTOP = "<!-- desktop-only -->"
 DESKTOP_WORDS = re.compile(r"phone remote|phone page|\bPHONE\b", re.I)
 
-# a line only about the MPC version (e.g. "New: X for the MPC - 11 touch pages ..."): left out of the VST/FX post, so a
-# release that only brings the MPC version is posted in the MPC channel alone. Mark it by hand with this, or it is
-# found by its words (MPC, Q-Link, touch page) when the line names nothing of the desktop plugin.
+# a line only about the MPC version (e.g. "New: X for the MPC - 11 touch pages ..."): marked by hand with this, or found
+# by its words (MPC, Q-Link, touch page) when the line names nothing of the desktop plugin. A post that says "also on the
+# MPC" keeps it; it also tells that a plugin has an MPC version when its MPC card is still missing.
 MPC_ONLY = "<!-- mpc-only -->"
 MPC_WORDS = re.compile(r"\bMPC\b|Q-Links?\b|touch pages?", re.I)
 DESKTOP_NAMES = re.compile(r"\bVST3?\b|desktop|\bDAW\b|\bPC\b|Windows|\bmac\s?OS\b|\bMac\b|Linux|plugin window|both versions|all versions", re.I)
@@ -83,8 +84,6 @@ def for_area(notes, area):
     """the notes as the channel of this area gets them"""
     if not notes:
         return notes
-    if area in ("vst", "fx", "p0rt4l"):
-        return "\n".join(l for l in notes.split("\n") if not mpc_only(l))
     if area not in ("mpc", "fm1"):
         return notes
     keep = [l for l in notes.split("\n") if DESKTOP not in l and not DESKTOP_WORDS.search(l)]
@@ -223,7 +222,7 @@ def main():
     if "--force" in args:
         force = [x.strip() for x in args[args.index("--force") + 1].split(",") if x.strip()]
     as_new = "--as-new" in args            # (with --force: posted as a new instrument, e.g. after a wrong post was deleted)
-    only = []                           # (by hand: post only in these areas' channels)
+    only = []                           # (by hand: only projects of these areas)
     if "--only" in args:
         only = [x.strip().lower() for x in args[args.index("--only") + 1].split(",") if x.strip()]
     old, new = load(args[0]), load(args[1])
@@ -264,9 +263,7 @@ def main():
         areas = list(c["areas"])
         notes0 = rel.get("notes") or ""
         if "mpc" not in areas and "vst" in areas and any(mpc_only(l) for l in notes0.split("\n")):
-            areas.append("mpc")                    # MPC news of a plugin without an MPC card yet: still the MPC channel
-            c["by"]["mpc"] = c["by"]["vst"]
-            print(f"  (MPC news without an MPC card: posted in the MPC channel too)")
+            areas.append("mpc")                    # MPC news of a plugin without an MPC card yet
         lines = []
         again = not first and was == rel["tag"]   # by hand (--force): the same release once more
         if first:
@@ -277,13 +274,12 @@ def main():
             lines.append(f"**Update:** {was} → {rel['tag']}")
         print(f"{title}: {'new' if first else 'update'} -> {', '.join(c['areas'])}")
         head = lines
-        for area in areas:
-            if only and area not in only:
-                continue
+        area = next((a for a in ("p0rt4l", "vst", "fx", "mpc", "fm1") if a in areas))   # one post, with this card's text and picture
+        if not only or set(only) & set(areas):
             c["what"], c["img"] = c["by"][area]["what"], c["by"][area]["img"]
             raw = for_area(rel.get("notes"), area)
             if not first and rel.get("notes") and not has_news(raw):
-                print(f"  {area}: nothing in these notes is about the {AREA[area]}: no post there")
+                print(f"  nothing in these notes is about the {AREA[area]}: no post")
                 continue
             lines = list(head)
             if first:
@@ -293,7 +289,9 @@ def main():
                     lines.append("")
                     lines.append(notes[:1500])
             else:
-                lines.insert(0, f"*{intro(c['what'])}*")   # one line for new readers, then what changed
+                kind = "FM-1 mod: " if area == "fm1" else "MPC plugin: " if area == "mpc" else ""
+                also = " · also on the MPC" if area != "mpc" and "mpc" in areas else ""
+                lines.insert(0, f"*{kind}{intro(c['what'])}{also}*")   # one line for new readers, then what changed
                 notes = clean(raw) or changes(repo, was, rel["tag"])
                 lines.append("")
                 if notes:
@@ -315,9 +313,7 @@ def main():
             payload = {"username": "swtdr34mz releases", "embeds": [embed],
                        "content": ("🎉 New: the plugin hub is here!" if area == "p0rt4l" else "🎉 New instrument out now!") if first
                                   else "🔧 New update out now!"}
-            hook = os.environ.get(f"DISCORD_WEBHOOK_{HOOK.get(area, area).upper()}", "")
-            if not hook and area == "fx":          # (no FX channel yet: the VST one)
-                hook = os.environ.get("DISCORD_WEBHOOK_VST", "")
+            hook = hook_of(area)
             if not hook and not dry:
                 print(f"  no webhook for {area}: skipped")
                 continue
