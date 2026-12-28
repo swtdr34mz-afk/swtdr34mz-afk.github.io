@@ -1,5 +1,3 @@
-<!-- wait: TREEGONE >3.1, GALA_SH-1T >2.6, PAPAGEI >1.3, OBERBUERGERMEISTER >2.1, SUPER-GEMEIN >2.1, PROBLEM-12 >2.8, OASE >2.1, Matratze >1.9, KIRRE >3.3, ULIS-DMNA >2.1, SUPERLOVA >2.1, SUEDPOL-1A >2.7, U-BOOT >1.7, GELENKBUSFAHRER >1.9, HOLZWEG >1.6, UNFASSBAR-M >2.1 -->
-<!-- area: vst -->
 # Filter envelopes that open all the way
 
 One of you asked if the filter envelope can reach the top from a closed filter. So I measured 35 of my synths, and on some of them it stopped short. 16 are updated, grab them in P0RT4L or on the website.
