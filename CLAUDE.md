@@ -18,7 +18,7 @@ Every new card and every release that touches a card follows these rules, so all
   `data-pin="1"` to `"4"` gives a card a fixed place at the front of its shelf; behind those: newest release first.
 - **NEW THIS WEEK** (the neon sign below P0RT4L): `tools/split_pages.py` copies the cards of the eight newest plugins (VST, FX, tools; by
   first release, updates do not count) when the site is built. Nothing to do for a new card.
-  On the phone (below 700 px) the row drives on by itself every 4.5 s; a touch holds it 5 s, a swipe 9 s, a button for good. Animations off on the phone: it fades instead.
+  On the phone (below 700 px) the row drives on by itself every 5.5 s; a touch holds it 5 s, a swipe 9 s, a button for good. It slides with animations off on the phone too (wanted).
   **HEULSUSE is a synth** (decided 27 Dec 2026): `synth` here, Synths in `tools/manuals/gen_index.py`, SYNTH in D4WN. Don't move it back.
 - Tags (`.tags`) and buttons (`.actions`) are pinned to the bottom of the card by the CSS; don't add spacing.
 - Linux download buttons are added by the page itself when the release has a Linux file; a hand-written one is fine
