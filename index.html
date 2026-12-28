@@ -154,6 +154,8 @@
   .cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px}
   .cfoot .dls{margin:0}
   .cfoot .dls{display:none}   /* no download counts on the cards (only the total at the top) */
+  /* ...except on the instrument cards and under NEW THIS WEEK: there each card shows its own count */
+  article.card[data-cat="instrument"] .cfoot .dls,#new article.card .cfoot .dls{display:block}
   .more{display:flex;gap:18px;margin-left:auto}
   .more .lnk{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid #00f6ff55;padding:2px 0;transition:all .2s}
   .more .lnk:hover{border-color:var(--cyan);text-shadow:0 0 10px #00f6ff}
@@ -970,7 +972,6 @@
       <div class="body">
         <h3>ENGELBERT<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>A harp without samples, played by a marble angel: a big concert harp and a small celtic one. Set the seven pedals, slide over the white keys, and every glissando is in tune. Drag across the strings with the mouse and they glow. MPE.</p>
-        <p class="cred">Measured on recordings of the Versilian Community Sample Library (CC0)</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/ENGELBERT/releases/latest/download/ENGELBERT-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -985,7 +986,6 @@
       <div class="body">
         <h3>SAITENSPRUNG<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Bowed strings with real tones: bass, cello, viola, violin, a quartet or a whole orchestra. A simulated player draws the bow from note to note; arco, spiccato, tremolo, pizzicato. The strings swing, the velvet curtain sways. MPE.</p>
-        <p class="cred">Recordings: Karoryfer x bigcat, D. Smolken, Versilian Studios (CC0), Sonatina by Mattias Westlund (CC Sampling Plus 1.0)</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/SAITENSPRUNG/releases/latest/download/SAITENSPRUNG-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1056,7 +1056,6 @@
       <div class="body">
         <h3>TRAUERKLOSS<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Duduk, the weeping double reed of Armenia, without samples: duduk, low and bass duduk share the keyboard, and DAM, a second player, holds the root. Eight scales with quarter tones, and water that runs down the panel with your breath. MPE.</p>
-        <p class="cred">Measured on duduk recordings by juskiddink (CC BY 4.0), ethnictune (CC0) and SERGO.TEL (CC BY 3.0)</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/TRAUERKLOSS/releases/latest/download/TRAUERKLOSS-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1071,7 +1070,6 @@
       <div class="body">
         <h3>KLAPPERSCHLANGE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Five timpani, bass drum, taiko and gong, seen from much too close, without samples: strokes add up as on a real skin, rolls grow with the mod wheel, every drum glows as hard as you hit it. A rattlesnake lies on top, and she plays along.</p>
-        <p class="cred">Measured on recordings of VCSL and VSCO 2 CE by Versilian Studios (CC0)</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/KLAPPERSCHLANGE/releases/latest/download/KLAPPERSCHLANGE-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1086,7 +1084,6 @@
       <div class="body">
         <h3>WÜSTENWIND<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Ney, the reed flute of the Middle East, without samples: ney, low ney and bass ney share the keyboard. Eight Arabic scales with real quarter tones, a player who never holds a note the same way twice, and your breath drives the sand. MPE.</p>
-        <p class="cred">Measured on ney recordings by ajaysm (CC BY 4.0) and yurci (CC BY 3.0)</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/WUESTENWIND/releases/latest/download/WUESTENWIND-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1101,7 +1098,7 @@
       <div class="body">
         <h3>PEQUOD<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>One huge contrabass flute that does not exist: a blown pipe, an organ pipe an octave below and the air through both, on one breath. Down to C1 and still clear. Bound notes slide together, SAG and TAPE give it life. No samples.</p>
-        <p class="cred">Formerly KAVIAR. Organ pipe measured on recordings from the GrandOrgue community, CC BY-SA</p>
+        <p class="cred">Formerly KAVIAR.</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/PEQUOD/releases/latest/download/PEQUOD-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1116,7 +1113,6 @@
       <div class="body">
         <h3>HEISSE LUFT<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Tenor saxophone, solo, dark and smoky: one player, one breath. Bound notes melt into each other, phrases slide in from below, PUMPE blows from half breath to growl, ROOM opens to a whole city at night. With SAG and TAPE.</p>
-        <p class="cred">Recordings: Versilian Community Sample Library, CC0</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEISSE-LUFT/releases/latest/download/HEISSE-LUFT-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1131,7 +1127,6 @@
       <div class="body">
         <h3>HEILIGS BLECHLE<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Trumpet, trombone, French horn and tuba, a big ensemble with its own mixer and a deep choir. Notes are bound in one breath, SAG lets every player speak in his own time, TAPE warms it up. The bells of a dark city glow as you blow. MPE.</p>
-        <p class="cred">Notes: <a href="https://zenodo.org/records/3685367" target="_blank" rel="noopener">TinySOL</a> (CC BY 4.0, edited) and University of Iowa MIS</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEILIGS-BLECHLE/releases/latest/download/HEILIGS-BLECHLE-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1146,7 +1141,6 @@
       <div class="body">
         <h3>HEILANDZACK<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Church organ without samples: hold a slow, deep chord and the lowest key plays the big pedal pipes by itself. Five drawstops, from a carpet of bass and air to full organ. WIND sets the breath, SIZE the church, and playing pipes light up.</p>
-        <p class="cred">Pipes measured on recordings from the GrandOrgue community, CC BY-SA</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/HEILANDZACK/releases/latest/download/HEILANDZACK-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1161,7 +1155,6 @@
       <div class="body">
         <h3>FLÜGELSCHLAG<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Concert grand without samples: 88 keys calculated while you play, from whisper to thunder. SAG gives the keys weight, CLEAN UP keeps low chords clear, open strings sing under the pedal, and the lid is open on hammers and strings.</p>
-        <p class="cred">Measured on the Salamander Grand Piano by Alexander Holm, CC BY 3.0</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/FLUEGELSCHLAG/releases/latest/download/FLUEGELSCHLAG-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
@@ -1308,7 +1301,7 @@
       <div class="body">
         <h3>GRAIN PIANO<span class="vers"><span class="ver" data-ver>v1.0</span></span></h3>
         <p>Granular grand: a piano calculated while you play, string by string, with grains that rise from every note. Four PERFORM macros melt it into another world, plus halos, textures, a pulse, MEMORY, a loop and 15 scales. 64 voices.</p>
-        <p class="cred">Based on the FM-1 mod GRAIN PIANO, inspired by Tonitor. Piano: the Salamander Grand Piano by Alexander Holm, CC BY 3.0</p>
+        <p class="cred">Based on the FM-1 mod GRAIN PIANO, inspired by Tonitor.</p>
         <div class="tags"><span>VST3</span><span>AU</span><span>LV2</span><span>STANDALONE</span><span>WIN</span><span>MAC</span><span>LINUX</span></div>
         <div class="actions">
           <a class="btn solid" href="https://github.com/swtdr34mz-afk/GRAIN-PIANO-VST/releases/latest/download/GRAIN-PIANO-Windows.zip" target="_blank" rel="noopener">&darr; Windows</a>
