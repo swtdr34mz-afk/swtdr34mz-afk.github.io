@@ -3142,6 +3142,70 @@ M['droehnt'] = manual('droehnt', 'DRÖHNT',
     disclaimer='DRÖHNT by swtdr34mz.')
 
 # ================================================================================================= LUFTGITARRE ===
+M['molloch'] = manual('molloch', 'MOLLOCH',
+    'An electric guitar in C standard for slow, dark music. Real strings, recorded one by one, a hand that mutes them, a finger that slides from fret to fret, an amp, a long echo and a hall. It leans against a wall at night and looks at you.',
+    'Hi. I\'m <b>P0TI</b>. This one is sad on purpose. I do it for free.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put MOLLOCH on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Play low', 'text': 'The lowest string is C1, two octaves below the middle C. In FL Studio it is called C3.'},
+     {'no': 'STEP 3', 'title': 'Make it sway', 'text': 'Hold a chord and push the <b>mod wheel</b> up. Now look out of a window. Rain helps.'}],
+    [S('THE GUITAR', 'The guitar', 'grey', 'guitar', 'Three knobs and a switch, right where you would look for them. The strings swing, the frets glow. The light comes from a street lamp. Nobody is coming.', [
+        ['VOLUME', 'What goes out. It is not part of a sound.'],
+        ['TONE', 'The guitar\'s own tone knob. Down: the treble goes, a soft bump stays.'],
+        ['MUTE', 'How firmly the hand lies on the strings. Up it\'s a click, down a palm mute that nearly rings.'],
+        ['The switch', 'Neck, middle, bridge and the two places in between.']]),
+     S('THE KEYS', 'How it is played', 'orange', 'keys', 'Twelve ways to touch a guitar. The low keys C0 to B0 do the same as a click.', [
+        ['OPEN, MUTE, DEAD', 'C0, C#0 and E0. Tap the key and it stays. Hold it while you play and it goes back when you let go.'],
+        ['NECK, BRIDGE', 'D0 and D#0: the pickup. Neck is round, for single notes. Bridge has teeth, for chords and for low notes that growl.'],
+        ['SLIDE', 'F0. Play a note, hold F0, play the next one: the finger slides there, fret by fret, without a new pick. Chords slide too. A click leaves it on.'],
+        ['RING, STOP', 'F#0: everything rings on. G0: the hand stops all strings.'],
+        ['DOWN, UP', 'G#0 and A0: what rings slides down or up the neck and ends.'],
+        ['KNOCK, SCRATCH', 'A#0: knuckles on the wood. B0: the pick over dead strings. The key below C0 drags the pick along a string.']]),
+     S('THE FILM', 'The patterns', 'yellow', 'film', 'Four pictures, thirty-two holes, no happy end. Hold a chord and it runs.', [
+        ['PATTERN', 'On: hold a chord and it plays, in time with the song. The pitch wheel says how hard it hits.'],
+        ['The four pictures', 'Click one, or hold its key, G-1 to A#-1, for a pattern now and then. The lower edge opens the list of sixteen.'],
+        ['AS PLAYED', 'What one key becomes while a pattern plays: only itself, or a whole chord.'],
+        ['NORMAL', 'The pattern in half, normal or double time.']]),
+     S('HAND', 'The hand', 'purple', 'hand', 'Where it is, how it squeaks, how it shakes. Mine would shake too. If I had one.', [
+        ['FRET', 'Where the hand is on the neck. Low is bright. High is round: the same note sits on a thicker string.'],
+        ['NOISE', 'Fingers on the strings: squeaks, slides, lifting off.'],
+        ['VIBRATO', 'The finger starts to rock when a note is held. Pressing the key harder does the same.']]),
+     S('GROOVE', 'The player', 'blue', 'groove', 'How human it gets. Two knobs is all it takes.', [
+        ['HUMAN', 'How far the playing drifts from the grid, and how slowly a chord is strummed.'],
+        ['SWING', 'Every second sixteenth of a pattern comes later.']]),
+     S('TREMOLO', 'The sway', 'teal', 'tremolo', 'Left, right, left, right. Like me, looking for the exit.', [
+        ['RATE', 'How fast it sways. With SYNC in note values, from four bars to a thirty-second.'],
+        ['DEPTH', 'How deep. At zero the mod wheel alone decides.'],
+        ['WAVE', 'Square, saw, triangle or sine: from chopped to soft.'],
+        ['SYNC, MONO', 'In time with the song. MONO: louder and quieter in the middle instead of from side to side.']]),
+     S('AMP', 'The amp', 'orange', 'amp', 'Every knob has a heating coil. It is the only warmth in here.', [
+        ['DRIVE', 'A drive pedal in front of the amp. The first third brings it in, in the middle chords hang on and sing, up there it growls.'],
+        ['BASS, MIDDLE, TREBLE', 'In the centre they change nothing.']]),
+     S('DELAY', 'The echo', 'yellow', 'delay', 'It says everything again, only darker. I know the type.', [
+        ['REPEATS', 'How often the echo comes back.'], ['LEVEL', 'How loud it is.'], ['1/2 T', 'How long it takes, as a note value of the song. Click for the list.']]),
+     S('HALL', 'The hall', 'blue', 'hall', 'Up to eighteen seconds. Bring a book.', [
+        ['DECAY', 'How long it rings, from a small room to a cathedral nobody visits.'], ['LEVEL', 'How loud it is.']]),
+     S('BESIDE THE KNOBS', 'Switches and sounds', 'grey', 'side', 'A display, a save button and five small lamps.', [
+        ['The display', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
+        ['DOUBLE', 'Two guitarists play the same, one left, one right. Off: one in the middle.'],
+        ['SOLO', 'One note at a time. Hold a key and play the next one: it is hammered on, or slid to if it is further away.'],
+        ['MPE', 'Every finger bends its own string. Set your keyboard\'s bend range to 48.'],
+        ['SPREAD', 'The notes of a chord stand side by side from left to right. A note on its own stays in the middle.'],
+        ['LOW KEYS', 'On: the keys below C1 change the hand and start patterns. Off: the guitar ignores them, so they are free for your own triggers.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'Big chords', 'text': 'Six strings, and ten more beside them. Every key you hold keeps sounding, even chords no hand could grip.'},
+     {'icon': 'hand', 'title': 'SLIDE with a foot', 'text': 'Right-click SLIDE and give it a button or a pedal. A portamento or legato pedal works at once.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'The low keys do nothing?', 'text': 'C3 is the middle C here. FL Studio calls it C5, so C0 is C2 there. On a small keyboard use the octave buttons, or click the keys on the panel.'},
+     {'icon': 'ear', 'title': 'No sound on the lowest keys?', 'text': 'Below C1 there are no strings, only switches.'},
+     {'icon': 'ear', 'title': 'Still muted?', 'text': 'A tapped low key stays. Tap C0 for open strings.'}],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The guitar as it was recorded, with a little hall. Start here'], ['LAST CALL', 'DRIVE in the middle, echo in half note triplets, a hall'], ['DROWNED', 'The neck pickup, slowly swaying, under a lot of water'], ['UNDERTOW', 'The bridge pickup and a lot of DRIVE, for low riffs and palm mutes']]},
+     {'summary': 'The engine', 'rows': [['The strings', 'A real guitar with three single coils, tuned down to C, recorded for this plugin: neck and bridge pickup, palm mutes, slides from fret to fret, the pick over dead strings and along one'], ['The slides', 'A recorded finger over one to seven frets, up and down. It gets quicker when you do'], ['Calculated', 'The pickup places in between, the pedal, the amp, the tremolo, the echo and the hall'], ['The letters', 'Barlow, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='The guitar on top, a strip of film, twelve keys, nineteen knobs, two eyes.', sec_say='Its eyes follow what you play. Mine follow the clock.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'Type a name, press Enter: the sound is yours and stays through every update.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='MOLLOCH by swtdr34mz.')
+
 M['brummbaer'] = manual('brummbaer', 'BRUMMBÄR',
     'An electric bass high above a city at night: four wound strings, a piece of felt that mutes them while you play, and a synthesizer that breathes along. Everything is calculated. No samples. The name is German for a grumpy bear.',
     'Hi. I\'m <b>P0TI</b>. This bear hums very low and complains about nothing. We are not related.',
