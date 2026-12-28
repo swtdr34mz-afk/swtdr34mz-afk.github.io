@@ -1,6 +1,4 @@
-<!-- wait: D4WN >12.6 -->
-<!-- area: vst -->
-# D4WN {D4WN}: STIMMBRUCH has a new engine
+# D4WN 12.7: STIMMBRUCH has a new engine
 
 My voice tuner inside D4WN, rebuilt from the ground up.
 
