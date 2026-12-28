@@ -3142,6 +3142,48 @@ M['droehnt'] = manual('droehnt', 'DRÖHNT',
     disclaimer='DRÖHNT by swtdr34mz.')
 
 # ================================================================================================= LUFTGITARRE ===
+M['brummbaer'] = manual('brummbaer', 'BRUMMBÄR',
+    'An electric bass high above a city at night: four wound strings, a piece of felt that mutes them while you play, and a synthesizer that breathes along. Everything is calculated. No samples. The name is German for a grumpy bear.',
+    'Hi. I\'m <b>P0TI</b>. This bear hums very low and complains about nothing. We are not related.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put BRUMMBAER on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Play low', 'text': 'The open E string is E0, in FL Studio E2. Go down an octave or two on your keyboard.'},
+     {'no': 'STEP 3', 'title': 'Mute it', 'text': 'Pull <b>MUTE</b> to LIGHT, or turn the mod wheel up while you play. That is the old soul record.'}],
+    [S('THE BASS', 'What moves', 'teal', 'bass', 'Four strings, two pickups, a city below. I am not looking down.', [
+        ['The strings', 'They swing when they sound. The glow on the neck is where the finger is.'],
+        ['The strips', 'The pickup that listens is lit.'],
+        ['The openings', 'They glow with what you play.']]),
+     S('MUTE', 'Felt under the strings', 'orange', 'mute', 'Somebody shoved a piece of felt under the strings and invented a genre. I sit here and get turned.', [
+        ['The lever', 'OFF, LIGHT, HEAVY and everything in between. It catches at the three, <kbd>Shift</kbd> stops the catching.'],
+        ['What it does', 'The bright overtones go first, then the length. It also works on a note that already rings.'],
+        ['The mod wheel', 'Adds to the lever while you play.']]),
+     S('ON THE BODY', 'Four knobs', 'purple', 'knobs', 'My cousins. They got a night view. I got a manual.', [
+        ['MODE', 'VINTAGE is round and dark, a British bass from the sixties. MODERN is tight and bright. OFFWORLD puts a synthesizer, tape and a hall under the strings.'],
+        ['PICKUP', 'NECK is round, BRIDGE has bite, BOTH is in between, GROWL turns one against the other.'],
+        ['TONE', 'Down: only the round part stays.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('SQUEEZE TO SYNTH', 'The rail, left', 'yellow', 'left', 'From polite to rude in three knobs.', [
+        ['SQUEEZE', 'A compressor: evens the plucking out and lets notes hang on.'],
+        ['DRIVE', 'Tubes, from warm to broken. The lowest octave stays clean.'],
+        ['SYNTH', 'Two detuned saws and a sub that follow the strings.']]),
+     S('SPACE TO NOISE', 'The rail, right', 'blue', 'right', 'A hall, an old tape machine, and the sound of skin on metal. Lovely. Allegedly.', [
+        ['SPACE', 'A dark hall. It never hears the lows, so they stay firm.'],
+        ['WOW', 'An old tape machine that doesn\'t quite keep its speed.'],
+        ['NOISE', 'Fingers on wound strings: the scrape before the note, the squeak of a slide.']]),
+     S('THE DISPLAY AND THE LAMPS', 'The middle', 'grey', 'display', 'Four lamps. On, off. I envy the simplicity.', [
+        ['SPONGE', 'A kitchen sponge instead of the felt: wider, softer, drier. Only heard when MUTE is up.'],
+        ['LEGATO', 'A key you hold binds the next one: hammered on, no new pluck.'],
+        ['SLIDE', 'The finger slides from the note you hold to the next one. Never into a first note.'],
+        ['MPE', 'Every finger bends its own string. Set your keyboard\'s bend range to 48.'],
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list, the arrows step through it.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.']])],
+    [{'icon': 'hand', 'title': 'The low keys', 'text': 'C-1, C#-1 and D-1 set the mute to OFF, LIGHT and HEAVY. Hold E-1 to slide, F-1 for dead notes. In FL Studio they are called C1 to F1.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Too thin?', 'text': 'You are probably playing too high. A bass lives two octaves below the middle C.'}, {'icon': 'ear', 'title': 'Silent on a laptop?', 'text': 'Small speakers leave the lowest octave out. Use headphones or big speakers, and start quietly.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'VINTAGE, the neck pickup, no felt. Start here'], ['BASEMENT 66', 'Felt halfway, a little tube: the old soul record'], ['LAST TRAIN', 'MODERN, tight, with bite'], ['ORANGE SKY', 'OFFWORLD: strings, saws, tape and a dark hall']]},
+     {'summary': 'The engine', 'rows': [['The strings', 'Up to 64 overtones each, in two planes, plucked by a finger that has a width'], ['The pickups', 'They listen at one place along the string, and miss what stands still there. That is their tone'], ['The felt', 'It brakes what moves above it: near the bridge that is mostly the highs'], ['The letters', 'Barlow, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='One bass, one lever, ten knobs, four lamps.', sec_say='Read it or don\'t. The bear hums either way.')
+
 M['luftgitarre'] = manual('luftgitarre', 'LUFTGITARRE',
     'An electric guitar that nobody has to hold. Real strings, recorded one by one, a hand that mutes them, a finger that slides from fret to fret, an amp and a neon sign. The low keys change how it is played while you play. The name is German for air guitar.',
     'Hi. I\'m <b>P0TI</b>. This is an air guitar that makes a sound. You need two hands for it. Go on, rub it in.',
