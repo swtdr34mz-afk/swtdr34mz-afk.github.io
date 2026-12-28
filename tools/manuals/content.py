@@ -3252,6 +3252,61 @@ M['engelbert'] = manual('engelbert', 'ENGELBERT',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='ENGELBERT by swtdr34mz.')
 
+# ======================================================================================================== WINDBEUTEL ===
+M['windbeutel'] = manual('windbeutel', 'WINDBEUTEL',
+    'An old bandoneon in Paris, in the evening. One real bellows, a left hand that accompanies you, seven scales on the white keys. Every steel reed is calculated while you play. No samples.',
+    'Hi. I\'m <b>P0TI</b>. This one is a hundred years old, it wheezes and it creaks. I felt understood immediately.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put WINDBEUTEL on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Choose a KEY', 'text': 'A and HARMONIC, for example. Now the white keys play only tones that fit.'},
+     {'no': 'STEP 3', 'title': 'Click WALTZ', 'text': 'Play one finger on the white keys. That is you and your orchestra. The orchestra is also you.'}],
+    [S('THE BELLOWS', 'All tones share one breath', 'orange', 'box', 'Open, close, open, close. And I thought my life was monotonous.', [
+        ['It moves with the air', 'The bellows opens and closes with the air the engine really uses. When there is none left it turns round, most of the time in a gap between your phrases.'],
+        ['Play harder', 'The whole box gets louder and brighter. Hold many keys and the pressure gives way a little.'],
+        ['CC 11', 'The arms themselves. Draw a curve in your DAW and you play the bellows, not just the keys.']]),
+     S('KEY AND SCALE', 'Nothing can go wrong', 'yellow', 'key', 'No wrong notes. I have been looking for that switch all my life.', [
+        ['KEY', 'Choose one and middle C plays its root, the other white keys the rest of the scale. AUTO: every key sounds as itself.'],
+        ['The scale', 'MINOR, HARMONIC, MAJOR, DORIAN, PHRYGIAN, SPANISH, GYPSY. HARMONIC is the minor of the old tangos.'],
+        ['SCALE', 'Off: every key sounds as itself again, only the left hand keeps to the scale.'],
+        ['BLACK KEYS', 'In the bottom row: five tones of the scale on the five black keys, the white ones are silent.']]),
+     S('LEFT HAND', 'It accompanies you', 'teal', 'left', 'You play one finger, it does the rest. Finally somebody who understands teamwork the way I do.', [
+        ['LEGATO', 'One held chord for a whole bar.'],
+        ['WALTZ, TANGO, POLKA', 'Bass and chords in three, in four, in two. Eight chords that go out and come home again, however fast you play over them.'],
+        ['SPLIT', 'You play it yourself: below middle C an octave of one-finger chords, basses under it.'],
+        ['CHORDS', 'Three rounds to choose from. 1 is the simplest.'],
+        ['PACE', 'Half, normal or double time. If your song stands still, your first tone is the one.'],
+        ['LEVEL', 'How loud the left hand is against you.']]),
+     S('REEDS', 'The steel tongues', 'purple', 'reeds', 'Hundreds of little steel tongues, and not one of them says something nice.', [
+        ['MUSETTE', 'How far the reeds of one key are tuned apart. Past the middle a third one joins in, like in a dance hall.'],
+        ['BITE', 'Down: a tone swells in slowly. Up: it snaps, like a jerk with the knee.'],
+        ['WARM', 'Dark or bright. In the middle it does nothing.']]),
+     S('BOX', 'Wood, air and buttons', 'blue', 'wood', 'Walnut. Turned by hand. The knobs, I mean. I am plastic.', [
+        ['WOOD', 'How much the box colours the tone.'], ['AIR', 'The air in the slots and in the folds.'], ['BUTTONS', 'The clatter of buttons and levers.']]),
+     S('BELLOWS', 'The arms', 'orange', 'arms', 'Somebody has to pull. It is not going to be me.', [
+        ['BREATH', 'How much the arms swell into a phrase, and how clearly you hear the bellows turn. 0: perfectly even.'],
+        ['SHAKE', 'Shaking the bellows, a tremolo made of air. The mod wheel adds more.'],
+        ['LIFE', 'How human the player is. 0: a machine.']]),
+     S('HALL', 'Where it stands', 'yellow', 'hall', 'From a small bar to a station hall. In both they have asked me to leave.', [
+        ['ROOM', 'How much of it you hear.'], ['SIZE', 'From a small bar to a station hall.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('SAG AND AGE', 'A tired player, a tired box', 'teal', 'low', 'AGE goes from NEW to RUIN. I went the same way, only faster.', [
+        ['OCT', 'Your right hand one or two octaves lower.'],
+        ['SAG', 'Every tone a little late, and a little low at first. It belongs to your playing, not to the sound.'],
+        ['AGE', 'OLD: the reeds no longer quite agree. WORN: it leaks, the leather creaks, the buttons are loose. RUIN: some keys speak late and shiver, always the same ones.'],
+        ['MPE', 'Bend and pressure for every finger on its own. Set your keyboard\'s bend range to 48.']]),
+     S('THE TOP', 'The display', 'grey', 'top', 'A brass frame with a word in it. It gets more attention than I do.', [
+        ['THE DISPLAY', 'The sound\'s name. Click it for the whole list, the arrows step through it.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'The sustain pedal', 'text': 'Holds the keys.'}, {'icon': 'hand', 'title': 'Aftertouch', 'text': 'More pressure while you hold a tone.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'Silent black keys?', 'text': 'A KEY is chosen and SCALE is on. The black ones have the day off. Set KEY to AUTO to wake them.'}, {'icon': 'ear', 'title': 'Middle C is not a C?', 'text': 'With a KEY chosen it is the root of that key. On purpose.'}, {'icon': 'ear', 'title': 'Odd chords at the start?', 'text': 'With KEY on AUTO the left hand guesses from your tones, and changes its mind when a round begins. Choose the key and it knows.'}, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The bandoneon, dark and near. Start here'], ['DARK TANGO', 'A worn box, heavy breath, a small room'], ['LAST METRO', 'All three reeds against each other, under the bridge'], ['DEEP SEINE', 'An octave down, slow to speak, a carpet']]},
+     {'summary': 'The engine', 'rows': [['The reeds', 'Two for every key, an octave apart, a third one with MUSETTE. Each has its own small faults'], ['The bellows', 'One pressure for all of them. It is why chords breathe together'], ['The letters', 'Amarante, SIL Open Font License']]}],
+    env=None, cc74=False, sec_text='One bellows, twelve knobs of turned walnut.', sec_say='Click a heading like REEDS and those three come near. They smell of wax.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='WINDBEUTEL by swtdr34mz.')
+
 # ======================================================================================================== DÖDEL ===
 M['doedel'] = manual('doedel', 'DÖDEL',
     'A bagpipe, twice: the Scottish one everybody knows, and a German medieval one that is really a bass. Three drones and a tune, or two drones and a tune, or both pipes at once. Everything is calculated while you play. No samples. The name is German for a harmless fool.',
