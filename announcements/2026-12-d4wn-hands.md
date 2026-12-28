@@ -1,6 +1,4 @@
-<!-- wait: D4WN >12.5 -->
-<!-- area: vst -->
-# D4WN {D4WN}: takes, samples and your microphone
+# D4WN 12.6: takes, samples and your microphone
 
 **Recording**
 - MONITOR: the speaker on an audio track. You hear yourself through it, with the track's effects and sends. Headphones on.
