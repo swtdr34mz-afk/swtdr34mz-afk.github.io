@@ -3184,13 +3184,14 @@ M['molloch'] = manual('molloch', 'MOLLOCH',
         ['REPEATS', 'How often the echo comes back.'], ['LEVEL', 'How loud it is.'], ['1/2 T', 'How long it takes, as a note value of the song. Click for the list.']]),
      S('HALL', 'The hall', 'blue', 'hall', 'Up to eighteen seconds. Bring a book.', [
         ['DECAY', 'How long it rings, from a small room to a cathedral nobody visits.'], ['LEVEL', 'How loud it is.']]),
-     S('BESIDE THE KNOBS', 'Switches and sounds', 'grey', 'side', 'A display, a save button and five small lamps.', [
+     S('BESIDE THE KNOBS', 'Switches and sounds', 'grey', 'side', 'A display, a save button and six small lamps.', [
         ['The display', 'The sound\'s name. Click it for the whole list. While you turn a knob it shows the value.'],
         ['DOUBLE', 'Two guitarists play the same, one left, one right. Off: one in the middle.'],
         ['SOLO', 'One note at a time. Hold a key and play the next one: it is hammered on, or slid to if it is further away.'],
         ['MPE', 'Every finger bends its own string. Set your keyboard\'s bend range to 48.'],
         ['SPREAD', 'The notes of a chord stand side by side from left to right. A note on its own stays in the middle.'],
         ['LOW KEYS', 'On: the keys below C1 change the hand and start patterns. Off: the guitar ignores them, so they are free for your own triggers.'],
+        ['HOLD', 'A pattern goes on when you let go of the keys. The next key you strike makes the next chord, and a key you still hold stays in it. The sustain pedal does the same while it is down.'],
         ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
     [{'icon': 'hand', 'title': 'Big chords', 'text': 'Six strings, and ten more beside them. Every key you hold keeps sounding, even chords no hand could grip.'},
      {'icon': 'hand', 'title': 'SLIDE with a foot', 'text': 'Right-click SLIDE and give it a button or a pedal. A portamento or legato pedal works at once.'},
