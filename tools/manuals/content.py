@@ -867,7 +867,7 @@ M['badumtsss'] = manual('badumtsss', 'BADUMTSSS',
         ['SAG', 'How it gives way. The stroke lands late, the skin starts sharp and sinks, a hard kick drags the hats down for a moment. Not a compressor. Every drum has its own.']]),
      S('EVERYTHING', 'The whole kit', 'red', 'mix', 'One of us is called HAUDRAUF. It means "hit it". I was called "knob".', [
         ['AGE', 'NEW, OLD or DEAD: heads, cymbals and tape. The older, the darker.'], ['ROOM', 'The room of the kit. HALL has the big one.'],
-        ['HAUDRAUF', 'The whole kit into the tape: denser, dirtier, hardly louder. He starts to sweat, then to steam.'], ['VOLUME', 'What goes out. It is not part of a kit.']]),
+        ['HAUDRAUF', 'The whole kit into the tape: denser, dirtier, hardly louder. He starts to sweat, then to steam, and he swings from higher and higher up, until the sticks splinter.'], ['VOLUME', 'What goes out. It is not part of a kit.']]),
      S('TOP LEFT', 'The kits', 'teal', 'top', 'DRY, HALL, DARK, HARD, SNAP. In that order I have also been described.', [
         ['The arrows', 'Through the five kits, then through your own.'], ['The name', 'Click it: the list, save as, the outputs, the groove as a MIDI file.'],
         ['OUTPUTS', 'SPLIT gives every drum and the room an output of its own, as far as your DAW has switched them on.'], ['THE CUP AND ?', 'A coffee for the maker; this manual and the tooltips.']])],
