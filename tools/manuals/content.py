@@ -3189,6 +3189,62 @@ M['droehnt'] = manual('droehnt', 'DRÖHNT',
     disclaimer='DRÖHNT by swtdr34mz.')
 
 # ================================================================================================= LUFTGITARRE ===
+M['lapidar'] = manual('lapidar', 'LAPIDAR',
+    'An old Hawaiian lap steel guitar in a beach bar after midnight, and two people behind it who play the rhythm. Hold a chord with the left hand, play the tune with the right, and the bar of steel slides wherever you go.',
+    'Hi. I\'m <b>P0TI</b>. A beach bar. Palm trees. A sunset, probably. I am bolted to a panel. Aloha.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put LAPIDAR on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Left hand: a chord', 'text': 'Hold it below C3. Guitar and bass play it, in time with your song. One finger works too.'},
+     {'no': 'STEP 3', 'title': 'Right hand: the tune', 'text': 'From C3 up. Hold one key and press the next: the bar <b>slides</b> there. That\'s the whole trick. It took them a century.'}],
+    [S('THE GUITAR', 'The guitar and its bar', 'teal', 'guitar', 'The bar lies where the note is. You can watch it work. I do.', [
+        ['Slow keys', 'Hold one, press the next: the bar slides there and the string is struck again on the way. A long tune never fades.'],
+        ['Fast keys', 'A quick run becomes one long slide.'],
+        ['A note that stands', 'After a moment the bar begins to roll. That is the vibrato.'],
+        ['TONE, VOLUME', 'The two knobs on the guitar. VOLUME is not part of a sound.']]),
+     S('THE SIX CARDS', 'The rhythms', 'yellow', 'cards', 'A jukebox with six songs and no slot for coins.', [
+        ['COCONUT WALK', 'Two step. Short chords that lean on two and four. Start here.'],
+        ['LOW TIDE', 'Slow swing. The bass is alone on one and three, the guitar only answers.'],
+        ['LAZY PALM', 'The strum of the islands: down, down up, up down up.'],
+        ['WET SAND', 'A waltz. In a song in 4/4 its one is where you strike the first chord.'],
+        ['PAPER LANTERN', 'A ballroom rumba, straight as a rule. SWING does nothing to it.'],
+        ['LAST FERRY', 'The last dance: a slow ballad over ringing strings.']]),
+     S('BAR', 'The hand with the steel', 'orange', 'bar', 'Four knobs for one piece of metal.', [
+        ['SLIDE', 'How often a phrase begins a fret too low and is pushed up into its note.'],
+        ['GLIDE', 'How long the bar takes from one held note to the next.'],
+        ['VIBRATO', 'How far the bar rolls when a note stands. The mod wheel and pressure add more.'],
+        ['SUSTAIN', 'How long the strings ring.']]),
+     S('BAND', 'The two behind it', 'green', 'band', 'They follow your chord. They never ask for the setlist.', [
+        ['GUITAR, BASS', 'How loud each of them is.'],
+        ['SWING', 'How late the off beats come.'],
+        ['LOOSE', 'How human the hands are, on the steel too: now the low string first, now the high one. Down: like a machine. Like me.']]),
+     S('AMP', 'The amp and the room', 'red', 'amp', 'Two tired valves and a speaker with dust in it.', [
+        ['DIRT', 'Down: clean. The first sound has it at three quarters.'],
+        ['TREMOLO', 'The slow sway in loudness.'],
+        ['SPRING, ROOM', 'The spring in the bottom of the amp, for the steel. And the small room all three of them sit in.']]),
+     S('SWITCHES', 'What the wheel does', 'purple', 'switches', 'Three levers. Real ones click. These click in your head.', [
+        ['WHEEL', 'VIBRATO: the mod wheel rolls the bar. BAR: it is the bar. Hold a note and push, up to an octave higher.'],
+        ['MAGNET', 'For the wheel on BAR: it settles on a note that fits the chord.'],
+        ['STRINGS', 'One; two, the sweet sixths of the islands; three, the whole chord.']]),
+     S('THE DISPLAY', 'Sounds and small keys', 'grey', 'display', 'Click it. There is a lot behind that glass.', [
+        ['The display', 'All sounds, the scale of the tune, its key, the octave it sounds in, and the key where the tune begins.'],
+        ['HOLD', 'The rhythm goes on when you let go.'],
+        ['SOLO', 'No rhythm, the whole keyboard is the steel guitar.'],
+        ['MPE, SPREAD', 'Every finger bends its own string. Set your keyboard\'s bend range to 48. SPREAD lays them from left to right.'],
+        ['SAVE, INIT', 'Keep a sound under your own name; back to the first one.']]),
+     S('HIGH', 'One octave up', 'blue', 'high', 'For small keyboards. A lamp tells you it is on.', [
+        ['HIGH', 'The tune one octave higher, chords and bass stay. A note you hold waits: play the next one bound and the bar slides up there.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'One finger', 'text': 'In C the keys C, F and G give major, D, E and A minor, B the G7. Three keys or more are exactly your chord.'},
+     {'icon': 'ear', 'title': 'Scales', 'text': 'Click the display. Every white key owns one note of the scale and keeps it when the chord changes. The black keys are the ones in between, the blue notes.'},
+     {'icon': 'right', 'title': 'HIGH with a foot', 'text': 'Right-click HIGH, pick MIDI Learn, press a pedal or a pad that sends a CC. It stays high as long as you hold it.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'The tune sounds low?', 'text': 'It starts one octave below the keys, where a steel guitar lives. Click the display, Melody sounds, or press HIGH.'},
+     {'icon': 'ear', 'title': 'They play half as fast?', 'text': 'Your song is fast. Every rhythm has a tempo it belongs to, so the two count in half time. Still in time.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'Two strings, a dirty amp, COCONUT WALK. Start here'], ['BLUE SMOKE', 'One string, a slow bar and LOW TIDE'], ['LAST PALM', 'Three strings, long notes, a lot of spring, LAST FERRY'], ['RUSTY BOAT', 'All the DIRT there is, short slides']]},
+     {'summary': 'The engine', 'rows': [['The strings', 'Real electric guitar strings, recorded one by one and moved by a bar that never rests on a fret'], ['The bar', 'Slides, scoops and the roll follow what a real player does: slow over a fret, longer over many, first still, then swaying'], ['The band', 'Every stroke is made of single strings, never the same one twice in a row'], ['The record', 'All three go over one old record at the end: soft on top, a little unsteady, a bit of dust']]}],
+    env=None, cc74=False, sec_text='The guitar on top, six cards under it, twelve knobs in a bamboo frame.', sec_say='Twelve knobs with a view of the sea. I have a view of you.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'Type a name, press Enter: the sound is yours and stays through every update.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='LAPIDAR by swtdr34mz.')
+
 M['molloch'] = manual('molloch', 'MOLLOCH',
     'An electric guitar in C standard for slow, dark music. Real strings, recorded one by one, a hand that mutes them, a finger that slides from fret to fret, an amp, a long echo and a hall. It leans against a wall at night and looks at you.',
     'Hi. I\'m <b>P0TI</b>. This one is sad on purpose. I do it for free.',

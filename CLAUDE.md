@@ -30,3 +30,5 @@ Since 2.12.2026 a plugin PR merges itself once its build is green (`automerge.ym
 (`auto-release.yml`, notes under `## Unreleased`, never edit VERSION). Don't poll plugin PRs; the rules are in each
 plugin's CLAUDE.md ("Working rules").
 - No GitHub "Details" link on the cards (removed 9 Dec 2026); a MANUAL link is fine.
+- **D4WN announces nothing by itself** (found 29 Dec 2026): it has no card, so `tools/announce.py` skips its releases, whatever its
+  notes say. Every D4WN release with news needs a post in `announcements/queue/` (`<!-- wait: D4WN X.Y -->`).
