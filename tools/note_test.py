@@ -1,6 +1,7 @@
 """Does a note ring on? Plays every released instrument (its Linux VST3) like a DAW and listens for silence after the last
 key and the pedal are up. Run by .github/workflows/note-test.yml:  note_test.py [NAME,NAME ...|all] [shard] [shards]
-Needs: pip install pedalboard, a display (xvfb-run). One line per plugin: ok / RINGS + the cases / drone (rings by itself)."""
+Needs: pip install pedalboard, a display (xvfb-run). One line per plugin: ok / RINGS + the cases / drone (rings by itself).
+By design, no bug: DIGGATONI (a channel is a track) and FR4NKY (channel 2 plays the touch plates)."""
 import json, os, random, subprocess, sys, tarfile, urllib.request, zipfile
 
 SR = 44100
@@ -71,7 +72,13 @@ def play(path):
         tail = 25.0; end, _ = run(CASES['one note'], tail)
         if end > -65:
             return f'drone ({end:.0f} dB after one note)'
-    bad = [f'{k} ({e:.0f} dB)' for k, ev in CASES.items() for e in [run(ev, tail)[0]] if e > -60]
+    bad = []
+    for k, ev in CASES.items():
+        e = run(ev, tail)[0]
+        if e > -60:                                   # (many keys fade longer than one: only what does not fade rings on)
+            late = run(ev, tail + 10)[0]
+            if late > e - 6:
+                bad.append(f'{k} ({e:.0f} dB)')
     return 'RINGS: ' + ', '.join(bad) if bad else 'ok'
 
 
