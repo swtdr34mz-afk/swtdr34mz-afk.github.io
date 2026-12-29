@@ -20,6 +20,8 @@ Every new card and every release that touches a card follows these rules, so all
   first release, updates do not count) when the site is built. Nothing to do for a new card.
   On the phone (below 700 px) the row drives on by itself every 5.5 s; a touch holds it 5 s, a swipe 9 s, a button for good. It slides with animations off on the phone too (wanted).
   **HEULSUSE is a synth** (decided 27 Dec 2026): `synth` here, Synths in `tools/manuals/gen_index.py`, SYNTH in D4WN. Don't move it back.
+- **BADUMTSSS is an instrument** (decided 29 Dec 2026), a real drum kit and no drum machine: `instrument` here, Instruments in
+  `tools/manuals/gen_index.py`, INSTR on its card for D4WN. Don't move it back.
 - Tags (`.tags`) and buttons (`.actions`) are pinned to the bottom of the card by the CSS; don't add spacing.
 - Linux download buttons are added by the page itself when the release has a Linux file; a hand-written one is fine
   too (it is not doubled).
