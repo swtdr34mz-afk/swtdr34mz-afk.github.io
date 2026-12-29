@@ -848,7 +848,7 @@ M['endegelaende'] = manual('endegelaende', 'ENDEGELÄNDE',
 
 # ======================================================================================================== BADUMTSSS ===
 M['badumtsss'] = manual('badumtsss', 'BADUMTSSS',
-    'A drum kit, and somebody who plays it. The whole window is one pen drawing: hit a drum and it lights up, press GROOVE and he plays. Five kits from real recordings, and a knob for how much he has had.',
+    'A drum kit, and somebody who plays it. The whole window is one pen drawing: hit a drum and it lights up, press GROOVE and he plays. Five kits, and a knob for how much he has had.',
     'Hi. I\'m <b>P0TI</b>. They hired a drummer. He is bald, he is tired, and he has arms. I am trying not to take it personally.',
     [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put BADUMTSSS on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
      {'no': 'STEP 2', 'title': 'Press GROOVE', 'text': 'He plays. Every kit has a groove of its own, the arrows at the top left change the kit while he goes on.', 'img': 'groove'},
@@ -878,7 +878,7 @@ M['badumtsss'] = manual('badumtsss', 'BADUMTSSS',
      {'icon': 'ear', 'title': 'GROOVE says WAITS?', 'text': 'He waits for your song. Start it, or press the button twice and he plays alone.'}, SAVEIT],
     [{'summary': 'The kits', 'rows': [['DRY', 'Big, dull skins in a small dark room. 88 BPM'], ['HALL', 'Slow, in the big room. 76 BPM'], ['DARK', 'Even duller, stickier, full of ghost notes. 78 BPM'], ['HARD', 'Short, deep, rimshots. 94 BPM'], ['SNAP', 'Small and quick, but heavy. 98 BPM']]},
      {'summary': 'The notes', 'rows': [['36, 35', 'Kick'], ['38', 'Snare'], ['40, 39', 'Rimshot'], ['37', 'Stick on the rim'], ['42', 'Hi-hat closed'], ['60, 54', 'Hi-hat half open'], ['46', 'Hi-hat open'], ['44', 'Hi-hat foot'], ['50, 48', 'High tom'], ['47, 45', 'Mid tom'], ['43', 'Low tom'], ['41', 'Floor tom'], ['49, 55, 57', 'Crash'], ['51, 59', 'Ride'], ['53', 'Bell of the ride'], ['52', 'China']]},
-     {'summary': 'The strokes', 'rows': [['Recordings', 'Free CC0 samples by Karoryfer: Unruly Drums, Big Rusty Drums, Frankensnare'], ['Per drum', 'Up to fourteen strengths, four strokes each, never the same one twice in a row']]}],
+     {'summary': 'The strokes', 'rows': [['Per drum', 'Up to fourteen strengths, four strokes each, never the same one twice in a row']]}],
     env=None, cc74=False, sec_text='Drawn by hand, four times over, so it never stands still.', sec_say='No section zoom here. Drag the window bigger. He gets bigger too. Sorry.',
     save={'signs': [{'icon': 'save', 'title': 'Save as...', 'text': 'Click the kit\'s name, type a name, press Enter. All drum knobs, AGE, ROOM and HAUDRAUF are in it.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best kit in the preset channel on Discord.'}]},
     disclaimer='BADUMTSSS by swtdr34mz.')
