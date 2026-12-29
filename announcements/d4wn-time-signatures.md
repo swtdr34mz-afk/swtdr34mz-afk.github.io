@@ -1,5 +1,3 @@
-<!-- wait: D4WN 14.8 -->
-<!-- area: vst -->
 # D4WN 14.8: 7/8, 5/4 and everything odd
 
 Two of you asked for time signatures. Here they are, and they can change in the middle of a song.
