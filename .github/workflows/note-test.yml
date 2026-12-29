@@ -1,0 +1,20 @@
+# Does a note ring on? Plays the released instruments' Linux VST3s (tools/note_test.py). By hand: all, or some names.
+name: note test
+on:
+  workflow_dispatch:
+    inputs:
+      names: { description: "repo names, comma-separated, or all", default: all }
+permissions: { contents: read }
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { i: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools }
+      - env: { NAMES: "${{ inputs.names }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libasound2t64 libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1 libfreetype6 libfontconfig1 libcurl4t64 > /dev/null
+          pip install -q pedalboard
+          xvfb-run -a python3 tools/note_test.py "$NAMES" ${{ matrix.i }} 6 | tee -a "$GITHUB_STEP_SUMMARY"
