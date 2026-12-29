@@ -86,7 +86,7 @@ knobs, never notes into your instrument.</p>
 <p>The search on top finds every setting (<strong>Ctrl+F</strong>). <strong>Up / Down</strong> changes the place, <strong>Esc</strong> or a click beside the window closes it, <strong>Space</strong> still plays.</p>
 <h2 id="the-frame">THE FRAME</h2>
 <p>One part stays while the view in the middle (BEAT, TRACK, MIX, LIVE) changes:
-- <strong>The three switches left of TRACK</strong> open and close what is around your song: the INSPECTOR on the left, the panel at the bottom, the INSTRUMENTS on the right.<br>
+- <strong>The three switches left of TRACK</strong> open and close what is around your song: the INSPECTOR on the left, the panel at the bottom, and the right side with the INSTRUMENTS or the CONTROL ROOM, whichever you had last.<br>
 - <strong>INSPECTOR</strong> (left, F7): whatever you clicked last - a rack lane (its SAMPLE, SHAPE and PLAY pages), a clip
   (length, notes, QUANTIZE, HUMANIZE, DUPLICATE), notes selected in the key editor (VELOCITY for all of them,
   HUMANIZE, OCT + / OCT -) or a track. When there is a tip for it, <strong>NEXT STEP</strong> pops up at the bottom
@@ -318,6 +318,14 @@ big. LIVE stays apart, for the stage.</p>
 <tr><td>A S D F</td><td>Your computer keyboard plays too, the letters stand on the keys (M).</td></tr>
 <tr><td>With CHORD MODE on</td><td>The low keys play its chords, their names stand on them.</td></tr>
 </table>
+<p id="control-room"><strong>CONTROL ROOM</strong>, between KEYBOARD and INSTRUMENTS: the channel of the selected track and the MASTER, always in view while you write, in TRACK and in BEAT.</p>
+<img src="img/control-room.jpg" alt="The CONTROL ROOM on the right: the selected channel and the MASTER">
+<table>
+<tr><th>You do</th><th>What happens</th></tr>
+<tr><td>Click CONTROL ROOM</td><td>It takes the place of the instruments. INSTRUMENTS brings them back, the lit button closes the side.</td></tr>
+<tr><td>Pick another track</td><td>Its channel is there: INSERTS, EQ, COMP, SENDS, pan, M, S and the fader. It is the same channel as in the mixer.</td></tr>
+<tr><td>Open the MIX tab below</td><td>It leaves out its own MASTER, so more channels fit.</td></tr>
+</table>
 <p><strong>The small synth on a track</strong>, in TRACK and in BEAT: click it and the track's instrument opens below, click it again and what was there before is back. It is lit while the panel is open. A double-click on the track's name still works too.</p>
 <img src="img/synth-button.jpg" alt="The small synth in the track's header, lit: its instrument is open">
 <p>Lower zone: <strong>EDITOR</strong> (piano roll: Ctrl+drag selects, Ctrl+A all, arrows transpose / nudge, Q quantizes,
@@ -481,7 +489,7 @@ LOW CUT, GATE, COMP, PUMP, REVERB and DELAY. Only what is on lights up, in the c
 <p><strong>MATCH</strong>: right-click an effect, in the inspector or in MIX, and it comes out as loud as the sound went in. Switch it off and on and only its
 character changes. Play the song: it listens for 3 seconds, then the level stays. Turn a knob of the effect and it listens again. The effect list shows how much it turns down or up,
 18 dB at most, and an export sounds the same. All effects of a track at once: Ctrl+K, type MATCH.</p>
-<p>Right-click a track name: <strong>VCA</strong> faders. The big <strong>OPEN MASTERING</strong> window on the master opens the mastering page.</p>
+<p>Right-click a track name: <strong>VCA</strong> faders. The big <strong>OPEN MASTERING</strong> window on the master opens the mastering page. It stands in the big MIX (F3), not in the MIX tab under the song. On the right is <strong>MONITOR</strong>: speakers, mono check, mix versions A and B, loudness.</p>
 <img src="img/mix.jpg" alt="The MIX view">
 <p><strong>Plugin windows</strong>: a plugin opens inside D4WN. <strong>FLOAT</strong> lifts it out so you can drag it anywhere on screen,
 <strong>DOCK BACK</strong> puts it back into the lower zone.</p>
@@ -497,7 +505,7 @@ every channel is measured in front of its EQ and effects. <strong>SET LEVELS</st
 <li>Ctrl+Z takes all of it back.</li>
 </ul>
 <h2 id="blind">BL1ND: which mix is really better?</h2>
-<p>Louder always sounds better at first. <strong>BL1ND</strong>, in the CONTROL ROOM beside MIX VERSION, plays your mix versions A and B
+<p>Louder always sounds better at first. <strong>BL1ND</strong>, in MONITOR (the right side of the big MIX) beside MIX VERSION, plays your mix versions A and B
 equally loud and in random order. Listen with <b>1</b> and <b>2</b> (or Space), then vote. After six rounds it tells you which one you
 prefer, how likely that is by pure luck, and which mix was simply louder. <b>TWO FILES ...</b> compares any two files, a bounce against a reference for example.</p>
 <p>It plays on the first output pair of your audio interface.</p>
@@ -566,7 +574,7 @@ YOUTUBE, APPLE or TIDAL would turn it down. CHECK only changes what you hear, ne
 <h2 id="export">Export</h2>
 <p>FILE &gt; Export song: a mastered 24-bit WAV with everything on the master - D4WN MASTER, the master inserts, the
 master fader - and every clip's CLIP FX. It may go up to -1 dBFS, while listening is capped at -3 dBFS (ear protection),
-so the file can sound a little louder than playback. Left out on purpose: CHECK, CONTROL ROOM (MONO, DIM, trims) and
+so the file can sound a little louder than playback. Left out on purpose: CHECK, MONITOR (MONO, DIM, trims) and
 REFERENCE - they are for your ears only.</p>
 <p>Export stems: one WAV per track (32-bit float, nothing clips). Right-click a track: bounce to audio.</p>
 <h2 id="ear-protection">Ear protection</h2>
