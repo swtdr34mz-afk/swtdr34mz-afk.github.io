@@ -1,5 +1,3 @@
-<!-- wait: D4WN 14.5 -->
-<!-- area: vst -->
 # D4WN: Addictive Drums 2 works
 
 Addictive Drums 2 took D4WN down with it as soon as its window opened. That is fixed.
