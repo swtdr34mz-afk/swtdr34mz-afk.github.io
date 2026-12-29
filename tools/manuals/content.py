@@ -3207,6 +3207,62 @@ M['molloch'] = manual('molloch', 'MOLLOCH',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'Type a name, press Enter: the sound is yours and stays through every update.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='MOLLOCH by swtdr34mz.')
 
+M['gaensehaut'] = manual('gaensehaut', 'GÄNSEHAUT',
+    'An epic church choir for one hand: up to a hundred and three singers made from real voices, every one with a mouth that opens from humming to a wide Ah. Play a slow melody and the choir grows with you. The name is German for goosebumps.',
+    'Hi. I\'m <b>P0TI</b>. A hundred and three people in here, and all of them can sing. I counted. Twice. Nobody asked me to join.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put GAENSEHAUT on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Play a slow melody', 'text': 'One finger is enough. A few men hum it, and the choir sings the chords under it by itself.'},
+     {'no': 'STEP 3', 'title': 'Keep going', 'text': 'More and more of them come in, the window lights up, the sun breaks through. Then stop. They sing their <b>Amen</b>. Goosebumps. I\'m told.'}],
+    [S('THE CHOIR', 'The choir', 'yellow', 'choir', 'A church, a hundred people, and light that follows what they really sing.', [
+        ['The light', 'Dark while it is quiet. The more of them sing, the more sun comes through the windows.'],
+        ['Click it', 'It does nothing. They are concentrating.']]),
+     S('RISE', 'The window', 'orange', 'rose', 'The one big control. It lights up pane by pane.', [
+        ['RISE', 'From a few men humming to everybody at once: the deep ones below, the women above, the mouths open. Turn the window, or push the mod wheel.'],
+        ['BY HAND', 'It stays where you turn it.'],
+        ['AS I PLAY', 'It starts small and rises while you play, over about seven bars. The window then says how far it may go. After a rest it begins again.']]),
+     S('CHOIR + THROAT', 'The singers', 'red', 'singers', 'Who sings, and how wide the mouths are.', [
+        ['MEN, WOMEN', 'How loud each of them sing. With MEN at zero the women sing from the first tone.'],
+        ['CROWD', 'Down: one voice for every part. Up: about a hundred people.'],
+        ['MOUTH', 'From humming over Oh to a wide open Ah.'],
+        ['PRESS', 'How much the throats press when it gets loud. At zero they never do.']]),
+     S('BREATH + CHURCH', 'The air and the building', 'blue', 'church', 'How they breathe, and what they breathe in. Dust, mostly.', [
+        ['SWELL', 'How slowly every tone blooms after its beginning.'],
+        ['LIFE', 'Vibrato, unrest, everybody a little early or late. How human they are.'],
+        ['NAVE', 'How much of the church you hear. It is the church of HEILANDZACK, so organ and choir stand in one room.'],
+        ['SIZE', 'From a chapel to a cathedral.'],
+        ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('FOLLOW', 'They sing along', 'purple', 'follow', 'You play the melody, they find what belongs under it, in the tempo of your song.', [
+        ['OFF', 'You hear only what you play. Chords too, of course.'],
+        ['CHORALE', 'Hymns: long, plain chords that always find home again.'],
+        ['GOSPEL', 'Slow and wide, with sevenths, tones held over and the big lift before home.'],
+        ['CANON', 'A real one. The women sing your melody two chords after you, more men after four, while you go on. Keep a steady time and leave a long tone or a rest now and then.'],
+        ['OCTAVE', 'What you play sounds one octave lower.']]),
+     S('CHORDS + TONES', 'Which chords, which tones', 'teal', 'tones', 'Small words, large effect.', [
+        ['CHORDS', 'Three rounds of chords each for CHORALE, GOSPEL and CANON.'],
+        ['LEVEL', 'How loud the choir under your melody is.'],
+        ['LONG, SHORT', 'As long as you hold them, or struck, sung from real short tones.'],
+        ['LEGATO', 'A new key while you hold the old one, and the same people go there. Off: every key brings its own people.'],
+        ['MPE', 'Pressure and bend for every finger. Set your keyboard\'s bend range to 48.']]),
+     S('KEY + SCALE', 'No wrong tones', 'green', 'keys', 'Two small windows with a lot of power.', [
+        ['KEY', 'AUTO: every key sounds as itself, and the choir finds the key by listening. Choose one, and the white keys play its scale from middle C on.'],
+        ['SCALE', 'The scale in this key, for the melody and for the chords. HARMONIC is minor with a sharp way home.'],
+        ['? AND THE CUP', 'This manual and the tooltips; a coffee for the maker.']]),
+     S('THE DISPLAY', 'The sound', 'grey', 'display', 'A name, two arrows, a save button.', [
+        ['The name', 'Click it for the whole list, the arrows step through it. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.']])],
+    [{'icon': 'hand', 'title': 'You are the conductor', 'text': 'Hold three keys or more in CHORALE or GOSPEL and the choir sings your chord, with your lowest key in the bass.'},
+     {'icon': 'hand', 'title': 'Draw a curve', 'text': 'The mod wheel lifts the rise. CC 11 is the conductor\'s hand: the whole choir gets louder and softer with it.'},
+     {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'}, ZOOM, SIZE],
+    [{'icon': 'ear', 'title': 'White keys sound shifted?', 'text': 'A KEY is chosen: middle C is then the root of the scale. Set KEY to AUTO and every key is itself again.'},
+     {'icon': 'ear', 'title': 'Where are the women?', 'text': 'They come in when the choir has risen. Turn the window up with BY HAND and they are there at once.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'One hand, a CHORALE under it, and the rise by itself. Start here'], ['LAST AMEN', 'GOSPEL, everybody, a big church'], ['BEFORE DAWN', 'Mouths almost closed, far behind the altar. For slow chords'], ['CRYPT MONKS', 'Only the men, an octave lower. For bass lines']]},
+     {'summary': 'The engine', 'rows': [['The voices', 'Recordings of twenty real singers, cut into voice and mouth, so everybody can sing any tone and open the mouth as you like'], ['The canon', 'Runs over a ground of four chords that comes round again and again. That is why your tune fits over itself'], ['The Amen', 'When you stop, the choir goes home over one more chord. In minor it ends bright, as old churches do'], ['CPU', 'Nothing sounds, nothing is calculated']]},
+     {'summary': 'Thanks', 'rows': [['VocalSet', 'A Singing Voice Dataset by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo, CC BY 4.0. Cut, levelled in pitch and split into voice and mouth']]}],
+    env=None, cc74=False, sec_text='The choir on top, its book below: ten knobs, one window, a few words in gold.', sec_say='Ten knobs with amber stones. I am made of plastic. It\'s fine.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'In the display: type a name, press Enter.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='GÄNSEHAUT by swtdr34mz. Voices from VocalSet, CC BY 4.0.')
+
 M['brummbaer'] = manual('brummbaer', 'BRUMMBÄR',
     'An electric bass high above a city at night: four wound strings, a piece of felt that mutes them while you play, and a synthesizer that breathes along. Everything is calculated. No samples. The name is German for a grumpy bear.',
     'Hi. I\'m <b>P0TI</b>. This bear hums very low and complains about nothing. We are not related.',
