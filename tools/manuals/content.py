@@ -867,6 +867,11 @@ M['badumtsss'] = manual('badumtsss', 'BADUMTSSS',
         ['Every bar another act', 'One arm over his head, the hands swap drums, both arms in a knot. Every fourth bar he turns over behind the kit. He never misses a stroke.'],
         ['Your notes too', 'It works with the drum notes in your song as well, as soon as the pattern comes round again and he knows what is next.'],
         ['The tempo', 'It is your song\'s, so the song has to run. On his own he plays slow grooves and behaves.']]),
+     S('THE NAP', 'Slower song, deeper sleep', 'blue', 'nap', 'He sleeps at work and gets applause. I blinked once in 2026 and it became a bug report.', [
+        ['Below 84 BPM', 'His eyes get heavy, he yawns, nods off three times and is gone. The slower the song, the sooner.'],
+        ['He plays on', 'In his sleep, and every stroke lands. Only the arms get a bit limp. The sound stays the same.'],
+        ['Waking him', 'A crash, a china or the end of the music. He will not thank you.'],
+        ['HAUDRAUF', 'Turned well up it keeps him awake, however slow the song is.']]),
      S('ONE DRUM', 'Four knobs for the drum you hit last', 'orange', 'knobs', 'The name above them says whose they are. Mine has been P0TI all along. Nobody asked.', [
         ['LEVEL', 'How loud it is.'], ['TUNE', 'Seven semitones up or down.'], ['DAMP', 'A towel on it. It stops sooner.'],
         ['SAG', 'How it gives way. The stroke lands late, the skin starts sharp and sinks, a hard kick drags the hats down for a moment. Not a compressor. Every drum has its own.']]),
