@@ -862,6 +862,11 @@ M['badumtsss'] = manual('badumtsss', 'BADUMTSSS',
         ['Drag the word', 'Pull GROOVE into your song and you have it as MIDI, straight on the grid. PROMILLE does the rest.'],
         ['PROMILLE', '0.0: sober, he plays what is written. 1.0: every drum has its own clock, the snare is early, the kick stumbles in late, the hats walk almost straight. Above 1.5 the sticks no longer agree and he forgets a stroke now and then.'],
         ['Your notes too', 'It staggers the drum notes in your running song as well, but never loses one. What you play by hand while the song stands still stays yours.']]),
+     S('THE SHOW', 'Faster song, bigger show', 'pink', 'show', 'I asked if I may do a somersault too. I am screwed to the panel.', [
+        ['From 100 BPM', 'He starts to play around: the sticks twirl, the arms go round like windmills. At 170 there is no holding him.'],
+        ['Every bar another act', 'One arm over his head, the hands swap drums, both arms in a knot. Every fourth bar he turns over behind the kit. He never misses a stroke.'],
+        ['Your notes too', 'It works with the drum notes in your song as well, as soon as the pattern comes round again and he knows what is next.'],
+        ['The tempo', 'It is your song\'s, so the song has to run. On his own he plays slow grooves and behaves.']]),
      S('ONE DRUM', 'Four knobs for the drum you hit last', 'orange', 'knobs', 'The name above them says whose they are. Mine has been P0TI all along. Nobody asked.', [
         ['LEVEL', 'How loud it is.'], ['TUNE', 'Seven semitones up or down.'], ['DAMP', 'A towel on it. It stops sooner.'],
         ['SAG', 'How it gives way. The stroke lands late, the skin starts sharp and sinks, a hard kick drags the hats down for a moment. Not a compressor. Every drum has its own.']]),
