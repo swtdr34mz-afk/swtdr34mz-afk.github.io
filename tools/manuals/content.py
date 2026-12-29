@@ -846,6 +846,43 @@ M['endegelaende'] = manual('endegelaende', 'ENDEGELÄNDE',
     sec_say='No section zoom here: one panel, one instrument. Drag the window bigger.',
     env=None, cc74=False, disclaimer='ENDEGELÄNDE by swtdr34mz. Unofficial and independent: not made, endorsed or supported by Polyend. Polyend Drums is a trademark of Polyend.')
 
+# ======================================================================================================== BADUMTSSS ===
+M['badumtsss'] = manual('badumtsss', 'BADUMTSSS',
+    'A drum kit, and somebody who plays it. The whole window is one pen drawing: hit a drum and it lights up, press GROOVE and he plays. Five kits from real recordings, and a knob for how much he has had.',
+    'Hi. I\'m <b>P0TI</b>. They hired a drummer. He is bald, he is tired, and he has arms. I am trying not to take it personally.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put BADUMTSSS on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Press GROOVE', 'text': 'He plays. Every kit has a groove of its own, the arrows at the top left change the kit while he goes on.', 'img': 'groove'},
+     {'no': 'STEP 3', 'title': 'Fill the glass', 'text': 'PROMILLE, the beer. Drag it up and listen to the kick. Somebody should drive him home.'}],
+    [S('THE KIT', 'Hit something', 'grey', 'kit', 'You click, he hits. Finally a job with less dignity than mine.', [
+        ['Click a drum', 'It plays, and the four knobs in the middle belong to it now. With <kbd>Shift</kbd>: softly.'],
+        ['Edges and middles', 'The snare\'s rim is a rimshot, its shell a stick on the rim. The middle of the ride is the bell. The edge of the hi-hat is open, its pedal is the foot.'],
+        ['It gives way', 'The more SAG, the more the cymbals hang and the drums slump. AGE brings gaffer tape and cracks.']]),
+     S('GROOVE', 'He plays by himself', 'yellow', 'groove', 'A play button and a beer. That is the whole rider.', [
+        ['GROOVE', 'With your song standing still he plays in the kit\'s own tempo. With the song running he follows it, stops with it and waits for it.'],
+        ['Drag the word', 'Pull GROOVE into your song and you have it as MIDI, straight on the grid. PROMILLE does the rest.'],
+        ['PROMILLE', '0.0: sober, he plays what is written. 1.0: every drum has its own clock, the snare is early, the kick stumbles in late, the hats walk almost straight. Above 1.5 the sticks no longer agree and he forgets a stroke now and then.'],
+        ['Your notes too', 'It staggers the drum notes in your running song as well, but never loses one. What you play by hand while the song stands still stays yours.']]),
+     S('ONE DRUM', 'Four knobs for the drum you hit last', 'orange', 'knobs', 'The name above them says whose they are. Mine has been P0TI all along. Nobody asked.', [
+        ['LEVEL', 'How loud it is.'], ['TUNE', 'Seven semitones up or down.'], ['DAMP', 'A towel on it. It stops sooner.'],
+        ['SAG', 'How it gives way. The stroke lands late, the skin starts sharp and sinks, a hard kick drags the hats down for a moment. Not a compressor. Every drum has its own.']]),
+     S('EVERYTHING', 'The whole kit', 'red', 'mix', 'One of us is called HAUDRAUF. It means "hit it". I was called "knob".', [
+        ['AGE', 'NEW, OLD or DEAD: heads, cymbals and tape. The older, the darker.'], ['ROOM', 'The room of the kit. HALL has the big one.'],
+        ['HAUDRAUF', 'The whole kit into the tape: denser, dirtier, hardly louder. He starts to sweat, then to steam.'], ['VOLUME', 'What goes out. It is not part of a kit.']]),
+     S('TOP LEFT', 'The kits', 'teal', 'top', 'DRY, HALL, DARK, HARD, SNAP. In that order I have also been described.', [
+        ['The arrows', 'Through the five kits, then through your own.'], ['The name', 'Click it: the list, save as, the outputs, the groove as a MIDI file.'],
+        ['OUTPUTS', 'SPLIT gives every drum and the room an output of its own, as far as your DAW has switched them on.'], ['THE CUP AND ?', 'A coffee for the maker; this manual and the tooltips.']])],
+    [{'icon': 'hand', 'title': 'Choke a cymbal', 'text': 'Pressure on its key after the stroke: a hand on the metal.'},
+     {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any knob, pick MIDI Learn, move a knob on your controller.'},
+     {'icon': 'save', 'title': 'Your kits', 'text': 'Click the kit\'s name for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, SIZE],
+    [{'icon': 'ear', 'title': 'The notes come late?', 'text': 'SAG and PROMILLE. He is supposed to. For a sober machine: PROMILLE 0.0 and SAG down.'},
+     {'icon': 'ear', 'title': 'GROOVE says WAITS?', 'text': 'He waits for your song. Start it, or press the button twice and he plays alone.'}, SAVEIT],
+    [{'summary': 'The kits', 'rows': [['DRY', 'Big, dull skins in a small dark room. 88 BPM'], ['HALL', 'Slow, in the big room. 76 BPM'], ['DARK', 'Even duller, stickier, full of ghost notes. 78 BPM'], ['HARD', 'Short, deep, rimshots. 94 BPM'], ['SNAP', 'Small and quick, but heavy. 98 BPM']]},
+     {'summary': 'The notes', 'rows': [['36, 35', 'Kick'], ['38', 'Snare'], ['40, 39', 'Rimshot'], ['37', 'Stick on the rim'], ['42', 'Hi-hat closed'], ['60, 54', 'Hi-hat half open'], ['46', 'Hi-hat open'], ['44', 'Hi-hat foot'], ['50, 48', 'High tom'], ['47, 45', 'Mid tom'], ['43', 'Low tom'], ['41', 'Floor tom'], ['49, 55, 57', 'Crash'], ['51, 59', 'Ride'], ['53', 'Bell of the ride'], ['52', 'China']]},
+     {'summary': 'The strokes', 'rows': [['Recordings', 'Free CC0 samples by Karoryfer: Unruly Drums, Big Rusty Drums, Frankensnare'], ['Per drum', 'Up to fourteen strengths, four strokes each, never the same one twice in a row']]}],
+    env=None, cc74=False, sec_text='Drawn by hand, four times over, so it never stands still.', sec_say='No section zoom here. Drag the window bigger. He gets bigger too. Sorry.',
+    save={'signs': [{'icon': 'save', 'title': 'Save as...', 'text': 'Click the kit\'s name, type a name, press Enter. All drum knobs, AGE, ROOM and HAUDRAUF are in it.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best kit in the preset channel on Discord.'}]},
+    disclaimer='BADUMTSSS by swtdr34mz.')
+
 # =================================================================================================== DICHT ===
 M['dicht'] = manual('dicht', 'DICHT',
     'A techno drum machine for a whole track: a giant kick with its own rumble, six more synthesised drums, an FM track with twelve sweet spots, sixteen patterns, a song view and a mixer. No samples. Dark, heavy, minimal.',
