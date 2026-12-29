@@ -3236,7 +3236,7 @@ M['gaensehaut'] = manual('gaensehaut', 'GÄNSEHAUT',
         ['CHORALE', 'Hymns: long, plain chords that always find home again.'],
         ['GOSPEL', 'Slow and wide, with sevenths, tones held over and the big lift before home.'],
         ['CANON', 'A real one. The women sing your melody two chords after you, more men after four, while you go on. Keep a steady time and leave a long tone or a rest now and then.'],
-        ['OCTAVE', 'Everything one octave lower.']]),
+        ['OCTAVE', 'What you play sounds one octave lower.']]),
      S('CHORDS + TONES', 'Which chords, which tones', 'teal', 'tones', 'Small words, large effect.', [
         ['CHORDS', 'Three rounds of chords each for CHORALE, GOSPEL and CANON.'],
         ['LEVEL', 'How loud the choir under your melody is.'],
