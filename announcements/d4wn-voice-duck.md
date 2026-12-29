@@ -1,6 +1,4 @@
-<!-- wait: D4WN >14.9 -->
-<!-- area: vst -->
-# D4WN {D4WN}: talk, and the music steps back
+# D4WN 15.0: talk, and the music steps back
 
 You make videos or stream while you play? D4WN takes the music down for you while you speak.
 
