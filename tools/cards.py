@@ -28,6 +28,7 @@ CARDS = {
     "NACHTEULE": ("nachteule.jpg", "swing.png"),
     "KLAPPERSCHLANGE": ("klapperschlange.jpg", "two.png"),
     "WUESTENWIND": ("wuestenwind.jpg", "play.png"),
+    "GAENSEHAUT": ("gaensehaut.jpg", "play.png"),
     "MOLLOCH": ("molloch.jpg", "plays.png"),
     "BRUMMBAER": ("brummbaer.jpg", "play.png"),
     "WINDBEUTEL": ("windbeutel.jpg", "play.png"),
@@ -76,7 +77,7 @@ def newest_panel(repo):
 
 
 # the whole panel, not its top left: long racks whose name stands at the far right, and fronts of nearly 16:9
-WHOLE = {"molloch.jpg", "brummbaer.jpg", "windbeutel.jpg", "luftgitarre.jpg", "engelbert.jpg", "saitensprung.jpg", "doedel.jpg", "droehnt.jpg", "peter-maier.jpg", "hatschi.jpg", "trauerkloss.jpg", "klapperschlange.jpg", "wuestenwind.jpg", "pequod.jpg", "heisse-luft.jpg", "durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg", "pustekuchen.jpg", "heilandzack.jpg", "heiligs-blechle.jpg", "fluegelschlag.jpg", "grain-piano-vst.jpg", "kornkreis.jpg"}
+WHOLE = {"gaensehaut.jpg", "molloch.jpg", "brummbaer.jpg", "windbeutel.jpg", "luftgitarre.jpg", "engelbert.jpg", "saitensprung.jpg", "doedel.jpg", "droehnt.jpg", "peter-maier.jpg", "hatschi.jpg", "trauerkloss.jpg", "klapperschlange.jpg", "wuestenwind.jpg", "pequod.jpg", "heisse-luft.jpg", "durst.jpg", "superlova.jpg", "yr-1998.jpg", "oase.jpg", "pilsner-23.jpg", "unfassbar-m.jpg", "nachteule.jpg", "pustekuchen.jpg", "heilandzack.jpg", "heiligs-blechle.jpg", "fluegelschlag.jpg", "grain-piano-vst.jpg", "kornkreis.jpg"}
 
 
 def card(png, whole=False):
