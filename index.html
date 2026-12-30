@@ -524,6 +524,30 @@
   .mile[hidden]{display:none}
   .mile b{color:var(--cyan);text-shadow:0 0 14px #00f6ff}
   .mile small{font:500 11px var(--mono);letter-spacing:.08em;color:var(--muted)}
+  /* the million: a party of the plugins (script: "the million") */
+  .mill{position:relative;overflow:hidden;margin-top:18px;padding:30px 18px 20px;border:1px solid #ffb84a;text-align:center;font-family:var(--mono);isolation:isolate;
+        background:radial-gradient(70% 90% at 50% 0,#ffb84a24,#0000 70%),radial-gradient(50% 80% at 0 100%,#00f6ff1c,#0000 70%),radial-gradient(50% 80% at 100% 100%,#ff3b1422,#0000 70%),#050505;box-shadow:0 0 46px #ffb84a30,inset 0 0 40px #ffb84a12}
+  .mill[hidden]{display:none}
+  .mill canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+  .mnum{display:flex;justify-content:center;align-items:center;font:800 min(12.4vw,104px)/1 var(--mono);color:#ffe7bd;text-shadow:0 0 .22em #ffb84a,0 0 .6em #ff8a1e88}
+  .mnum i{font-style:normal;width:.34em;margin:0 .07em 0 -.12em;transform:translateY(.04em)}.mnum span{width:.58em}
+  .mnum button{all:unset;cursor:pointer;width:.8em;height:.8em;margin:0 .025em;border-radius:50%;-webkit-tap-highlight-color:transparent}
+  .mnum button:focus-visible{outline:2px solid #ffe7bd}
+  .mnum svg{display:block;width:100%;height:100%;overflow:visible}
+  .mnum .arc{stroke-dasharray:0 300;transition:stroke-dasharray 1.1s cubic-bezier(.3,.1,.2,1)}.mnum .cap{transform:rotate(-135deg);transform-origin:50px 50px;transition:transform 1.1s cubic-bezier(.3,.1,.2,1)}
+  .mnum .up .arc{stroke-dasharray:216.8 300}.mnum .up .cap{transform:rotate(135deg)}
+  .mill h3{margin:14px 0 0;font:800 clamp(15px,2.4vw,24px) var(--mono);letter-spacing:.3em;padding-left:.3em;color:#fff}
+  .mill .say{min-height:3.05em;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .8em;margin:8px auto 4px;max-width:1060px;font:600 clamp(13px,1.6vw,17px)/1.5 var(--mono);color:#e9ddc8}
+  .mill .say b{color:#ffb84a}.mill .say small{font-size:.82em;color:#a08a63}.mill .say em{font-style:normal;color:var(--cyan);opacity:0}.mill .say em.hit{opacity:1;animation:mhit .32s ease-out}
+  @keyframes mhit{0%{transform:scale(2.1) rotate(-5deg);opacity:0}100%{transform:none;opacity:1}}
+  .mguests{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;padding-top:20px}
+  .mguests a{position:relative;display:block;aspect-ratio:16/10;border:1px solid #4a3a1c;background:#111;transition:transform .35s cubic-bezier(.3,1.7,.5,1),border-color .3s,box-shadow .3s;animation:mbob .96s ease-in-out infinite alternate;animation-delay:var(--d)}
+  .mguests img{width:100%;height:100%;object-fit:cover;display:block;opacity:.72;transition:opacity .3s}
+  .mguests a::before{content:"";position:absolute;left:var(--x);bottom:calc(100% - 3px);width:22px;height:22px;transform:rotate(var(--r));clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(-28deg,var(--h) 0 4px,#fff 4px 6px)}
+  .mguests a.on{transform:translateY(-7px) scale(1.12);border-color:#ffb84a;box-shadow:0 0 22px #ffb84a88;z-index:2}.mguests a.on img,.mguests a:hover img{opacity:1}
+  @keyframes mbob{from{translate:0 0;rotate:-1.2deg}to{translate:0 -4px;rotate:1.2deg}}
+  @media (max-width:699px){.mill{padding:24px 12px 16px}.mguests{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 8px}.mill .say{min-height:6.2em}.mguests a::before{width:16px;height:16px}}
+  @media (prefers-reduced-motion:reduce){.mguests a,.mill .say em.hit{animation:none}}
   /* ---------- newest releases ticker (no longer shown) ---------- */
   .ticker{align-self:stretch;margin:-62px -20px 6px;position:relative;overflow:hidden;border-block:1px solid #0d2224;background:#020607cc;
           -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -875,6 +899,7 @@
     <div><b>FREE</b><span>For all</span></div>
   </div>
   <div class="mile" id="mile" hidden><span>&#9733;</span><span><b id="mile-n">500,000</b> DOWNLOADS</span><span>&#9733;</span><small>Thank you. Every single one of them.</small></div>
+  <div class="mill" id="mill" hidden></div>
 </section>
 
 <section id="p0rt4l">
@@ -3776,6 +3801,77 @@
 }
 </script>
 <script>
+/* the million: from 1,000,000 downloads to 1,100,000 the small line about the last hundred thousand is a party of the plugins. The six zeros are knobs,
+   the plugins tell what is going on, and BADUMTSSS plays the rimshot. To look at it earlier or later: ?million */
+function milestone(total) {
+  const m = document.getElementById('mile'), big = document.getElementById('mill'); if (!m) return;
+  const k = Math.floor(total / 1e5) * 1e5, party = k === 1e6 || new URLSearchParams(location.search).has('million');
+  if (total >= 5e5) { document.getElementById('mile-n').textContent = k.toLocaleString('en-US'); m.hidden = party; }
+  if (!party) { big.hidden = true; return; }
+  if (big.childElementCount) { big.hidden = false; return; }
+  const GUESTS = [   // name, what it means, what it is up to
+    ["HEULSUSE", "crybaby", "is crying. Tears of joy, for once."],
+    ["TÜRSTEHER", "bouncer", "is on the door. Not on the list? A million people said that."],
+    ["OBERBÜRGERMEISTER", "lord mayor", "is giving a speech. Twelve voices, no pause, no end."],
+    ["SCHLUCKAUF", "hiccups", "would like to thank a mil- a mil- a mil- a lot of people."],
+    ["DÖDEL", "dimwit", "brought the bagpipes. Nobody asked for bagpipes."],
+    ["PILSNER-23", "beer", "is empty. DURST, the thirsty one, saw nothing."],
+    ["PAPAGEI", "parrot", "has news: One million! One million! One million!"],
+    ["HATSCHI", "achoo", "sneezed on the cake. Bless you. All of you."],
+    ["GÄNSEHAUT", "goosebumps", "sang Happy Birthday with 103 people. It is nobody's birthday."],
+    ["LUFTGITARRE", "air guitar", "played the solo of its life. Nobody saw the guitar."],
+    ["GELENKBUSFAHRER", "bendy bus driver", "takes everybody home later. The bus bends. So does the driver."]];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const knob = i => `<button type="button" aria-label="Knob ${i + 1} of 6: turn it"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#3a2a10" stroke-width="6" stroke-dasharray="216.8 300" transform="rotate(135 50 50)"/>
+    <circle class="arc" cx="50" cy="50" r="46" fill="none" stroke="#ffc562" stroke-width="6" transform="rotate(135 50 50)" style="filter:drop-shadow(0 0 5px #ff9a2e)"/>
+    <ellipse cx="50" cy="56" rx="36" ry="35" fill="#000" opacity=".7"/><circle cx="50" cy="50" r="36" fill="url(#mk1)"/>
+    <g class="cap"><circle cx="50" cy="50" r="33.5" fill="none" stroke="#07080a" stroke-width="5" stroke-dasharray="2.6 2.6"/><path d="M50 17V34" stroke="#fff3da" stroke-width="5" stroke-linecap="round"/></g>
+    <circle cx="50" cy="50" r="26" fill="url(#mk2)" opacity=".95"/><path d="M29 40A24 24 0 0 1 58 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".28"/></svg></button>`;
+  const K = [0, 1, 2, 3, 4, 5].map(knob);
+  big.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mk1" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#6b7077"/><stop offset=".4" stop-color="#2a2d31"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+    <radialGradient id="mk2" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="#565b61"/><stop offset=".55" stop-color="#23262a"/><stop offset="1" stop-color="#111315"/></radialGradient></defs></svg><canvas aria-hidden="true"></canvas>
+    <div class="mnum" role="group" aria-label="1,000,000"><span>1</span><i>,</i>${K.slice(0, 3).join('')}<i>,</i>${K.slice(3).join('')}</div>
+    <h3>DOWNLOADS. THANK YOU.</h3><p class="say"></p><div class="mguests"></div>`;
+  const say = big.querySelector('.say'), row = big.querySelector('.mguests'), knobs = [...big.querySelectorAll('.mnum button')];
+  // the guests: their pictures come from their own cards, so they are always the current ones
+  const card = n => [...document.querySelectorAll('article.card')].find(c => !c.closest('#new') && c.querySelector('h3') && c.querySelector('h3').firstChild.textContent.trim() === n);
+  const seat = n => { const c = card(n), im = c && c.querySelector('.shot img'); if (!im) return null; const a = document.createElement('a'), i = row.childElementCount;
+    a.href = '#' + (c.id || c.closest('section').id); a.title = n; a.innerHTML = '<img alt="">'; a.firstChild.src = im.getAttribute('src'); a.firstChild.alt = n;
+    a.addEventListener('click', e => { e.preventDefault(); const sh = c.closest('.shelf'); if (sh && sh.setOpen) sh.setOpen(true); c.scrollIntoView({block: 'center', behavior: 'instant'}); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1700); });
+    a.style.cssText = `--d:${-(i * .37 % 1.9).toFixed(2)}s;--x:${[12, 58, 30, 66, 20, 48][i % 6]}%;--r:${[-14, 11, -6, 17, 4, -19][i % 6]}deg;--h:${['#ff3b14', '#00c8d8', '#ffb84a', '#ff7a66'][i % 4]}`; row.append(a); return a; };
+  const guests = GUESTS.map(([n, w, t]) => [n, t, seat(n), w]).filter(g => g[2]), drum = seat('BADUMTSSS');
+  const paper = big.querySelector('canvas'), ctx = paper.getContext('2d'); let bits = [], raf = 0, last = 0;
+  // confetti: paper, small knobs and piano keys
+  const fall = t => { const dt = Math.min(.04, (t - last) / 1000 || .016), W = big.clientWidth, H = big.clientHeight, q = Math.min(2, devicePixelRatio || 1); last = t;
+    if (paper.width !== Math.round(W * q) || paper.height !== Math.round(H * q)) { paper.width = Math.round(W * q); paper.height = Math.round(H * q); }
+    ctx.setTransform(q, 0, 0, q, 0, 0); ctx.clearRect(0, 0, W, H); bits = bits.filter(b => b.y < H + 20);
+    for (const b of bits) { b.vy += 420 * dt; b.vx *= 1 - 1.3 * dt; b.vy *= 1 - 1.7 * dt; b.x += (b.vx + Math.sin(t / 300 + b.a) * 22) * dt; b.y += b.vy * dt; b.a += b.w * dt;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+      if (b.k === 1) { ctx.fillStyle = '#23262a'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, 7); ctx.fill(); ctx.strokeStyle = b.c; ctx.lineWidth = 1.6; ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -1); ctx.lineTo(0, -5); ctx.stroke(); }
+      else if (b.k === 2) { ctx.fillStyle = b.c === '#fff' ? '#f4efe4' : '#111'; ctx.fillRect(-2.5, -9, 5, 18); ctx.strokeStyle = '#777'; ctx.lineWidth = .6; ctx.strokeRect(-2.5, -9, 5, 18); }
+      else { ctx.scale(1, Math.cos(b.a * 2.3)); ctx.fillStyle = b.c; ctx.fillRect(-4, -2.6, 8, 5.2); }
+      ctx.restore(); }
+    raf = bits.length ? requestAnimationFrame(fall) : 0; };
+  const pop = (x, y, n, v) => { if (calm) return; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.3, s = v * (.35 + Math.random());
+      bits.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, a: Math.random() * 6, w: (Math.random() - .5) * 11, k: Math.random() < .13 ? 1 : Math.random() < .13 ? 2 : 0, c: ['#ffb84a', '#ff3b14', '#00f6ff', '#fff', '#ff7a66'][Math.floor(Math.random() * 5)]}); }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(fall); } };
+  const mid = e => { const a = e.getBoundingClientRect(), b = big.getBoundingClientRect(); return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2]; };
+  knobs.forEach(b => b.addEventListener('click', () => { b.classList.toggle('up'); if (b.classList.contains('up')) setTimeout(() => pop(...mid(b), 26, 420), calm ? 0 : 900); }));
+  let i = -1, seen = false, t = 0, t2 = 0;
+  const next = j => { clearTimeout(t); clearTimeout(t2); i = j === undefined ? (i + 1) % guests.length : j; const [n, x, a, w] = guests[i];
+    row.querySelectorAll('.on').forEach(e => e.classList.remove('on')); a.classList.add('on'); say.innerHTML = '<span><b></b> <small></small> <span></span></span> <em>ba-dum-tsss</em>'; say.querySelector('b').textContent = n; say.querySelector('small').textContent = `(${w})`; say.querySelector('span span').textContent = x;
+    t2 = setTimeout(() => { say.querySelector('em').classList.add('hit'); if (drum) { drum.classList.add('on'); pop(...mid(drum), 12, 300); } }, 2500);
+    t = setTimeout(() => { if (seen && !document.hidden) next(); else i--, t = 0; }, 5400); };
+  guests.forEach(([, , a], j) => a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') next(j); }));
+  big.hidden = false; let began = false;
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (!seen) return;
+    if (!began) { began = true; knobs.forEach((b, k) => setTimeout(() => b.classList.add('up'), 250 + k * 170));
+      setTimeout(() => { const W = big.clientWidth, H = big.clientHeight; pop(W * .12, H, 80, 900); pop(W * .88, H, 80, 900); pop(W / 2, H * .3, 60, 520); }, 2200); next(); }
+    else if (!t) next(); }, {threshold: .35}).observe(big);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && seen && !t) next(); });
+}
+</script>
+<script>
 {
   /* Fills in the newest version of every project from releases.json,
      which a GitHub Action refreshes every hour. */
@@ -3938,7 +4034,7 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
       }
       // all downloads of all synths together
       const total = Object.values(data.repos).reduce((a, r) => a + (r.downloads ? r.downloads.main + r.downloads.mpc : 0), 0);
-      { const m = document.getElementById('mile'); if (m && total >= 500000) { const k = Math.floor(total / 100000) * 100000; document.getElementById('mile-n').textContent = k.toLocaleString('en-US'); m.hidden = false; } }
+      milestone(total);
       const tb = document.getElementById('dl-total');
       if (tb && total > 0) {
         tb.dataset.count = total;
@@ -4001,7 +4097,7 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
           }
           renderLive(d);
           const total = Object.values(d.repos).reduce((a, c) => a + c.main + c.mpc, 0);
-          { const m = document.getElementById('mile'); if (m && total >= 500000) { const k = Math.floor(total / 100000) * 100000; document.getElementById('mile-n').textContent = k.toLocaleString('en-US'); m.hidden = false; } }
+          milestone(total);
           const tb = document.getElementById('dl-total');
           const old = tb ? +(tb.dataset.count || 0) : 0;
           if (!tb || total <= old) return;          // never counts backwards
