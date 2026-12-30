@@ -1,6 +1,4 @@
-<!-- wait: D4WN >15.6 -->
-<!-- area: vst -->
-# D4WN {D4WN}: IDEA plays rock now, and you can just type
+# D4WN 15.7: IDEA plays rock now, and you can just type
 
 - **Type what you want.** "punk drums and bass, 8 bars", "sad grunge chords in e minor", "metal drums 160 bpm", then Enter. The tags are still there and light up while you type.
 - **Guitar music:** Rock, Hard Rock, Indie Rock, Punk, Grunge, Metal, Metalcore, Stoner Rock. Power chords, palm mutes, gallops, breakdowns. With LUFTGITARRE, BRUMMBÄR and BADUMTSSS installed, it plays them.
