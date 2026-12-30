@@ -745,11 +745,10 @@
   },
   "1587761437143732285": {
    "channel": "1587761437143732285",
-   "fixed": false,
+   "fixed": true,
    "issue": 507,
    "last": "1587761947917557885",
-   "user": null,
-   "waiting": true
+   "user": null
   }
  }
 }
