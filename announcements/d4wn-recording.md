@@ -1,6 +1,4 @@
-<!-- wait: D4WN >15.5 -->
-<!-- area: vst -->
-# D4WN {D4WN}: record in a loop, and your notes sit where you played them
+# D4WN 15.6: record in a loop, and your notes sit where you played them
 
 - **Notes on time.** Recorded MIDI notes landed late, with a count-in at the start of the song a whole 16th. Fixed. If you had moved them by hand in SETUP, set that back to 0.
 - **Record in a loop, as long as you like.** Kick and snare first, hats in the next round, all in the one clip. Stop, press REC again later and play on top: no second clip, nothing replaced. On a drum track with steps your hits become steps.
