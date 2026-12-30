@@ -1,6 +1,4 @@
-<!-- wait: D4WN 15.1 -->
-<!-- area: vst -->
-# D4WN {D4WN}: grab the playhead
+# D4WN 15.1: grab the playhead
 
 The playhead is yours now, take it with the mouse.
 
