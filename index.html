@@ -531,10 +531,11 @@
   .mill canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
   .mnum{display:flex;justify-content:center;align-items:center;font:800 min(11.6vw,104px)/1 var(--mono);color:#ffe7bd;text-shadow:0 0 .22em #ffb84a,0 0 .6em #ff8a1e88}
   .mnum i{font-style:normal;width:.34em;margin:0 .07em 0 -.12em;transform:translateY(.04em)}.mnum span{width:.58em}
-  .mnum button{all:unset;cursor:pointer;width:.88em;height:.88em;margin:0 .02em;border-radius:50%;-webkit-tap-highlight-color:transparent}
+  .mnum button{all:unset;position:relative;cursor:pointer;width:.88em;height:.88em;margin:0 .02em;border-radius:50%;-webkit-tap-highlight-color:transparent}
   .mnum button:focus-visible{outline:2px solid #ffe7bd}
-  .mnum button i{display:block;width:100%;height:100%;margin:0;border-radius:50%;background:url(img/million-knobs.webp) 0 0/600% 100%;transform:rotate(calc(-250deg + var(--t,0)*1turn));transition:transform 1.25s cubic-bezier(.25,.1,.15,1)}
-  .mnum button{filter:drop-shadow(0 .03em .05em #000) drop-shadow(0 0 .12em #ffb84a66)}.mnum button.up i{transform:rotate(calc(var(--t,0)*1turn))}
+  .mnum button i{position:absolute;inset:0;width:auto;margin:0;transform:none;background:url(img/million-knobs.webp) 0 0/600% 200%}
+  .mnum button .t{--a:0deg;transform:rotate(calc(var(--a) - 250deg + var(--t,0)*1turn));transition:transform 1.25s cubic-bezier(.25,.1,.15,1)}.mnum button .p{--a:135deg}
+  .mnum button{filter:drop-shadow(0 .03em .05em #000) drop-shadow(0 0 .12em #ffb84a66)}.mnum button.up .t{transform:rotate(calc(var(--a) + var(--t,0)*1turn))}
   .mill h3{margin:14px 0 0;font:800 clamp(15px,2.4vw,24px) var(--mono);letter-spacing:.3em;padding-left:.3em;color:#fff}
   .mill .say{min-height:3.05em;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .8em;margin:8px auto 4px;max-width:1060px;font:600 clamp(13px,1.6vw,17px)/1.5 var(--mono);color:#e9ddc8}
   .mill .say b{color:#ffb84a}.mill .say small{font-size:.82em;color:#a08a63}.mill .say em{font-style:normal;color:var(--cyan);opacity:0}.mill .say em.hit{opacity:1;animation:mhit .32s ease-out}
@@ -3821,9 +3822,10 @@ function milestone(total) {
     ["LUFTGITARRE", "air guitar", "played the solo of its life. Nobody saw the guitar."],
     ["GELENKBUSFAHRER", "bendy bus driver", "takes everybody home later. The bus bends. So does the driver."]];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // six real knobs, cut out of the pictures of the plugins (img/million-knobs.webp, side by side)
-  const FROM = ['DÖDEL', 'DRÖHNT', 'TIMEZONE', 'PETER MAIER', 'GÄNSEHAUT', 'MOLLOCH'];
-  const knob = i => `<button type="button" title="The knob of ${FROM[i]}" aria-label="The knob of ${FROM[i]}: turn it"><i style="background-position:${i * 20}% 0"></i></button>`;
+  // six real knobs, a synth and an instrument in turn (img/million-knobs.webp: the knobs side by side, below them the pointers of the synths).
+  // As in the plugins: on a synth only the pointer turns and the light stays; [x, y]: the middle of its cap in per cent
+  const FROM = [['PROBLEM 6', [50.0, 38.37]], ['DRÖHNT'], ['F1VE', [50.18, 46.7]], ['GÄNSEHAUT'], ['TREEGONE', [50.0, 36.48]], ['DÖDEL']];
+  const knob = i => { const [n, c] = FROM[i]; return `<button type="button" title="The knob of ${n}" aria-label="The knob of ${n}: turn it"><i ${c ? '' : 'class="t" '}style="background-position:${i * 20}% 0"></i>${c ? `<i class="t p" style="background-position:${i * 20}% 100%;transform-origin:${c[0]}% ${c[1]}%"></i>` : ''}</button>`; };
   const K = [0, 1, 2, 3, 4, 5].map(knob);
   big.innerHTML = `<canvas aria-hidden="true"></canvas>
     <div class="mnum" role="group" aria-label="1,000,000"><span>1</span><i>,</i>${K.slice(0, 3).join('')}<i>,</i>${K.slice(3).join('')}</div>
