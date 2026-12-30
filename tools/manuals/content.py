@@ -3259,7 +3259,7 @@ M['molloch'] = manual('molloch', 'MOLLOCH',
      S('THE KEYS', 'How it is played', 'orange', 'keys', 'Twelve ways to touch a guitar. The low keys C0 to B0 do the same as a click.', [
         ['OPEN, MUTE, DEAD', 'C0, C#0 and E0. Tap the key and it stays. Hold it while you play and it goes back when you let go.'],
         ['NECK, BRIDGE', 'D0 and D#0: the pickup. Neck is round, for single notes. Bridge has teeth, for chords and for low notes that growl.'],
-        ['SLIDE', 'F0. Play a note, hold F0, play the next one: the finger slides there, fret by fret, without a new pick. Chords slide too. A click leaves it on.'],
+        ['SLIDE', 'F0. Play a note, hold F0, play the next one: the finger slides there, fret by fret, without a new pick. Chords slide too. With the sustain pedal down the chord rings on and the slide moves over it. A click leaves it on.'],
         ['RING, STOP', 'F#0: everything rings on. G0: the hand stops all strings.'],
         ['DOWN, UP', 'G#0 and A0: what rings slides down or up the neck and ends.'],
         ['KNOCK, SCRATCH', 'A#0: knuckles on the wood. B0: the pick over dead strings. The key below C0 drags the pick along a string.']]),
@@ -3282,6 +3282,7 @@ M['molloch'] = manual('molloch', 'MOLLOCH',
         ['SYNC, MONO', 'SYNC: in time with the song. MONO: louder and quieter, as an amp does it. Off: it wanders from side to side.']]),
      S('AMP', 'The amp', 'orange', 'amp', 'Every knob has a heating coil. It is the only warmth in here.', [
         ['DRIVE', 'A drive pedal in front of the amp. The first third brings it in, in the middle chords hang on and sing, up there it growls.'],
+        ['TONE', 'The fader beside DRIVE, a heating coil pulled straight. Up it bites, down it is dark and warm. It colours the drive alone: in the middle nothing changes, and without DRIVE it sits there for the looks.'],
         ['BASS, MIDDLE, TREBLE', 'In the centre they change nothing.']]),
      S('DELAY', 'The echo', 'yellow', 'delay', 'It says everything again, only darker. I know the type.', [
         ['REPEATS', 'How often the echo comes back.'], ['LEVEL', 'How loud it is.'], ['1/2 T', 'How long it takes, as a note value of the song. Click for the list.']]),
@@ -3306,7 +3307,7 @@ M['molloch'] = manual('molloch', 'MOLLOCH',
      {'icon': 'ear', 'title': 'Still muted?', 'text': 'A tapped low key stays. Tap C0 for open strings.'}],
     [{'summary': 'The sounds', 'rows': [['INIT', 'The guitar as it was recorded, with a little hall. Start here'], ['LAST CALL', 'DRIVE in the middle, echo in half note triplets, a hall'], ['DROWNED', 'The neck pickup, slowly breathing, under a lot of water'], ['UNDERTOW', 'The bridge pickup and a lot of DRIVE, for low riffs and palm mutes']]},
      {'summary': 'The engine', 'rows': [['The strings', 'A real guitar with three single coils, tuned down to C, recorded for this plugin: neck and bridge pickup, palm mutes, slides from fret to fret, the pick over dead strings and along one'], ['The slides', 'A recorded finger over one to seven frets, up and down. It gets quicker when you do'], ['Calculated', 'The pickup places in between, the pedal, the amp, the tremolo, the echo and the hall'], ['The letters', 'Barlow, SIL Open Font License']]}],
-    env=None, cc74=False, sec_text='The guitar on top, a strip of film, twelve keys, nineteen knobs, two eyes.', sec_say='Its eyes follow what you play. Mine follow the clock.',
+    env=None, cc74=False, sec_text='The guitar on top, a strip of film, twelve keys, nineteen knobs, a fader, two eyes.', sec_say='Its eyes follow what you play. Mine follow the clock.',
     save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'Type a name, press Enter: the sound is yours and stays through every update.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
     disclaimer='MOLLOCH by swtdr34mz.')
 
