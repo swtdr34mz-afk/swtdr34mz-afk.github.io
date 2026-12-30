@@ -1,6 +1,4 @@
-<!-- wait: D4WN >15.1 -->
-<!-- area: vst -->
-# D4WN {D4WN}: your own templates
+# D4WN 15.2: your own templates
 
 You build the same setup for every new song? Do it once more, then never again.
 
