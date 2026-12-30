@@ -1,6 +1,4 @@
-<!-- wait: D4WN >15.2 -->
-<!-- area: vst -->
-# D4WN {D4WN}: pictures for all your plugins
+# D4WN 15.3: pictures for all your plugins
 
 Rest the mouse on any plugin and you see its panel before you load it. So far that worked with my plugins only, now it works with everybody else's too.
 
