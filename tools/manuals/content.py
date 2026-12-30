@@ -3358,6 +3358,7 @@ M['gaensehaut'] = manual('gaensehaut', 'GÄNSEHAUT',
      S('THE DISPLAY', 'The sound', 'grey', 'display', 'A name, two arrows, a save button.', [
         ['The name', 'Click it for the whole list, the arrows step through it. While you turn a knob it shows the value.'],
         ['In the same menu', 'Who gives the chords for FOLLOW, you or the choir, and where the melody begins.'],
+        ['CLEAR, DARK', 'In the same menu, under SOUND. Clear is how it starts. Dark takes the highs back, for a choir that stands behind an organ like HEILANDZACK.'],
         ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.']])],
     [{'icon': 'hand', 'title': 'You are the conductor', 'text': 'Bind the chords of the left hand and the choir glides from one to the next. Strike them again and it begins anew.'},
      {'icon': 'hand', 'title': 'Draw a curve', 'text': 'The mod wheel lifts the rise. CC 11 is the conductor\'s hand: the whole choir gets louder and softer with it.'},
