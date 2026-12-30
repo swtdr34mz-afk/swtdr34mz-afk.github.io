@@ -3427,7 +3427,7 @@ M['luftgitarre'] = manual('luftgitarre', 'LUFTGITARRE',
         ['The switch', 'Neck, middle, bridge and the two places in between.']]),
      S('THE PEARL BLOCKS', 'How it is played', 'yellow', 'pearl', 'Ten ways to touch a string. The low keys C0 to B0 do the same as a click.', [
         ['OPEN, MUTE, DEAD', 'C0, C#0 and E0. Tap the key and it stays. Hold it while you play and it goes back when you let go.'],
-        ['SLIDE', 'F0. Play a note, hold F0, play the next one: the finger slides there, fret by fret, without a new pick. Chords slide too. A click leaves it on.'],
+        ['SLIDE', 'F0. Play a note, hold F0, play the next one: the finger slides there, fret by fret, without a new pick. Chords slide too. With the sustain pedal down the chord rings on and the slide moves over it. A click leaves it on.'],
         ['RING, STOP', 'F#0: everything rings on. G0: the hand stops all strings.'],
         ['DOWN, UP', 'G#0 and A0: what rings slides down or up the neck and ends.'],
         ['KNOCK, SCRATCH', 'A#0: knuckles on the wood. B0: the pick over dead strings. The key below C0 drags the pick along a string.']]),
