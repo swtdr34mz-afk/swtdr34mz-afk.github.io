@@ -748,7 +748,8 @@
    "fixed": false,
    "issue": 507,
    "last": "1587761947917557885",
-   "user": null
+   "user": null,
+   "waiting": true
   }
  }
 }
