@@ -16,7 +16,7 @@ Every new card and every release that touches a card follows these rules, so all
 - **`data-cat` puts the card on its shelf** on the main page (`synth`, `drum`, `instrument`; effects go into `#fx`, tools into
   `#tools`). Just add the card on top of the one grid in `#vst`; `tools/split_pages.py` makes the shelves, their numbers and buttons.
   `data-pin="1"` to `"4"` gives a card a fixed place at the front of its shelf; behind those: newest release first.
-- **NEW THIS WEEK** (the neon sign below P0RT4L): `tools/split_pages.py` copies the cards of the eight newest plugins (VST, FX, tools; by
+- **NEW** (the neon sign below P0RT4L; the word beside NEW changes: Spanish, Japanese, Russian, Korean, Arabic, Chinese): `tools/split_pages.py` copies the cards of the eight newest plugins (VST, FX, tools; by
   first release, updates do not count) when the site is built. Nothing to do for a new card.
   On the phone (below 700 px) the row drives on by itself every 5.5 s; a touch holds it 5 s, a swipe 9 s, a button for good. It slides with animations off on the phone too (wanted).
   **HEULSUSE is a synth** (decided 27 Dec 2026): `synth` here, Synths in `tools/manuals/gen_index.py`, SYNTH in D4WN. Don't move it back.

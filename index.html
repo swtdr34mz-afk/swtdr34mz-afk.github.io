@@ -154,7 +154,7 @@
   .cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px}
   .cfoot .dls{margin:0}
   .cfoot .dls{display:none}   /* no download counts on the cards (only the total at the top) */
-  /* ...except on the instrument cards and under NEW THIS WEEK: there each card shows its own count */
+  /* ...except on the instrument cards and under NEW: there each card shows its own count */
   article.card[data-cat="instrument"] .cfoot .dls,#new article.card .cfoot .dls{display:block}
   .more{display:flex;gap:18px;margin-left:auto}
   .more .lnk{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid #00f6ff55;padding:2px 0;transition:all .2s}
@@ -486,9 +486,8 @@
   .nhead{display:flex;align-items:center;gap:clamp(14px,2vw,30px);margin-bottom:clamp(20px,2.4vw,34px)}
   .nhead h2{margin:0;font:800 clamp(24px,4vw,38px) var(--mono);letter-spacing:.06em}
   .nhead h2.lit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .nword{display:block;height:auto;width:min(100%,640px);flex:0 1 auto;min-width:0;overflow:visible}
+  .nword{display:block;height:auto;width:min(100%,560px);flex:0 1 auto;min-width:0;overflow:visible}
   .nhead p{margin:0 0 0 auto;color:#a59389;font-size:14px;text-align:right}
-  .nkan{flex:none;display:block;width:clamp(38px,3.6vw,54px);height:auto;overflow:visible}
   .nled{margin:clamp(18px,2.2vw,30px) 0 0;padding:9px 0;overflow:hidden;background:#020304;border:1px solid #2a1c18;box-shadow:inset 0 0 18px #000,inset 0 1px 0 #ffffff0a}
   .nled div{display:inline-flex;white-space:nowrap;font:800 22px/26px var(--mono);letter-spacing:.12em;color:#ff6a3c;text-shadow:0 0 9px #ff3b14aa;
     -webkit-mask:radial-gradient(circle at center,#000 60%,#0000 84%) 0 0/3px 3px;mask:radial-gradient(circle at center,#000 60%,#0000 84%) 0 0/3px 3px;animation:nled 46s linear infinite}
@@ -503,7 +502,7 @@
   #new .tags span{border-color:#4d3027;color:#f3c3ae}#new .card p.cred{color:#b0745f}
   #new article.card:nth-child(9){display:none}
   @media (max-width:1339px){#new .grid.plugins{grid-template-columns:repeat(3,minmax(0,1fr))}#new article.card:nth-child(9){display:flex}}
-  @media (max-width:1019px){#new .grid.plugins{grid-template-columns:repeat(2,minmax(0,1fr))}#new article.card:nth-child(9){display:none}.nhead p{display:none}.nkan{margin-left:auto}}
+  @media (max-width:1019px){#new .grid.plugins{grid-template-columns:repeat(2,minmax(0,1fr))}#new article.card:nth-child(9){display:none}.nhead p{display:none}}
   .npips{display:none}
   @media (max-width:699px){#new{padding-left:10px;padding-right:10px;--in:27px}
     .npips{display:flex;justify-content:center;gap:8px;margin:-2px 0 16px}
@@ -4034,7 +4033,7 @@ document.addEventListener('click', e => {
 });
 </script>
 <script>
-/* NEW THIS WEEK: the neon sign. Four tubes around the cards and the letters, drawn to the size of the box; they light up when the sign
+/* NEW: the neon sign. Four tubes around the cards and the letters, drawn to the size of the box; they light up when the sign
    comes into view, and now and then one of them flickers: at a random moment, never on a beat */
 (() => {
   const box = document.querySelector('.nbox'); if (!box) return;
@@ -4067,21 +4066,31 @@ document.addEventListener('click', e => {
       + end(m, y2 - g, 0, 1, 1, 0) + end(m, y2 + g, 0, -1, 1, 0) + end(R, y1 - g, 0, 1, -1, 0) + end(R, y1 + g, 0, -1, -1, 0);
     if (lit) svg.querySelectorAll('.on').forEach(e => e.setAttribute('opacity', 1));
   }
-  // the letters: bent tubes, 40 wide, 56 high
-  const G = {N: [44, 'M0 56V0L40 56V0'], E: [36, 'M36 0H8L0 8V48L8 56H36', 'M9 28H31'], W: [54, 'M0 0L11 56L25 20L39 56L50 0'], T: [40, 'M0 0H40', 'M20 9V56'], H: [40, 'M0 0V56', 'M40 0V56', 'M9 28H31'], I: [2, 'M1 0V56'],
-    S: [38, 'M38 0H8L0 8V20L8 28H30L38 36V48L30 56H0'], K: [38, 'M0 0V56', 'M37 0L9 28L38 56'], P: [38, 'M0 56V0H30L38 8V23L30 31H9'], L: [34, 'M0 0V48L8 56H34'], U: [40, 'M0 0V48L8 56H32L40 48V0'], G: [40, 'M40 8L32 0H8L0 8V48L8 56H32L40 48V32H24']};
-  const h = box.querySelector('h2'), words = h.textContent.trim().split(/\s+/), wd = document.createElementNS(NS, 'svg');
-  if ([...words.join('')].every(c => G[c])) {
-    let x = 0, o = ''; const move = (d, dx) => d.replace(/([MLHV])([\d.]+)(?: ([\d.]+))?/g, (_, k, a, b) => k === 'V' ? k + a : k + (+a + dx) + (b === undefined ? '' : ' ' + b));
-    words.forEach((t, i) => { for (const c of t) { const [gw, ...ps] = G[c]; o += ps.map(d => tube(move(d, x), i ? CREAM : BLOOD, 4.6, 'l')).join(''); x += gw + 20; } x += 22; });
-    wd.setAttribute('viewBox', `-6 -8 ${x - 42 + 14} 72`); wd.setAttribute('class', 'nword'); wd.setAttribute('aria-hidden', 'true'); wd.innerHTML = o; h.after(wd); h.classList.add('lit');
-  }
+  // the letters: bent tubes, 40 wide, 56 high. NEW stays lit; the sign beside it says it in one language after the other
+  const G = {N: [44, 'M0 56V0L40 56V0'], E: [36, 'M36 0H8L0 8V48L8 56H36', 'M9 28H31'], W: [54, 'M0 0L11 56L25 20L39 56L50 0'], U: [40, 'M0 0V48L8 56H32L40 48V0'], V: [44, 'M0 0L20 56L40 0'],
+    O: [40, 'M8 0H32L40 8V48L32 56H8L0 48V8L8 0'], H: [40, 'M0 0V56', 'M40 0V56', 'M9 28H31'], B: [38, 'M9 28H30L38 36V48L30 56H0V0H28L36 8V20L30 28']};
+  // the scripts of the others as outlines of a hair-thin font (Noto Sans Thin, OFL), so nobody needs the font: Japanese "new arrivals", Korean and Chinese "new goods", Arabic "new"
+  const F = {ja: [64.0, 'M37.9 24.4H64.1V26.4H37.9ZM2 7.9H32.5V10H2ZM1.2 35.7H33.2V37.8H1.2ZM1 24.4H33.6V26.4H1ZM52.7 25H54.8V63.2H52.7ZM16.4 0.1H18.4V9.4H16.4ZM16.4 25.2H18.4V63.4H16.4ZM36.6 6.1 39.7 7.3Q39.6 7.9 38.7 8V30.8Q38.7 34.8 38.3 39.1Q37.9 43.4 36.7 47.8Q35.6 52.1 33.3 56.3Q31 60.4 27.2 64Q27.1 63.7 26.8 63.5Q26.6 63.2 26.3 62.9Q26 62.7 25.7 62.5Q29.4 59.1 31.6 55.2Q33.8 51.3 34.8 47.1Q35.9 42.9 36.3 38.8Q36.6 34.7 36.6 30.8ZM60.8 1.1 62.5 2.7Q59.5 4 55.3 5.2Q51.1 6.5 46.6 7.5Q42 8.4 37.7 9.2Q37.6 8.9 37.4 8.4Q37.2 7.9 37 7.5Q41.1 6.7 45.6 5.7Q50.1 4.6 54.2 3.4Q58.2 2.3 60.8 1.1ZM18 40.2Q18.8 40.8 20.7 42.3Q22.5 43.8 24.6 45.6Q26.7 47.3 28.4 48.8Q30.1 50.4 30.8 51L29.4 52.8Q28.6 51.9 26.9 50.3Q25.2 48.7 23.3 46.9Q21.3 45.2 19.6 43.6Q17.8 42.1 16.8 41.4ZM7 11.5 8.9 11.2Q10.1 13.9 11.1 17.2Q12 20.5 12.3 22.8L10.3 23.3Q10.1 21 9.1 17.7Q8.2 14.3 7 11.5ZM25.5 11 27.6 11.7Q26.7 14.6 25.4 17.9Q24.2 21.2 23.1 23.5L21.2 22.9Q22 21.2 22.8 19.2Q23.6 17.1 24.4 14.9Q25.1 12.7 25.5 11ZM16.4 36.3 18 37.1Q16.2 40.9 13.4 44.9Q10.6 48.8 7.5 52.1Q4.4 55.5 1.6 57.6Q1.3 57.2 0.9 56.8Q0.4 56.3 0 56.1Q3 54.2 6 51Q9.1 47.8 11.9 43.9Q14.6 40 16.4 36.3ZM80.4 8.4H133.4V10.5H80.4ZM83.1 17.3H130.6V19.3H83.1ZM91.9 42H128.6V44H91.9ZM91.9 50H128.6V52.1H91.9ZM91.9 58.2H128.6V60.3H91.9ZM76.9 26.3H136.8V28.4H76.9ZM105.8 9.5H108V27.9H105.8ZM89.2 1.1 91 0.2Q92.8 2 94.4 4.1Q96 6.2 96.8 7.9L94.9 8.9Q94.2 7.3 92.5 5.1Q90.9 2.9 89.2 1.1ZM122.1 0 124 1.1Q122.7 3.1 120.9 5.2Q119.2 7.4 117.7 8.9L116.1 8Q117.6 6.4 119.3 4.1Q121 1.8 122.1 0ZM93.7 26.9 95.6 27.4Q92.6 35.7 87.6 42.5Q82.6 49.4 76.8 54.1Q76.7 53.9 76.3 53.6Q76 53.3 75.7 53Q75.4 52.7 75.1 52.6Q81.2 48.1 86 41.5Q90.8 34.8 93.7 26.9ZM91.1 34H129.7V63.2H127.6V36H93.1V63.4H91.1Z'], ko: [64.0, 'M47.9 0.1H50.3V47.4H47.9ZM10.6 60.4H52.6V62.5H10.6ZM10.6 43.2H13V61H10.6ZM16.9 3.6H18.9V10.4Q18.9 16.7 16.4 22Q13.9 27.4 9.9 31.4Q6 35.4 1.5 37.6L0 35.6Q4.3 33.6 8.2 29.9Q12 26.2 14.5 21.2Q16.9 16.2 16.9 10.4ZM17.1 3.6H19.1V10.4Q19.1 14.6 20.6 18.3Q22.1 22 24.5 25.1Q27 28.3 30.1 30.6Q33.1 33 36.3 34.3L34.9 36.3Q30.4 34.1 26.3 30.4Q22.2 26.6 19.7 21.6Q17.1 16.5 17.1 10.4ZM87 3.2H89V10.6Q89 16.6 86.6 21.6Q84.1 26.6 80.1 30.2Q76.1 33.9 71.5 35.9L70.2 33.9Q74.5 32.1 78.3 28.7Q82.2 25.3 84.6 20.7Q87 16.1 87 10.6ZM87.2 3.2H89.2V10.6Q89.2 14.3 90.6 17.6Q92.1 21 94.5 23.8Q97 26.6 100 28.8Q103 30.9 106.2 32.2L104.8 34.1Q100.3 32.3 96.3 28.8Q92.3 25.3 89.7 20.6Q87.2 15.9 87.2 10.6ZM116.5 0H118.9V40H116.5ZM118.2 18.4H129.4V20.6H118.2ZM98.9 42.1Q105.4 42.1 110 43.4Q114.5 44.6 117 47.1Q119.4 49.6 119.4 53.1Q119.4 56.6 117 59Q114.5 61.5 110 62.7Q105.4 64 98.9 64Q92.5 64 88 62.7Q83.4 61.5 80.9 59Q78.5 56.6 78.5 53.1Q78.5 49.6 80.9 47.1Q83.4 44.6 88 43.4Q92.5 42.1 98.9 42.1ZM98.9 44.2Q93.5 44.2 89.4 45.3Q85.3 46.4 83 48.4Q80.7 50.4 80.7 53.1Q80.7 55.8 83 57.8Q85.3 59.8 89.4 60.9Q93.5 62 98.9 62Q104.4 62 108.5 60.9Q112.6 59.8 114.9 57.8Q117.2 55.8 117.2 53.1Q117.2 50.4 114.9 48.4Q112.6 46.4 108.5 45.3Q104.4 44.2 98.9 44.2Z'], ar: [74.0, 'M18.3 51Q24.6 51 28.3 49.3Q32.1 47.5 33.7 44.5Q35.4 41.4 35.4 37.4Q35.4 35 34.6 31.7Q33.9 28.4 32.1 24.1Q30.2 19.7 26.9 14.2Q23.5 8.7 18.4 1.7L20.8 0Q26.9 8.2 30.5 14.7Q34 21.2 35.7 26.2Q37.4 31.2 38 34.9Q38.9 39.9 41.1 43.5Q43.3 47.2 47.4 49.1Q51.6 51 58.4 51Q59.1 51 59.4 51.3Q59.7 51.7 59.7 52.3Q59.7 52.8 59.2 53.3Q58.8 53.9 58 53.9Q50.7 53.9 46.3 51.8Q41.8 49.7 39.5 45.9Q37.2 42.1 36.3 36.7L38.2 37.4Q38.2 41.3 36.5 45.1Q34.9 48.9 30.6 51.4Q26.3 53.9 18.4 53.9Q15.2 53.9 11.8 53.4Q8.3 52.9 5.2 51.9Q2.2 51 0 49.6L1.3 46.9Q5 49.3 9.8 50.1Q14.6 51 18.3 51ZM78.6 74Q77.3 74 76.3 73Q75.3 72 75.3 70.8Q75.3 69.5 76.3 68.5Q77.3 67.5 78.6 67.5Q80 67.5 80.9 68.5Q81.8 69.5 81.8 70.8Q81.8 72 80.9 73Q80 74 78.6 74ZM65.8 74Q64.5 74 63.5 73Q62.5 72 62.5 70.8Q62.5 69.5 63.5 68.5Q64.5 67.5 65.8 67.5Q67.2 67.5 68.1 68.5Q69 69.5 69 70.8Q69 72 68.1 73Q67.2 74 65.8 74ZM58 53.9 58.5 51Q66.4 51 70.5 49.4Q74.5 47.8 75.9 44.7Q77.3 41.6 77.3 36.8Q77.3 33.3 76.6 29.3Q76 25.2 74.6 20.5Q73.3 15.7 71.2 10.1L74 9Q76 14.3 77.4 19.3Q78.8 24.3 79.5 28.6Q80.2 32.9 80.2 36.2Q80.2 40.6 79.3 43.9Q78.4 47.2 76 49.4Q73.5 51.6 69.2 52.7Q64.9 53.9 58 53.9ZM113 51Q119.4 51 123.1 49.3Q126.8 47.5 128.4 44.5Q130.1 41.4 130.1 37.4Q130.1 35 129.3 31.7Q128.6 28.4 126.8 24.1Q125 19.7 121.6 14.2Q118.3 8.7 113.1 1.7L115.6 0Q121.7 8.2 125.2 14.7Q128.7 21.2 130.4 26.2Q132.2 31.2 132.8 34.9Q133.6 39.9 135.8 43.5Q138 47.2 142.1 49.1Q146.3 51 153.1 51Q153.9 51 154.2 51.3Q154.5 51.7 154.5 52.3Q154.5 52.8 154 53.3Q153.5 53.9 152.8 53.9Q145.4 53.9 141 51.8Q136.5 49.7 134.2 45.9Q131.9 42.1 131.1 36.7L132.9 37.4Q132.9 41.3 131.2 45.1Q129.6 48.9 125.3 51.4Q121.1 53.9 113.1 53.9Q110 53.9 106.5 53.4Q103 52.9 100 51.9Q96.9 51 94.7 49.6L96.1 46.9Q99.7 49.3 104.5 50.1Q109.4 51 113 51ZM184.9 73.6Q183.6 73.6 182.6 72.7Q181.6 71.7 181.6 70.5Q181.6 69.1 182.6 68.1Q183.6 67.2 184.9 67.2Q186.3 67.2 187.2 68.1Q188.1 69.1 188.1 70.5Q188.1 71.7 187.2 72.7Q186.3 73.6 184.9 73.6ZM152.8 53.9 153.2 51Q160.6 51 166.7 50Q172.7 49 178.6 46.9Q184.5 44.9 190.7 41.7Q196.9 38.5 204.3 34.1Q198.3 29.5 193 26.1Q187.6 22.8 182.3 21Q177 19.1 171 19.1Q169.1 19.1 167.2 19.3Q165.3 19.4 163.4 19.7Q161.4 20.1 159.1 20.8L158.6 17.9Q161.7 16.9 164.8 16.6Q168 16.2 171 16.2Q177.5 16.2 182.6 17.9Q187.6 19.5 191.6 21.9Q195.5 24.3 198.8 26.7Q202 29.1 204.9 30.8Q207.7 32.4 210.7 32.4H213.7L214.1 35.2Q210.3 35.2 206.8 36.6Q203.3 38 199.6 40.1Q195.9 42.2 191.5 44.6Q187.1 46.9 181.6 49.1Q176.2 51.2 169 52.5Q161.9 53.9 152.8 53.9Z'], zh: [64.0, 'M37.1 24.5H63.5V26.6H37.1ZM1.1 7.9H31.8V10H1.1ZM0.2 36H32.5V38.1H0.2ZM0 24.5H32.9V26.6H0ZM52.4 25.3H54.5V63.7H52.4ZM6.5 11.6 8.4 11.2Q9.7 14 10.7 17.3Q11.6 20.6 11.9 22.9L9.9 23.5Q9.6 21.1 8.7 17.7Q7.8 14.4 6.5 11.6ZM24.8 11.1 26.9 11.7Q25.8 15.2 24.3 19.2Q22.9 23.2 21.6 26L19.8 25.4Q20.6 23.5 21.6 20.9Q22.5 18.4 23.3 15.8Q24.2 13.1 24.8 11.1ZM58.5 2 60.7 3.6Q57.6 4.7 53.6 5.6Q49.5 6.6 45.1 7.3Q40.7 8.1 36.6 8.7Q36.5 8.3 36.3 7.8Q36 7.4 35.8 7Q39.8 6.4 44.1 5.6Q48.5 4.8 52.3 3.9Q56.1 2.9 58.5 2ZM12.8 0.6 14.8 0Q16.2 2 17.6 4.5Q19.1 7 19.7 8.7L17.7 9.5Q17 7.7 15.6 5.2Q14.2 2.7 12.8 0.6ZM15.6 25.5H17.6V59.2Q17.6 60.3 17.3 60.9Q17 61.4 16.2 61.8Q15.4 62.1 13.8 62.2Q12.3 62.2 10 62.2Q9.9 61.8 9.7 61.2Q9.4 60.6 9.1 60.1Q11.2 60.2 12.7 60.2Q14.2 60.2 14.8 60.1Q15.6 60.1 15.6 59.2ZM35.8 7H37.7V30.7Q37.7 34.5 37.5 38.7Q37.3 43 36.5 47.4Q35.7 51.7 34.1 55.9Q32.6 60 29.9 63.6Q29.8 63.3 29.5 63Q29.2 62.8 28.9 62.5Q28.6 62.3 28.3 62.2Q31.7 57.6 33.3 52.2Q34.8 46.7 35.3 41.1Q35.8 35.5 35.8 30.7ZM22.1 42.3 23.8 41.6Q25.7 44.4 27.5 47.9Q29.2 51.3 30 53.8L28.2 54.6Q27.3 52.2 25.6 48.6Q23.8 45.1 22.1 42.3ZM7.4 41.6 9.4 42.1Q8.2 46 6.2 49.7Q4.3 53.4 2.1 56.1Q1.8 55.8 1.2 55.4Q0.6 55 0.1 54.8Q2.5 52.2 4.3 48.7Q6.2 45.3 7.4 41.6ZM91.2 5.4V22.8H123V5.4ZM89.1 3.3H125.1V24.9H89.1ZM78.2 34.1H101.6V63.2H99.5V36.1H80.3V64H78.2ZM111.1 34.1H136.4V63.5H134.2V36.1H113.2V64H111.1ZM79.3 57.8H100.3V59.9H79.3ZM112.4 57.8H134.7V59.9H112.4Z']};
+  const LANG = ['NUEVO', 'ja', 'HOBOE', 'ko', 'ar', 'zh'], SLOT = 216;   // HOBOE: Russian, its letters look like these
+  const h = box.querySelector('h2'), wd = document.createElementNS(NS, 'svg');
+  const move = (d, dx) => d.replace(/([MLHV])([\d.]+)(?: ([\d.]+))?/g, (_, k, a, b) => k === 'V' ? k + a : k + (+a + dx) + (b === undefined ? '' : ' ' + b));
+  const word = (t, x, c) => [...t].map(l => { const [gw, ...ps] = G[l], o = ps.map(d => tube(move(d, x), c, 4.6, 'l')).join(''); x += gw + 20; return o; }).join('');
+  const thin = ([H, d]) => `<g transform="translate(${SLOT} ${28 - H / 2})">${tube(d, CREAM, 2.7, 'l')}</g>`;
+  wd.innerHTML = word('NEW', 0, BLOOD) + LANG.map((l, i) => `<g class="nlang"${i ? ' style="display:none"' : ''}>${F[l] ? thin(F[l]) : word(l, SLOT, CREAM)}</g>`).join('');
+  wd.setAttribute('viewBox', '-6 -14 514 84'); wd.setAttribute('class', 'nword'); wd.setAttribute('aria-hidden', 'true'); h.after(wd); h.classList.add('lit');
   frame(); new ResizeObserver(() => requestAnimationFrame(frame)).observe(box);
-  const all = () => [...box.querySelectorAll('.nt .on')];
+  const all = () => [...box.querySelectorAll('.nt .on')].filter(e => { const g = e.closest('.nlang'); return !g || g.style.display !== 'none'; });
   // a starter: two or three tries, then it burns
   const start = (e, wait) => { if (calm) { e.setAttribute('opacity', 1); return; }
     const t = [0, .7, 0, 0, .35, 0, .9, .2, 1]; e.animate(t.map((v, i) => ({opacity: v, offset: i / 8, easing: 'steps(1,end)'})), {duration: 380 + Math.random() * 420, delay: wait, fill: 'backwards'}).onfinish = () => e.setAttribute('opacity', 1); };
   const flick = e => { const n = 2 + Math.floor(Math.random() * 5), f = [{opacity: 1}]; for (let i = 0; i < n; i++) f.push({opacity: Math.random() < .5 ? .08 : .3 + Math.random() * .4, easing: 'steps(1,end)'}, {opacity: 1, easing: 'steps(1,end)'}); e.animate(f, {duration: 70 + n * (30 + Math.random() * 70)}); };
+  // the next language: the tubes give up, a moment of dark, then the new ones catch (with animations switched off: a soft change)
+  const langs = [...wd.querySelectorAll('.nlang')]; let now = 0;
+  const change = () => { const a = langs[now], b = langs[now = (now + 1) % langs.length], on = [...b.querySelectorAll('.on')];
+    const out = a.animate(calm ? [{opacity: 1}, {opacity: 0}] : [1, .25, .9, .1, .6, 0].map((v, k) => ({opacity: v, offset: k / 5, easing: 'steps(1,end)'})), {duration: calm ? 350 : 300, fill: 'forwards'});
+    out.onfinish = () => setTimeout(() => { a.style.display = 'none'; out.cancel(); on.forEach(e => e.setAttribute('opacity', calm ? 1 : 0)); b.style.display = '';
+      if (calm) b.animate([{opacity: 0}, {opacity: 1}], 450); else on.forEach(e => start(e, Math.random() * 260)); }, 120); };
+  setInterval(() => { if (lit && seen && !document.hidden) change(); }, 3400);
   /* on the phone the cards are a row to swipe: it drives on by itself, so that everyone sees there is more, and small tubes above show where
      you are. A finger on it holds it for a while, a button in use for good. */
   {

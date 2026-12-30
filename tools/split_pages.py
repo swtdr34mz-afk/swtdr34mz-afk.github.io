@@ -12,7 +12,6 @@ usage: split_pages.py index.html <outdir>
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 src = Path(sys.argv[1]).read_text(encoding="utf-8")
@@ -143,11 +142,6 @@ def shelves(html):
 # (its tubes and letters: the script in index.html).
 # NEW + 1: the page shows eight, nine where a row holds three
 NEW = 8
-# the small light box next to the words: "new arrivals" (drawn, so it needs no Japanese font)
-KANJI = ('<svg class="nkan" viewBox="0 0 520 960" aria-hidden="true"><rect x="8" y="8" width="504" height="944" rx="46" fill="#1c0a06" stroke="#4a545b" stroke-width="16"/>'
-         '<g class="nt"><rect x="34" y="34" width="452" height="892" rx="28" fill="#3a150c"/><g class="on" opacity="0"><rect x="-60" y="-60" width="640" height="1080" rx="130" fill="#ff3b14" opacity=".07"/>'
-         '<rect x="-20" y="-20" width="560" height="1000" rx="80" fill="#ff3b14" opacity=".13"/><rect x="34" y="34" width="452" height="892" rx="28" fill="#ff5a3a"/><rect x="74" y="74" width="372" height="812" rx="20" fill="#ffb199" opacity=".55"/></g></g>'
-         '<path transform="translate(60 74)" fill="#180502" d="M343 14C319 27 283 40 246 50L214 41V180C214 234 210 302 167 351C180 358 201 378 208 390C258 337 268 254 270 194H299V388H356V194H390V141H270V93C310 84 354 72 390 56ZM37 100C42 111 46 125 47 136H15V184H82V208H16V256H72C54 284 28 310 4 326C16 336 32 355 41 368C55 356 70 340 82 323V390H139V314C146 322 154 330 159 337L192 296C184 289 153 266 139 257V256H200V208H139V184H204V136H170L186 98L169 95H202V48H139V14H82V48H20V95H58ZM84 95H134C130 107 126 121 122 132L146 136H77L95 132C94 122 89 107 84 95ZM257 429C253 440 246 455 239 467H163C159 455 150 440 140 429L88 445C93 451 98 459 102 467H38V511H169V522H60V564H169V574H21V619H93C74 662 43 700 4 723C17 733 39 755 48 766C68 752 87 734 104 713V810H162V800H286V810H347V630H152L157 619H379V574H229V564H342V522H229V511H364V467H302L321 444ZM162 710H286V719H162ZM162 680V671H286V680ZM162 750H286V759H162Z"/></svg>')
 
 
 def newest(html):
@@ -166,15 +160,14 @@ def newest(html):
     cards = sorted(cards, key=lambda x: x[0], reverse=True)[:NEW + 1]
     if len(cards) < NEW:
         return ""
-    week = datetime.fromisoformat(cards[NEW - 1][0].replace("Z", "+00:00")) > datetime.now(timezone.utc) - timedelta(days=7)
     out_ = []
     for _, sid, c in cards:
         c = re.sub(r'\s(?:id|data-pin)="[^"]*"', "", c)     # (a copy: the card on its shelf keeps its name)
         out_.append(c.replace('<article class="card"', f'<article class="card" data-from="{sid}"', 1))
     names = [re.search(r"<h3>\s*([^<]*)", c).group(1).strip() for _, _, c in cards[:NEW]]
     led = "<span>" + "".join(f"{n}<i>///</i>" for n in names) + "FREE<i>///</i>NO ACCOUNT<i>///</i></span>"
-    return (f'<section id="new">\n  <div class="nbox">\n  <div class="nhead"><h2>{"NEW THIS WEEK" if week else "NEWEST PLUGINS"}</h2>'
-            f'<p>Fresh out of the lab:<br>the newest plugins.</p>{KANJI}</div>\n  <div class="grid plugins">\n' + "".join(out_)
+    return (f'<section id="new">\n  <div class="nbox">\n  <div class="nhead"><h2>NEW</h2>'
+            f'<p>Fresh out of the lab:<br>the newest plugins.</p></div>\n  <div class="grid plugins">\n' + "".join(out_)
             + f'  </div>\n  <div class="nled" aria-hidden="true"><div>{led}{led}</div></div>\n  </div>\n</section>\n\n')
 
 
