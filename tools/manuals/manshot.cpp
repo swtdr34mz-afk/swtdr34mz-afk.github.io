@@ -30,7 +30,7 @@ int main(int argc, char **argv)
     p->setPlayConfigDetails(0, 2, 48000, 256);
     p->prepareToPlay(48000, 256);
     if (argc > 2) p->setCurrentProgram(std::atoi(argv[2]));
-    std::unique_ptr<juce::AudioProcessorEditor> ed(p->createEditor());
+    std::unique_ptr<juce::AudioProcessorEditor> ed(p->createEditorIfNeeded());
     {   juce::AudioBuffer<float> b(2, 256); juce::MidiBuffer m;
         for (int i = 0; i < 8; ++i) { b.clear(); p->processBlock(b, m); }
         for (int i = 0; i < 4; ++i) fireTimers(*ed); }
