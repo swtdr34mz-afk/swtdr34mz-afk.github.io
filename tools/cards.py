@@ -29,7 +29,7 @@ CARDS = {
     "KLAPPERSCHLANGE": ("klapperschlange.jpg", "two.png"),
     "WUESTENWIND": ("wuestenwind.jpg", "play.png"),
     "BADUMTSSS": ("badumtsss.jpg", "play.png"),
-    "LAPIDAR": ("lapidar.jpg", "playing.png"),
+    "LAPIDAR": ("lapidar.jpg", "s60_playing.png"),
     "GAENSEHAUT": ("gaensehaut.jpg", "play.png"),
     "MOLLOCH": ("molloch.jpg", "plays.png"),
     "BRUMMBAER": ("brummbaer.jpg", "play.png"),
