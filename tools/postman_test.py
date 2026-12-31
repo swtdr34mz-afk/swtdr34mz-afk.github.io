@@ -119,6 +119,23 @@ try:
     p.git = real
     late, red = p.posts(SHOWN, False)            # the next run does it
     assert not red and len(out) == 2 and out[1][0] == "announcements/second.md"
+
+    # a manual waited, the release made the card picture anew in the meantime: main's picture, the branch's manual
+    def put(path, text):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True); open(path, "w").write(text); p.git("add", path)
+    put("img/x.jpg", "old"); put("manual.html", "old"); p.git("commit", "-qm", "base"); p.git("push", "-q", "origin", "HEAD:main")
+    for name, page in (("wait", "manual.html"), ("clash", "other.html")):
+        p.git("checkout", "-q", "-b", name); put("img/x.jpg", "mine"); put(page, "new"); p.git("commit", "-qm", name); p.git("push", "-q", "origin", name)
+        p.git("reset", "-q", "--hard", "origin/main"); p.git("checkout", "-q", "-")
+    p.git("checkout", "-q", "main"); put("img/x.jpg", "release"); p.git("commit", "-qm", "card"); p.git("push", "-q", "origin", "HEAD:main")
+    p.merge_here("wait", "Merge #1 (postman)")
+    assert sh("git", "--git-dir", bare, "show", "main:img/x.jpg") == "release" and sh("git", "--git-dir", bare, "show", "main:manual.html") == "new"
+    put("other.html", "theirs"); p.git("commit", "-qm", "page"); p.git("push", "-q", "origin", "HEAD:main")
+    try:
+        p.merge_here("clash", "Merge #2 (postman)"); assert False, "a real clash was merged"
+    except RuntimeError as e:
+        assert "other.html" in str(e), e
+    assert sh("git", "--git-dir", bare, "show", "main:other.html") == "theirs" and not p.git("status", "--porcelain")
 finally:
     os.chdir(home)
     shutil.rmtree(top, ignore_errors=True)
