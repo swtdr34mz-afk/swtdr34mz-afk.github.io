@@ -3403,10 +3403,10 @@ M['brummbaer'] = manual('brummbaer', 'BRUMMBÄR',
         ['The lever', 'OFF, LIGHT, HEAVY and everything in between. It catches at the three, <kbd>Shift</kbd> stops the catching.'],
         ['What it does', 'The bright overtones go first, then the length. It also works on a note that already rings.'],
         ['The mod wheel', 'Adds to the lever while you play.']]),
-     S('ON THE BODY', 'Four knobs', 'purple', 'knobs', 'My cousins. They got a night view. I got a manual.', [
+     S('ON THE BODY', 'Five knobs', 'purple', 'knobs', 'My cousins. They got a night view. I got a manual.', [
         ['MODE', 'VINTAGE is round and dark, a British bass from the sixties. MODERN is tight and bright. OFFWORLD puts a synthesizer, tape and a hall under the strings.'],
         ['PICKUP', 'NECK is round, BRIDGE has bite, BOTH is in between, GROWL turns one against the other.'],
-        ['TONE', 'Down: only the round part stays.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
+        ['TONE', 'Down: only the round part stays.'], ['SWING', 'OCTAVE with a shuffle: every second stroke comes later. From straight to 75 %, around 66 % it is triplets. Only heard when the OCTAVE lamp is on.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
      S('SQUEEZE TO SYNTH', 'The rail, left', 'yellow', 'left', 'From polite to rude in three knobs.', [
         ['SQUEEZE', 'A compressor: evens the plucking out and lets notes hang on.'],
         ['DRIVE', 'Tubes, from warm to broken. The lowest octave stays clean.'],
@@ -3417,7 +3417,7 @@ M['brummbaer'] = manual('brummbaer', 'BRUMMBÄR',
         ['NOISE', 'Fingers on wound strings: the scrape before the note, the squeak of a slide.']]),
      S('THE DISPLAY AND THE LAMPS', 'The middle', 'grey', 'display', 'Eight lamps. On, off. One of them keeps playing when everybody has gone home. I know the feeling.', [
         ['PICK', 'A pick instead of the finger: a hard click, bright and wiry. Fast notes go down and up by themselves.'],
-        ['OCTAVE', 'Hold one key: the bass jumps between it and its octave in the song\'s time. Click for eighths, again for sixteenths, again for off. Press another key and it moves there.'],
+        ['OCTAVE', 'Hold one key: the bass jumps between it and its octave in the song\'s time. Click through 1/8 UP, 1/16 UP, 1/8 DOWN, 1/16 DOWN and off. UP is the octave above, DOWN the one below, down to the low B; under that it goes up. Press another key and it moves there.'],
         ['LATCH', 'A key stays down after you let go, until you press the next one. It also stops with the song. With OCTAVE he plays on alone while you turn the knobs, until you press the same key again.'],
         ['MONO', 'One note at a time: a new key mutes the last one and is plucked fresh. LEGATO binds them instead. Let go and it falls back to the key you still hold.'],
         ['SPONGE', 'A kitchen sponge instead of the felt: wider, softer, drier. Only heard when MUTE is up.'],
@@ -3427,14 +3427,14 @@ M['brummbaer'] = manual('brummbaer', 'BRUMMBÄR',
         ['THE DISPLAY', 'The sound\'s name. Click it for the whole list, the arrows step through it.'],
         ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.']])],
     [{'icon': 'hand', 'title': 'The low keys', 'text': 'C-1, C#-1 and D-1 set the mute to OFF, LIGHT and HEAVY. Hold E-1 to slide, F-1 for dead notes, G-1 for octaves. In FL Studio they are called C1 to G1.'},
-     {'icon': 'hand', 'title': 'Post-punk in one finger', 'text': 'PICK and OCTAVE on, PICKUP on BOTH, some DRIVE. Hold a key, or switch LATCH on and just tap it. Look sad.'},
+     {'icon': 'hand', 'title': 'Post-punk in one finger', 'text': 'PICK and OCTAVE on, PICKUP on BOTH, some DRIVE. Hold a key, or switch LATCH on and just tap it. Look sad. Turn SWING up. Look less sad.'},
      {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller.'},
      {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the display for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'},
      {'icon': 'ear', 'title': 'Another tuning', 'text': 'It follows M1CR0 and every other MTS-ESP master.'}, ZOOM, SIZE],
     [{'icon': 'ear', 'title': 'Too thin?', 'text': 'You are probably playing too high. A bass lives two octaves below the middle C.'}, {'icon': 'ear', 'title': 'Silent on a laptop?', 'text': 'Small speakers leave the lowest octave out. Use headphones or big speakers, and start quietly.'}, SAVEIT],
     [{'summary': 'The sounds', 'rows': [['INIT', 'VINTAGE, the neck pickup, no felt. Start here'], ['BASEMENT 66', 'Felt halfway, a little tube: the old soul record'], ['LAST TRAIN', 'MODERN, tight, with bite'], ['ORANGE SKY', 'OFFWORLD: strings, saws, tape and a dark hall']]},
      {'summary': 'The engine', 'rows': [['The strings', 'Up to 64 overtones each, in two planes, plucked by a finger that has a width'], ['The pickups', 'They listen at one place along the string, and miss what stands still there. That is their tone'], ['The felt', 'It brakes what moves above it: near the bridge that is mostly the highs'], ['The letters', 'Barlow, SIL Open Font License']]}],
-    env=None, cc74=False, sec_text='One bass, one lever, ten knobs, eight lamps.', sec_say='Read it or don\'t. The bear hums either way.')
+    env=None, cc74=False, sec_text='One bass, one lever, eleven knobs, eight lamps.', sec_say='Read it or don\'t. The bear hums either way.')
 
 M['luftgitarre'] = manual('luftgitarre', 'LUFTGITARRE',
     'An electric guitar that nobody has to hold. Real strings, recorded one by one, a hand that mutes them, a finger that slides from fret to fret, an amp and a neon sign. The low keys change how it is played while you play. The name is German for air guitar.',
