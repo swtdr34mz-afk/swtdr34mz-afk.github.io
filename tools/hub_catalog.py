@@ -103,6 +103,16 @@ def pick(assets):
 # the small updates of a program with a big data file (D4WN's dance clips): the same download without that file, for a
 # computer that has it already. Called ...-update-W-1a2b3c4d.zip (W Windows, M Mac, L Linux; the start of the data
 # file's SHA-256) - without the system's name, so nothing on the page takes one for the whole download
+def hub_files(assets):
+    """The hub's own files. The Mac's is called "mac_self": up to 3.2 a P0RT4L installed with the .pkg closed itself
+    during its self-update and never came back, at every start again (31.12.2026). Without a "mac" file those versions
+    only show the banner with DOWNLOAD; the repaired ones read "mac_self". Never bring "mac" back."""
+    f = pick(assets)
+    if "mac" in f:
+        f["mac_self"] = f.pop("mac")
+    return f
+
+
 def pick_updates(assets):
     out = {}
     for n in sorted(assets):
@@ -263,7 +273,7 @@ out = {
     "hub": {
         "version": version(hub.get("tag")),
         "page": hub.get("url") or f"https://github.com/{OWNER}/{HUB_REPO}/releases/latest",
-        "files": pick(hub.get("assets", {})),
+        "files": hub_files(hub.get("assets", {})),
     },
     "plugins": plugins,
     "tools": tools,
