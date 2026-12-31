@@ -1,6 +1,4 @@
-<!-- wait: D4WN >16.2 -->
-<!-- area: vst -->
-# D4WN {D4WN}: the LFO in K1T is free
+# D4WN 16.3: the LFO in K1T is free
 
 - **RETRIG off means off.** In the K1T drum synth the LFO started again with every hit, whatever the switch said. Now it runs on between the hits and every hit catches it somewhere else.
 - **LFO SYNC follows your song.** It was stuck at 120 BPM.
