@@ -162,6 +162,30 @@ def queued_since(path):
         return 0
 
 
+def merge_here(head, message):
+    """GitHub says the branch does not fit. If that is only about card pictures (img/NAME.jpg), which the release makes
+    anew by itself while the pull request waits, main has the right ones: merged here with those. Anything else is a
+    person's to decide."""
+    if git("rev-parse", "--is-shallow-repository") == "true":
+        git("fetch", "-q", "--unshallow", "origin")
+    git("fetch", "-q", "origin", "main", f"+refs/heads/{head}:refs/remotes/origin/{head}")
+    git("reset", "-q", "--hard", "origin/main")
+    try:
+        try:
+            git("merge", "-q", "--no-ff", "-m", message, f"origin/{head}")
+        except RuntimeError:
+            both = git("diff", "--name-only", "--diff-filter=U").splitlines()
+            if not both or not all(re.fullmatch(r"img/[^/]+\.(jpg|png|webp)", x) for x in both):
+                raise RuntimeError("both sides changed " + (", ".join(both[:4]) or "something"))
+            git("checkout", "--ours", "--", *both)
+            git("add", "--", *both)
+            git("commit", "-q", "-m", message)
+        git("push", "-q", "origin", "HEAD:main")
+    except RuntimeError:
+        git("reset", "-q", "--hard", "origin/main")
+        raise
+
+
 def pull_requests(shown, dry):
     late = []
     for p in gh(f"repos/{REPO}/pulls?state=open&per_page=100") or []:
@@ -184,7 +208,12 @@ def pull_requests(shown, dry):
             continue
         try:
             # (the branch itself: a draft cannot be merged as a pull request; GitHub marks it merged all the same)
-            gh(f"repos/{REPO}/merges", {"base": "main", "head": p["head"]["ref"], "commit_message": f"Merge {what} (postman)"}, "POST")
+            try:
+                gh(f"repos/{REPO}/merges", {"base": "main", "head": p["head"]["ref"], "commit_message": f"Merge {what} (postman)"}, "POST")
+            except RuntimeError as e:
+                if "409" not in str(e):
+                    raise
+                merge_here(p["head"]["ref"], f"Merge {what} (postman)")
             gh(f"repos/{REPO}/actions/workflows/pages.yml/dispatches", {"ref": "main"}, "POST")
         except RuntimeError as e:
             late.append(f"[{what}]({p['html_url']}): everything is out, but it does not merge ({e})")
