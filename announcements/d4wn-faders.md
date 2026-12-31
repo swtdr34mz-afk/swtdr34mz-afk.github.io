@@ -1,6 +1,4 @@
-<!-- wait: D4WN >16.0 -->
-<!-- area: vst -->
-# D4WN {D4WN}: your faders move the mixer
+# D4WN 16.1: your faders move the mixer
 
 - **Any controller with faders.** SETUP > CONTROLLERS, click FADERS and move them once from left to right. Done, for every song.
 - **Pans, mutes, solos, REC and the master** the same way, and BANK buttons for more channels. Or right-click one fader in MIX and teach just that one.
