@@ -1,6 +1,4 @@
-<!-- wait: D4WN >15.9 -->
-<!-- area: vst -->
-# D4WN {D4WN}: NOTES got real tools, zoom and automation
+# D4WN 16.0: NOTES got real tools, zoom and automation
 
 - **No more notes by accident.** The arrow selects, moves and stretches. A click on nothing sets no note any more, a double-click does.
 - **Tools of its own:** arrow, scissors, glue, eraser, zoom, mute, pencil and line, on the number keys. Hold alt and the arrow is a pencil. If you know Cubase, you know this.
