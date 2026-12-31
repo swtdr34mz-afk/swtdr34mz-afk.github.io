@@ -107,6 +107,12 @@ knobs, never notes into your instrument.</p>
 - Under it <strong>SENDS</strong> (REVERB, DELAY) and <strong>CHANNEL</strong> (VOLUME, PAN, where it comes from and where it goes).
 - <strong>Plugins open inside D4WN</strong>: in TRACK's lower zone, in a tab with the plugin's name (the beat's machine in BEAT's
   plugin view). <strong>OWN WINDOW</strong> takes it out, for a second screen. SETUP &gt; PLUGINS: "Open inside D4WN" off = windows.</p>
+<p><strong>Faders for the mixer</strong>, on any controller: SETUP &gt; CONTROLLERS &gt; THE MIXER ON YOUR CONTROLLER. Click <strong>FADERS</strong> and move your faders once,
+from left to right. The first is channel 1, and so on. Wait a moment, done. The same for <strong>PANS</strong>, <strong>MUTES</strong>, <strong>SOLOS</strong> and <strong>RECS</strong>, and one each for the
+<strong>MASTER</strong> and <strong>BANK &lt; &gt;</strong>, on to the next channels. One channel alone: right-click its fader, pan, M or S in MIX. D4WN keeps it with the device, for every song, and
+two controllers can stand side by side. A small number at a fader in MIX says which of yours moves it. A fader waits until it meets the channel's level, so nothing jumps. A switch in SETUP
+turns that off. A nanoKONTROL2 needs no teaching. Motor faders and lamps on the controller are not driven yet.</p>
+<img src="img/mixer-controller.jpg" alt="SETUP, CONTROLLERS: the mixer on your controller">
 <p><strong>LEARN</strong> (key L, SETUP, or right-click an effect's knob in the INSPECTOR): move a knob in the plugin with the mouse, then turn a
 knob on your controller. From then on that controller knob turns it - saved with the track, for any plugin. D4WN
 owns the controller's knobs (they go to the selected track by themselves), so a plugin's own MIDI learn does not get
@@ -343,8 +349,7 @@ big. LIVE stays apart, for the stage.</p>
 </table>
 <p><strong>The small synth on a track</strong>, in TRACK and in BEAT: click it and the track's instrument opens below, click it again and what was there before is back. It is lit while the panel is open. A double-click on the track's name still works too.</p>
 <img src="img/synth-button.jpg" alt="The small synth in the track's header, lit: its instrument is open">
-<p>Lower zone: <strong>EDITOR</strong> (piano roll: Ctrl+drag selects, Ctrl+A all, arrows transpose / nudge, Q quantizes,
-right-click for the menu), <strong>MIXER</strong>, <strong>MOD</strong>. Right: the plugin shelf - <strong>SYNTH</strong>, <strong>INSTR</strong> (pianos, wind, brass, strings), <strong>DRUM</strong> and <strong>FX</strong> as icons; the search looks through all of them. A new kind of plugin can bring a shelf of its own. <strong>Drag</strong> one into the song: a new track. Onto a track: it takes that synth's place, the notes stay. <strong>Right-click</strong> does the same by name: ADD NEW TRACK, REPLACE and the selected track's name, for an effect ADD TO. A plain click changes nothing. Pick an audio track and the shelf shows FX by itself. Rest the mouse on an SWTD plugin, here or in a plugin menu, and a small picture of its panel shows beside it (it comes from the homepage the first time, then it stays on your computer). Plugins of other makers have one too: D4WN takes a picture of the panel by itself the first time you open it, and it stays on your computer. Right-click the plugin &gt; <strong>Take a new picture of it</strong> if you want another one. On a Mac, panels drawn by the graphics card stay without a picture. The right-click also has: favourite, add to your own folders (BASS, PADS ...), hide it. Every plugin menu shows your folders first. <strong>One missing? FIND PLUGINS</strong> under the last tile opens the plugin search: SCAN FOR NEW looks for plugins of every maker (D4WN only looks for the SWTD ones by itself, also for those you install while it is open). A plugin that was skipped is named there, with a button to try it again.</p>
+<p>Lower zone: <strong>NOTES</strong> (<a href="#keyeditor">the note editor</a>), <strong>MIXER</strong>, <strong>MOD</strong>. Right: the plugin shelf - <strong>SYNTH</strong>, <strong>INSTR</strong> (pianos, wind, brass, strings), <strong>DRUM</strong> and <strong>FX</strong> as icons; the search looks through all of them. A new kind of plugin can bring a shelf of its own. <strong>Drag</strong> one into the song: a new track. Onto a track: it takes that synth's place, the notes stay. <strong>Right-click</strong> does the same by name: ADD NEW TRACK, REPLACE and the selected track's name, for an effect ADD TO. A plain click changes nothing. Pick an audio track and the shelf shows FX by itself. Rest the mouse on an SWTD plugin, here or in a plugin menu, and a small picture of its panel shows beside it (it comes from the homepage the first time, then it stays on your computer). Plugins of other makers have one too: D4WN takes a picture of the panel by itself the first time you open it, and it stays on your computer. Right-click the plugin &gt; <strong>Take a new picture of it</strong> if you want another one. On a Mac, panels drawn by the graphics card stay without a picture. The right-click also has: favourite, add to your own folders (BASS, PADS ...), hide it. Every plugin menu shows your folders first. <strong>One missing? FIND PLUGINS</strong> under the last tile opens the plugin search: SCAN FOR NEW looks for plugins of every maker (D4WN only looks for the SWTD ones by itself, also for those you install while it is open). A plugin that was skipped is named there, with a button to try it again.</p>
 <p>Key editor: a note is heard when you set, touch or move it, and the piano at the left plays: hold a key, slide to the next. The key of the note under the mouse is lit and shows its name, and every note with room for it carries its name. <strong>F</strong> folds it to the pitches the clip uses, <strong>I</strong> is step input (play notes in one grid step at a time, right arrow = rest). Key editor extras: the scale lights up, <strong>GHOSTS</strong> (the other tracks' notes behind yours), move into the scale, humanize. Track right-click: duplicate, bounce to audio.</p>
 <h3 id="time-signature">Time signatures and mixed meter</h3>
 <p>Click <strong>4/4</strong> in the display on top and pick 3/4, 5/4, 6/8, 7/8, 12/8 or <strong>Another one ...</strong> (the lower number 4, 8 or 16). The whole song counts like that: ruler, grid, metronome (seven clicks a bar in 7/8, the first one louder), count-in, BEAT, LIVE, IDEA, F1N1SH and your plugins. A beat stays a quarter note, so the tempo does not change.</p>
@@ -363,14 +368,27 @@ right-click for the menu), <strong>MIXER</strong>, <strong>MOD</strong>. Right: 
 <img src="img/finish.jpg" alt="F1N1SH: the plan of a club track">
 <h2 id="keyeditor">KEY EDITOR</h2>
 <img src="img/note-names.jpg" alt="The key of the note under the mouse is lit: A2">
+<p>NOTES works like the Key Editor in Cubase. Its tools stand on top at the left, on the same number keys as in TRACK.</p>
+<img src="img/notes-tools.jpg" alt="NOTES with its tools, the velocity and the automation of VOLUME under the notes">
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>1 ARROW</td><td>Click a note: select, shift for more. Drag: move (shift: without the grid, ctrl: one direction only, alt: a copy). Drag an end: the length. Drag on nothing: a frame selects. Double-click: a note, keep holding and drag for its length or its velocity.</td></tr>
+<tr><td>3 SCISSORS, 4 GLUE</td><td>Cut a note on the grid, join it with the next one on its pitch.</td></tr>
+<tr><td>5 ERASER, 7 MUTE</td><td>Click or sweep over notes.</td></tr>
+<tr><td>6 ZOOM</td><td>Click in, alt-click out, or drag a frame: it fills the picture.</td></tr>
+<tr><td>8 PENCIL</td><td>Click for a note, drag for its length. Holding alt makes the arrow a pencil for a moment.</td></tr>
+<tr><td>9 LINE</td><td>A run of notes, or a straight ramp in a lane below.</td></tr>
+<tr><td>Right-click</td><td>The tools and the menu. <b>Alt + right-click</b> deletes, held and dragged every note on the way.</td></tr>
+</tbody>
+</table>
+<p><strong>Zoom</strong>: the scroll bars at the right and below (drag their ends, double-click: everything fits), the small sliders in the corner, G / H and with shift the height, Z for the whole clip, Ctrl + wheel and Ctrl + Shift + wheel. The ruler shows the bars of your song: a click puts the playhead there.</p>
+<p><strong>Lanes</strong>: the velocity, and with <strong>+ LANE</strong> up to three more. Automation of volume, pan and every knob of the track's plugins, the same curve as under the track in TRACK, or pitch bend, mod wheel, sustain and any other controller. Click a lane's name to change what it shows. A click on the line sets a point, a frame picks several, Del deletes. The pencil draws, the line pulls a ramp. Drag the upper edge for taller lanes.</p>
 <img src="img/keyeditor.jpg" alt="The KEY EDITOR with STEP">
 <p>Double-click a MIDI clip (or the NOTES tab in the lower zone): its notes open under the arrangement. A drum pattern opens its steps.</p>
 <ul>
-<li><strong>Notes</strong>: click: a note, drag: move, the edge: length, Ctrl+drag: select a frame, Ctrl+A: all, arrows: transpose /
-nudge, Q: quantize, Del or right-click: delete, Ctrl + right-click (Mac: Cmd): the menu (humanize, move into the scale ...).</li>
-<li><strong>Velocity</strong>: the bars at the bottom, drag them.</li>
-<li><strong>Zoom</strong>: Ctrl + mouse wheel zooms right where the mouse is - the note under the pointer stays under it.
-Shift + wheel scrolls sideways.</li>
+<li><strong>Keys</strong>: Ctrl+A: all, up / down: transpose (shift: an octave), left / right: from note to note (shift: select on), Ctrl + left / right: a step
+earlier or later, Q: quantize, Del: delete, Ctrl+C / X / V / D: copy, cut, paste, duplicate. Esc: back to the arrow.</li>
 <li><strong>F</strong> folds the keyboard to the pitches the clip uses.</li>
 <li><strong>GHOSTS</strong>, the button next to STEP: what the other tracks play at the same time, faint, each in its track's colour. Only to look at, your clicks go to your own clip. D4WN keeps it with the song.</li>
 </ul>
@@ -467,6 +485,8 @@ the panel, <strong>ALL OF IT, FOR A PLUGIN</strong>. The recording is done by <a
 <strong>SCENE MORPH</strong>: pick A and B, the fader blends their mixes; <strong>GLIDE</strong> lets a scene's mix arrive over bars.
 <strong>REC SONG</strong> writes what you play into the arrangement, sections included. <strong>CAPTURE</strong> keeps the last minutes you
 played. Right-click a clip: <strong>MUTATE</strong> makes a variation.</p>
+<p><strong>From LIVE into the arrangement</strong>: right-click a clip or a scene &gt; Into the arrangement. It goes to the next bar from the playhead on, behind what is there already. In a scene the
+short loops go round until the longest one ends. Or drag a clip over TRACK at the top and drop it where you want it. The clip in LIVE stays.</p>
 <p><strong>The STAGE</strong> is under the clips: twelve effects for the whole song. <strong>FIELDS</strong>: press one and move. Left-right and up-down are
 two things of the effect, the line at the bottom says which. <strong>PLAY</strong>: it is there as long as you press. <strong>HOLD</strong>: it stays where you
 let go. <strong>LOOP</strong>: your movement goes on by itself, in time. A click takes it away. The button beside them says how long it stays: while you press,
