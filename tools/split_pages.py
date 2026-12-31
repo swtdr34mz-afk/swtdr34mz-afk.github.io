@@ -58,7 +58,7 @@ def renumber(html):
 
 
 # cards that stay in P0RT4L (hub.json is built from the source index.html) but not on the page
-HIDE = ["SCHALL-RAUM", "SZPIEG"]
+HIDE = ["SZPIEG"]
 
 
 def hide_cards(html):
