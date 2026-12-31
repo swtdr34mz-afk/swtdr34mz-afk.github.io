@@ -1,6 +1,4 @@
-<!-- wait: D4WN >15.8 -->
-<!-- area: vst -->
-# D4WN {D4WN}: your plugins stand still, and they stand where you want them
+# D4WN 15.9: your plugins stand still, and they stand where you want them
 
 - **No more flicker.** Click from one track to the next with the plugins open and the panels swap at once. Before, it could take many clicks until one stood still.
 - **LEFT, MIDDLE or RIGHT.** A new button beside FLOAT. Left and right the plugin is only as wide as it is, and your song goes on beside it, to see and to work in. One of you had this idea, and it is great on small screens.
