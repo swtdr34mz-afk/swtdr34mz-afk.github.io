@@ -1,6 +1,4 @@
-<!-- wait: D4WN >16.7 -->
-<!-- area: vst -->
-**D4WN {D4WN}: 4AM is a new synth now**
+**D4WN 16.8: 4AM is a new synth now**
 
 4AM is D4WN's own synth. I rebuilt its sound and its front.
 
