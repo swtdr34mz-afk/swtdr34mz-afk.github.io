@@ -1,0 +1,17 @@
+# The Discord channel only people with a role can see (tools/role_channel.py). Runs when the script changes, or by hand.
+name: Role channel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/role_channel.py']
+permissions:
+  contents: read
+jobs:
+  channel:
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_PRESETS }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/role_channel.py
