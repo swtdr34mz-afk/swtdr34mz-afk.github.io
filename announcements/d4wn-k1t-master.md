@@ -1,6 +1,4 @@
-<!-- wait: D4WN >17.5 -->
-<!-- area: vst -->
-# D4WN {D4WN}: K1T has a MASTER
+# D4WN 17.6: K1T has a MASTER
 
 All lanes together through a filter and a compressor, right in K1T's panel.
 
