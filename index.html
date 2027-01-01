@@ -879,7 +879,7 @@
   </div>
   <a class="d4h-win" href="manuals/d4wn/" aria-label="The D4WN manual">
     <div class="d4h-bar"><i></i><i></i><i></i><span>D4WN</span><span class="d4h-cap" id="d4hcap">TRACK</span></div>
-    <div class="d4h-stage" id="d4hstage"><video class="on" src="img/d4wn/film/song.mp4?v=135" poster="img/d4wn/film/song.jpg?v=135" muted playsinline autoplay loop preload="metadata" aria-label="D4WN plays a song: the arrangement, three drum machines in BEAT, the synths with their pictures, the mixer and the mastering, clips and effects in LIVE"></video></div>
+    <div class="d4h-stage" id="d4hstage"><video class="on" src="img/d4wn/film/song.mp4?v=136" poster="img/d4wn/film/song.jpg?v=136" muted playsinline autoplay loop preload="metadata" aria-label="What D4WN does, for beginners: type an idea and get music, click on a piano, tap a beat, sing and be in tune, master with one click, play live. D4WN and all plugins come with P0RT4L, always up to date"></video></div>
   </a>
   <ul class="d4h-feat">
     <li>Every SWTD synth and effect already inside</li><li>Mastering built in</li><li>Light on your CPU</li><li>Type &ldquo;synthwave drums&rdquo;, get a beat</li>
@@ -3961,7 +3961,7 @@ const hit=()=>{const g=L[Math.random()*L.length|0],row=-12+4*(Math.random()*29|0
   // D4WN hero window: one film, every part of D4WN in motion; the caption follows the scene
   { const st = document.getElementById('d4hstage'), cap = document.getElementById('d4hcap');
     const v = st && st.querySelector('video');
-    const CAPS = [[0, 'TRACK'], [5.62, 'BEAT'], [11.24, 'SYNTHS'], [14.99, 'MIX'], [16.86, 'MASTERING'], [20.62, 'LIVE'], [26.24, 'D4WN']];   // from which second on
+    const CAPS = [[0, 'D4WN'], [3.75, 'IDEA'], [9.38, 'KEYBOARD'], [13.13, 'BEAT'], [16.88, 'STIMMBRUCH'], [21.57, 'MASTERING'], [25.32, 'LIVE'], [29.07, 'D4WN'], [32.82, 'P0RT4L'], [40.32, 'D4WN']];   // from which second on
     const upd = () => { let t = ''; for (const [at, w] of CAPS) if (v.currentTime >= at) t = w; if (cap.textContent !== t) cap.textContent = t; };
     if (v && cap) { v.addEventListener('timeupdate', upd); v.addEventListener('seeked', upd); }
   }
