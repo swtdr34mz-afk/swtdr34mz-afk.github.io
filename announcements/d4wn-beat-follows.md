@@ -1,6 +1,4 @@
-<!-- wait: D4WN >16.9 -->
-<!-- area: vst -->
-# D4WN {D4WN}
+# D4WN 17.1
 
 - **BEAT**: open a synth below, then click a track's name and you see that track's synth, the same as in TRACK. Click one of the drums and the drum machine comes. No more opening each one by hand
 - **MIX**: the WAVE of every channel works on laptop screens now. Click the word WAVE and the faders and the EQ make room for it
