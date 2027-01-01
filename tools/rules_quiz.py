@@ -76,7 +76,8 @@ def dump():
     msgs = dc(f"/channels/{rc['id']}/messages?limit=30")
     out = {
         "rules_channel": {"id": rc["id"], "name": rc["name"]},
-        "rules_messages": [{"content": m.get("content", ""),
+        "rules_messages": [{"id": m["id"], "author": m["author"]["id"], "bot": m["author"].get("bot", False),
+                            "content": m.get("content", ""), "files": len(m.get("attachments", [])),
                             "embeds": [{"title": e.get("title"), "description": e.get("description"),
                                         "fields": e.get("fields")} for e in m.get("embeds", [])]}
                            for m in reversed(msgs)],
