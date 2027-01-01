@@ -23,6 +23,10 @@ Every new card and every release that touches a card follows these rules, so all
   **HEULSUSE is a synth** (decided 27 Dec 2026): `synth` here, Synths in `tools/manuals/gen_index.py`, SYNTH in D4WN. Don't move it back.
 - **BADUMTSSS is an instrument** (decided 29 Dec 2026), a real drum kit and no drum machine: `instrument` here, Instruments in
   `tools/manuals/gen_index.py`, INSTR on its card for D4WN. Don't move it back.
+- **The bar** (1 Jan 2027): one button, DOWNLOAD P0RT4L (the visitor's own system; on a phone it jumps to the P0RT4L section), and the symbols on the
+  right: search (white), Discord, Ko-fi, YouTube, manuals (purple), 90s MODE. No logo, no menus. Don't bring them back.
+- **The scope** on top shows only the logo's noise cloud, no other figures (wanted).
+- **FM-1 mods** are a shelf at the very bottom of the main page (`split_pages.py`), and have `/fm1/` with the install guide too. MPC only has `/mpc/`.
 - Tags (`.tags`) and buttons (`.actions`) are pinned to the bottom of the card by the CSS; don't add spacing.
 - Linux download buttons are added by the page itself when the release has a Linux file; a hand-written one is fine
   too (it is not doubled).

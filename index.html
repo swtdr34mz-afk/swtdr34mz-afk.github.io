@@ -83,19 +83,15 @@
   img{display:block;max-width:100%}
 
   /* ---------- nav ---------- */
-  nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
       padding:14px clamp(16px,4vw,48px);background:#000c;backdrop-filter:blur(10px);border-bottom:1px solid #0d1d1f}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:800;letter-spacing:.18em;color:var(--text);font-size:14px}
-  .brand img{width:28px;height:28px;border-radius:50%;mix-blend-mode:screen}
-  .brand img.tagsm{width:auto;height:18px;border-radius:0;mix-blend-mode:normal}
-  nav ul{display:flex;gap:clamp(12px,3vw,32px);list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-  nav ul a{color:var(--muted);transition:color .2s}
-  nav ul a:hover{color:var(--cyan)}
   /* P0RT4L in the bar: a cyan frame that fades in and out */
-  nav ul a.hubglow{position:relative;color:var(--cyan);padding:5px 10px;margin:-5px -10px;border:1px solid var(--cyan);border-radius:2px;animation:hubglow 2.8s ease-in-out infinite}
-  nav ul a.hubglow:hover{animation-play-state:paused;border-color:var(--cyan);box-shadow:0 0 14px #00f6ff99,inset 0 0 8px #00f6ff44}
-  @keyframes hubglow{0%,100%{border-color:#00f6ff14;box-shadow:0 0 0 #00f6ff00}50%{border-color:var(--cyan);box-shadow:0 0 14px #00f6ff88,inset 0 0 6px #00f6ff33}}
-  @media (prefers-reduced-motion:reduce){nav ul a.hubglow{animation:none;border-color:var(--cyan)}}
+  nav .hubglow{grid-column:2;color:var(--cyan);padding:8px 18px;font:600 14px/1.15 var(--mono);letter-spacing:.14em;text-align:center;white-space:nowrap;border:1px solid var(--cyan);border-radius:2px;transition:background .2s,color .2s;animation:hubglow 2.8s ease-in-out infinite}
+  nav .hubglow b{color:#fff;font-weight:800}
+  nav .hubglow:hover{animation:none;background:var(--cyan);color:#000;box-shadow:0 0 18px #00f6ffaa}
+  nav .hubglow:hover b{color:#000}
+  @keyframes hubglow{0%,100%{border-color:#00f6ff55;box-shadow:0 0 0 #00f6ff00}50%{border-color:var(--cyan);box-shadow:0 0 14px #00f6ff88,inset 0 0 6px #00f6ff33}}
+  @media (prefers-reduced-motion:reduce){nav .hubglow{animation:none;border-color:var(--cyan)}}
 
   /* ---------- hero ---------- */
   .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -163,6 +159,8 @@
   /* plugin cards: one big DOWNLOAD (via P0RT4L), the direct files small underneath */
   .getit{margin-top:auto;padding-top:6px}
   .morepg{text-align:center;margin:-30px auto 60px;font-family:var(--mono,monospace);letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+  .morepg.low{margin:34px auto 0}
+  .morepg.up{margin:28px auto -70px;position:relative;z-index:1}
   .morepg a{display:inline-block;margin:6px 10px;padding:10px 18px;border:1px solid var(--line,#1f3a40);color:var(--cyan,#00e5ff)}
   .morepg a:hover{border-color:var(--cyan,#00e5ff)}
   body[data-page] header.hero{display:none}
@@ -252,29 +250,17 @@
   .copyBtn{font:inherit;font-size:12px;background:#0b1718;color:var(--cyan,#22e6f0);border:1px solid #1d4a4d;padding:0 12px;cursor:pointer;white-space:nowrap}
   .copyBtn:hover{border-color:var(--cyan,#22e6f0)}
 
-  /* ---------- the bar: logo, three menu points, four symbols ---------- */
-  nav .menu{display:flex;align-items:center;gap:clamp(18px,3vw,36px)}
-  .dd{position:relative}
-  .ddb{background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted);display:inline-flex;align-items:center;gap:6px;transition:color .2s}
-  .ddb span{font-size:10px;transition:transform .2s}
-  .dd:hover .ddb,.dd.open .ddb,.ddb:focus-visible{color:var(--cyan)}
-  .dd:hover .ddb span,.dd.open .ddb span{transform:rotate(180deg)}
-  nav .ddm{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:14px;min-width:180px;flex-direction:column;gap:0;
-      padding:8px 0;background:#000f;border:1px solid var(--line);box-shadow:0 12px 30px #000c,0 0 20px #00f6ff1f}
-  nav .ddm::before{content:"";position:absolute;left:0;right:0;top:-15px;height:15px}
-  .dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{display:flex}
-  nav .ddm a{display:block;padding:10px 20px;white-space:nowrap;text-align:left}
-  nav .ddm a:hover{background:#00f6ff12;color:var(--cyan)}
-  .nnew{position:relative;top:-7px;margin-left:5px;padding:1px 4px 0;font:700 8.5px var(--mono);letter-spacing:.1em;color:#000;background:#ff2bd6;
-      box-shadow:0 0 10px #ff2bd699;animation:nnew 2.4s ease-in-out infinite}
-  @keyframes nnew{50%{box-shadow:0 0 3px #ff2bd644}}
-  @media (prefers-reduced-motion:reduce){.nnew{animation:none}}
-  @media (max-width:640px){nav.open .nnew{top:-2px}}
+  /* ---------- the bar: one button (P0RT4L) in the middle, the symbols on the right ---------- */
   /* search: the magnifier in the bar opens a search field right under it */
-  .ext .srch{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:32px;padding:0;background:#000;border:1px solid var(--cyan);color:var(--cyan);cursor:pointer;box-shadow:0 0 10px #00f6ff55;transition:all .2s}
+  .ext .srch{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:32px;padding:0;background:#000;border:1px solid #fff;color:#fff;cursor:pointer;box-shadow:0 0 10px #ffffff44;transition:all .2s}
   .ext .srch svg{width:18px;height:18px}
-  .ext .srch:hover,.ext .srch[aria-expanded="true"]{background:var(--cyan);color:#000;box-shadow:0 0 16px #00f6ffaa}
-  .ext .srch.tip::after{color:var(--cyan)}
+  .ext .srch:hover,.ext .srch[aria-expanded="true"]{background:#fff;color:#000;box-shadow:0 0 16px #ffffff99}
+  .ext .srch.tip::after{color:#fff}
+  /* the manuals: purple */
+  .ext .man{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:32px;background:#000;border:1px solid #a855ff;color:#c48aff;transition:all .2s}
+  .ext .man svg{width:18px;height:16px}
+  .ext .man:hover{background:#a855ff;color:#000;box-shadow:0 0 16px #a855ffaa}
+  .ext .man.tip::after{color:#c48aff}
   .sbar{position:absolute;top:100%;left:0;right:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;background:#000f;border:1px solid var(--cyan-dim);border-top:0;box-shadow:0 10px 30px #000c}
   .sbar[hidden]{display:none}
   .sbar input{flex:1;min-width:0;font:13px var(--mono);letter-spacing:.04em;padding:8px 8px 8px 34px;background:#000;color:var(--text);border:1px solid var(--cyan);outline:none;box-shadow:0 0 14px #00f6ff33}
@@ -301,31 +287,15 @@
       font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
   @media (hover:hover){.tip:hover::after{opacity:1}}
   .ext .yt.tip::after{color:#ff7a92}.ext .kofi.tip::after{color:#ffb627}.ext .dc.tip::after{color:var(--cyan)}.ext .m90.tip::after{color:var(--cyan);text-transform:none}
-  .burger{display:none;width:38px;height:32px;padding:0;background:#000;border:1px solid #2b5c60;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
-  .burger i{display:block;width:16px;height:2px;background:var(--cyan);transition:transform .2s,opacity .2s}
-  nav.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
-  nav.open .burger i:nth-child(2){opacity:0}
-  nav.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-  @media (max-width:640px){
-    .burger{display:flex}
-    nav.open .menu{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
-        padding:6px clamp(16px,4vw,48px) 14px;background:#000f;border-bottom:1px solid #0d1d1f;font-size:13px}
-    nav.open .menu > li > a,nav.open .ddb{display:block;padding:12px 0;width:100%;text-align:left}
-    nav.open .menu a.hubglow{margin:6px 0;padding:10px 12px;text-align:center}
-    nav.open .ddb{color:var(--text);pointer-events:none}
-    nav.open .ddb span{display:none}
-    nav.open .ddm{display:flex;position:static;transform:none;margin:0 0 4px;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 0 14px;border-left:1px solid var(--line)}
-    nav.open .ddm::before{display:none}
-    nav.open .ddm a{padding:10px 8px}
-  }
-  @media (max-width:420px){.ext .dc,.ext .kofi,.ext .yt,.burger{width:36px}}
+  @media (max-width:760px){nav{grid-template-columns:auto 1fr}nav .hubglow{grid-column:1}.ext{justify-self:end}}
+  @media (max-width:560px){nav .hubglow{padding:4px 9px;font-size:11px;letter-spacing:.1em}nav .hubglow b{display:block}.ext{gap:5px}.ext .srch,.ext .dc,.ext .kofi,.ext .yt,.ext .man,.ext .m90{width:33px;padding:0}}
+  @media (max-width:340px){.ext{gap:3px}.ext .srch,.ext .dc,.ext .kofi,.ext .yt,.ext .man,.ext .m90{width:29px}}
   /* ---------- footer ---------- */
   footer{border-top:1px solid #0d1d1f;padding:44px clamp(16px,4vw,48px) 60px;text-align:center;color:var(--muted);font-size:13px}
   footer .tag{width:min(320px,70vw);margin:0 auto 20px;opacity:.85}
   footer p{max-width:720px;margin:8px auto}
 
   @media (max-width:640px){
-    nav .menu{display:none}
     .sec-head{flex-wrap:wrap}
     .sec-head p{margin:0;text-align:left}
     .grid.plugins{grid-template-columns:1fr}
@@ -377,18 +347,6 @@
 
 
 
-  /* the menu in the middle: larger; PLUGINS with a cyan strip that keeps glowing, MANUALS with a soft shimmer */
-  nav ul.menu{font-size:14px;gap:clamp(16px,3.4vw,42px)}
-  nav ul.menu .ddb{font-size:14px}
-  nav ul.menu .ddm a{font-size:13px}
-  nav ul.menu .ddm a small{font-size:11px;color:var(--muted);letter-spacing:.08em}
-  .ddb.lit{position:relative;color:var(--cyan)}
-  .ddb.lit::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--cyan);border-radius:1px;box-shadow:0 0 8px #00f6ffcc,0 0 18px #00f6ff66;animation:hotglow 2.6s ease-in-out infinite}
-  @keyframes hotglow{0%,100%{opacity:.75;box-shadow:0 0 6px #00f6ff99,0 0 12px #00f6ff44}50%{opacity:1;box-shadow:0 0 10px #00f6ffee,0 0 24px #00f6ff88}}
-  nav .ddm a.mshine{color:#bdf7f9;background:linear-gradient(100deg,transparent 30%,#00f6ff22 50%,transparent 70%) 0 0/250% 100%;animation:mshine 4s linear infinite}
-  @keyframes mshine{from{background-position:120% 0}to{background-position:-120% 0}}
-  @media (prefers-reduced-motion:reduce){.ddb.lit::after,nav .ddm a.mshine{animation:none}}
-  @media (max-width:640px){nav.open .ddb.lit::after{display:none}nav.open .ddm a{text-align:left}}
   /* D4WN: a slideshow in the middle, three features on each side */
   .d4grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:22px;align-items:center}
   .d4side{display:flex;flex-direction:column;gap:16px}
@@ -465,7 +423,7 @@
   @media (min-width:1340px){body:not(.monly) .shelf.shut:not(.filt) .grid.plugins:not(:has(> article:nth-child(5))){grid-template-rows:auto}
     body:not(.monly) .shelf.shut:not(.filt) .grid.plugins:not(:has(> article:nth-child(5)))::after{display:none}
     .shelf.shut:not(:has(.sec-head + .grid > article:nth-child(5))) .shmore{margin-top:22px!important}}
-  #fx.shelf,#tools.shelf{max-width:1680px}
+  #fx.shelf,#tools.shelf,#fm1.shelf{max-width:1680px}
   section.shelf{padding-top:0}
   .shmore{display:flex;justify-content:center;position:relative;z-index:3;margin-top:22px;pointer-events:none}
   .shelf.shut .shmore{margin-top:-58px}
@@ -669,7 +627,6 @@
   body{overflow-x:clip;position:relative;max-width:100%}
 
   /* ---------- 90s MODE switch ---------- */
-  nav ul{align-items:center}
   .m90{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;background:#000;border:1px solid #2b5c60;color:var(--muted);
        font:600 10px var(--mono);letter-spacing:.16em;cursor:pointer;transition:all .25s}
   .m90 i{width:7px;height:7px;border-radius:50%;background:#1c2b2c;transition:all .25s}
@@ -721,7 +678,7 @@
   .yt:hover{background:#ff3b5c;color:#000;box-shadow:0 0 16px #ff3b5c88}
   .yt:hover i{border-left-color:#000}
   /* Ko-fi button, next to YouTube */
-  .ext{display:flex;gap:8px;flex:none;align-items:center}
+  .ext{display:flex;gap:8px;flex:none;align-items:center;justify-self:end;grid-column:-2}
   .kofi{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid #ffb627;color:#ffe9bf;background:#000;
       font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:all .2s;flex:none}
   .kofi svg{width:14px;height:12px;color:#ffb627}
@@ -734,7 +691,7 @@
   .kofi:hover{background:#ffb627;color:#000;box-shadow:0 0 16px #ffb62788}
   .kofi:hover svg{color:#000}
   .kofi:hover svg path:last-child{fill:#ffb627}
-  @media (max-width:420px){nav{gap:8px}.brand{gap:6px;min-width:0}.brand img.tagsm{height:auto;width:clamp(86px,30vw,130px)}.ext{gap:6px}.yt,.kofi,.dc{padding:6px 7px;gap:5px;letter-spacing:.06em}}
+  @media (max-width:420px){nav{gap:8px}}
   @media (max-width:520px){.yt,.kofi,.dc{font-size:0;gap:0;padding:0;width:40px;height:34px;justify-content:center}.yt i{border-width:6px 0 6px 10px}.kofi svg,.dc svg{width:17px;height:15px}}
   /* synthwave horizon under section titles */
   .sec-head{position:relative;border-bottom:0 !important;margin-bottom:64px !important}
@@ -797,31 +754,14 @@
 <body>
 
 <nav id="nav">
-  <a class="brand" href="#top"><img class="tagsm" src="img/tag.png" alt="SWTDR34MZ"></a>
-  <ul class="menu" id="menu">
-    <li class="dd" id="dd"><button class="ddb lit" type="button" aria-expanded="false" aria-controls="ddm">PLUGINS <span aria-hidden="true">&#9662;</span></button>
-      <ul class="ddm" id="ddm">
-        <li><a href="#vst">VST</a></li>
-        <li><a href="#fx">FX</a></li>
-        <li><a href="#tools">TOOLS</a></li>
-        <li><a href="#mpc">MPC</a></li>
-        <li><a href="#fm1">FM-1</a></li>
-        <li><a class="mshine" href="manuals/">MANUALS</a></li>
-      </ul></li>
-    <li class="dd" id="dd2"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddm2">SWTD AUDIO <span aria-hidden="true">&#9662;</span></button>
-      <ul class="ddm" id="ddm2">
-        <li><a href="#d4wn">D4WN <small>(DAW)</small></a></li>
-        <li><a href="https://swtdr34mz-afk.github.io/SWTD.audio/" target="_blank" rel="noopener">PLUGINS &#8599;</a></li>
-      </ul></li>
-    <li><a class="hubglow" href="#p0rt4l">P0RT4L</a></li>
-  </ul>
+  <a class="hubglow" id="getp" href="#p0rt4l" title="P0RT4L installs D4WN and every plugin, and keeps them up to date">DOWNLOAD <b>P0RT4L</b></a>
   <div class="ext">
   <button class="srch tip" id="srch" type="button" data-l="Search" aria-label="Search the plugins" aria-expanded="false" aria-controls="sbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6.5 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
   <a class="dc tip" data-l="Discord" href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener" title="Join the Discord"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M2.5 1h11A1.5 1.5 0 0 1 15 2.5v6.5a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3v-3h-1A1.5 1.5 0 0 1 1 9V2.5A1.5 1.5 0 0 1 2.5 1z" fill="currentColor"/><circle cx="5.3" cy="5.8" r="1.1" fill="#000"/><circle cx="8" cy="5.8" r="1.1" fill="#000"/><circle cx="10.7" cy="5.8" r="1.1" fill="#000"/></svg>Discord</a>
   <a class="kofi tip" data-l="Ko-fi" href="https://ko-fi.com/swtdr34mz" target="_blank" rel="noopener" title="Buy me a coffee on Ko-fi"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 3h11v5a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M12 4.5h1.2a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 9.6 4.6 7.8a1.1 1.1 0 0 1 1.9-1.4 1.1 1.1 0 0 1 1.9 1.4z" fill="#000"/></svg>Ko-fi</a>
   <a class="yt tip" data-l="YouTube" href="https://youtube.com/@errorkit" target="_blank" rel="noopener" title="ERROR KIT on YouTube"><i aria-hidden="true"></i>YouTube</a>
+  <a class="man tip" data-l="Manuals" href="manuals/" title="The manuals" aria-label="Manuals"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 3.2C7.3 1.9 4.6 1.4 1.2 1.6v11.2c3.4-.2 6.1.3 7.8 1.6 1.7-1.3 4.4-1.8 7.8-1.6V1.6C13.4 1.4 10.7 1.9 9 3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 3.4v10.8M3.6 5.2c1.2 0 2.2.2 3.1.6M3.6 8.2c1.2 0 2.2.2 3.1.6M14.4 5.2c-1.2 0-2.2.2-3.1.6M14.4 8.2c-1.2 0-2.2.2-3.1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
   <button class="m90 tip" id="m90" type="button" aria-pressed="false" data-l="90s MODE" title="90s MODE: pop-ups, ICQ and ads like it's 1999"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5h10.2l2.8 2.8v10.2h-13z" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="4" y="1.5" width="6.5" height="4.3" fill="currentColor"/><rect x="8.2" y="2.3" width="1.4" height="2.6" fill="#000"/><rect x="3.6" y="8.6" width="8.8" height="5.9" rx=".4" fill="currentColor" opacity=".55"/></svg></button>
-  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
   <div class="sbar" id="sbar" hidden><label class="sbin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6.5 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><input type="search" id="sq" placeholder="Search: name or original synth" autocomplete="off" aria-label="Search the plugins"></label><span class="jumps"></span><span class="hits" id="shits"></span><button type="button" class="sx" id="sx" aria-label="Close the search">&times;</button></div>
 </nav>
@@ -3218,7 +3158,7 @@
   <p>All plugins and mods are free, made by swtdr34mz.</p>
   <p>Unofficial projects. Not made, endorsed or supported by Sequential, Moog, Behringer, Nord / Clavia, Elta Music, Erica Synths, Hexinverter, Vermona / HDB electronic, M-VAVE or Akai. All trademarks belong to their owners.</p>
   <p><a href="https://github.com/swtdr34mz-afk" target="_blank" rel="noopener">github.com/swtdr34mz-afk</a> · <a href="https://discord.gg/QEp8KqBcdG" target="_blank" rel="noopener">Discord</a></p>
-<p style="margin:14px 0 0;font-size:13px;opacity:.75"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz / Privacy</a></p>
+<p style="margin:14px auto 0;font-size:13px;opacity:.75"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz / Privacy</a></p>
 </footer>
 <script>
 {
@@ -3250,100 +3190,6 @@
   addEventListener('scroll', () => { scrollE = Math.min(1, scrollE + Math.abs(scrollY - lastY) / 300); lastY = scrollY; }, {passive: true});
 
 
-  /* ---------- extra scope figures: drawn as one continuous line, like a real XY oscilloscope ---------- */
-  const SH = (() => {
-    const TAU = Math.PI * 2;
-    const circ = (cx, cy, r, n = 28, a0 = Math.PI / 2, ry = r) => Array.from({length: n + 1}, (_, i) => [cx + Math.cos(a0 + TAU * i / n) * r, cy + Math.sin(a0 + TAU * i / n) * ry]);
-    const poly = pts => {
-      const cum = [0];
-      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-      const L = cum[cum.length - 1] || 1;
-      return u => {
-        const d = u * L;
-        let i = 1;
-        while (i < cum.length - 1 && cum[i] < d) i++;
-        const f = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
-        return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
-      };
-    };
-    const rot = (p, a, ox = 0, oy = 0) => { const c = Math.cos(a), s = Math.sin(a), x = p[0] - ox, y = p[1] - oy; return [ox + x * c - y * s, oy + x * s + y * c]; };
-
-    // Christmas tree with a star on top
-    const tree = poly([[0, .78], [-.32, .38], [-.14, .38], [-.52, -.06], [-.28, -.06], [-.72, -.52], [-.12, -.52], [-.12, -.84], [.12, -.84], [.12, -.52], [.72, -.52], [.28, -.06], [.52, -.06], [.14, .38], [.32, .38], [0, .78],
-      [0, .8], [-.07, .87], [0, .95], [.07, .87], [0, .8]]);
-    // five-pointed star
-    const starPts = Array.from({length: 11}, (_, i) => { const r = i % 2 ? .36 : .9, a = Math.PI / 2 + i * Math.PI / 5; return [Math.cos(a) * r, Math.sin(a) * r]; });
-    const star = poly(starPts);
-    // snowflake: six arms with little branches
-    const flake = [];
-    for (let k = 0; k < 6; k++) {
-      const a = k * TAU / 6, R = p => rot(p, a);
-      for (const p of [[0, 0], [0, .45], [-.17, .6], [0, .45], [.17, .6], [0, .45], [0, .7], [-.12, .82], [0, .7], [.12, .82], [0, .7], [0, .92], [0, 0]]) flake.push(R(p));
-    }
-    const snow = poly(flake);
-    // candy cane: a tube with diagonal stripes
-    const caneC = [[.2, -.9], [.2, .42]];
-    for (let i = 1; i <= 30; i++) { const a = Math.PI * i / 30; caneC.push([-.08 + Math.cos(a) * .28, .42 + Math.sin(a) * .28]); }
-    caneC.push([-.36, .26]);
-    const caneN = caneC.map((p, i) => { const q = caneC[Math.min(i + 1, caneC.length - 1)], o = caneC[Math.max(i - 1, 0)], dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; });
-    const W = .085, out = caneC.map((p, i) => [p[0] + caneN[i][0] * W, p[1] + caneN[i][1] * W]), inn = caneC.map((p, i) => [p[0] - caneN[i][0] * W, p[1] - caneN[i][1] * W]);
-    const stripes = [];
-    const cc = poly(caneC);
-    for (let k = 0; k <= 22; k++) {
-      const u0 = k / 22, u1 = Math.min(1, u0 + .035), p = cc(u0), q = cc(u1), dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
-      stripes.push(k % 2 ? [p[0] + nx * W, p[1] + ny * W] : [p[0] - nx * W, p[1] - ny * W], k % 2 ? [q[0] - nx * W, q[1] - ny * W] : [q[0] + nx * W, q[1] + ny * W]);
-    }
-    const caneStripe = poly([...out, ...inn.reverse(), out[0], ...stripes]);
-    // bell with clapper
-    const bell = poly([[0, .78], ...circ(0, .84, .08, 14, -Math.PI / 2), [0, .76], [-.22, .66], [-.32, .3], [-.36, -.1], [-.5, -.32], [.5, -.32], [.36, -.1], [.32, .3], [.22, .66], [0, .76], [0, -.32], ...circ(0, -.44, .1, 14, Math.PI / 2), [0, -.32]]);
-    // gift box with a bow
-    const gift = poly([[-.6, -.8], [.6, -.8], [.6, .2], [-.6, .2], [-.6, -.8], [-.08, -.8], [-.08, .2], [.08, .2], [.08, -.8], [.6, -.8], [.6, .2], [.68, .2], [.68, .42], [-.68, .42], [-.68, .2], [.68, .2], [.68, .42], [0, .42],
-      [-.38, .78], [-.48, .62], [0, .42], [.38, .78], [.48, .62], [0, .42]]);
-    // snowman with a top hat
-    const snowman = poly([...circ(0, -.5, .4, 36, Math.PI / 2), ...circ(0, .08, .28, 30, -Math.PI / 2).reverse(), [0, .36], ...circ(0, .52, .18, 22, -Math.PI / 2), [-.22, .66], [.22, .66], [.13, .66], [.13, .92], [-.13, .92], [-.13, .66], [-.22, .66]]);
-    // space invader (two frames: the legs move)
-    const inv = (f) => poly([[-.2, .7], [-.3, .82], [-.2, .7], [-.4, .5], [-.55, .5], [-.55, .2], [-.7, .2], [-.7, -.1], [-.55, -.1], [-.55, -.25],
-      ...(f ? [[-.7, -.45], [-.55, -.45], [-.4, -.25]] : [[-.4, -.5], [-.25, -.5], [-.25, -.25]]),
-      [.25, -.25], ...(f ? [[.4, -.25], [.55, -.45], [.7, -.45]] : [[.25, -.5], [.4, -.5], [.4, -.25]]), [.55, -.25], [.55, -.1], [.7, -.1], [.7, .2], [.55, .2], [.55, .5], [.4, .5], [.2, .7], [.3, .82], [.2, .7], [-.2, .7],
-      [-.2, .3], [-.32, .3], [-.32, .15], [-.2, .15], [-.2, .3], [.2, .3], [.2, .15], [.32, .15], [.32, .3], [.2, .3], [.2, .7]]);
-    const invA = inv(0), invB = inv(1);
-    // cassette tape: the reels turn
-    const tapeFrame = [[-.85, -.55], [.85, -.55], [.85, .55], [-.85, .55], [-.85, -.55], [-.55, -.55], [-.45, -.3], [.45, -.3], [.55, -.55], [-.85, -.55], [-.85, .55], [-.6, .4], [.6, .4], [.6, -.15], [-.6, -.15], [-.6, .4]];
-    // dachshund, side view: a long body on short legs that trot, a floppy ear, a wagging tail
-    const dachs = (f, wag) => {
-      const lg = (x, s) => { const dx = (f ? 1 : -1) * s * .05; return [[x, -.14], [x + dx, -.33], [x + dx - .07, -.33], [x - .07, -.14]]; };
-      const tail = [[-.62, .1], [-.62 + Math.cos(2.3 + wag) * .26, .1 + Math.sin(2.3 + wag) * .26], [-.6, .05]];
-      return poly([[-.62, .05], ...tail.slice(1).reverse().slice(1), ...tail, [-.62, .12], [.34, .12], [.42, .3], [.55, .38], [.7, .31], [.92, .2], [.93, .13], [.86, .11],
-        [.62, .1], [.46, -.02], [.42, -.13], ...lg(.38, 1), ...lg(.24, -1), [-.36, -.14], ...lg(-.36, 1), ...lg(-.5, -1), [-.62, -.02], [-.62, .05], [-.62, .12],
-        [.34, .12], [.42, .3], [.5, .35], [.44, .14], [.52, .1], [.58, .3], [.62, .28], ...circ(.67, .27, .025, 8, 0), [.62, .28]]);
-    };
-    const xmas = [
-      (u, t) => { const p = tree(u); return [p[0] + Math.sin(t * 1.5 + p[1] * 3) * .015 * (1 - p[1]), p[1]]; },
-      (u, t) => { const p = star(u), k = 1 + .06 * Math.sin(t * 4); return rot([p[0] * k, p[1] * k], Math.sin(t * .7) * .3); },
-      (u, t) => rot(snow(u), t * .35),
-      (u, t) => { const p = caneStripe(u); return rot([p[0] * 1.15, p[1] * 1.05], Math.sin(t * .9) * .12); },
-      (u, t) => rot(bell(u), Math.sin(t * 2.4) * .28, 0, .84),
-      (u, t) => { const p = gift(u); return [p[0], p[1] + Math.abs(Math.sin(t * 3)) * .05 - .02]; },
-      (u, t) => { const p = snowman(u); return [p[0] * (1 + .03 * Math.sin(t * 2)), p[1]]; },
-    ];
-    const fun = [
-      (u, t) => { const p = (Math.floor(t * 2) % 2 ? invA : invB)(u); return [p[0] + Math.sin(t * .8) * .08, p[1]]; },
-      (u, t) => {
-        // the frame first, then the two reels with their spokes, turning
-        if (u < .5) return poly(tapeFrame)(u * 2);
-        const v = (u - .5) * 2, side = v < .5 ? -1 : 1, w = (v % .5) * 2;
-        const a = w * TAU, r = w < .75 ? .14 : .14 * (1 - (w - .75) * 4 * .9);
-        const spoke = Math.floor(w * 6) % 2 ? .05 : .14;
-        return [side * .32 + Math.cos(a + t * 3 * side) * (w < .75 ? .14 : spoke), .12 + Math.sin(a + t * 3 * side) * (w < .75 ? .14 : spoke)];
-      },
-      (u, t) => { const p = dachs(Math.floor(t * 4) % 2, Math.sin(t * 11) * .55)(u); return [p[0] * 1.05 + Math.sin(t * .5) * .05, p[1] * 1.15 + Math.abs(Math.sin(t * 8)) * .02]; },
-    ];
-    // Christmas figures from the 20th of November to the 6th of January
-    const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
-    const season = md >= 1120 || md <= 106;
-    return {xmas: season ? xmas : [], fun};
-  })();
-  const FORCE = (() => { const m = location.search.match(/[?&]shape=(\d+)/); return m ? +m[1] : -1; })();
   const frame = now => {
     const t = Math.max(0, (now - t0) / 1000);
     // a beat every half second, like a kick drum
@@ -3358,39 +3204,16 @@
     ctx.globalCompositeOperation = 'lighter';
     const cx = W / 2 + mx * 20, cy = H / 2 + my * 20, s = Math.min(W, H);
 
-    // ---- morphing scope: the logo's noise cloud and classic scope figures ----
-    const TAU = Math.PI * 2;
-    const cloud = () => [gauss() * .81, gauss() * 1.5];
-    const shapes = [
-      u => cloud(),                                                            // the logo
-      u => [Math.sin(3 * TAU * u + t * .9) * .8, Math.sin(2 * TAU * u) * .9], // lissajous 3:2
-      u => [(2 * u - 1) * .95, Math.sin(3 * TAU * u - t * 5) * .45 * (1 - Math.abs(2 * u - 1) * .3)], // sine wave
-      u => cloud(),
-      u => { const r = .72 + .1 * Math.sin(7 * TAU * u + t * 3); return [Math.cos(TAU * u) * r, Math.sin(TAU * u) * r]; }, // wobbling ring
-      u => [Math.sin(5 * TAU * u + t * .6) * .8, Math.sin(4 * TAU * u) * .9], // lissajous 5:4
-      u => cloud(),
-      u => { const a = TAU * u, r = Math.cos(3 * a + t * .4) * .9; return [Math.cos(a) * r, Math.sin(a) * r]; }, // three-petal rose
-      u => [Math.sin(TAU * u + t * .8) * .8, Math.sin(2 * TAU * u) * .9],     // figure eight
-    ];
-    // the extra figures, spread between the classic ones (the logo's cloud keeps coming back)
-    const extra = [];   // only the scope's own figures (no seasonal or fun figures)
-    for (let i = 0; i < extra.length; i++) shapes.splice(Math.min(shapes.length, 2 + i * 2), 0, extra[i]);
-    if (FORCE >= 0) { shapes.length = 0; shapes.push(extra[FORCE % extra.length]); }
-    const HOLD = 3.4, MORPH = 1.4, CYC = HOLD + MORPH;
-    const idx = Math.floor(t / CYC) % shapes.length, ph = t % CYC;
-    let m = ph < HOLD ? 0 : (ph - HOLD) / MORPH;
-    m = m * m * (3 - 2 * m);
-    const A = shapes[idx], B = shapes[(idx + 1) % shapes.length];
+    // ---- the logo's noise cloud, and only that (wanted: no other figures) ----
     const n = 360, amp = s * .3 * (.75 + .35 * energy), jit = s * .012 * energy;
     for (let pass = 0; pass < 2; pass++) {
       ctx.strokeStyle = pass ? 'rgba(0,246,255,0.55)' : 'rgba(0,200,210,0.18)';
       ctx.lineWidth = pass ? .9 : 1.8;
       ctx.beginPath();
       for (let i = 0; i < n; i++) {
-        const u = i / (n - 1), p = A(u), q = B(u);
         const k = pass ? 1 : 1.15;
-        const x = cx + ((p[0] + (q[0] - p[0]) * m) * amp * .68 * k) + gauss() * jit;
-        const y = cy - ((p[1] + (q[1] - p[1]) * m) * amp * .68 * k) + gauss() * jit;
+        const x = cx + gauss() * .81 * amp * .68 * k + gauss() * jit;
+        const y = cy - gauss() * 1.5 * amp * .68 * k + gauss() * jit;
         i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
       ctx.stroke();
@@ -3914,7 +3737,7 @@ function milestone(total) {
     box.append(a, via); acts.before(box); acts.classList.add('direct');
     hubBtns.push(a);
   });
-  document.querySelectorAll('.d4dl').forEach(a => hubBtns.push(a));   /* D4WN: the same big DOWNLOAD (P0RT4L) */
+  document.querySelectorAll('.d4dl, nav .hubglow').forEach(a => hubBtns.push(a));   /* D4WN and the button in the bar: the same DOWNLOAD (P0RT4L) */
   // the P0RT4L file for this computer, from its newest complete release (releases.json); unknown system: the P0RT4L section
   function hubLinks(rel) {
     if (!OS || !rel || !rel.assets) return;
@@ -4282,21 +4105,6 @@ document.addEventListener('click', e => {
     });
   });
 })();
-</script>
-<script>
-{ /* the bar: the PLUGINS menu opens on a tap too, and the menu behind ☰ on the phone */
-  const nav = document.getElementById('nav'), dd = document.getElementById('dd'), burger = document.getElementById('burger');
-  const ddb = dd.querySelector('.ddb');
-  ddb.addEventListener('click', e => { e.stopPropagation(); const o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', String(o)); });
-  const dd2 = document.getElementById('dd2'), ddb2 = dd2.querySelector('.ddb');
-  ddb2.addEventListener('click', e => { e.stopPropagation(); const o = dd2.classList.toggle('open'); ddb2.setAttribute('aria-expanded', String(o)); dd.classList.remove('open'); });
-  ddb.addEventListener('click', () => dd2.classList.remove('open'));
-  burger.addEventListener('click', e => { e.stopPropagation(); const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
-  const close = () => { dd.classList.remove('open'); dd2.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
-  nav.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', close));
-  document.addEventListener('click', e => { if (!nav.contains(e.target)) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-}
 </script>
 <script>
 {

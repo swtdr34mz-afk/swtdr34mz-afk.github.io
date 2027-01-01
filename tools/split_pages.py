@@ -3,7 +3,7 @@
 
 index.html in the repo keeps every section (the other tools - releases, previews, hub list - read it as before).
 For the site it becomes three pages:
-  <out>/index.html      everything but the MPC plugins and the FM-1 mods
+  <out>/index.html      everything but the MPC plugins (the FM-1 mods are a shelf at the very bottom)
   <out>/mpc/index.html  the MPC plugins and how to install them
   <out>/fm1/index.html  the FM-1 mods and how to install them
 
@@ -125,7 +125,7 @@ def shelves(html):
         raise SystemExit("shelves: a card got lost")
     html = html[:a] + "".join(out_) + "</section>\n\n" + html[b:]
     # effects and tools: the whole section is one shelf (its first grid gives the row)
-    for sid, word in (("fx", "FX"), ("tools", "TOOLS")):
+    for sid, word in (("fx", "FX"), ("tools", "TOOLS"), ("fm1", "FM-1 MODS")):
         a, b = section(html, sid)
         sec, n = html[a:b], count(html, sid)
         sec = sec.replace(f'<section id="{sid}">', f'<section id="{sid}" class="shelf shut">', 1)
@@ -171,22 +171,27 @@ def newest(html):
             + f'  </div>\n  <div class="nled" aria-hidden="true"><div>{led}{led}</div></div>\n  </div>\n</section>\n\n')
 
 
-# the menu names the shelves
-src = src.replace('<li><a href="#vst">VST</a></li>', "".join(f'<li><a href="#{x[0]}">{x[2]}</a></li>' for x in SHELVES), 1)
-
 # the main page
 main = shelves(src)
 b = section(main, "p0rt4l")[1]
 main = main[:b] + newest(src) + main[b:]
 for sid in SUBS:
-    main = drop(main, sid)
     a, b = install_box(main, SUBS[sid][1])
     main = main[:a] + main[b:]
+    if sid == "fm1":   # the mods stay on the main page too: a shelf at the very bottom, their own page tells how to install them
+        a, b = section(main, sid)
+        mods = main[a:b].rstrip().replace('<div class="grid fw">', '<div class="grid plugins fw">', 1)
+        i = mods.rindex("</section>")
+        mods = mods[:i] + '  <p class="morepg low"><a href="fm1/#install">How to install them &rarr;</a></p>\n</section>\n\n'
+        main = drop(main, sid)
+        end = max(m.end() for m in re.finditer(r"</section>\n*", main))
+        main = main[:end] + mods + main[end:]
+        continue
+    main = drop(main, sid)
     main = main.replace(f'href="#{sid}"', f'href="{sid}/"')
     main = re.sub(r'<button type="button" data-f="%s">[^<]*</button>' % sid, '', main)
 a, b = section(main, "tools")
-main = main[:b] + ('<p class="morepg">Also here: <a href="mpc/">MPC plugins &rarr;</a>'
-                   ' <a href="fm1/">FM-1 mods &rarr;</a></p>\n\n') + main[b:]
+main = main[:b] + ('<p class="morepg">Also here: <a href="mpc/">MPC plugins &rarr;</a></p>\n\n') + main[b:]
 main = renumber(main)
 (out / "index.html").write_text(main, encoding="utf-8")
 
@@ -206,6 +211,10 @@ for sid, (head, box, title, desc) in SUBS.items():
     here = {sid, "install"}
     p = re.sub(r'href="#([\w-]*)"', lambda m: f'href="{sid}/#{m.group(1)}"' if m.group(1) in here
                else f'href="{m.group(1)}/"' if m.group(1) in SUBS else ('href="./"' if not m.group(1) else f'href="./#{m.group(1)}"'), p)
+    # the bar has no menu any more: the way back, on top
+    other = next(o for o in SUBS if o != sid)
+    a = section(p, sid)[0]
+    p = (p[:a] + '<p class="morepg up"><a href="./">&larr; All plugins</a> <a href="%s/">%s &rarr;</a></p>\n' % (other, {"mpc": "MPC plugins", "fm1": "FM-1 mods"}[other]) + p[a:])
     p = p.replace("<head>", '<head>\n<base href="../">', 1)
     p = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", p, count=1)
     p = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + desc, p, count=1)
