@@ -13,14 +13,17 @@
   is named in it. The MPC, FM-1, BETA and SWTD.audio channels and the beta poster (beta.yml, tools/beta.py) are gone.
 - The secrets DISCORD_WEBHOOK_MPC, _FM1 and _BETA are no longer used.
 
-## Rules quiz (live since 21 Dec 2026)
-- New members only see #rules until they pass a 5-question quiz (quiz/questions.json). Buttons are answered by the
-  Cloudflare worker `rules-quiz` (quiz/worker.js); one-off Discord setup in tools/rules_quiz.py, run by
-  .github/workflows/rules-quiz.yml (mode = the word in quiz/command.txt, pushed; or Run workflow).
-- Bot: "swtd presets" (secret DISCORD_BOT_PRESETS, it has Manage Roles). Role "Member" + quiz post exist (quiz/state.json).
-- Done: worker deployed (CLOUDFLARE_API_TOKEN added 21 Dec), set as the bot's interactions URL, `lock` ran: all
-  members then got Member, @everyone lost View channels, #rules is readable for everyone. Undo: mode `unlock`.
-- Change questions: edit quiz/questions.json and push – the worker redeploys by itself.
+## Rules quiz (live since 21 Dec 2026, rebuilt 1 Jan 2027)
+- New members only see #rules until they pass it. Buttons are answered by the Cloudflare worker `rules-quiz` (quiz/worker.js);
+  the Discord side is tools/rules_quiz.py, run by .github/workflows/rules-quiz.yml (mode = the word in quiz/command.txt, pushed).
+- Point of the rebuild: requests (synths, features) belong under the latest YouTube video, not on the server. Three of the seven
+  questions are about that, a wrong answer shows the rule at once and goes back to question 1 (60 s wait), and the last button
+  before the door is "Got it, requests go on YouTube". `node quiz/test.mjs -v` plays it through; it runs before every deploy.
+- Change questions: edit quiz/questions.json and push, the worker redeploys by itself. Text of the quiz post: `post()` in
+  tools/rules_quiz.py, then push the word `post`. Undo the lock: `unlock`.
+- The rules text itself is a post of the owner's account: no bot can edit it, only he can (or the browser he is signed in to).
+- Everybody who joined before 21 Dec got the role Member without the quiz.
+- Bot: "swtd presets" (secret DISCORD_BOT_PRESETS). Role "Member" + quiz post: quiz/state.json.
 
 ## Postman (live since 25 Dec 2026)
 - 25 Dec: the MPE slide post for the 22 synths (promised in the bug chat) is in the queue, with a round of small fixes. It goes out by itself: do not write a second one.

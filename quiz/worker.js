@@ -1,10 +1,12 @@
 // Rules quiz for the Discord server (Cloudflare worker "rules-quiz"). Discord sends every button press here.
+// Every answer is judged at once: right = on to the next one, wrong = the rule in one line and back to question 1.
 // The answers so far travel in the buttons' custom_id, so the worker keeps no data.
 // Vars: PUBLIC_KEY, ROLE_ID, GUILD_ID. Secret: DISCORD_BOT_TOKEN. Questions: questions.json.
 import QUESTIONS from "./questions.json";
 
 const EPHEMERAL = 64;
 const RETRY_WAIT = 60; // seconds before a failed quiz can be retried
+const YOUTUBE = "https://www.youtube.com/channel/UCvzvEEuIgHR-UFKhFqP-S0g/videos"; // newest video first
 
 function hex(s) {
   return new Uint8Array(s.match(/../g).map((b) => parseInt(b, 16)));
@@ -31,15 +33,24 @@ async function verified(req, body, key) {
 
 const json = (o) => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
 
-function question(i, given) {
+const YT = { type: 2, style: 5, label: "My latest YouTube videos", url: YOUTUBE };
+
+// One question; `before` is the verdict on the last one. The answers are mixed anew every time and written out above
+// the buttons A, B, C (long button texts get cut off on phones). custom_id = all answers so far, by their place in the file.
+function question(i, given, before = "") {
   const q = QUESTIONS[i];
+  const order = q.a.map((_, k) => k);
+  for (let k = order.length - 1; k > 0; k--) {
+    const r = Math.floor(Math.random() * (k + 1));
+    [order[k], order[r]] = [order[r], order[k]];
+  }
   return {
-    content: `**Question ${i + 1} of ${QUESTIONS.length}**\n${q.q}`, embeds: [],
+    content: `${before}**Question ${i + 1} of ${QUESTIONS.length}**\n${q.q}\n\n` +
+      order.map((k, n) => `**${"ABCDE"[n]}**  ${q.a[k]}`).join("\n"),
+    embeds: [],
     components: [{
       type: 1,
-      components: q.a.map((text, k) => ({
-        type: 2, style: 2, label: text.slice(0, 80), custom_id: `quiz:a:${given}${k}`,
-      })),
+      components: order.map((k, n) => ({ type: 2, style: 2, label: "ABCDE"[n], custom_id: `quiz:a:${given}${k}` })),
     }],
     flags: EPHEMERAL,
   };
@@ -51,6 +62,15 @@ function done(text, buttons = []) {
     components: buttons.length ? [{ type: 1, components: buttons }] : [],
     flags: EPHEMERAL,
   };
+}
+
+// The last step: the one rule everybody misses has to be confirmed by hand.
+function promise(given) {
+  return done(
+    `✅ **Right.** ${QUESTIONS[QUESTIONS.length - 1].ok}\n\n**All ${QUESTIONS.length} right. One last thing.**\n` +
+    "Synth and feature requests go **as a comment under my latest YouTube video**. Requests on this server get ignored.",
+    [{ type: 2, style: 3, label: "Got it, requests go on YouTube", custom_id: `quiz:in:${given}` }],
+  );
 }
 
 async function giveRole(env, user) {
@@ -81,26 +101,38 @@ export default {
       }
       const until = id.startsWith("quiz:retry:") ? parseInt(id.split(":")[2], 10) : 0;
       if (until > now) {
-        return json({ type: 4, data: done(`Take a minute and read the rules again. You can retry <t:${until}:R>.`) });
+        return json({ type: 4, data: done(`Take a minute and read the rules above. You can start again <t:${until}:R>.`) });
       }
       return json({ type: id === "quiz:start" ? 4 : 7, data: question(0, "") });
     }
 
-    if (id.startsWith("quiz:a:")) {
+    if (id.startsWith("quiz:a:")) {          // one wrong answer: say what is right, back to question 1
       const given = id.slice(7);
-      if (given.length < QUESTIONS.length) return json({ type: 7, data: question(given.length, given) });
-      const right = QUESTIONS.every((q, i) => String(q.right) === given[i]);
-      if (!right) {
-        const until = now + RETRY_WAIT;
-        return json({ type: 7, data: done(
-          "Not quite – at least one answer was wrong. Read the rules above once more, then try again.",
-          [{ type: 2, style: 1, label: "Try again", custom_id: `quiz:retry:${until}` }],
-        ) });
+      const q = QUESTIONS[given.length - 1];
+      if (q) {
+        if (given.at(-1) !== String(q.right)) {
+          const until = now + RETRY_WAIT;
+          return json({ type: 7, data: done(
+            `❌ **Wrong.** ${q.why}\n\nBack to question 1. You can start again <t:${until}:R>.`,
+            [{ type: 2, style: 1, label: "Try again", custom_id: `quiz:retry:${until}` }, ...(q.yt ? [YT] : [])],
+          ) });
+        }
+        if (given.length < QUESTIONS.length) {
+          return json({ type: 7, data: question(given.length, given, `✅ **Right.** ${q.ok}\n\n`) });
+        }
+        return json({ type: 7, data: promise(given) });
       }
-      const ok = await giveRole(env, user);
-      return json({ type: 7, data: done(ok
-        ? "All correct – welcome in! The channels are open now (it can take a second to show up)."
-        : "All correct, but I couldn't open the server for you. Please ping a mod.") });
+    }
+
+    if (id.startsWith("quiz:in:")) {
+      const given = id.slice(8);
+      if (given.length === QUESTIONS.length && QUESTIONS.every((q, i) => String(q.right) === given[i])) {
+        const ok = await giveRole(env, user);
+        return json({ type: 7, data: ok
+          ? done("**You're in.** The channels are open now (it can take a second to show up).\n\n" +
+                 "Bugs: bug-reports.\nRequests: under my latest YouTube video.", [YT])
+          : done("All correct, but I couldn't open the server for you. Please ping a mod.") });
+      }
     }
     return json({ type: 4, data: done("This button is outdated – press Start quiz in #rules again.") });
   },

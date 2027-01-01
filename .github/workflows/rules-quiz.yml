@@ -1,12 +1,13 @@
 # Rules quiz (tools/rules_quiz.py + quiz/worker.js on Cloudflare): new members only see #rules until they pass it.
 # Start: Actions -> "Rules quiz" -> Run workflow, or change the word in quiz/command.txt and push.
-# Modes: dump, setup (deploys the worker too), deploy (worker only, after a question change), lock, unlock.
+# Modes: dump, setup (deploys the worker too), deploy (worker only, after a question change), post (worker and the text of
+# the quiz post), lock, unlock.
 name: Rules quiz
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dump, setup, deploy, lock or unlock'
+        description: 'dump, setup, deploy, post, lock or unlock'
         default: 'deploy'
   push:
     branches: [main]
@@ -40,8 +41,11 @@ jobs:
       - name: setup (role, post, public key)
         if: env.MODE == 'setup'
         run: python3 tools/rules_quiz.py setup
+      - name: play the quiz through (right, wrong, outdated)
+        if: env.MODE == 'setup' || env.MODE == 'deploy' || env.MODE == 'post'
+        run: node quiz/test.mjs
       - name: deploy the worker
-        if: env.MODE == 'setup' || env.MODE == 'deploy'
+        if: env.MODE == 'setup' || env.MODE == 'deploy' || env.MODE == 'post'
         run: |
           [ -f quiz/state.json ] || { echo "no setup yet"; exit 0; }
           export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
@@ -62,6 +66,9 @@ jobs:
         env:
           QUIZ_URL: https://rules-quiz.swtdr34mz.workers.dev
         run: python3 tools/rules_quiz.py setup
+      - name: the quiz post
+        if: env.MODE == 'post'
+        run: python3 tools/rules_quiz.py post
       - name: lock
         if: env.MODE == 'lock'
         run: python3 tools/rules_quiz.py lock

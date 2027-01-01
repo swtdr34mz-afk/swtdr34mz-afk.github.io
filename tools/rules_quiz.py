@@ -6,6 +6,7 @@ This script does the one-off Discord side, run by .github/workflows/rules-quiz.y
 
   dump    write the rules channel, channels, roles and onboarding state to quiz/dump.json (to write the questions)
   setup   role "Member", the quiz post with its "Start quiz" button in #rules, the worker as the bot's interactions URL
+  post    only the text and buttons of the quiz post
   lock    every current member gets "Member"; @everyone then only sees #rules, "Member" adds "View channels" back
   unlock  undo lock (permissions back as they were, from quiz/state.json)
 
@@ -21,6 +22,7 @@ VIEW = 1 << 10
 HISTORY = 1 << 16
 SEND = 1 << 11
 ROLE_NAME = "Member"
+YOUTUBE = "https://www.youtube.com/channel/UCvzvEEuIgHR-UFKhFqP-S0g/videos"      # newest video first
 
 
 def dc(path, method="GET", body=None, reason=None):
@@ -137,17 +139,30 @@ def setup():
     if own:
         dc(f"/channels/{rc['id']}/permissions/{own['id']}", "PUT",
            {"type": 0, "allow": str(VIEW | SEND | HISTORY), "deny": "0"}, "rules quiz")
-    post = {"content": ("**Quick rules check**\nRead the rules above, then press **Start quiz**. Five short "
-                        "questions – get them all right and the whole server opens up for you."),
-        "components": [{"type": 1, "components": [
-            {"type": 2, "style": 1, "label": "Start quiz", "custom_id": "quiz:start"}]}]}
+    post()
+
+
+def post():
+    st = load(STATE, {})
+    chan = st["rules_channel"]
+    n = len(load("quiz/questions.json", []))
+    body = {"content": (f"**Want in? Pass the quiz.**\nRead the rules above, then press **Start quiz**. {n} quick questions. "
+                        "One wrong answer and you start over.\n\n"
+                        "**The one most people get wrong:** synth and feature requests do **not** go on this server. "
+                        "They go **as a comment under my latest YouTube video**."),
+            "components": [{"type": 1, "components": [
+                {"type": 2, "style": 1, "label": "Start quiz", "custom_id": "quiz:start"},
+                {"type": 2, "style": 5, "label": "Post a request on YouTube", "url": YOUTUBE}]}]}
     if st.get("post_id"):
         try:
-            dc(f"/channels/{rc['id']}/messages/{st['post_id']}", "PATCH", post)
-        except RuntimeError:
+            dc(f"/channels/{chan}/messages/{st['post_id']}", "PATCH", body)
+            print("quiz post updated")
+        except RuntimeError as e:
+            if ": 404 " not in str(e):
+                raise
             st.pop("post_id")
     if not st.get("post_id"):
-        st["post_id"] = dc(f"/channels/{rc['id']}/messages", "POST", post)["id"]
+        st["post_id"] = dc(f"/channels/{chan}/messages", "POST", body)["id"]
         print("quiz post:", st["post_id"])
     save(STATE, st)
 
@@ -231,7 +246,7 @@ def unlock():
 
 if __name__ == "__main__":
     try:
-        {"dump": dump, "setup": setup, "lock": lock, "unlock": unlock}[sys.argv[1] if len(sys.argv) > 1 else "dump"]()
+        {"dump": dump, "setup": setup, "post": post, "lock": lock, "unlock": unlock}[sys.argv[1] if len(sys.argv) > 1 else "dump"]()
     except Exception as e:
         print("::error::" + str(e).replace("\n", " ")[:900])
         raise
