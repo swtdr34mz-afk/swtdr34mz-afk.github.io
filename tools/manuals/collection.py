@@ -10,8 +10,10 @@ PACKS = [['klebstoff', 'blutdruck', 'schlafwagen', 'gewaltenteilung', 'faustschl
          ['hellseher', 'zahnarzt', 'schattenmann', 'glanzstueck'],
          ['fettnapf', 'bandsalat', 'wachhund', 'tiefgarage'],
          ['tuersteher', 'breitwand', 'doppelgaenger', 'karussell', 'luftpumpe', 'schluckauf']]
+# built on the same panel later, not one of the twenty: slug -> its pack's colour
+EXTRA = {'mutprobe': 3}
 COLOR = ['yellow', 'cyan', 'red', 'pink']
-PACK = {s: i for i, p in enumerate(PACKS) for s in p}
+PACK = {**{s: i for i, p in enumerate(PACKS) for s in p}, **EXTRA}
 # slug: (what the name means, P0TI's hello, the safety rule that is only this one's, the card's text)
 W = {
  'klebstoff': ('glue', 'Klebstoff: glue. It sticks your mix together. I\'ve been stuck to this panel for years, nobody called it mixing.',
@@ -71,6 +73,9 @@ W = {
  'luftpumpe': ('air pump', 'Luftpumpe: an air pump. In. Out. In. Out. It breathes. More than I ever get to.',
    ('No kick needed', 'It pumps with the song\'s clock. If your kick isn\'t on every beat, let its MIDI notes start the curve (TRIGGER).'),
    'The pump of a sidechain without a sidechain: draw the curve with sixteen points on a smooth line, and it moves the volume in time with the song or with every MIDI note. LOW ONLY ducks just the bass. No edges, no clicks.'),
+ 'mutprobe': ('a test of courage', 'Mutprobe: a test of courage. Turn the big knob. Go on. I\'ll wait here. I always do.',
+   ('MUT at full', 'The two filters start bending each other. That\'s the test. LOW on KEEP saves the kick, nobody saves you.'),
+   'Dirty stereo filter with a pattern that mutates: sixteen steps drawn as a strand of DNA, and EVOLVE changes a few of them every round. MUT makes the two filters bend each other, LOW KEEP leads the kick past it all. At home on drums and bass.'),
  'schluckauf': ('hiccups', 'Schluckauf: hiccups. Hold your breath, drink water upside down. Or put it on the drums and call it a style.',
    ('CHANCE at 100 %', 'Then something happens all the time. Somewhere round 30 % people think you did it by hand.'),
    'Hiccups in time with the song: slices stutter, climb in pitch, run backwards or stop like a tape, and CHANCE decides when. The same place in the song always hiccups the same way, and every cut is a crossfade: no clicks.'),
@@ -86,7 +91,7 @@ def entry(slug, manual, S):
             S('CONTROLS', 'The controls', col, 'knobs', 'What you need, and nothing else.', easy + ([['STEP', d['tips']['STEP']]] if 'STEP' in d['tips'] else []))]
     if pro: secs.append(S('PRO', 'PRO', 'grey', 'pro', 'Press PRO: every control. The same sound, only more knobs.', pro))
     how = [{'summary': 'How it works', 'rows': [[name, x] for x in d['text'][1:]]}] if len(d['text']) > 1 else []
-    return manual(slug, name, d['text'][0] + f' Part of the D4WN COLLECTION: twenty effects made for D4WN, each one also on its own in any DAW. {name} is German for {means}.',
+    return manual(slug, name, d['text'][0] + (' Made for D4WN, and on its own in any DAW.' if slug in EXTRA else ' Part of the D4WN COLLECTION: twenty effects made for D4WN, each one also on its own in any DAW.') + f' {name} is German for {means}.',
         'Hi. I\'m <b>P0TI</b>. ' + hello, steps, secs,
         [{'icon': 'hand', 'title': 'Learn it to a knob', 'text': 'Right-click any control: <b>MIDI Learn</b>, or your DAW\'s own menu.'},
          {'icon': 'save', 'title': 'Presets', 'text': 'Click the name in the top bar: the list, SAVE and the folder. Your own ones are files you can share.'},
@@ -94,7 +99,7 @@ def entry(slug, manual, S):
         [{'icon': 'ear', 'warn': True, 'title': rule[0], 'text': rule[1]},
          {'icon': 'hand', 'title': 'Lost?', 'text': 'Load INIT, or double-click a knob: back to the start. I wish I had one of those.'}],
         how + [{'summary': 'The programs', 'rows': [['INIT', 'A good place to start']] + [[p, 'SIGNATURE: a sound to learn from. Load it and look at the knobs'] for p in d['presets']]}],
-        env=None, cc74=False, sec_text='A display, a few knobs, and PRO for the rest. That\'s all twenty of them.',
+        env=None, cc74=False, sec_text='A display, a few knobs, and PRO for the rest.' + ('' if slug in EXTRA else ' That\'s all twenty of them.'),
         sec_say='Few knobs. On purpose. Less work for me, and I didn\'t even have to ask.')
 def words(slug):
     """the same frame as every manual: manual() and S() out of content.py (only its head: the rest needs other plugins' files)"""

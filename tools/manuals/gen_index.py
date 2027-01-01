@@ -11,7 +11,7 @@ ORDER = ['lapidar', 'badumtsss', 'gaensehaut', 'molloch', 'brummbaer', 'windbeut
          'hydrate', 'hartermist', 'konsequent-37', 'ulis-dmna', 'fikh-st', 'jd-nein', 'dr34mless', 'schultz', 'kirre', 'matratze', 'super-gemein', 'yr-1998',
          'problem-12', 'unfassbar-m', 'superlova', 'oase', 'oberbuergermeister', 'fr4nky', 'szpieg', 'ponyhof', 'stablo9000', 'diggatoni',
          'dicht', 'hexer', 'mf-franzb-r', 'drumfruit', 'hexenkessel', 'dampf', 'pilsner-23', 't000r', 'herzrasen', 'dauerwelle', 'hd-0815', 'collapse-vst',
-         'schall-raum', 'dreckschleuder', 'replikant', 'kornkreis',
+         'schall-raum', 'dreckschleuder', 'replikant', 'mutprobe', 'kornkreis',
          'c0pyc4t', 'h4nd', 'str34m1x', 'br41nrod', 'v0ln4', 't0x1c', 'r3w1nd', 'pump3', 'cl0n3', 'r3pl1c4', 'sync0p', 'v0lt', 'sl1d3', 'm1cr0',
          'gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse',
          'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']
@@ -19,7 +19,7 @@ from collection import PACKS
 COLL = [s for q in PACKS for s in q]
 ORDER[ORDER.index('kornkreis') + 1:ORDER.index('kornkreis') + 1] = COLL
 CAT = {'dicht': 'drum', 'collapse-vst': 'drum', 'mf-franzb-r': 'drum', 'drumfruit': 'drum', 'hexenkessel': 'drum', 'dampf': 'drum', 'pilsner-23': 'drum', 't000r': 'drum', 'herzrasen': 'drum', 'dauerwelle': 'drum', 'hd-0815': 'drum',
-       'schall-raum': 'fx', 'replikant': 'fx', 'kornkreis': 'fx', 'c0pyc4t': 'tool', 'h4nd': 'tool', 'str34m1x': 'tool', 'dreckschleuder': 'fx', 'timezone': 'fx'}
+       'schall-raum': 'fx', 'replikant': 'fx', 'kornkreis': 'fx', 'mutprobe': 'fx', 'c0pyc4t': 'tool', 'h4nd': 'tool', 'str34m1x': 'tool', 'dreckschleuder': 'fx', 'timezone': 'fx'}
 CAT.update({k: 'fx' for k in COLL})
 CAT.update({k: 'tool' for k in ['br41nrod', 'v0ln4', 't0x1c', 'r3w1nd', 'pump3', 'cl0n3', 'r3pl1c4', 'sync0p', 'v0lt', 'sl1d3', 'm1cr0']})
 CAT.update({k: 'fm1' for k in ['gargoyle', 'fikh-s', 'ba-55', 'monsun', 'rand', 'offworld', 'problem-6', 'grain_piano', 'collapse', 'six_machines', 'stranger_synth', 'insert_coin', 'chord_run']})
