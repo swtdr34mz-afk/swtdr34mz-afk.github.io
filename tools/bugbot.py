@@ -492,6 +492,63 @@ def backfill(st, names, made):
             time.sleep(1)
 
 
+def people(f):
+    """Who found bugs and asked for features: the special thanks in D4WN. Only counts and titles, nothing is posted."""
+    seen, names = {}, {}
+
+    def person(u):
+        names[u["id"]] = (u.get("username"), u.get("global_name"))
+        return seen.setdefault(u["id"], {"posts": [], "fixed": 0, "messages": {}})
+
+    words = ("bug", "feature", "wish", "idea", "request", "feedback", "suggest")
+    active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
+    for ch in dc(f"/guilds/{GUILD}/channels"):
+        if not any(w in ch["name"].lower() for w in words) or ch["type"] not in (0, 15):
+            continue
+        print(f"channel {ch['name']} ({ch['type']})")
+        threads = [t for t in active if t.get("parent_id") == ch["id"]]
+        before = ""
+        while True:
+            try:
+                r = dc(f"/channels/{ch['id']}/threads/archived/public?limit=100" + (f"&before={before}" if before else ""))
+            except RuntimeError as e:
+                print("  archived:", e)
+                break
+            threads += r.get("threads", [])
+            if not r.get("has_more") or not r.get("threads"):
+                break
+            before = urllib.parse.quote(r["threads"][-1]["thread_metadata"]["archive_timestamp"])
+        done = tag_id(ch, "fixed") if ch["type"] == 15 else None
+        for t in {t["id"]: t for t in threads}.values():
+            try:
+                msgs = dc(f"/channels/{t['id']}/messages?limit=100")
+            except RuntimeError as e:
+                print("  read:", e)
+                continue
+            first = min(msgs, key=lambda m: int(m["id"]), default=None)
+            for m in msgs:
+                if m["author"].get("bot") or blocked(m):
+                    continue
+                p = person(m["author"])
+                p["messages"][ch["name"]] = p["messages"].get(ch["name"], 0) + 1
+                if m is first:
+                    p["posts"].append(t["name"][:70])
+                    p["fixed"] += done is not None and done in t.get("applied_tags", [])
+        if ch["type"] == 0:
+            before = ""
+            for _ in range(30):
+                msgs = dc(f"/channels/{ch['id']}/messages?limit=100" + (f"&before={before}" if before else ""))
+                for m in msgs:
+                    if not m["author"].get("bot") and not blocked(m) and len(text_of(m)) > 40:
+                        p = person(m["author"])
+                        p["messages"][ch["name"]] = p["messages"].get(ch["name"], 0) + 1
+                if len(msgs) < 100:
+                    break
+                before = msgs[-1]["id"]
+    for uid, p in sorted(seen.items(), key=lambda x: (-len(x[1]["posts"]), -sum(x[1]["messages"].values()))):
+        print(f"{names[uid][0]} | {names[uid][1]} | posts {len(p['posts'])}, fixed {p['fixed']} | {p['messages']} | " + " ; ".join(p["posts"][:25]))
+
+
 def main():
     if not DTOKEN:
         print("no DISCORD_BOT_TOKEN: nothing to do")
@@ -571,6 +628,9 @@ def main():
                         with urllib.request.urlopen(urllib.request.Request(a["url"], headers={"User-Agent": "swtdr34mz-bugbot"}), timeout=60) as r:
                             open(os.path.join("files", name), "wb").write(r.read())
                         print(name, a["size"])
+        return
+    if mode == "people":   # (read only: who found how much: posts in the forums and messages in the channels about bugs and wishes)
+        people(f)
         return
     if mode == "list":   # (read only: every open forum post with its messages, for the bug chat; posts nothing)
         active = dc(f"/guilds/{GUILD}/threads/active").get("threads", [])
