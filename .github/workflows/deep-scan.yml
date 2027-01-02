@@ -1,5 +1,6 @@
 # Looks deep into finished plugins (tools/cpu/host/deep.cpp): memory, leaks, wild knobs, saved states, races, and on Windows the
-# CPU load too. Push a branch deep/<anything> whose tools/cpu/list.txt names the plugins; first line as in cpu-scan.yml.
+# CPU load too. Push a branch deep/<anything> whose tools/cpu/list.txt names the plugins; first line as in cpu-scan.yml, and if
+# wanted parts=wild,sound (only these) many=600 (so many throws of the knobs, at 48 kHz).
 # Results: job logs and artifacts. Only measures: nothing is changed, released or posted.
 name: deep scan
 on: { push: { branches: ['deep/**'] } }
@@ -49,6 +50,8 @@ jobs:
           [ "$RUNNER_OS" = Linux ] && X="xvfb-run -a -s '-screen 0 2600x1600x24'"
           [ "$RUNNER_OS" = Windows ] && { PY=python; E=.exe; export CPU_TOO=1; }
           export DEEP="$(cygpath -w "$PWD/bin/DeepHost$E" 2>/dev/null || echo "$PWD/bin/DeepHost")"
+          h=$(head -1 tools/cpu/list.txt); p=$(sed -n 's/.*parts=\([a-z,]*\).*/\1/p' <<< "$h"); [ -z "$p" ] || { export PARTS="${p//,/ }"; unset CPU_TOO; }
+          export DEEP_ROUNDS=$(sed -n 's/.*many=\([0-9]*\).*/\1/p' <<< "$h")
           eval $X $PY tools/cpu/host/scan.py bin/CpuHost$E list ${{ matrix.i }} ${{ matrix.n }} 1 | tee out-${{ matrix.os }}-${{ matrix.i }}.jsonl
       - if: always()
         uses: actions/upload-artifact@v4

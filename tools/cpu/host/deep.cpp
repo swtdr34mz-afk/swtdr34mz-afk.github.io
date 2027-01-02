@@ -139,9 +139,13 @@ int main(int argc, char **argv)
         auto a = make(); ready(*a); auto params = a->p->getParameters(); std::vector<float> first; for (auto *q : params) first.push_back(q->getValue());
         const double rates[] = {44100, 48000, 96000, 192000}; const int sizes[] = {512, 37, 1024, 2048};
         double worst = 0; long bad = 0; juce::String where, loud; bool stuck = false; nAlloc = nFree = nLock = 0;
+        const int many = juce::SystemStats::getEnvironmentVariable("DEEP_ROUNDS", "0").getIntValue();   /* (0: 24 at each rate; else as many at 48 kHz: what runs away only in a rare combination) */
+        juce::StringArray over; double before = 0;
         for (int r = 0; r < 4; r++) {
+            if (many > 0 && r != 1) continue;
             a->set(rates[r], sizes[r]); a->bad = 0; a->peak = 0;
-            for (int round = 0; round < 24; round++) {
+            for (int round = 0; round < (many > 0 ? many : 24); round++) {
+                if (many > 0) { if (a->peak > 30 || a->bad) { over.add(juce::String(round - 1) + ":" + juce::String(a->peak, 0)); a->set(rates[r], sizes[r]); } before = juce::jmax(before, a->peak); a->peak = 0; }
                 for (auto *q : params) if (!skip(q) && dice.nextFloat() < 0.35f) { const float x = dice.nextFloat(); q->setValue(x < 0.15f ? 0.f : x > 0.85f ? 1.f : dice.nextFloat()); }
                 a->notes(true, 6); a->run(0.12); juce::MidiBuffer m; m.addEvent(juce::MidiMessage::pitchWheel(1, dice.nextInt(16384)), 0); m.addEvent(juce::MidiMessage::controllerEvent(1, 1, dice.nextInt(128)), 0); m.addEvent(juce::MidiMessage::channelPressureChange(1, dice.nextInt(128)), 0);
                 a->block(m, a->size); a->block({}, 1); a->run(0.08); a->notes(false, 6); a->run(0.05);
@@ -153,8 +157,8 @@ int main(int argc, char **argv)
         long al = nAlloc, lk = nLock;
         for (int i = 0; i < params.size(); i++) if (!skip(params[i])) params[i]->setValue(first[(size_t)i]);
         a->set(48000, 512); a->bad = 0; a->run(20); stuck = a->bad > 0; a->notes(true); a->peak = 0; a->run(1);
-        std::printf("{\"label\":\"%s\",\"part\":\"wild\",\"bad\":%ld,\"where\":\"%s\",\"peak\":%.1f,\"loud\":\"%s\",\"stays_broken\":%s,\"peak_after\":%.3f,\"alloc\":%ld,\"lock\":%ld,\"params\":%d}\n",
-            label, bad, where.toRawUTF8(), worst, loud.toRawUTF8(), stuck ? "true" : "false", a->peak, al, lk, params.size());
+        std::printf("{\"label\":\"%s\",\"part\":\"wild\",\"bad\":%ld,\"where\":\"%s\",\"peak\":%.1f,\"loud\":\"%s\",\"stays_broken\":%s,\"peak_after\":%.3f,\"alloc\":%ld,\"lock\":%ld,\"params\":%d,\"over30\":%d,\"rounds\":\"%s\"}\n",
+            label, bad, where.toRawUTF8(), worst, loud.toRawUTF8(), stuck ? "true" : "false", a->peak, al, lk, params.size(), over.size(), over.joinIntoString(" ", 0, 12).toRawUTF8());
         done();
     }
     if (what == "state") {

@@ -1,4 +1,4 @@
-# win=6 linux=4 mac=0
+# win=0 linux=8 mac=0 parts=wild many=600
 AR5CH
 BA-55-VST
 BADUMTSSS
