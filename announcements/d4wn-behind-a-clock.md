@@ -1,6 +1,4 @@
-<!-- wait: D4WN >18.0 -->
-<!-- area: vst -->
-# D4WN {D4WN}: your groovebox leads, the recording sits on the beat
+# D4WN 18.1: your groovebox leads, the recording sits on the beat
 
 D4WN follows the clock of your groovebox or drum machine (SETUP > CONTROLLERS > SYNC). Recording it that way was late and drifted. Not any more.
 
