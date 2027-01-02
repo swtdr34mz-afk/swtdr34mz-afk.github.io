@@ -1,6 +1,4 @@
-<!-- wait: D4WN 17.7 -->
-<!-- area: vst -->
-# D4WN {D4WN}: your phone is part of it now
+# D4WN 17.7: your phone is part of it now
 
 - **PHONE LINK.** Click PHONE at the bottom right, scan the code, done. No app, no cable, only the same Wi-Fi. Mix with all your fingers, start clips, play pads or a piano, turn the knobs of your synth, press REC from beside the microphone. Or put the phone on a stand and watch your song as a skyline at night.
 - **A new look.** Tools at the top, transport at the bottom, and only what is switched on glows.
