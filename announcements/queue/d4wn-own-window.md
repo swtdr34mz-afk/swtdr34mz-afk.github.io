@@ -1,4 +1,4 @@
-<!-- wait: D4WN >17.6 -->
+<!-- wait: D4WN >17.7 -->
 <!-- area: vst -->
 # D4WN {D4WN}: windows that stay, rows you can hide
 
