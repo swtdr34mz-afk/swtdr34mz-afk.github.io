@@ -20,7 +20,19 @@ sound and window at once, unloading. Then 600 throws of all knobs each (`parts=w
   `this`, going on after 0): C0PYC4T DICHT ENDEGELAENDE H4ND HERZRASEN HEXENKESSEL HYDRATE PUMP3 SOLARIUM-23A T000R T0X1C V0LT: ready.
 - Fonts: 86 MB in all files together, whole families. Cut to the letters used they would be about a tenth.
 
-"Ready" = written and tried in the chat of that day, waiting for the owner's word.
+"Ready" = written and tried that morning. All of it went out the same day, see below.
+
+## Afterwards (the same day, Windows, before -> after)
+- KLEBSTOFF, the pattern for all 21 effects: 63 -> 28 MB after the window was open; one set of pictures for all instances.
+  KORNKREIS 345 -> 72 MB, TIMEZONE 222 -> 119 MB, WINDBEUTEL 177 -> 95 % of a core while notes play. The pictures are the same.
+- The instruments with SoftWindow (`bench/soft-all`), percent of one core, notes playing | one knob | ten knobs:
+  BRUMMBAER 20>12 24>11 25>8, DOEDEL 8>4 43>31 69>72, ENGELBERT 10>8 13>10 41>30, HATSCHI 44>12 57>21 121>73,
+  HEILANDZACK 63>20 83>25 84>26, HEILIGS-BLECHLE 6>3 7>5 17>8, HEISSE-LUFT 40>20 43>17 63>33, KLAPPERSCHLANGE 66>47 14>9 34>9,
+  LAPIDAR 26>15 25>16 28>12, LUFTGITARRE 33>22 37>23 65>26, MOLLOCH 26>22 34>23 52>28, NACHTEULE 38>12 54>13 68>15,
+  PEQUOD 27>24 41>23 69>27, PETER-MAIER 14>9 31>15 77>62, PUSTEKUCHEN 29>14 66>43 70>49, TRAUERKLOSS 24>11 29>16 69>47,
+  WUESTENWIND 25>21 39>26 83>72, GAENSEHAUT one 57>38, BADUMTSSS idle 20>10.
+  **Left as they were, no clear gain**: SAITENSPRUNG (43>52 55>52 67>56), DROEHNT (21>20 59>50 72>83).
+- Still heavy: TIMEZONE with ten knobs (205 %), WINDBEUTEL while notes play (95 %), SAITENSPRUNG.
 
 ## Numbers (Windows; percent of one core, MB)
 mem = one instance, 2nd = one more, win = more once the window was open and closed again; play = ten notes, idle / one / ten = window
