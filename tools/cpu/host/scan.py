@@ -60,6 +60,18 @@ def say(l):                             # (an error makes the job red at the end
     global bad
     bad += '"error"' in l; print(l, flush=True)
 
+def deep(path, label, part):             # one part of DeepHost; a crash says which part it was
+    t = time.time()
+    try:
+        r = subprocess.run([os.environ['DEEP'], path, label, part], capture_output=True, text=True, timeout=600, encoding='utf-8', errors='replace')
+        l = [l for l in r.stdout.splitlines() if l.startswith('{')]
+        why = ' '.join((r.stderr or '').split())[-200:].replace('\\', '/').replace('"', "'")
+        if l and not r.returncode: return l[-1]
+        return json.dumps({'label': label, 'part': part, 'error': f'exit {r.returncode}' + (' after the result' if l else ''), 'why': why, 's': round(time.time() - t)})
+    except subprocess.TimeoutExpired: return json.dumps({'label': label, 'part': part, 'error': 'timeout'})
+
+def size(p): return sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(p) for f in fs) if os.path.isdir(p) else os.path.getsize(p)
+
 os.makedirs('pics', exist_ok=True)      # (before and after on one line: also a picture of each)
 for i, line in enumerate(l.split() for l in open(LIST) if l.strip()):
     if i % SHARDS != SHARD: continue
@@ -67,6 +79,11 @@ for i, line in enumerate(l.split() for l in open(LIST) if l.strip()):
     for spec in line:
         try: p = fetch(spec); run(p, spec, 'warm'); ready.append((spec, p))
         except Exception as e: say(json.dumps({'label': spec, 'error': f'{type(e).__name__} {e}'[:160]}))
+    if os.environ.get('DEEP'):
+        for spec, p in ready:
+            say(json.dumps({'label': spec, 'part': 'size', 'vst3_mb': round(size(p) / 1048576, 1)}))
+            for part in os.environ.get('PARTS', 'memory sound wild state race unload').split(): say(deep(p, spec, part))
+        if not os.environ.get('CPU_TOO'): continue
     for n in range(ROUNDS):
         for spec, p in ready:
             pic = [os.path.abspath('pics/' + re.sub(r'[^\w.-]', '_', spec) + '.png')] if not n and OS != 'Linux' and len(ready) > 1 else []
