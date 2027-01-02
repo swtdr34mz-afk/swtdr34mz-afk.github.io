@@ -9,6 +9,8 @@ LUFTGITARRE {LUFTGITARRE}, BRUMMBÄR {BRUMMBAER} and MOLLOCH {MOLLOCH} now notic
 - **Old projects stay as you saved them.** Click the MPE lamp there, once.
 - **BRUMMBÄR: you see the bend now.** The finger on the string moves along, with the wheel too.
 
+**Ableton Live needs one click from you.** Live keeps the sideways moves to itself until you allow them: click the three dots on the plugin's title bar in the device chain, then *Enable MPE Mode*. Your keyboard needs MPE switched on in Live's Link, Tempo & MIDI settings too.
+
 Set the bend range of your keyboard to 48.
 
 Download: https://swtdr34mz-afk.github.io
