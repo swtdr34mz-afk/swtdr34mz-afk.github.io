@@ -3113,6 +3113,37 @@ _t['MIXER'] = 'The ENSEMBLE from low to high, a fader for each part. Click a pic
 M['pustekuchen']['tips'] = _t
 _t.pop('AUTO', None); _t['BREATH'] = 'What blows the instruments. AUTO: how hard you play, with aftertouch, CC 2 and CC 11 on top. Or choose one: aftertouch, mod wheel, CC 2, CC 11, or Learn any other. Then it alone shapes tone and loudness, and a CC at zero is silence.'
 
+# ========================================================================================================== RINDVIECH ===
+M['rindviech'] = manual('rindviech', 'RINDVIECH',
+    'One cowbell on a leather strap, seen from very close. It plays every key in tune, rings like the drum machine, like a forged one or like the big one from the alp, and it can bring a whole herd. Everything is calculated while you play. No samples.',
+    'Hi. I\'m <b>P0TI</b>. Twelve of my cousins are studs in a strap, and the thirteenth sits on a bell and only knows one word. It smells of stable in here. Just a cowbell, they said.',
+    [{'no': 'STEP 1', 'title': 'Load it', 'text': 'Put RINDVIECH on an instrument track. It\'s under the maker <b>swtdr34mz</b>.'},
+     {'no': 'STEP 2', 'title': 'Hit it', 'text': 'Play the keys around C4 and up. Every key is in tune, so play a tune. Or click the bell, lower down is harder.'},
+     {'no': 'STEP 3', 'title': 'MORE', 'text': 'Turn the big knob. You knew that.'}],
+    [S('THE BELL', 'What you hit', 'orange', 'bell', 'It swings when you strike it.', [
+        ['MORE', 'More cowbell. Every number puts one more bell on each stroke: octaves, fifths, a little early, a little late, left and right. It goes to eleven.'],
+        ['CLICK IT', 'The last key again. Lower down is harder.']]),
+     S('LEFT HALF', 'The stroke', 'red', 'sec0', 'Six studs for the one who hits.', [
+        ['PLACE', 'Where the stick lands: dark on the left, bright on the right.'], ['STICK', 'Soft on the left. On the right a stroke that cuts through everything and drops away fast.'], ['SIZE', 'How long the bell rings. Left is the length the original had.'],
+        ['TUNE', 'The whole bell up or down, in semitones, also while it rings.'], ['DAMP', 'A hand on the metal: shorter and shorter.'], ['GLIDE', 'Hold a key, strike the next one: the pitch slides over. At zero every stroke stands for itself and chords are possible.']]),
+     S('RIGHT HALF', 'The bell and where it hangs', 'blue', 'sec1', 'Six more. They have a view.', [
+        ['BELL', '808: the drum machine, two tones, a hard drop, a dry tail. COW: a real one, forged, struck by hand, an octave below the key. ALP: the big one with a clapper inside, two octaves below.'], ['DIRT', 'From a warm edge to a blown speaker.'],
+        ['COWS', 'How many walk along when HERD is on, up to sixteen.'], ['MARCH', 'Left everybody grazes where they like, right all of them walk in time with your song.'], ['ROOM', 'From a dry stable to a wide valley.'], ['VOLUME', 'What goes out. It is not part of a sound.']]),
+     S('THE TAGS', 'Herd and sounds', 'yellow', 'tags', 'Every animal has to be registered.', [
+        ['HERD', 'The left tag. SOLO: your keys strike the bell. HERD: hold some keys, the cows share the notes and walk.'],
+        ['THE SOUNDS', 'The right tag. Click the name for the whole list, the arrows for the next one. While you turn a knob it shows the value.'],
+        ['SAVE', 'Type a name, press Enter: the sound is yours and stays through every update.'],
+        ['? AND THE CUP', 'The two medals: this manual and the tooltips, a coffee for the maker.']])],
+    [{'icon': 'hand', 'title': 'Three in the morning', 'text': 'GLIDE, DIRT, MORE on 2, and a dark little tune with overlapping notes. Load MIDNIGHT DRIFT and take it apart.'},
+     {'icon': 'ear', 'title': 'Microtuning', 'text': 'Load M1CR0, or any other MTS-ESP master, in your project: the next stroke follows its scale.'}, {'icon': 'right', 'title': 'MIDI Learn', 'text': 'Right-click any control, pick MIDI Learn, move a knob on your controller. The pitch wheel bends two semitones.'},
+     {'icon': 'save', 'title': 'Your sounds', 'text': 'Click the name for "Save as", "Delete" and "Open the folder". Files can be shared: put a friend\'s into the same folder.'}, SIZE],
+    [{'icon': 'ear', 'title': 'The herd is silent?', 'text': 'It only walks while you hold a key. Hold three, then it has something to talk about.'}, LOST, SAVEIT],
+    [{'summary': 'The sounds', 'rows': [['INIT', 'The 808 bell, dry. Start here'], ['MIDNIGHT DRIFT', 'GLIDE, DIRT and two bells more. Overlap the notes'], ['ALPINE RUSH HOUR', 'Nine big bells on a meadow, nobody in a hurry. Hold a chord'], ['MILKING MACHINE', 'Seven short ones, strictly in time. Hold two or three keys']]},
+     {'summary': 'The engine', 'rows': [['808', 'Two tones a good fifth apart. The key you play is the upper, louder one. Overtones and decay follow measurements of the original circuit'], ['COW and ALP', '48 resonances, struck by a stick that weighs something'], ['Measured on', 'Recordings of VCSL by Versilian Studios (CC0) for the forged bell. No recording is in the plugin']]}],
+    env=None, cc74=False, sec_text='The bell in the middle, six studs on each side of it, two ear tags below the strap.', sec_say='Thirteen of us, one bell. Everybody wants to be MORE.',
+    save={'signs': [{'icon': 'save', 'title': 'SAVE', 'text': 'On the right tag: type a name, press Enter. The same name again: the loaded sound is replaced.'}, {'icon': 'hand', 'title': 'Show it', 'text': 'Post your best sound in the preset channel on Discord.'}]},
+    disclaimer='RINDVIECH by swtdr34mz. Unofficial and independent, not affiliated with Roland.')
+
 # ==================================================================================================== KLAPPERSCHLANGE ===
 M['klapperschlange'] = manual('klapperschlange', 'KLAPPERSCHLANGE',
     'Five timpani, a bass drum, a taiko and a gong, seen from much too close, and a rattlesnake on top of them. Everything is calculated while you play. No samples. Strokes add up as they do on a real skin: keep hitting and it builds.',
