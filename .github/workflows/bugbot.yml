@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run, purge, setup, backfill, cleanup, say, fixed, close, list, show or files'
+        description: 'run, purge, setup, backfill, cleanup, say, fixed, close, list, people, show or files'
         default: 'run'
       issues:
         description: 'cleanup only: issue numbers, e.g. 154,155'
