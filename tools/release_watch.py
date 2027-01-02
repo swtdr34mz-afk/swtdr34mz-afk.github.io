@@ -91,7 +91,7 @@ def check(repo):
         return []
     page = fetch(f"https://github.com/{OWNER}/{name}/releases/expanded_assets/v{ver}")
     if page is not None and "/releases/download/" in page:
-        have = set(re.findall(r"-(Windows|macOS|Linux)\.(?:zip|pkg|tar\.gz)", page))
+        have = set(re.findall(r"-(Windows|macOS|Linux)[\w-]*\.(?:zip|pkg|tar\.gz)", page))
         if not have or have == {"Windows", "macOS", "Linux"}:
             return []   # (none named like that: a project of another kind)
         r = api(f"repos/{OWNER}/{name}/releases/tags/v{ver}")
