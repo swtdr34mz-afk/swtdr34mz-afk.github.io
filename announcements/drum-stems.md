@@ -1,5 +1,3 @@
-<!-- wait: HEXENKESSEL >2.1, DRUMFRUIT >3.0, HD-0815 >1.9, DAMPF >1.6, MF-FRANZB-R >1.9, HERZRASEN >2.9, ENDEGELAENDE >2.8, COLLAPSE-VST >1.7, BADUMTSSS >1.4, T000R >2.1, DAUERWELLE >1.8, HEXER >1.2, PILSNER-23 >2.2 -->
-<!-- area: vst -->
 # STEMS: every drum as its own WAV, in all my drum machines
 
 DICHT had it from the start. Now the other thirteen have it too: one new key, **STEMS**.
@@ -10,6 +8,6 @@ DICHT had it from the start. Now the other thirteen have it too: one new key, **
 - A short pattern is played until it fills at least 8 bars. A track that is silent gets no file
 - Right-click the key: the folder opens
 
-HEXENKESSEL {HEXENKESSEL}, DRUMFRUIT INSECT {DRUMFRUIT}, HD-0815 {HD-0815}, DAMPF {DAMPF}, MF FRANZBÄR {MF-FRANZB-R}, HERZRASEN {HERZRASEN}, ENDEGELÄNDE {ENDEGELAENDE}, COLLAPSE {COLLAPSE-VST}, BADUMTSSS {BADUMTSSS}, T000R! {T000R}, DAUERWELLE {DAUERWELLE}, HEXER {HEXER}, PILSNER-23 {PILSNER-23}
+HEXENKESSEL 2.2, DRUMFRUIT INSECT 3.1, HD-0815 2.0, DAMPF 1.7, MF FRANZBÄR 2.0, HERZRASEN 3.0, ENDEGELÄNDE 2.9, COLLAPSE 1.8, BADUMTSSS 1.5, T000R! 2.2, DAUERWELLE 1.9, HEXER 1.3, PILSNER-23 2.3
 
 Download: https://swtdr34mz-afk.github.io
