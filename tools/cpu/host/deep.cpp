@@ -6,6 +6,7 @@
  *   wild     every knob thrown about while notes play, at four sample rates and odd block sizes: NaN, far too loud, crash
  *   state    save, load into a fresh instance: which knobs come back different; how big the saved state is
  *   race     sound on its own thread while the window opens, closes and knobs move
+ *   unload   window opened and closed, the plugin let go and its file unloaded, all of it twice, then a clean end of the program
  * Linux also counts what the sound asks of the system inside processBlock: memory (new/malloc/free) and waiting locks. */
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -90,6 +91,8 @@ static std::unique_ptr<Plug> make() {
     if (!r->p) fail(e);
     r->p->enableAllBuses(); r->set(48000, 512); quietX(); return r;
 }
+/* instruments unpack their recordings in the background: wait until a note is heard (at most 20 s) */
+static double ready(Plug &a) { const double t = now(); while (now() - t < 20) { a.notes(true); a.run(0.3); const bool on = a.rms > 1e-5; a.notes(false); loop(150); if (on) break; } a.run(1); return now() - t; }
 static bool skip(juce::AudioProcessorParameter *q) { auto n = q->getName(64).toLowerCase(); return n.contains("midi cc") || n.contains("bypass") || n == "program"; }
 
 int main(int argc, char **argv)
@@ -105,9 +108,9 @@ int main(int argc, char **argv)
     std::printf("# %s %s starts\n", label, part); std::fflush(stdout);
 
     if (what == "memory") {
-        loop(200); double m0 = mem(), t = now(); auto a = make(); double made = now() - t;
+        loop(200); double m0 = mem(), t = now(); auto a = make(); double made = now() - t; ready(*a);
         a->notes(true); a->run(1); a->notes(false); a->run(1); loop(1500); double m1 = mem();
-        auto b = make(); b->notes(true); b->run(1); b->notes(false); b->run(1); loop(1500); double m2 = mem(); b.reset(); loop(500); double m3 = mem();
+        auto b = make(); ready(*b); b->notes(true); b->run(1); b->notes(false); b->run(1); loop(1500); double m2 = mem(); b.reset(); loop(500); double m3 = mem();
         Host host; host.setSize(1500, 900); host.addToDesktop(0); host.setVisible(true); loop(300); m3 = mem();
         double w[7] = {}, c[7] = {}; int h1 = 0, h2 = 0, g1 = 0, g2 = 0; double open = 0; int W = 0, H = 0;
         for (int i = 0; i < 7; i++) {
@@ -122,18 +125,18 @@ int main(int argc, char **argv)
         done();
     }
     if (what == "sound") {
-        auto a = make(); a->run(2); double silent = a->load(5); double noise0 = a->rms;
+        auto a = make(); const double heard = ready(*a); a->run(12); double silent = a->load(5); double noise0 = a->rms;
         nAlloc = nFree = nLock = 0; double c0 = now(); a->notes(true); double play = a->load(5); double lv = a->rms; long al = nAlloc, fr = nFree, lk = nLock; juce::ignoreUnused(c0);
         a->peak = 0; a->run(1); double pk = a->peak; a->notes(false); a->run(30); double after = a->load(5), quiet = a->rms;
         nAlloc = nFree = nLock = 0; a->run(2); long als = nAlloc, lks = nLock;
         a->set(48000, 64); a->run(1); a->notes(true); std::vector<double> bt; for (int i = 0; i < 3000; i++) { double c = now(); a->block({}, 64); bt.push_back(now() - c); } std::sort(bt.begin(), bt.end());
         const double budget = 64 / 48000.0;
-        std::printf("{\"label\":\"%s\",\"part\":\"sound\",\"silent\":%.2f,\"playing\":%.2f,\"after\":%.2f,\"noise0\":%.2e,\"rms\":%.2e,\"peak\":%.2f,\"quiet\":%.2e,\"med64\":%.1f,\"p99_64\":%.1f,\"alloc\":%ld,\"free\":%ld,\"lock\":%ld,\"alloc_silent\":%ld,\"lock_silent\":%ld,\"latency\":%d,\"bad\":%ld,\"voices_in\":%d}\n",
-            label, silent, play, after, noise0, lv, pk, quiet, bt[bt.size() / 2] / budget * 100, bt[bt.size() * 99 / 100] / budget * 100, al, fr, lk, als, lks, a->p->getLatencySamples(), a->bad, (int)a->p->acceptsMidi());
+        std::printf("{\"label\":\"%s\",\"part\":\"sound\",\"silent\":%.2f,\"playing\":%.2f,\"after\":%.2f,\"noise0\":%.2e,\"rms\":%.2e,\"peak\":%.2f,\"quiet\":%.2e,\"med64\":%.1f,\"p99_64\":%.1f,\"alloc\":%ld,\"free\":%ld,\"lock\":%ld,\"alloc_silent\":%ld,\"lock_silent\":%ld,\"latency\":%d,\"bad\":%ld,\"heard_after_s\":%.1f}\n",
+            label, silent, play, after, noise0, lv, pk, quiet, bt[bt.size() / 2] / budget * 100, bt[bt.size() * 99 / 100] / budget * 100, al, fr, lk, als, lks, a->p->getLatencySamples(), a->bad, heard);
         done();
     }
     if (what == "wild") {
-        auto a = make(); auto params = a->p->getParameters(); std::vector<float> first; for (auto *q : params) first.push_back(q->getValue());
+        auto a = make(); ready(*a); auto params = a->p->getParameters(); std::vector<float> first; for (auto *q : params) first.push_back(q->getValue());
         const double rates[] = {44100, 48000, 96000, 192000}; const int sizes[] = {512, 37, 1024, 2048};
         double worst = 0; long bad = 0; juce::String where, loud; bool stuck = false; nAlloc = nFree = nLock = 0;
         for (int r = 0; r < 4; r++) {
@@ -157,7 +160,7 @@ int main(int argc, char **argv)
     if (what == "state") {
         auto a = make(); auto pa = a->p->getParameters(); a->run(0.3); loop(200); juce::MemoryBlock s0; a->p->getStateInformation(s0);
         for (auto *q : pa) if (!skip(q)) q->setValueNotifyingHost(dice.nextFloat());
-        a->run(0.5); loop(500); a->run(0.2); std::vector<float> want; for (auto *q : pa) want.push_back(q->getValue());
+        a->run(0.5); loop(500); a->run(0.2); std::vector<float> want; for (auto *q : pa) { const int n = q->getNumSteps(); const float v = q->getValue(); want.push_back(n > 1 && n < 1000 ? std::round(v * (n - 1)) / (n - 1) : v); }
         juce::MemoryBlock s; a->p->getStateInformation(s);
         auto b = make(); b->run(0.2); b->p->setStateInformation(s.getData(), (int)s.getSize()); b->run(0.5); loop(500); b->run(0.2); auto pb = b->p->getParameters();
         int off = 0; juce::String names; for (int i = 0; i < juce::jmin(pa.size(), pb.size()); i++) if (!skip(pa[i]) && std::abs(pb[i]->getValue() - want[(size_t)i]) > 0.004f) { off++; if (off <= 8) names << pa[i]->getName(40) << " " << juce::String(want[(size_t)i], 3) << ">" << juce::String(pb[i]->getValue(), 3) << "; "; }
@@ -181,6 +184,19 @@ int main(int argc, char **argv)
         }
         stop = true; sound.join();
         std::printf("{\"label\":\"%s\",\"part\":\"race\",\"ok\":true,\"bad\":%ld}\n", label, a->bad); done();
+    }
+    if (what == "unload") {
+        double worst = 0;
+        for (int i = 0; i < 2; i++) {
+            auto a = make(); a->notes(true); a->run(0.5);
+            { Host host; host.setSize(1500, 900); host.addToDesktop(0); host.setVisible(true); std::unique_ptr<juce::AudioProcessorEditor> ed(a->p->createEditorIfNeeded()); if (ed) host.addAndMakeVisible(*ed);
+              for (int k = 0; k < 30; k++) { a->run(0.02); loop(25); } double t = now(); ed.reset(); worst = juce::jmax(worst, now() - t); }
+            double t = now(); a.reset(); worst = juce::jmax(worst, now() - t); loop(300);
+        }
+        /* the window closed at once, before its pictures are ready */
+        { auto a = make(); for (int i = 0; i < 3; i++) { std::unique_ptr<juce::AudioProcessorEditor> ed(a->p->createEditorIfNeeded()); loop(5); double t = now(); ed.reset(); worst = juce::jmax(worst, now() - t); } double t = now(); a.reset(); worst = juce::jmax(worst, now() - t); }
+        std::printf("{\"label\":\"%s\",\"part\":\"unload\",\"slowest_close_s\":%.2f}\n", label, worst); std::fflush(stdout);
+        return 0;   /* (on purpose the long way out: statics of the plugin go now) */
     }
     return 2;
 }
