@@ -1,2 +1,3 @@
-# win=1 mac=0 linux=0 rounds=1
+# win=1 linux=1 mac=0
 REEVES
+GAENSEHAUT
