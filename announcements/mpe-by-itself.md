@@ -1,8 +1,6 @@
-<!-- wait: LUFTGITARRE >1.7, BRUMMBAER >1.6, MOLLOCH >1.4 -->
-<!-- area: vst -->
 # Osmose, Seaboard and friends: just play
 
-LUFTGITARRE {LUFTGITARRE}, BRUMMBÄR {BRUMMBAER} and MOLLOCH {MOLLOCH} now notice an MPE keyboard by themselves.
+LUFTGITARRE 1.8, BRUMMBÄR 1.7 and MOLLOCH 1.6 now notice an MPE keyboard by themselves.
 
 - **MPE switches itself on.** Before, the lamp had to be lit in every plugin. If it was off, you wiggled sideways and the finger on the string did not move.
 - **Don't want it?** Click the lamp, and it stays off.
