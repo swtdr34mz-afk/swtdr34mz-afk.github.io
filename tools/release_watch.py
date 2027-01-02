@@ -4,7 +4,10 @@
 A repo is reported when, on its main branch,
   - its notes file (CHANGES.md / RELEASE_NOTES.md) has no line '## Unreleased': no release can ever start,
   - notes have waited under '## Unreleased' for more than an hour: merged, but no release came,
-  - the version in VERSION has no release, or its release has had no files for more than 4 hours.
+  - the version in VERSION has no release, or its release has had no files for more than 4 hours, or a system's file is
+    missing in it (the page and P0RT4L then stay at the version before, and nobody is told).
+The other watchers are watched too: one that has not finished well for a day, or a night check that cannot build the
+plugins, is on the list (28 Dec 2026 to 2 Jan 2027 both were blind, and nobody saw it).
 Everything found goes into one issue in this repo ("Release watch"), which GitHub mails to the owner; once all is well
 again the issue closes itself. New repos are picked up by themselves. Files are read from raw.githubusercontent.com
 and github.com, the API (1000 calls an hour, shared with the download counter) only for the suspicious ones.
@@ -88,6 +91,12 @@ def check(repo):
         return []
     page = fetch(f"https://github.com/{OWNER}/{name}/releases/expanded_assets/v{ver}")
     if page is not None and "/releases/download/" in page:
+        have = set(re.findall(r"-(Windows|macOS|Linux)\.(?:zip|pkg|tar\.gz)", page))
+        if not have or have == {"Windows", "macOS", "Linux"}:
+            return []   # (none named like that: a project of another kind)
+        r = api(f"repos/{OWNER}/{name}/releases/tags/v{ver}")
+        if r and age(r["published_at"]) > FILES:
+            return [f"release v{ver} has no file for {' and '.join(sorted({'Windows', 'macOS', 'Linux'} - have))}: the page and P0RT4L stay at the version before."]
         return []
     r = api(f"repos/{OWNER}/{name}/releases/tags/v{ver}")
     if r is None:
@@ -96,6 +105,24 @@ def check(repo):
     if not r.get("assets") and age(r["published_at"]) > FILES:
         return [f"release v{ver} still has no files: look at its build."]
     return []
+
+
+# workflow -> after how many hours without one good run it counts as broken
+WATCHERS = {("swtd-common", "pr-guard.yml"): 24, ("swtd-common", "common-bump.yml"): 50,
+            (HERE.split("/")[1], "links.yml"): 50, (HERE.split("/")[1], "bugbot.yml"): 24}
+
+
+def watchers():
+    out = []
+    for (repo, flow), hours in WATCHERS.items():
+        runs = (api(f"repos/{OWNER}/{repo}/actions/workflows/{flow}/runs?status=success&per_page=1") or {}).get("workflow_runs")
+        if runs is not None and (not runs or age(runs[0]["created_at"]) > hours * 3600):
+            out.append((repo, f"the watcher `{flow}` has not finished well for more than {hours} hours: look at its log."))
+    night = [i for i in api(f"repos/{OWNER}/swtd-common/issues?state=open&creator=app%2Fgithub-actions&per_page=100") or [] if i["title"] == "Night check"]
+    blind = (night[0]["body"] or "").count("- does not build") if night else 0
+    if blind > 5:
+        out.append(("swtd-common", f"the night check could not build {blind} plugins: they are not checked."))
+    return out
 
 
 def main():
@@ -116,6 +143,10 @@ def main():
         res = list(ex.map(safe, repos))
     failed = [(n, e) for n, _, e in res if e]
     bad = sorted((n, p) for n, ps, _ in res for p in (ps or []))
+    try:
+        bad = watchers() + bad
+    except Exception as e:
+        failed.append(("watchers", str(e)))
     print(f"{len(repos)} repos, {sum(1 for _, p, _ in res if p is not None)} release by themselves, {len(bad)} stuck, {len(failed)} not readable")
     for n, p in bad + failed:
         print(f"  {n}: {p}")
